@@ -1,0 +1,5 @@
+# Task 079. Tested 2026-12-13 with Python 3.12.12 in Task 075's venv (.build/task075/venv). The same as Task 078's.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (through Task 078's braid.py)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (view.py, sheets.py)
+pillow>=11        # tested 13.0.0 (sheets.py: the photographs beside the solve)
