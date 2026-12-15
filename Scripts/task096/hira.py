@@ -36,7 +36,7 @@ def cases(names: list[str]) -> list[tuple[str, dict, fr.Shape]]:
         sh, g = fr.load(path)
         first = fr.Shape(g["first_p"], g["first_off"], sh.src, float(g["first_psi"]), sh.L)
         prob = fa.Fast(sh, threads=4)
-        out.append((f"N = {g.get('n', 10)}" + ("（095）" if nm == "095" else "") + f"、{g['lam']:g} D",
+        out.append((f"N = {g.get('n', 10)}" + ("（095）" if nm == "095" else "") + ("・ねじらず" if "least" in nm else "") + f"、{g['lam']:g} D",
                     dict(s0, lam=float(g["lam"]), nodes=sp.on_planes(sh, rh.PER), t=np.linspace(0.0, sh.L, rh.PER + 1), psi=sh.psi, src=sh.src, yarn_of=np.asarray(g["yarn_of"]),
                          overlap=prob.overlap(prob.start()), passed=fr.twist(sh, first)[1], seconds=float(g.get("seconds", math.nan)), done=g["done"], shape=sh,
                          unit=float(g["unit"])), sh))
