@@ -44,9 +44,10 @@ struct BraidSilkOpenness {
         self.balls = balls.sorted { $0.x < $1.x }
     }
 
-    /// For a ring round a silk: its places, and the way out from the silk at each.
+    /// For a ring round a silk: its places, on the silk's own surface, and the way
+    /// out from the silk at each.
     func values(
-        centre: SIMD3<Float>, positions: ArraySlice<SIMD3<Float>>, normals: ArraySlice<SIMD3<Float>>
+        centre: SIMD3<Float>, positions: [SIMD3<Float>], normals: [SIMD3<Float>]
     ) -> [Float] {
         let near = balls[firstBall(from: centre.x - Self.reach)...]
             .prefix { $0.x <= centre.x + Self.reach }

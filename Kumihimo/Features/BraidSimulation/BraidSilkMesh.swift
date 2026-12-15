@@ -1,8 +1,8 @@
 import Foundation
 import simd
 
-/// One section of a solved braid as a surface: **a tube of the silk's own
-/// thickness round every silk** (Task 098).
+/// One section of a solved braid as a surface: **a tube round every silk, its flats
+/// at the silk's own thickness** (Tasks 098 and 100).
 ///
 /// Built once a braid and never again: every section of the cord is this one,
 /// turned and moved, and the colours are not in it — a vertex carries only which
@@ -32,9 +32,15 @@ struct BraidSilkMesh: Sendable {
 
     let tubes: [Tube]
 
+    /// How far out a tube's corners stand, in the silk's radius. **The flats touch
+    /// the silk, not the corners**: with the corners on it the flats stood inside,
+    /// and 平源氏組's top edge could be seen through (Task 099, results, 3).
+    static func cornerReach(sides: Int) -> Double { 1 / cos(.pi / Double(sides)) }
+
     init(section: BraidSilkSection, sides: Int = BraidSilkMesh.sides) {
         let runs = Self.runs(through: section)
         let radius = Float(section.silkDiameter / 2)
+        let cornerRadius = Float(section.silkDiameter / 2 * Self.cornerReach(sides: sides))
         let threadIndex = Dictionary(
             uniqueKeysWithValues: section.threads.enumerated().map { ($0.element.number, $0.offset) }
         )
@@ -63,16 +69,17 @@ struct BraidSilkMesh: Sendable {
             let firstVertex = positions.count
             let thread = threadIndex[silk.thread] ?? 0
             for (point, frame) in zip(run.points, frames) {
-                for side in 0..<sides {
+                let centre = SIMD3<Float>(point)
+                let ring = (0..<sides).map { side in
                     let angle = 2 * Double.pi * Double(side) / Double(sides)
-                    let normal = SIMD3<Float>(cos(angle) * frame.u + sin(angle) * frame.v)
-                    positions.append(SIMD3<Float>(point) + radius * normal)
-                    normals.append(normal)
-                    threadIndices.append(thread)
+                    return SIMD3<Float>(cos(angle) * frame.u + sin(angle) * frame.v)
                 }
+                positions.append(contentsOf: ring.map { centre + cornerRadius * $0 })
+                normals.append(contentsOf: ring)
+                threadIndices.append(contentsOf: repeatElement(thread, count: sides))
+                // The light reaches the silk as it was solved, not the corners.
                 openness.append(contentsOf: shade.values(
-                    centre: SIMD3<Float>(point),
-                    positions: positions.suffix(sides), normals: normals.suffix(sides)
+                    centre: centre, positions: ring.map { centre + radius * $0 }, normals: ring
                 ))
             }
             for ring in 0..<(run.points.count - 1) {

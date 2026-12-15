@@ -29,9 +29,9 @@ REACH = fr.SELF_GAP                     # silk thicknesses along one silk: neare
 
 
 def solve_of(sec: rd.Section) -> tuple[fr.Shape, dict]:
-    """The solve the header names, the file being the one it names."""
+    """The solve the header names, the file being the one it names (its task's: 丸四つ組 and the 源氏 are Task 099's)."""
     m = sec.head["making"]["solve"]
-    path = os.path.join(rv.RUNS, m["file"])
+    path = os.path.join(fa.REPO, ".build", f"task{m['task']:03d}", "runs", m["file"])
     if ex._sha(path) != m["sha256"]:
         raise RuntimeError(f"{m['file']} is not the solve the file was made from")
     return fr.load(path)

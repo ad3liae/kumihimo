@@ -1,6 +1,6 @@
 """Task 097: the solved repeats written the way the app reads them (`FORMAT.md`), into Scripts/task097/export/ (which is committed).
 
-    .build/task075/venv/bin/python Scripts/task097/export.py            # all five
+    .build/task075/venv/bin/python Scripts/task097/export.py            # 八つ金剛組 S and Z; the other three are Task 099's now (`LATER`)
     .build/task075/venv/bin/python Scripts/task097/export.py layings    # both ways of laying each, and which is taken
 
 Of the two ways the bundles were laid (`resolve.py`) the one with the shorter sum of lengths is written. 八つ金剛 Z is S seen in a mirror (y -> -y).
@@ -91,6 +91,10 @@ TASKS = [
 # 3, 4 and 7, 8, and 5, 6
 MIRRORED = {1: 2, 2: 1, 3: 8, 4: 7, 5: 6, 6: 5, 7: 4, 8: 3}
 Z_ID, Z_TITLE, Z_SOURCES = "yatsu-kongo-z-8", "八つ金剛組Z", [_book(TEXTBOOK, 36), _book(RECIPES, 55)]
+
+# What is in `export/` for these is a later solve, the section's turn held at 0. Writing this task's over it would bring the slow turn back:
+# Scripts/task099/write.py writes them
+LATER = {"yotsu": 99, "hira": 99, "maru": 99}
 
 WAY_TEXT = {"own": "束は出発の解と同じだけ回る", "least": "束は一番回らない（ねじらない）"}
 
@@ -232,6 +236,9 @@ if __name__ == "__main__":
         layings()
     else:
         for t in TASKS:
+            if t.name in LATER:
+                print(f"{t.id}: Task {LATER[t.name]}'s, not written here (Scripts/task{LATER[t.name]:03d}/write.py)")
+                continue
             write(t)
             if t.name == "yatsu":
                 write(t, mirror=True)
