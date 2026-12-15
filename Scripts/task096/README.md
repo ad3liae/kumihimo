@@ -42,6 +42,7 @@ Task 075〜095 のスクリプトは読んで使う（書き換えない）。
 | `.build/task075/venv/bin/python Scripts/task096/eyes.py solves [組みの名前 …]` | 解いた形の目のすぼまり |
 | `.build/task075/venv/bin/python Scripts/task096/maru.py [--pictures] [--runs …]` | 丸源氏の表・写真 a との比べ |
 | `.build/task075/venv/bin/python Scripts/task096/yatsu.py [--runs …]` | 八つ金剛の表と検査 |
+| `.build/task075/venv/bin/python Scripts/task096/yatsu.py --match --runs yatsu2.75_n10_least,yatsu2.75_n10_lam2.98_least,…` | 写真と合う λ（2 つの λ の解きのあいだをまっすぐ。軸のまわりの 8 方向から読む） |
 | `.build/task075/venv/bin/python Scripts/task096/hira.py [--pictures] [--runs …]` | 平源氏の表・写真との比べ |
 | `.build/task075/venv/bin/python Scripts/task096/draw.py yatsu` / `eyes` | 八つ金剛と写真の並べ絵 / 目の拡大。`twisted` を付けると、八つ金剛を前の敷き方で描く |
 

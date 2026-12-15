@@ -63,6 +63,16 @@ class Case(ry.Case):
         self.solved = replace(ry.old_solve(2.75), lam=self.lam, unit=self.unit, t=np.linspace(0.0, sh.L, n + 1), nodes=sp.on_planes(sh, n), psi=sh.psi, k1=PER,
                               yarn_of=yarn_of, ply_of=np.zeros(len(yarn_of), dtype=int))
 
+    turn = 0.0                          # rad about the axis before it is read: 0 is Task 087's side
+
+    def drawn(self, sections: int, step: float = 0.2):
+        ns = super().drawn(sections, step)
+        ns.nodes = fr.rotated(ns.nodes, self.turn)
+        return ns
+
+    def width_of(self, sections: int, turn: float = 0.0) -> float:
+        return super().width_of(sections, turn + self.turn)
+
     def read(self):
         old, w.render = w.render, render
         try:
@@ -118,13 +128,59 @@ def table(cs: list[Case]) -> None:
               f"{fr.twist(c.sh, first)[1]} | {same} / {n}（{m2}） | {g['done']}・{float(g.get('seconds', math.nan)):.0f} 秒 |", flush=True)
 
 
+VIEWS = 8                               # sides the solves are read from, evenly round
+
+
+def matching(names: list[str]) -> None:
+    """The lambda at which the photo's band and colour period / width are met, straight between the two solved lambdas (outside them it
+    says so): on Task 087's side as every table, and on the mean of VIEWS sides; the spread is from dropping each side in turn (the
+    jackknife's standard error, both lambdas read from the same sides)."""
+    photo = pp.photographs()["S"][0]
+    groups: dict[str, list[Case]] = {}
+    for c, nm in zip(cases(names), [n for n in names if os.path.exists(os.path.join(fa.BUILD, "runs", n + ".npz"))]):
+        groups.setdefault(f"N = {c.info.get('n', 10)}{'・ねじらず' if 'least' in nm else '・ねじれ'}", []).append(c)
+    print(f"写真: 帯 {photo.band:+.1f}°、色の縦周期 ÷ 幅 {photo.ratio:.3f}\n")
+    print("| 形 | 量 | " + " | ".join(("λ 1", "λ 2")) + " | 合う λ（表と同じ側） | 合う λ（8 方向の平均） |\n|---|---|---|---|---|---|")
+    for label, cs in groups.items():
+        cs = sorted(cs, key=lambda c: c.lam)
+        if len(cs) != 2:
+            continue
+        got = []
+        for c in cs:
+            v = []
+            for k in range(VIEWS):
+                c.turn = 2.0 * math.pi * k / VIEWS
+                rd, _ = c.read()
+                v.append((rd.reading.band, rd.ratio))
+            c.turn = 0.0
+            got.append(np.array(v))
+        lo, hi = cs[0].lam, cs[1].lam
+        at = lambda a, b, want: lo + (want - a) / (b - a) * (hi - lo)  # noqa: E731
+        where = lambda x: "内挿" if lo <= x <= hi else "外挿"  # noqa: E731
+        ends = []
+        for j, (nm, want) in enumerate((("帯", photo.band), ("色の縦周期 ÷ 幅", photo.ratio))):
+            a, b = got[0][:, j], got[1][:, j]
+            one, many = at(a[0], b[0], want), at(a.mean(), b.mean(), want)
+            left = np.array([at(np.delete(a, k).mean(), np.delete(b, k).mean(), want) for k in range(VIEWS)])
+            err = math.sqrt((VIEWS - 1) / VIEWS * ((left - left.mean()) ** 2).sum())
+            f = "{:+.1f}" if j == 0 else "{:.3f}"
+            cell = lambda lam, v: f"{lam:g} D: {f.format(v[0])}（平均 {f.format(v.mean())}、{f.format(v.min())}〜{f.format(v.max())}）"  # noqa: E731,B023
+            print(f"| {label} | {nm} | {cell(lo, a)} | {cell(hi, b)} | {one:.2f} D（{where(one)}） | {many:.2f} ± {err:.2f} D（{where(many)}） |", flush=True)
+            ends.append((one, many))
+        print(f"| {label} | 開き（帯 − 周期） | | | {ends[0][0] - ends[1][0]:+.2f} D | {ends[0][1] - ends[1][1]:+.2f} D |", flush=True)
+
+
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="yatsu2.75_n10_least,yatsu2.75_n19_least,yatsu2.75_n37_least")
     ap.add_argument("--readings", action="store_true")
+    ap.add_argument("--match", action="store_true", help="the lambda that meets the photo, for every pair of runs alike but for lambda")
     a = ap.parse_args(argv)
     np.seterr(all="ignore")
-    (readings if a.readings else table)(cases(a.runs.split(",")))
+    if a.match:
+        matching(a.runs.split(","))
+    else:
+        (readings if a.readings else table)(cases(a.runs.split(",")))
 
 
 if __name__ == "__main__":
