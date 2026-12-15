@@ -1,0 +1,4 @@
+# Task 075. Tested 2026-12-12 with Python 3.12.12 and the versions below.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (packing.py only)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (view.py, sheets.py)

@@ -1,0 +1,5 @@
+# Task 092. Tested 2026-12-15 with Python 3.12.12 in Task 075's venv (.build/task075/venv). The same packages as Task 091's.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (through Task 078's braid.py: L-BFGS-B, the KD tree, PCHIP)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (dans.py, dan_silks.py: the tubes and the silks drawn off screen)
+pillow>=11        # tested 13.0.0 (p23_photo.py: the photo read; the pictures)
