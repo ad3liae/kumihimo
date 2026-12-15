@@ -7,6 +7,11 @@
 `.build/task005j-screenshots/`（丸源氏）にある。**`.build/` は git の管理外なので、
 判断に効く事実はこちらへ写すこと。**
 
+**Task 098（2026-12-16）から、アプリの描き手は1つである**（解いた絹糸の形。`docs/architecture.md`「解いた絹糸の形を描く」）。
+**下の手順のうち、描いた面を作る試験とそれを指す名前は、描き手と一緒に消えた**: `BraidComparisonSheetTests`（`DRAW_SHEETS`）、`EdoYatsuTurnTests`、
+`RoundTube8SurfaceMesh`、`RoundTube8CardImage`、`RoundTube8CardAgreesWithSolidTests`、`UnrolledPatternThumbnailLayout`。写真の測り方と、
+そこで得た数はそのまま使える。描いたものを測るときは、7節の起動引数で画面を撮る。
+
 ## 共通の原則
 
 **較正式は組ごとに取り直すこと。引き写さないこと。** 断面も1手のピッチも組ごとに違う。
@@ -513,10 +518,11 @@ bookA p.8–9 の拡大（3584×2058）。角は紐を横切る向きからの�
 **測る手順ではなく、見比べる画像を作り直せるようにするための手順である。**数は読まない（読んだのは頂点数と生成時間だけ）。
 
 1. デバッグビルドの起動引数で、八つ金剛の立体（またはカード）を直接開く
-   （`Kumihimo/Features/BraidSimulation/YatsuKongoComparisonPreview.swift`。本番UIには何も足していない）:
-   `--ui-testing-yatsu-kongo-solid`／`--ui-testing-yatsu-kongo-card`、`--yatsu-kongo-recipe=s|z`、
-   `--yatsu-kongo-colouring=plain|book|eight`（生成り1色・bookA p.54 の配色・8色すべて別）、`--yatsu-kongo-roll=<度>`（長軸まわり）。
-   描くのはエディタと同じ `BraidPreviewForFamily`／`BraidThumbnailForFamily` で、素材・照明・カメラは同じ。
+   （`Kumihimo/Features/BraidSimulation/BraidComparisonPreview.swift`。本番UIには何も足していない。名前は八つ金剛のときのまま、5つの組みに使える）:
+   `--ui-testing-yatsu-kongo-solid`／`--ui-testing-yatsu-kongo-card`、`--yatsu-kongo-recipe=s|z|yotsu|hira|maru`、
+   `--yatsu-kongo-colouring=plain|book|each`（1色・レシピの見本配色・12色を場所の順に。Task 098 で `eight` を `each` に改めた）、`--yatsu-kongo-roll=<度>`（長軸まわり）。
+   `--braid-frames` を付けると、紐を毎コマ回し、2秒ごとのコマ数といちばん長い1コマをログ（区分 `BraidFrames`）に出す（Task 098）。
+   描くのはエディタと同じ `BraidSolidPreview`／`BraidThumbnailView` で、素材・照明・カメラは同じ。
 2. `sh Scripts/task045/render.sh <UDID> <app> .build/task045/<状態> <状態>` が、S/Z × 3配色 × 回転 0・30・60・90・180・270° と
    カードを撮る（`xcrun simctl io … screenshot`）。起動から撮るまで4秒待つ。
 3. `python3 Scripts/task045/compose.py A B C` が `.build/task045/sheets/` に並べる。**紐幅を 200 px に揃える一様な拡大縮小だけ**で、
