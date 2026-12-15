@@ -1,10 +1,11 @@
 """Task 096: one solve with N silks a yarn: laid thin on the N = 10 solve's cores, grown, then Task 095's free solve.
 
     .build/task075/venv/bin/python Scripts/task096/solve.py maru2.4|yatsu2.75|hira2.5 N [--threads 2] [--s-max 0.5]
-        [--limit 3600] [--smooth 0.1] [--from RUN.npz] [--lam L] [--least] [--tag T]
+        [--limit 3600] [--smooth 0.1] [--from RUN.npz] [--lam L] [--least | --no-least] [--tag T]
 
 Saved after every size and every round to .build/task096/runs/{name}_n{N}[_tag].npz (`done`: grow / running while it runs, then
-settled / time / rounds / passed / jammed). `--from`: go on from a run of this task at full size.
+settled / time / rounds / passed / jammed). A run of bundles laid with the least turn has `_least` in its name, also where that is
+the standard (`bundles.LEAST`: 八つ金剛); `--no-least` lays them as the N = 10 solve has them. `--from`: go on from a run of this task at full size.
 """
 from __future__ import annotations
 
@@ -41,11 +42,13 @@ def main(argv: list[str]) -> None:
     ap.add_argument("--mu", type=float, default=fr.MU_START)
     ap.add_argument("--from", dest="start", default="")
     ap.add_argument("--lam", type=float, default=None, help="another lambda: the cores stretched along the axis to it")
-    ap.add_argument("--least", action="store_true", help="the bundles laid with the least turn that closes (`bundles.frames`)")
+    ap.add_argument("--least", action=argparse.BooleanOptionalAction, default=None, help="the bundles laid with the least turn that closes; unsaid: the weave's standard (`bundles.LEAST`)")
     ap.add_argument("--tag", default="")
     a = ap.parse_args(argv)
     np.seterr(all="ignore")
     clock = time.perf_counter()
+    if a.least is None:
+        a.least = bu.laid_least(a.name)
     path = run_path(a.name, a.n, "_".join(q for q in ((f"lam{a.lam:g}" if a.lam else ""), "least" if a.least else "", a.tag) if q))
     stem = os.path.basename(path)[:-4]
     for d in ("runs", "logs", "peek"):
@@ -64,7 +67,7 @@ def main(argv: list[str]) -> None:
         f"{a.name}, shrink {shrink:.3f}, s_max {a.s_max:g}, spring {a.spring:g}, pid {os.getpid()}, {a.threads} threads, {a.limit:.0f} s")
     thin = fr.twist(la.shape, bu.lay(co, fm, a.n, 0.05, a.s_max).shape)
     log(f"  laid: {len(la.shape.p)} nodes, sum {la.shape.lengths().sum():.2f}, wound otherwise than laid thin {thin[1]}"
-        + (f", than the N = 10 solve {fr.twist(la.shape, co.source)[1]}" if a.n == 10 else ""))
+        + (", than the N = 10 solve {} of two yarns, {} of one yarn, {} not cut".format(*bu.wound(la.shape, co.source, la.yarn_of)) if a.n == 10 else ""))
     if thin[1]:
         raise SystemExit("the laid silks go through one another")
     meta = dict(name=a.name, n=a.n, lam=co.lam, unit=la.unit, yarn_of=la.yarn_of, s_max=a.s_max, spring=a.spring, shrink=shrink, smooth=a.smooth,

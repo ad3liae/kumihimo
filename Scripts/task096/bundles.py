@@ -40,6 +40,9 @@ RUNS095 = os.path.join(fa.REPO, ".build", "task095", "runs")
 SMOOTH = 0.10                           # D
 SHARES = 400                            # stations a section
 THINNEST = 0.30                         # the least shrink
+# The weaves whose bundles are laid with the least turn that closes. 八つ金剛: decided 2026-12-15 (the sum of lengths is 1.3-2.3%
+# shorter and the silks run along the 目 as in the photo). 丸源氏 is the same either way; 平源氏 keeps the N = 10 solve's turn, which is 0.5% shorter.
+LEAST = ("yatsu",)
 
 
 def _more() -> dict:
@@ -161,7 +164,11 @@ class Frames:
     start: np.ndarray                   # (W,): where the N = 10 section lies at the yarn's start: the packing turned by this
 
 
-def frames(co: Cores, least: bool = False) -> Frames:
+def laid_least(name: str) -> bool:
+    return name.startswith(LEAST)
+
+
+def frames(co: Cores, least: bool) -> Frames:
     """`least`: what is taken out on the way home is the least turn that closes, whatever the N = 10 silks do (for 八つ金剛 -43 deg
     over the section instead of +317: another winding inside the bundle, the yarns' own unchanged)."""
     out, done = [], set()
@@ -301,11 +308,29 @@ def shrink_for(co: Cores, fm: Frames) -> float:
     return max(THINNEST, min(1.0, near / co.unit, own / co.unit, 2.0 * float(np.percentile(np.concatenate(fm.bend), 0.5)) / co.unit))
 
 
+def wound(a: fr.Shape, b: fr.Shape, yarn_of: np.ndarray) -> tuple[int, int, int]:
+    """Pairs of silks wound otherwise in a than in b, as Task 095's `twist` counts them: (of two yarns, of one yarn, pairs it could not cut)."""
+    planes, left = fr.cut_planes([a, b])
+    n = a.silks
+    d, have = np.zeros((n, n)), np.eye(n, dtype=bool)
+    for x0, on in planes:
+        (wa, a0, a1), (wb, b0, b1) = fa.windings(a, x0), fa.windings(b, x0)
+        e = wa - wb
+        for pa, pb, s in ((a0, b0, 1.0), (a1, b1, -1.0)):
+            ra, rb = pa[None] - pa[:, None], pb[None] - pb[:, None]
+            e = e + s * np.angle(np.exp(1j * (np.arctan2(ra[..., 1], ra[..., 0]) - np.arctan2(rb[..., 1], rb[..., 0])))) / (2 * math.pi)
+        new = on[:, None] & on[None, :] & ~have
+        d[new] = e[new]
+        have |= new
+    off, one = np.triu(np.abs(d) > 0.5, 1), np.asarray(yarn_of)[:, None] == np.asarray(yarn_of)[None, :]
+    return int((off & ~one).sum()), int((off & one).sum()), int(left)
+
+
 def main(names: list[str]) -> None:
     np.seterr(all="ignore")
     for name in names or ["maru2.4", "yatsu2.75", "hira2.5"]:
         co = cores(name)
-        fm = frames(co)
+        fm = frames(co, laid_least(name))
         bend = np.concatenate(fm.bend)
         near, own = apart(co)
         print(f"{name}: L {co.L:.3f} d_f (N = 10), psi {math.degrees(co.psi):+.2f} deg, {len(co.src1)} yarns home after {sorted(set(fm.loop))} sections; cores: the smoothing moves them "
@@ -327,8 +352,8 @@ def main(names: list[str]) -> None:
             t = fr.twist(la.shape, lay(co, fm, n, 0.05).shape)
             said = f"  N = {n}: D {la.unit:.3f} d_f, {la.shape.silks} silks, {len(la.shape.p)} nodes, overlap {pen[0]:.2e} at {shrink:.3f} ({pen[1]:.2f} at 1); against laid thin: wound otherwise {t[1]} ({t[0]:.2f}; {t[2]})"
             if n == 10:
-                t = fr.twist(la.shape, co.source)
-                said += f"; against the solve: {t[1]} ({t[0]:.2f}; {t[2]})"
+                t = wound(la.shape, co.source, la.yarn_of)
+                said += f"; against the solve: {t[0]} of two yarns, {t[1]} of one yarn" + (f", {t[2]} not cut" if t[2] else "")
             print(said, flush=True)
 
 

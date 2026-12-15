@@ -1,11 +1,13 @@
 """Task 096's pictures: 目 enlarged, and 八つ金剛 beside its photo, all in Task 093's slanting light.
 
-    .build/task075/venv/bin/python Scripts/task096/draw.py yatsu   # compare-photo-yatsu.png
-    .build/task075/venv/bin/python Scripts/task096/draw.py eyes    # eyes-zoom-maru.png, eyes-zoom-yatsu.png
+    .build/task075/venv/bin/python Scripts/task096/draw.py yatsu [twisted]   # compare-photo-yatsu-least.png, or compare-photo-yatsu.png
+    .build/task075/venv/bin/python Scripts/task096/draw.py eyes [twisted]    # eyes-zoom-maru.png, and eyes-zoom-yatsu-least.png or eyes-zoom-yatsu.png
 
 Every silk is a string of balls of its solved thickness on its solved line, in its yarn's one colour (checked: a silk that goes
 on as another across the section's end goes on in that one's colour). The photo's light comes from the left of S, from above on a
 (turned half round, as the solves lie): the solves are lit from the same side.
+
+八つ金剛 is drawn with its bundles laid with the least turn, the standard since 2026-12-15; `twisted`: as Task 096's first results had them.
 """
 from __future__ import annotations
 
@@ -27,7 +29,8 @@ sys.path.insert(6, os.path.join(fa._SCRIPTS, "task086"))
 import photo_period as pp  # noqa: E402
 
 FONT = "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc"
-RUNS = {"maru": [(10, "maru2.4_n10"), (19, "maru2.4_n19"), (37, "maru2.4_n37")], "yatsu": [(10, "yatsu2.75_n10"), (19, "yatsu2.75_n19"), (37, "yatsu2.75_n37"), (37, "yatsu2.75_n37_least")]}
+RUNS = {"maru": [(10, "maru2.4_n10"), (19, "maru2.4_n19"), (37, "maru2.4_n37")], "yatsu": [(10, "yatsu2.75_n10_least"), (19, "yatsu2.75_n19_least"), (37, "yatsu2.75_n37_least")]}
+TWISTED = [(10, "yatsu2.75_n10"), (19, "yatsu2.75_n19"), (37, "yatsu2.75_n37"), (37, "yatsu2.75_n37_least")]
 
 
 def font(size: int):
@@ -95,7 +98,7 @@ def loaded(kind: str, runs: list | None = None):
             yield n, nm, sh, g
 
 
-def yatsu_beside(height: int = 900, runs: list | None = None, name: str = "compare-photo-yatsu.png") -> str:
+def yatsu_beside(height: int = 900, runs: list | None = None, name: str = "compare-photo-yatsu-least.png") -> str:
     image = Image.open(pp.PHOTO).convert("RGB")
     r = pp.photographs()["S"][0]
     _, left, right = next(b for b in pp.mp.BRAIDS if b[0] == "S")
@@ -120,7 +123,7 @@ def typical(sh: fr.Shape, yarn_of: np.ndarray, sections: int, up: bool | None) -
     return found[int(np.argmin((((v - np.median(v, axis=0)) / (v.std(axis=0) + 1e-9)) ** 2).sum(axis=1)))]
 
 
-def eyes_zoom(kind: str, runs: list | None = None, px: float = 620.0) -> str:
+def eyes_zoom(kind: str, runs: list | None = None, name: str = "", px: float = 620.0) -> str:
     """One 目 of the photo and the typical one of every solve, the braids equally wide, the measured regions' edges drawn."""
     key, eye = ("S", "黄1") if kind == "yatsu" else ("a", "白 上1")
     crop, wide = ey.photo_crop(key)
@@ -152,7 +155,7 @@ def eyes_zoom(kind: str, runs: list | None = None, px: float = 620.0) -> str:
         if kind == "yatsu":                             # standing: ROTATE_270 puts (x, y) at (height - y, x)
             im, line = im.transpose(Image.Transpose.ROTATE_270), [(im.height - y, x) for x, y in line]
         panels.append((f"N = {n}" + ("、ねじらず" if "least" in nm else "") + f"　{said(f.nar)}", cut(im, line)))
-    return beside(panels, f"eyes-zoom-{kind}.png")
+    return beside(panels, name or f"eyes-zoom-{kind}.png")
 
 
 def outline_of(f: ey.Found, px: float) -> list[tuple[float, float]]:
@@ -168,4 +171,9 @@ def outline_of(f: ey.Found, px: float) -> list[tuple[float, float]]:
 if __name__ == "__main__":
     np.seterr(all="ignore")
     what = sys.argv[1] if len(sys.argv) > 1 else "eyes"
-    print(yatsu_beside() if what == "yatsu" else "\n".join(eyes_zoom(k) for k in ("yatsu", "maru")))
+    old = "twisted" in sys.argv[2:]
+    if what == "yatsu":
+        print(yatsu_beside(runs=TWISTED, name="compare-photo-yatsu.png") if old else yatsu_beside())
+    else:
+        print(eyes_zoom("yatsu", TWISTED) if old else eyes_zoom("yatsu", name="eyes-zoom-yatsu-least.png"))
+        print(eyes_zoom("maru"))

@@ -1,8 +1,9 @@
 """Task 096: 八つ金剛組 with 10, 19 and 37 silks a yarn beside each other.
 
-    .build/task075/venv/bin/python Scripts/task096/yatsu.py [--runs 095:yatsu2.75,yatsu2.75_n10,yatsu2.75_n19,yatsu2.75_n37]
+    .build/task075/venv/bin/python Scripts/task096/yatsu.py [--runs yatsu2.75_n10_least,yatsu2.75_n19_least,yatsu2.75_n37_least]
 
 Task 095's measures (`report_yatsu`), with D in each run's own d_f. `095:NAME` is a run of Task 095.
+`_least`: the bundles laid with the least turn, the standard since 2026-12-15 (`bundles.LEAST`); without it they turn as Task 095's solve has them.
 """
 from __future__ import annotations
 
@@ -119,7 +120,7 @@ def table(cs: list[Case]) -> None:
 
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", default="095:yatsu2.75,yatsu2.75_n10,yatsu2.75_n19,yatsu2.75_n37")
+    ap.add_argument("--runs", default="yatsu2.75_n10_least,yatsu2.75_n19_least,yatsu2.75_n37_least")
     ap.add_argument("--readings", action="store_true")
     a = ap.parse_args(argv)
     np.seterr(all="ignore")
