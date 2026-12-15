@@ -3,15 +3,15 @@ import simd
 import Testing
 @testable import Kumihimo
 
-/// Task 098: **the surface of a solved section** — a tube of the silk's own
-/// thickness round every silk — and the colours painted on it.
+/// Tasks 098 and 100: **the surface of a solved section** — a tube round every silk,
+/// its flats on the silk — and the colours painted on it.
 struct BraidSilkMeshTests {
     private static let ids = BraidMethodCatalog.recipes.map(\.id)
 
     // MARK: The tubes
 
     @Test(arguments: ids)
-    func everySilkIsATubeOfItsOwnThickness(id: String) throws {
+    func everySilkIsATube(id: String) throws {
         let section = try SharedMeshes.section(id)
         let mesh = try SharedMeshes.mesh(id)
         let sides = BraidSilkMesh.sides
@@ -24,18 +24,34 @@ struct BraidSilkMeshTests {
         #expect(mesh.openness.count == mesh.positions.count)
         #expect(mesh.openness.allSatisfy { (0...1).contains($0) })
         #expect(mesh.indices.allSatisfy { Int($0) < mesh.positions.count })
+    }
 
-        let radius = Float(section.silkDiameter / 2)
-        var worst: Float = 0
+    /// **The tube's flats touch the silk's own thickness, and its corners stand out
+    /// of it**: `r / cos(π / sides)` from the middle. With the corners at `r` the
+    /// flats are inside the silk and the braid can be seen through (Task 100).
+    @Test(arguments: ids)
+    func aRingsCornersStandOutSoThatItsFlatsTouchTheSilk(id: String) throws {
+        let section = try SharedMeshes.section(id)
+        let mesh = try SharedMeshes.mesh(id)
+        let sides = BraidSilkMesh.sides
+        let radius = section.silkDiameter / 2
+        let corner = Float(radius / cos(.pi / Double(sides)))
+        var (worstCorner, worstFlat): (Float, Float) = (0, 0)
         for (silk, tube) in zip(section.silks, mesh.tubes) {
             for (ring, centre) in silk.points.enumerated() {
+                let first = tube.firstVertex + ring * sides
                 for side in 0..<sides {
-                    let vertex = tube.firstVertex + ring * sides + side
-                    worst = max(worst, abs(simd_distance(mesh.positions[vertex], centre) - radius))
+                    let here = mesh.positions[first + side]
+                    let next = mesh.positions[first + (side + 1) % sides]
+                    worstCorner = max(worstCorner, abs(simd_distance(here, centre) - corner))
+                    worstFlat = max(
+                        worstFlat, abs(simd_distance((here + next) / 2, centre) - Float(radius))
+                    )
                 }
             }
         }
-        #expect(worst < 1e-5)
+        #expect(worstCorner < 1e-5, "\(worstCorner) D")
+        #expect(worstFlat < 1e-5, "\(worstFlat) D")
     }
 
     /// **Every triangle faces out of its silk.** RealityKit does not draw a face
@@ -155,12 +171,6 @@ struct BraidSilkMeshTests {
 
     /// **The card's picture runs off both its ends and cannot be seen through**: down
     /// every column there is braid from its top edge to its bottom edge.
-    ///
-    /// 平源氏組 has a pinhole in its top edge, once a section, where a loop of weft
-    /// comes round, half a pixel across at this size. **It is the tube's eight
-    /// sides'**, whose flats stand inside the silk: round tubes leave a thirtieth of
-    /// it, and none at this size (`Scripts/task099/edge.py card`). Ten samples fall
-    /// in it; with Task 097's shape, whose pinhole was a tenth larger, eight did.
     @Test(arguments: ids)
     func theCardsPictureHasNoEndAndCannotBeSeenThrough(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -177,7 +187,7 @@ struct BraidSilkMeshTests {
             holes += bottom - top + 1 - rows.count
             widths.append(Double(bottom - top + 1))
         }
-        #expect(holes <= (id == "hira-genji-16" ? 10 : 0), "\(holes)")
+        #expect(holes == 0, "\(holes)")
         // As much of the card's height as it is meant to take, and nowhere a neck.
         let tallest = Double(picture.sampleHeight) * BraidSilkPicture.fill
         let widest = try #require(widths.max()), narrowest = try #require(widths.min())
