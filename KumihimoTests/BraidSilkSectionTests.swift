@@ -15,7 +15,7 @@ struct BraidSilkSectionTests {
     }
 
     static let five: [Expected] = [
-        Expected(id: "maru-yotsu-4", silksByThread: even(4, 19), points: 3_191, homeAfter: 2),
+        Expected(id: "maru-yotsu-4", silksByThread: even(4, 19), points: 3_192, homeAfter: 2),
         Expected(id: "yatsu-kongo-s-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
         Expected(id: "yatsu-kongo-z-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
         // The weft threads, 3 to 6 and 11 to 14, are of seven.
@@ -24,9 +24,9 @@ struct BraidSilkSectionTests {
             silksByThread: even(16, 10).merging(
                 [3, 4, 5, 6, 11, 12, 13, 14].map { ($0, 7) }, uniquingKeysWith: { $1 }
             ),
-            points: 4_905, homeAfter: 4
+            points: 4_917, homeAfter: 4
         ),
-        Expected(id: "maru-genji-16", silksByThread: even(16, 10), points: 5_039, homeAfter: 4),
+        Expected(id: "maru-genji-16", silksByThread: even(16, 10), points: 5_085, homeAfter: 4),
     ]
 
     private static func even(_ threads: Int, _ silks: Int) -> [Int: Int] {

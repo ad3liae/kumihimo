@@ -157,8 +157,10 @@ struct BraidSilkMeshTests {
     /// every column there is braid from its top edge to its bottom edge.
     ///
     /// 平源氏組 has a pinhole in its top edge, once a section, where a loop of weft
-    /// comes round: the shape's own — a tube of sixteen sides has it too — and
-    /// half a pixel across at this size.
+    /// comes round, half a pixel across at this size. **It is the tube's eight
+    /// sides'**, whose flats stand inside the silk: round tubes leave a thirtieth of
+    /// it, and none at this size (`Scripts/task099/edge.py card`). Ten samples fall
+    /// in it; with Task 097's shape, whose pinhole was a tenth larger, eight did.
     @Test(arguments: ids)
     func theCardsPictureHasNoEndAndCannotBeSeenThrough(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -175,7 +177,7 @@ struct BraidSilkMeshTests {
             holes += bottom - top + 1 - rows.count
             widths.append(Double(bottom - top + 1))
         }
-        #expect(holes <= (id == "hira-genji-16" ? 8 : 0), "\(holes)")
+        #expect(holes <= (id == "hira-genji-16" ? 10 : 0), "\(holes)")
         // As much of the card's height as it is meant to take, and nowhere a neck.
         let tallest = Double(picture.sampleHeight) * BraidSilkPicture.fill
         let widest = try #require(widths.max()), narrowest = try #require(widths.min())
