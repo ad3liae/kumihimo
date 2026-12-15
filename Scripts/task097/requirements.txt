@@ -1,0 +1,6 @@
+# Task 097. Tested 2026-12-16 with Python 3.12 in Task 075's venv (.build/task075/venv). The same packages as Task 096's, and a C
+# compiler (/usr/bin/clang) for 096's kernel.c. `read.py` alone needs numpy only.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (the older tasks' modules; values.py and draw.py only)
+pillow>=11        # tested 13.0.0 (the pictures)
