@@ -28,7 +28,7 @@ struct BraidStepStageTests {
         stage.labels.first { $0.text == "\(place)" }?.turn ?? -1
     }
 
-    // MARK: 1. 八つ金剛 and 江戸八つ組 on the book's disk
+    // MARK: 1. 八つ金剛 on the book's disk
 
     /// **八つ金剛 S's hand 1 takes the south pair's right-hand thread round
     /// outside the east pair to beside the north pair's right-hand one** (p.37
@@ -55,35 +55,6 @@ struct BraidStepStageTests {
         let said = sentences(try stage(try recipe("yatsu-kongo-z-8")))
         #expect(said.first == "場所2の糸を、右回りに場所5の隣へ")
         #expect(said.count == 4)
-    }
-
-    /// **江戸八つ組's hand 1 sets place 1's thread down in slit 11, beside place
-    /// 3 on place 2's side** (figure 1), and hand 4's settle lays it on into
-    /// place 3 (figure 5: an adjustment, not a hand).
-    @Test func edoYatsuIsTheTextbooksDisk() throws {
-        let stage = try stage(try recipe("edo-yatsu-8"))
-        let first = stage.stations(ofHand: 0)
-        #expect(first.sentence == "場所1の糸を、右回りに場所3の隣へ")
-        let landing = try #require(first.afterCarrying[1])
-        #expect(between(homeTurn(stage, 2), landing.turn) > 0 && between(landing.turn, homeTurn(stage, 3)) > 0)
-        let fourth = stage.stations(ofHand: 3)
-        #expect(fourth.settled == [1])
-        #expect(abs(between(homeTurn(stage, 3), try #require(fourth.after[1]).turn)) < 1e-9)
-    }
-
-    /// **返し組 says its tables and its hand-overs, in the book's words, each
-    /// dan once**, the S and Z dans with how many times they are worked (Task
-    /// 068 追補1), counted 1 to 4 in each dan.
-    @Test func gaeshiSaysItsTablesAndHandOvers() throws {
-        let stage = try stage(try recipe("yatsu-kongo-gaeshi-8"))
-        let said = sentences(stage)
-        #expect(said.count == 16)
-        #expect(said[0..<4].allSatisfy { $0.hasPrefix("Sの組み（この4手を6回くり返す）：") })
-        #expect(said[4..<8].allSatisfy { $0.hasPrefix("持ち替え：") && $0.contains("隣の糸を越えて") })
-        #expect(said[8..<12].allSatisfy { $0.hasPrefix("Zの組み（この4手を6回くり返す）：") })
-        #expect(said[12..<16].allSatisfy { $0.hasPrefix("持ち替え：") && $0.contains("隣の糸を越えて") })
-        let counts = (0..<stage.handCount).map { stage.stations(ofHand: $0) }.map { "\($0.hand + 1)/\($0.handsInDan)" }
-        #expect(counts == Array(repeating: ["1/4", "2/4", "3/4", "4/4"], count: 4).flatMap { $0 })
     }
 
     // MARK: 2. Setting back once a dan is done
@@ -272,137 +243,11 @@ struct BraidStepStageTests {
         }
     }
 
-    // MARK: 7. 返し組's dans worked again, fast-forwarded (Task 069)
+    // MARK: 7. No dan is worked again
 
-    /// **返し組 fast-forwards the S dan's 2nd to 6th times and the Z dan's**:
-    /// each one step of the playback after the dan's first time, every hand and
-    /// setting of every time in it, a quarter of a second each, no arrow and
-    /// nothing lit, said 「Sの組み（この4手をくり返す 2 / 6）」 and on.
-    @Test func gaeshiFastForwardsItsRepeatedDans() throws {
-        let stage = try stage(try recipe("yatsu-kongo-gaeshi-8"))
-        let fast = stage.fastForwardSteps.sorted()
-        #expect(fast.count == 2)
-        for (step, name) in zip(fast, ["Sの組み", "Zの組み"]) {
-            let moments = stage.moments(ofStep: step)
-            let once = (0..<step).reversed().prefix { !stage.fastForwardSteps.contains($0) }.count
-            #expect(moments.count == 5 * 5, "a dan of four hands and a setting, five times more")
-            #expect(stage.stations(ofStep: step - 1).isSetting && once >= 5)
-            for moment in moments {
-                #expect(moment.stations.isFastForward && moment.stations.arrows.isEmpty)
-                #expect(abs(moment.timing.hand - 0.25) < 1e-9)
-                for time in stride(from: 0.0, through: moment.timing.hand, by: 0.01) {
-                    let frame = BraidStepFrame.at(
-                        time, of: moment.stations, carried: moment.stations.carried, reduceMotion: false,
-                        timing: moment.timing
-                    )
-                    #expect(frame.arrows.isEmpty && frame.balls.allSatisfy { !$0.isCarried })
-                }
-            }
-            let said = moments.map(\.stations.sentence)
-            #expect(said.first == "\(name)（この4手をくり返す 2 / 6）" && said.last == "\(name)（この4手をくり返す 6 / 6）")
-            #expect(abs(stage.durations[step] - 25 * 0.25) < 1e-9)
-        }
-        // The other steps are the normal ones.
-        for step in 0..<stage.stepCount where !stage.fastForwardSteps.contains(step) {
-            #expect(stage.durations[step] == BraidStepTiming.normal.hand)
-        }
-    }
-
-    /// **The colours are the braid's own** (Task 069): as the first hand-over
-    /// begins, every place holds the thread it holds when the book's hands are
-    /// all worked — the S dan six times —; and after a round every thread is
-    /// back where it began, so the round starts again without a jump.
-    @Test func gaeshiColoursAreTheBraidsOwn() throws {
-        let recipe = try recipe("yatsu-kongo-gaeshi-8")
-        let stage = try stage(recipe)
-        let working = stage.working
-        func place(_ turn: Double) -> Int? {
-            working.homes.first { abs(between($0.value.turn, turn)) < 1e-9 }?.key
-        }
-        let handOverStep = try #require((0..<stage.stepCount).first { stage.stations(ofStep: $0).sentence.hasPrefix("持ち替え：") })
-        let stations = stage.stations(ofStep: handOverStep)
-        var shown = [Int: Int]()
-        for (ball, thread) in stage.threads(atStep: handOverStep) {
-            shown[try #require(stations.before[ball].flatMap { place($0.turn) })] = thread
-        }
-        // The book worked through: the first hand-over is the pass's 25th hand.
-        let real = try #require(working.hands.first { $0.isHandOver })
-        #expect(working.hands.firstIndex { $0.isHandOver } == 24)
-        var worked = [Int: Int]()
-        for (thread, seat) in real.before { worked[try #require(place(seat.turn))] = thread }
-        #expect(shown == worked)
-        #expect(stage.threads(atStep: stage.stepCount) == stage.threads(atStep: 0))
-        let last = stage.moments(ofStep: stage.stepCount - 1).last
-        var endOfRound = [Int: Int]()
-        for (ball, thread) in try #require(last?.threads) {
-            endOfRound[try #require(last?.stations.after[ball].flatMap { place($0.turn) })] = thread
-        }
-        #expect(endOfRound == Dictionary(uniqueKeysWithValues: (1...8).map { ($0, $0) }))
-    }
-
-    /// **1手進む in a fast-forward goes to its end, 1手戻る from its end to
-    /// before it** — the dan's first time's last step —, and so from inside it
-    /// (Task 069).
-    @Test func stepsGoOverAFastForward() throws {
-        let stage = try stage(try recipe("yatsu-kongo-gaeshi-8"))
-        let fast = try #require(stage.fastForwardSteps.min())
-        let start = Date(timeIntervalSinceReferenceDate: 0)
-        var playback = BraidStepPlayback(durations: stage.durations, passedGoingBack: stage.fastForwardSteps)
-        let before = stage.durations[0..<fast].reduce(0, +)
-        playback.play(at: start)
-        let inside = start.addingTimeInterval(before + 2)
-        #expect(playback.position(at: inside).hand == fast)
-        playback.stepForward(at: inside)
-        #expect(playback.position(at: inside) == .init(hand: fast + 1, time: 0))
-        playback.stepBack(at: inside)
-        #expect(playback.position(at: inside) == .init(hand: fast - 1, time: 0))
-        // Stopped at the fast-forward's start, 1手進む plays it through and stops after it.
-        playback.stepForward(at: inside)
-        let later = inside.addingTimeInterval(stage.durations[fast - 1] + 0.01)
-        playback.settle(at: later)
-        #expect(playback.position(at: later) == .init(hand: fast, time: 0))
-        playback.stepForward(at: later)
-        let done = later.addingTimeInterval(stage.durations[fast] + 0.01)
-        #expect(playback.hasFinishedStepping(at: done))
-        playback.settle(at: done)
-        #expect(playback.position(at: done) == .init(hand: fast + 1, time: 0))
-        // Going back from part way through it.
-        var inPart = BraidStepPlayback(durations: stage.durations, passedGoingBack: stage.fastForwardSteps)
-        inPart.play(at: start)
-        let partWay = start.addingTimeInterval(before + 3)
-        inPart.stepBack(at: partWay)
-        #expect(inPart.position(at: partWay) == .init(hand: fast - 1, time: 0))
-        // A round later, the same.
-        #expect(playback.duration(of: fast + stage.stepCount) == stage.durations[fast])
-    }
-
-    /// **With 「視差効果を減らす」 a fast-forward is not played out**: it stands at
-    /// its end, 「Sの組み（この4手を6回くり返した）」, the threads as they are
-    /// after the sixth time (Task 069).
-    @Test func reducedMotionShowsTheFastForwardDone() throws {
-        let stage = try stage(try recipe("yatsu-kongo-gaeshi-8"))
-        let fast = try #require(stage.fastForwardSteps.min())
-        let last = try #require(stage.moments(ofStep: fast).last)
-        for time in [0, 1, 6] as [Double] {
-            let moment = stage.moment(atStep: fast, time: time, reduceMotion: true)
-            #expect(moment.stations.sentence == "Sの組み（この4手を6回くり返した）")
-            #expect(moment.threads == last.threads && moment.time == moment.timing.hand)
-            let frame = BraidStepFrame.at(
-                moment.time, of: moment.stations, carried: moment.stations.carried, reduceMotion: true, timing: moment.timing
-            )
-            for ball in frame.balls {
-                let after = try #require(moment.stations.after[ball.thread]).cartesian
-                #expect(abs(ball.point.x - after.x) < 1e-9 && abs(ball.point.y - after.y) < 1e-9)
-            }
-        }
-        // Played, it goes through the times.
-        #expect(stage.moment(atStep: fast, time: 0.3, reduceMotion: false).stations.sentence == "Sの組み（この4手をくり返す 2 / 6）")
-        #expect(stage.moment(atStep: fast, time: 6.1, reduceMotion: false).stations.sentence == "Sの組み（この4手をくり返す 6 / 6）")
-    }
-
-    /// **The braids with no dan worked again are as they were** (Task 069):
-    /// no fast-forward, every step a normal hand's length.
-    @Test(arguments: ["yatsu-kongo-s-8", "yatsu-kongo-z-8", "edo-yatsu-8", "maru-yotsu-4", "maru-genji-16", "hira-genji-16"])
+    /// **Every step is a normal hand's length, with no fast-forward** (Task 069):
+    /// 返し組 was the one braid with a dan to work again, until Task 098.
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
     func noFastForwardWithoutRepeats(recipeID: String) throws {
         let stage = try stage(try recipe(recipeID))
         #expect(stage.fastForwardSteps.isEmpty)
@@ -416,24 +261,24 @@ struct BraidStepStageTests {
 
     /// **A carried thread slides round the rim the way it goes** and rides a
     /// little out as it passes; with 「視差効果を減らす」 it is switched, never part
-    /// way. 江戸八つ組's hand 1 takes place 1's thread clockwise past place 2.
+    /// way. 八つ金剛 S's hand 1 takes place 5's thread anticlockwise past the east pair.
     @Test func theCarriedThreadSlidesTheWayItGoes() throws {
-        let stage = try stage(try recipe("edo-yatsu-8"))
+        let stage = try stage(try recipe("yatsu-kongo-s-8"))
         let stations = stage.stations(ofHand: 0)
         let middle = BraidStepTiming.normal.lead + BraidStepTiming.normal.carry / 2
         let frame = BraidStepFrame.at(middle, of: stations, carried: stations.carried, reduceMotion: false)
         let ball = try #require(frame.balls.last)
-        #expect(ball.thread == 1 && ball.isCarried)
+        #expect(ball.thread == 5 && ball.isCarried)
         var turn = atan2(Double(ball.point.x), -Double(ball.point.y)) / (2 * .pi)
         if turn < 0 { turn += 1 }
-        #expect(between(homeTurn(stage, 2), turn) > 0 && between(turn, homeTurn(stage, 3)) > 0)
+        #expect(between(homeTurn(stage, 2), turn) > 0 && between(turn, homeTurn(stage, 5)) > 0)
         #expect(hypot(ball.point.x, ball.point.y) > 1)
-        let landing = try #require(stations.afterCarrying[1])
-        #expect(frame.arrows == [BraidStepFrame.Arrow(from: homeTurn(stage, 1), to: landing.turn, way: .clockwise)])
-        let places = [stations.before, stations.afterCarrying, stations.after].compactMap { $0[1] }.map(\.cartesian)
+        let landing = try #require(stations.afterCarrying[5])
+        #expect(frame.arrows == [BraidStepFrame.Arrow(from: homeTurn(stage, 5), to: landing.turn, way: .anticlockwise)])
+        let places = [stations.before, stations.afterCarrying, stations.after].compactMap { $0[5] }.map(\.cartesian)
         for time in stride(from: 0.0, through: BraidStepTiming.normal.hand, by: 0.05) {
             let still = BraidStepFrame.at(time, of: stations, carried: stations.carried, reduceMotion: true)
-            let point = try #require(still.balls.first { $0.thread == 1 }).point
+            let point = try #require(still.balls.first { $0.thread == 5 }).point
             #expect(places.contains { abs($0.x - point.x) < 1e-9 && abs($0.y - point.y) < 1e-9 })
         }
     }

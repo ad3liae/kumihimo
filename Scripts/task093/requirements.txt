@@ -1,0 +1,5 @@
+# Task 093. Tested 2026-12-15 with Python 3.12.12 in Task 075's venv (.build/task075/venv). The same packages as Task 092's.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (L-BFGS-B, the KD tree; stiff.py: the banded Cholesky and triangular solves)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (the silks drawn off screen, through Tasks 087 and 092)
+pillow>=11        # tested 13.0.0 (the photo read; the pictures)

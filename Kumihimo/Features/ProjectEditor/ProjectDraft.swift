@@ -1,17 +1,33 @@
 import Foundation
 
 struct ProjectDraft: Equatable, Sendable {
-    static let supportedThreadCounts = [4, 8, 12, 16]
+    /// What the editor offers: the counts a braid of the app is made with.
+    static let supportedThreadCounts = [4, 8, 16]
+    /// What a project may have. **Twelve was offered until Task 098**; a project
+    /// saved with it opens and can be saved again.
+    static let savableThreadCounts = [4, 8, 12, 16]
+
+    /// A braid the project was saved with and this app does not handle now.
+    /// **Kept as it was saved** until something else is chosen, so that opening
+    /// and saving a project loses nothing.
+    struct UnhandledBraid: Equatable, Sendable {
+        let key: String
+        let name: String
+    }
 
     var name: String
-    var selectedBraidPresetID: BraidPresetID?
+    private(set) var selectedBraidPresetID: BraidPresetID?
+    private(set) var unhandledBraid: UnhandledBraid?
 
     /// What to write for the braid this draft has chosen. **Goes through
     /// `BraidSavedBraid`**, so the saved key is the recipe's identifier.
     var savedBraidKey: String? {
-        selectedBraidPresetID.flatMap(BraidSavedBraid.savedKey(forPreset:))
+        selectedBraidPresetID.flatMap(BraidSavedBraid.savedKey(forPreset:)) ?? unhandledBraid?.key
     }
-    var braidTypeName: String
+    private(set) var braidTypeName: String
+
+    /// Whether the project says no braid at all.
+    var hasNoBraid: Bool { selectedBraidPresetID == nil && unhandledBraid == nil }
     /// The stand the braid is set up on. A new project starts on a round stand.
     var standKind: BraidStandKind
     var threadCount: Int
@@ -48,6 +64,9 @@ struct ProjectDraft: Equatable, Sendable {
             threadAssignments: project.threadAssignments,
             thumbnailData: project.thumbnailData
         )
+        if let key = project.selectedBraidRecipeID, project.braidPresetID == nil {
+            unhandledBraid = UnhandledBraid(key: key, name: project.braidTypeName)
+        }
     }
 
     var trimmedName: String {
@@ -55,7 +74,7 @@ struct ProjectDraft: Equatable, Sendable {
     }
 
     var hasValidAssignments: Bool {
-        guard Self.supportedThreadCounts.contains(threadCount) else { return false }
+        guard Self.savableThreadCounts.contains(threadCount) else { return false }
         let expectedPositions = Array(1...threadCount)
         let positions = threadAssignments.map(\.position).sorted()
         guard
@@ -71,6 +90,14 @@ struct ProjectDraft: Equatable, Sendable {
         return preset.supports(threadCount: threadCount)
             && preset.supports(standKind: standKind)
             && braidTypeName == preset.displayName
+    }
+
+    /// Chooses a braid, or none. Either way a braid the app does not handle is let
+    /// go of.
+    mutating func chooseBraid(_ preset: BraidPreset?) {
+        selectedBraidPresetID = preset?.id
+        braidTypeName = preset?.displayName ?? KumihimoProject.undecidedBraidName
+        unhandledBraid = nil
     }
 
     mutating func setThreadCount(_ newCount: Int) {

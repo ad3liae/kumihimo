@@ -1,0 +1,7 @@
+# Task 096. Tested 2026-12-15 with Python 3.12 in Task 075's venv (.build/task075/venv). The same packages as Task 095's, and a C
+# compiler (/usr/bin/clang, Apple clang of the Xcode command line tools) for kernel.c.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (the KD tree, ndimage; the older tasks' modules)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (imported by Task 092's dan_silks.py; the reports only)
+pillow>=11        # tested 13.0.0 (the photos read; the pictures)
+contourpy>=1.3    # the measured regions' edges in eyes-zoom-*.png only

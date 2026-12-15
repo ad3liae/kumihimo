@@ -9,9 +9,9 @@ extension View {
     /// **Applied in reverse.** SwiftUI hands VoiceOver the action applied last
     /// first (read off the tree on iOS 18.5; an `accessibilityActions` list
     /// comes out reversed the same way), so 「正面に戻す」 goes on first to be
-    /// read last. One copy for both drawers, the tube and the flat braid.
+    /// read last.
     func braidViewerAccessibilityActions(
-        _ controller: RoundTube16ViewerController
+        _ controller: BraidViewerController
     ) -> some View {
         accessibilityAction(named: ProjectEditorStrings.resetView) {
             controller.reset()

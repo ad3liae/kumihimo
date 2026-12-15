@@ -156,9 +156,7 @@ struct YatsuKongoAgainstBookCTests {
         #expect(fig129.steps.count == app.steps.count)
         // The same method, with the places named from another pair: one turn of
         // the names carries every dan of the one onto the other. Inside a dan the
-        // two books work opposite pairs in different orders, which does not
-        // reach the drawing (`RoundTube8SurfaceTests
-        // .swappingTheOrderInsideADanDoesNotMoveTheMesh`).
+        // two books work opposite pairs in different orders.
         func dan(_ steps: [BraidStep], _ index: Int, shift: Int) -> Set<BraidMove> {
             Set(steps[(4 * index)..<(4 * index + 4)].flatMap(\.moves).map {
                 BraidMove(from: ($0.from - 1 + shift) % 8 + 1, to: ($0.to - 1 + shift) % 8 + 1)

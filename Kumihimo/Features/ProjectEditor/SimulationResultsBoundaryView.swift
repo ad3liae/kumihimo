@@ -56,7 +56,7 @@ struct SimulationResultsBoundaryView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(thumbnailAccessibilityLabel(for: preset))
-                        .accessibilityHint(ProjectEditorStrings.maruGenjiThumbnail3DHint)
+                        .accessibilityHint(ProjectEditorStrings.thumbnail3DHint)
                         .accessibilityIdentifier(
                             ProjectEditorAccessibilityIdentifiers.thumbnail3DButton(preset.id)
                         )
@@ -96,16 +96,10 @@ struct SimulationResultsBoundaryView: View {
         }
     }
 
-    /// **The family decides which drawer makes the thumbnail**, not the braid's
-    /// name.
     @ViewBuilder
     private func thumbnail(for preset: BraidPreset) -> some View {
         if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
-            BraidThumbnailForFamily(
-                recipe: recipe,
-                assignments: assignments,
-                nothingDrawsIt: ProjectEditorStrings.nothingDrawsThisBraid
-            )
+            BraidThumbnailView(recipe: recipe, assignments: assignments)
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }

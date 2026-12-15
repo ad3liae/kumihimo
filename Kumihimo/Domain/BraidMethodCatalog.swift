@@ -10,12 +10,11 @@ import Foundation
 /// move names places and the state says which thread is at them.
 enum BraidMethodCatalog {
     static let stand16 = BraidStands.round16
-    static let stand12 = BraidStands.round12
     static let stand8 = BraidStands.round8
     static let stand4 = BraidStands.round4
 
     /// The stands this app ships.
-    static let stands: [BraidStand] = [stand16, stand12, stand8, stand4]
+    static let stands: [BraidStand] = [stand16, stand8, stand4]
 
     /// The stand a recipe is worked on.
     ///
@@ -110,8 +109,10 @@ enum BraidMethodCatalog {
     ///
     /// The book prints one dan (段) — four figures of one move each — from slits
     /// 4・5, 12・13, 20・21, 28・29, and says the slit numbers then stand one notch
-    /// further anticlockwise: 「スリット番号は【組みはじめ】から反時計回りに一つずれ
-    /// ます」. **A dan moves four threads**, the anticlockwise one of each pair; the
+    /// further clockwise: 「スリット番号は【組みはじめ】から時計回りに一つずれます」
+    /// — 4・5 is 5・6 in its figure of the finished dan, `driftPerDan: 1`. (Until
+    /// Task 098 this quoted the page as 反時計回り, which is p.36's word for Z; the
+    /// table was right. Task 082 found it.) **A dan moves four threads**, the anticlockwise one of each pair; the
     /// next dan moves the other four. So one cycle of this repository — every
     /// thread braided once — is two dan.
     ///
@@ -122,6 +123,14 @@ enum BraidMethodCatalog {
     /// eight evenly spaced places, **every thread goes two places back each cycle**
     /// (`YatsuKongoTests`), and the threads that stay do not move. Task 035's "+4"
     /// for book C is the same braid counted with the pairs drifting.
+    ///
+    /// **Those eight places do not hold the braid the disk makes** (Task 082): on
+    /// them a thread goes a quarter turn a cycle and passes one other, and on the
+    /// disk it goes fourteen slits, 157.5°, and passes two. **What the app shows is
+    /// the disk's**: the steps are drawn from the book's own moves (`bookSteps`) on
+    /// its slits, and the solid is the shape solved from the disk (Task 097). The
+    /// eight places are read by the working-out (`BraidRecipe.worked(on:)`) alone,
+    /// and by no screen.
     ///
     /// **Not book A p.54's table**, which the app shipped until Task 053: that was
     /// read off book A's pictures and carried every thread three places. Book C
@@ -145,7 +154,7 @@ enum BraidMethodCatalog {
     /// **Yatsu-kongo Z, transcribed from the disk book's p.36 (8Z-スパイラル)**,
     /// not reflected from S (Task 053). The same starting slits; one dan moves the
     /// clockwise thread of each pair, and the slits then stand one notch further
-    /// clockwise. **That Z is S's mirror is now a check** (`YatsuKongoTests`),
+    /// anticlockwise (「反時計回りに一つずれます」, `driftPerDan: -1`). **That Z is S's mirror is now a check** (`YatsuKongoTests`),
     /// where until Task 053 it was how Z was made — there is a figure for each.
     static let yatsuKongoZDisk: BraidDiskNotation = {
         guard let disk = BookDiskKongo.cycle(
@@ -336,7 +345,7 @@ enum BraidMethodCatalog {
         // it cannot be compared with a crest measured in diameters. The round
         // braid keeps the derived d/2, and that is unverified against a
         // photograph. The surface drawing no longer uses it: since Task 052 it
-        // draws a crest chosen by eye (`RoundTube16SurfaceMesh.crestHeightRatio`).
+        // drew a crest chosen by eye, until Task 098.
         crestHeight: .observed(
             0.12, basis: .fractionOf("the tube's nominal radius"),
             from: "Task 005J, as a fraction of the nominal radius",
@@ -581,9 +590,8 @@ enum BraidMethodCatalog {
     /// Yatsu-kongo S and Z.
     ///
     /// **The measured values are empty, and that is what has been measured:
-    /// nothing.** The eight-thread family has no drawer, so no drawing wants a
-    /// shape; taking numbers off the photograph on book A p.8 is for a later
-    /// version. Nothing here is set by eye and called measured.
+    /// nothing.** The solid is the solved shape (Task 098) and asks for none.
+    /// Nothing here is set by eye and called measured.
     static let yatsuKongoS8Recipe = BraidRecipe(
         id: "yatsu-kongo-s-8",
         name: "八つ金剛組S",
@@ -614,98 +622,12 @@ enum BraidMethodCatalog {
         handsADan: 4
     )
 
-    /// **Yatsu-kongo gaeshi (八つ金剛返し組, 8S&Z-スパイラル), from the disk
-    /// book's p.38** (Task 053): six dan of S, a hand-over, six dan of Z and a
-    /// hand-over back — 「[8S-スパイラル]を6段組み、次に[8Z-スパイラル]を6段組んで
-    /// 1工程となります」 (p.39). After the hand-over back every thread is on the
-    /// slit it began at (p.39: 1工程終了 = 組みはじめ).
-    ///
-    /// **Its dan are p.37's and p.36's**, the disk turned (S three notches on,
-    /// Z two). The two hand-overs are printed as they are: [4] 「隣り合う糸の右側を
-    /// 動かします」 8→6, 16→14, 24→22, 32→30, and [8] 「左側を動かします」 32→2,
-    /// 8→10, 16→18, 24→26. **Each lifts the four threads the dan before it has
-    /// just laid**, and read in the order round the braid carries them two
-    /// places further the same way.
-    ///
-    /// **A hand-over is part of the dan before it, not a dan of its own**: the
-    /// braid's stitches do not change at the turn, only its pattern (the author,
-    /// 2026-09-22). So those four threads are laid four places on in that dan
-    /// instead of two, and the braid keeps its lattice (`BookDiskKongo.rounds`).
-    /// An earlier reading (Task 053) counted the hand-over as a dan and drew
-    /// cells half a cycle and a cycle and a half long at every turn — stitches
-    /// that cannot be there.
-    ///
-    /// **Six tables worked in turn**: three cycles of S, the last with [4] in its
-    /// second dan, and three of Z, the last with [8].
-    static let yatsuKongoGaeshiRounds: [BraidDiskNotation] = {
-        let s = [(17, 3), (1, 19), (25, 11), (9, 27)]          // p.38 [1], [2]
-        let z = [(7, 21), (23, 5), (31, 13), (15, 29)]         // p.38 [5], [6]
-        let over = [(8, 6), (16, 14), (24, 22), (32, 30)]      // p.38 [4]
-        let back = [(32, 2), (8, 10), (16, 18), (24, 26)]      // p.38 [8]
-        func sDan(_ k: Int) -> [(Int, Int)] { BookDiskKongo.dan(s, driftPerDan: 1, times: k) }
-        func zDan(_ k: Int) -> [(Int, Int)] { BookDiskKongo.dan(z, driftPerDan: -1, times: k) }
-        guard let rounds = BookDiskKongo.rounds(
-            source: "the disk book p.38 (八つ金剛返し組)",
-            // The book's pair 1・2 at the stand's places 1 and 2 (Task 055).
-            placeOneOnward: yatsuKongoGaeshiStartingSlits,
-            rounds: [
-                [sDan(0), sDan(1)], [sDan(2), sDan(3)], [sDan(4), sDan(5), over],
-                [zDan(0), zDan(1)], [zDan(2), zDan(3)], [zDan(4), zDan(5), back],
-            ],
-            // The book's own words, short: [8S-スパイラル] and [8Z-スパイラル]
-            // worked, and [4]・[8] 「隣り合う糸の…側を動かします」 (Task 062).
-            names: ["Sの組み", "Sの組み", "Sの組み", "Zの組み", "Zの組み", "Zの組み"],
-            handOverName: "持ち替え"
-        ) else {
-            preconditionFailure("the disk book's 返し組 does not run on the eight-place stand")
-        }
-        return rounds
-    }()
-
-    /// **The book's own colouring for 返し組** (p.38 組みはじめ): slits 1・2
-    /// and 17・18 orange, 9・10 and 25・26 pink — pair by pair, at the stand's
-    /// places 1・2 … 7・8 (Task 055; it had the two colours the other way
-    /// round). The same arrangement as book A p.54's two colours.
-    ///
-    /// **The colours are the photograph's** at the head of the page (Task 065).
-    /// The pink (0.95, 0.78, 0.78) is its nearest of the 30, 504 ピーチ (ΔE 10.8).
-    /// The thread the figure draws orange is a pale yellow in the photograph,
-    /// (0.94, 0.84, 0.69), and **is not its nearest**, 529 ベージュ (3.4), but 501
-    /// オフホワイト (11.6): to bring the two as far apart as the photograph has
-    /// them (the author, 2026-09-26). 529 is 8.0 from 504 and the spiral all but
-    /// vanished; 501 is 18.2, the photograph's two 18.9.
-    static let yatsuKongoGaeshi8Colouring = byPlace(stand8, [
-        "amerry-f-501", "amerry-f-501", "amerry-f-504", "amerry-f-504",
-        "amerry-f-501", "amerry-f-501", "amerry-f-504", "amerry-f-504",
-    ])
-
     /// A colouring written place by place, 1 to 8.
     private static func byPlace(_ stand: BraidStand, _ names: [String]) -> [ThreadAssignment] {
         zip(stand.positionIDs.sorted(), names).map {
             ThreadAssignment(position: $0.0, colorID: ThreadColorID(rawValue: $0.1))
         }
     }
-
-    /// The disk book's starting slits for 返し組 (p.38 組みはじめ) in the order
-    /// of the stand's places 1–8: 1・2 is places 1 and 2.
-    static let yatsuKongoGaeshiStartingSlits = BookDiskKongo.pairsAtPlaces([1, 2, 9, 10, 17, 18, 25, 26])
-
-    static let yatsuKongoGaeshi8Recipe = BraidRecipe(
-        id: "yatsu-kongo-gaeshi-8",
-        name: "八つ金剛返し組",
-        // p.38–39: the steps on p.38; the rule of six dan each way and the
-        // finished round on p.39 (Task 070 追補1).
-        source: BraidSource(book: .textbook, pages: 38...39),
-        rounds: yatsuKongoGaeshiRounds,
-        colouring: yatsuKongoGaeshi8Colouring,
-        shape: BraidShapeValues(),
-        orderRoundTheBraid: yatsuKongo8CrossSection,
-        startingSlits: BraidStartingSlits(
-            notchCount: BookDiskKongo.notchCount, placeOneOnward: yatsuKongoGaeshiStartingSlits
-        ),
-        // Each dan of S and of Z four hands, and the four hand-overs together (Task 068).
-        handsADan: 4
-    )
 
     // MARK: - Maru-yotsu (Task 054)
 
@@ -787,8 +709,7 @@ enum BraidMethodCatalog {
     ])
 
     /// **The measured values are empty: nothing has been measured for the
-    /// recipe.** What the drawing rests on belongs to the family's drawer
-    /// (`RoundTube4SurfaceMesh.shape`), as the eight-thread braids' does.
+    /// recipe**, and the solid, the solved shape, asks for none (Task 098).
     static let maruYotsu4Recipe = BraidRecipe(
         id: "maru-yotsu-4",
         name: "丸四つ組",
@@ -829,394 +750,9 @@ enum BraidMethodCatalog {
         ]
     )
 
-    // MARK: - Edo-yatsu (Task 009, Task 057)
-
-    /// **Edo-yatsu (江戸八つ組), transcribed from the textbook's p.64–65**
-    /// (Task 057; the author took the textbook as the source of record,
-    /// 2026-09-23).
-    ///
-    /// The textbook prints it on the disk, one move a figure, ten figures, from
-    /// yatsu-kongo's starting slits 4・5, 12・13, 20・21, 28・29:
-    ///
-    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-    /// | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-    /// | slit | 4→11 | 28→4 | 20→28 | 12→20 | 11→12 | 5→30 | 13→5 | 21→13 | 29→21 | 30→29 |
-    ///
-    /// and then 「1段目終了。スリット番号は【組みはじめ】と同じです」: **the slits
-    /// do not drift**, where yatsu-kongo's do. **This page's 段 is all ten figures,
-    /// every thread braided once — this repository's cycle**; on yatsu-kongo's
-    /// page a 段 moves four threads, half a cycle. The same word, two lengths.
-    ///
-    /// Figures 1–4 lift the anticlockwise thread of each pair and 6–9 the
-    /// clockwise one. **Figure 5 lifts the thread figure 1 laid, and figure 10
-    /// the one figure 6 laid**, each into the slit the figure before it has just
-    /// emptied. So a cycle is two dan of four threads, figures 1–5 and 6–10, as
-    /// the drawer counts them, and each is written as one step of
-    /// `BookDiskKongo.rounds`: a thread lifted twice inside a step is braided
-    /// once, from where it stood to where the step leaves it.
-    ///
-    /// Worked through, **places 1, 3, 5, 7 go two places on each cycle and
-    /// places 2, 4, 6, 8 two back** (`EdoYatsuTests`), which is the book's
-    /// 「【1】→【4】は糸を右回りに4回組み、【6】→【9】は糸を左回りに4回組みます」:
-    /// two spirals turning opposite ways, 「隣り合う糸の左側にある計4本、右側に
-    /// ある計4本で、それぞれ1本のらせんを作ります」.
-    ///
-    /// **The same braid as the recipe book's p.48** (`edoYatsuRecipeBookP48Disk`,
-    /// which the app braided until Task 057, read off a round-stand picture two
-    /// threads at a time): name that table's places one on and the two carry
-    /// every thread alike. What differs is the order inside a dan.
-    static let edoYatsuDisk: BraidDiskNotation = {
-        guard let disk = BookDiskKongo.rounds(
-            source: "the textbook p.64-65 (江戸八つ組), its ten printed moves",
-            placeOneOnward: edoYatsuStartingSlits,
-            rounds: [[
-                [(4, 11), (28, 4), (20, 28), (12, 20), (11, 12)],   // 【1】〜【5】: clockwise
-                [(5, 30), (13, 5), (21, 13), (29, 21), (30, 29)],   // 【6】〜【10】: anticlockwise
-            ]]
-        )?.first else {
-            preconditionFailure("the textbook's 江戸八つ組 does not run as a cycle of the eight-place stand")
-        }
-        return disk
-    }()
-
-    /// The textbook's starting slits for 江戸八つ組 in the order of the stand's
-    /// places 1–8, a pair of the book to a pair of places (`BookDiskKongo
-    /// .pairsAtPlaces`): 4・5 is places 1 and 2, the pair at the top of the
-    /// book's figure (Task 066; until then 12・13). Yatsu-kongo's own.
-    static let edoYatsuStartingSlits = BookDiskKongo.pairsAtPlaces([4, 5, 12, 13, 20, 21, 28, 29])
-
-    /// One name to a thread the cycle braids, in the order it braids them: the
-    /// textbook's figures that carry it. **The derivation never reads them.**
-    static let edoYatsuStepNames = [
-        "figures1And5", "figure2", "figure3", "figure4",
-        "figures6And10", "figure7", "figure8", "figure9",
-    ]
-
-    static let edoYatsu8: BraidMethod = {
-        guard let method = edoYatsuDisk.method(
-            id: "edo-yatsu-8", standID: stand8.id, stepNames: edoYatsuStepNames
-        ) else {
-            preconditionFailure("the textbook's 江戸八つ組 does not run as a cycle of the eight-place stand")
-        }
-        return method
-    }()
-
-    /// **The recipe book's p.48, set down in the disk notation — the table the
-    /// app braided until Task 057**, kept so the two books can be held against
-    /// each other (`EdoYatsuTests`).
-    ///
-    /// The book prints four steps and 「1〜4をくり返す」, two threads a step, one to
-    /// a hand. Its figures lay the eight threads in four pairs; the text says
-    /// that once used to it one sets them in eight even places 「きれいに丸く
-    /// なります」. Read as yatsu-kongo was read before Task 055: two places running
-    /// are one of the book's pairs, **the top pair places 8 and 1**.
-    ///
-    /// | step | right hand | left hand |
-    /// | --- | --- | --- |
-    /// | 1 | top pair's left (8) east | bottom pair's right (4) west |
-    /// | 2 | an east thread south | a west thread north |
-    /// | 3 | bottom pair's left (5) east | top pair's right (1) west |
-    /// | 4 | an east thread north | a west thread south |
-    ///
-    /// **Steps 2 and 4 take the thread that was already at the side, not the one
-    /// just come** — otherwise a cycle would not move all eight. Figure 2 draws
-    /// the line from the inner of the west pair, beside the pink, and the one
-    /// just come lies outside it.
-    ///
-    /// **Written as the book A tables write a landing and its tidy** (Task 008's
-    /// reading): a thread carried lands just outside the group it joins, and is
-    /// tidied one notch into the place emptied by the next step. Worked through,
-    /// odd places go two back and even places two on. **A printed step is one
-    /// instant** (`diskOfEight`'s reading): the book prints the right hand and
-    /// the left and not which goes first.
-    ///
-    /// **Two things were read into it that the textbook now prints**: which
-    /// thread of a step goes first (one move a figure there), and where a
-    /// carried thread lands. The textbook's table carries every thread as this
-    /// one does, the place names one on.
-    static let edoYatsuRecipeBookP48Disk = diskOfEight(
-        "the recipe book p.48, its four printed steps set down in this repository's disk notation",
-        [
-            (29, 4), (13, 22),          // printed step 1: 8 east, 4 west
-            (21, 30), (5, 14),          // printed step 2: west north, east south
-            (30, 29), (14, 13),         // ...tidied into 8 and 4
-            (4, 5), (22, 21),           // step 1's two, tidied into 2 and 6
-            (1, 26), (17, 10),          // printed step 3: 1 west, 5 east
-            (25, 18), (9, 2),           // printed step 4: west south, east north
-            (18, 17), (2, 1),           // ...tidied into 5 and 1
-            (26, 25), (10, 9),          // step 3's two, tidied into 7 and 3
-        ]
-    )
-
-    /// The recipe book prints four steps and does not name them; these say
-    /// what each one does. **The derivation never reads them.**
-    static let edoYatsuRecipeBookP48StepNames = [
-        "acrossTopLeft", "downAndUp", "acrossBottomLeft", "upAndDown",
-    ]
-
-    /// **The textbook's own colouring (p.64 組みはじめ), written slit by slit**
-    /// and laid on the places through the starting slits, so the colours go
-    /// wherever the slits are laid.
-    ///
-    /// The figure draws two opposite threads as one line through the middle:
-    /// 4・20 magenta, 5・21 grey, 12・28 cyan, 13・29 yellow-green. The
-    /// photograph at the head of the page is those four, the grey a cream. On
-    /// the places: 1 magenta, 2 cream, 3 cyan, 4 yellow-green, and round again
-    /// (Task 066; until then, with places 1・2 at slits 12・13, 1 cyan).
-    /// **The colours come back every two cycles, not every one**
-    /// (`EdoYatsuTests`) — 「糸の色は2段ごとに戻ります」, this page's 段 being a
-    /// cycle.
-    ///
-    /// **The colours are the photograph's, each set on its nearest of the 30**
-    /// (Task 065, CIEDE2000): the magenta (0.87, 0.41, 0.59) is 505 ローズ (ΔE
-    /// 10.4), the cyan (0.15, 0.64, 0.76) 528 ターコイズ (11.9, 512 水色 16.1
-    /// next), the yellow-green (0.68, 0.75, 0.57) 517 薄緑 (7.7), and the cream
-    /// (0.90, 0.89, 0.86) 501 オフホワイト (6.1). The 38 of Task 063 had no
-    /// magenta and no cyan, and drew the braid paler than the photograph; the
-    /// 30 come nearer both. Until Task 063 the yellow-green was drawn as the
-    /// provisional `yellow`, which had no yellow-green either.
-    ///
-    /// **Until Task 057 the colouring was the recipe book's**, two colours
-    /// alternating round the stand, which keeps every place its colour; the
-    /// tests keep it for that (`EdoYatsuTests`). The textbook's photograph is
-    /// of this one (Task 025-5: take the colouring the book photographs).
-    static let edoYatsu8Colouring = bySlit(stand8, startingSlits: edoYatsuStartingSlits, [
-        4: "amerry-f-505", 20: "amerry-f-505",
-        5: "amerry-f-501", 21: "amerry-f-501",
-        12: "amerry-f-528", 28: "amerry-f-528",
-        13: "amerry-f-517", 29: "amerry-f-517",
-    ])
-
-    /// A colouring written slit by slit on a disk book's starting diagram, laid
-    /// on the stand's places in the order `startingSlits` gives them.
-    private static func bySlit(
-        _ stand: BraidStand, startingSlits: [Int], _ names: [Int: String]
-    ) -> [ThreadAssignment] {
-        let ordered = startingSlits.compactMap { names[$0] }
-        guard ordered.count == startingSlits.count, ordered.count == stand.positionCount else {
-            preconditionFailure("a starting slit has no colour")
-        }
-        return byPlace(stand, ordered)
-    }
-
-    /// **The stand's own rim order**, as for yatsu-kongo: a tube declares
-    /// nothing. It is declared here only to carry the note.
-    ///
-    /// **What is left unsettled since Task 057** is where the table comes from:
-    /// the textbook prints one move a figure, so the order and the landings are
-    /// printed, not read in as they were from the recipe book.
-    static let edoYatsu8CrossSection = BraidCrossSection(
-        order: stand8.positionIDs,
-        source: .standRim,
-        unsettled: "the table is the textbook's p.64-65, which the author took as the source of "
-            + "record (2026-09-23); book C has no figure of this braid"
-    )
-
-    /// **The measured values are empty: nothing has been measured for the
-    /// recipe.** It is drawn by the eight-thread tube's drawer with the values of
-    /// its family — a tube whose table carries threads both ways round, drawn as
-    /// the both-ways family since Task 059 (which replaced 2026-09-22's 「まずは
-    /// 既存の出力を参考に」): a place shows the thread that passed over it. Its
-    /// pitch was measured on the textbook p.64's photograph and belongs to the
-    /// family (`RoundTube8SurfacePatternGenerator.pitchOverDiameterTurningBothWays`).
-    static let edoYatsu8Recipe = BraidRecipe(
-        id: "edo-yatsu-8",
-        name: "江戸八つ組",
-        source: BraidSource(book: .textbook, pages: 64...65),
-        notation: edoYatsuDisk,
-        colouring: edoYatsu8Colouring,
-        shape: BraidShapeValues(),
-        orderRoundTheBraid: edoYatsu8CrossSection,
-        startingSlits: BraidStartingSlits(
-            notchCount: BookDiskKongo.notchCount, placeOneOnward: edoYatsuStartingSlits
-        ),
-        // p.65 「1段目終了」 after figures 1–10: eight hands, two adjustments (Task 068).
-        handsADan: 8
-    )
-
-    // MARK: - Juni-kongo and juroku-kongo (Task 071)
-
-    /// **十二金剛組 and 十六金剛組, transcribed from the textbook's p.40–41 and
-    /// p.44–45** (Task 071): yatsu-kongo's braid with twelve and sixteen
-    /// threads, 「[八つ金剛組]の約1.5倍の太さになり、らせんは2本増えて、6本に
-    /// なります」 and 「約2倍の太さになり、らせんは4本増えて、8本になります」.
-    ///
-    /// The book prints one dan, a number to two moves — 「2の糸を16に、18の糸を
-    /// 32に」 —, three numbers for twelve and four for sixteen, and 「1段目終了。
-    /// スリット番号は【組みはじめ】から反時計回り（S は時計回り）に一つずれます」.
-    /// **Each move goes fourteen notches** (Z clockwise, S anticlockwise), over
-    /// four threads on twelve and six on sixteen, and always into an empty slit;
-    /// a dan moves one thread of every pair, so two dan braid every thread once —
-    /// a cycle, as for yatsu-kongo (`KongoTwelveAndSixteenTests`).
-    ///
-    /// Read on the stand's evenly spaced places, **every thread goes four places
-    /// a cycle on twelve and six on sixteen**, on for Z and back for S: across
-    /// the stand, less two, as yatsu-kongo's two is its four less two.
-    ///
-    /// **Places 1・2 are slits 1・2**, the first pair the book prints, and the
-    /// places run clockwise from there (the reviewer, Task 071). The book's
-    /// figure has them up and to the left (`BookDiskKongo.slitAtTheTop`).
-    static let juniKongoStartingSlits = BookDiskKongo.pairsAtPlaces([1, 2, 6, 7, 12, 13, 17, 18, 22, 23, 28, 29])
-
-    /// 十六金剛組's starting slits (p.44–45), places 1・2 at slits 1・2.
-    static let jurokuKongoStartingSlits = BookDiskKongo.pairsAtPlaces(
-        [1, 2, 5, 6, 9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30]
-    )
-
-    /// One of the four, from its page's printed dan and drift.
-    private static func kongoDisk(
-        _ source: String, startingSlits: [Int], printedDan: [(Int, Int)], driftPerDan: Int
-    ) -> BraidDiskNotation {
-        guard let disk = BookDiskKongo.cycle(
-            source: source, placeOneOnward: startingSlits, printedDan: printedDan,
-            driftPerDan: driftPerDan, movesAPrintedStep: 2
-        ) else {
-            preconditionFailure("\(source) does not run as a cycle of its stand")
-        }
-        return disk
-    }
-
-    /// p.41 (12S-スパイラル): 1 17→3、1→19 ／ 2 12→30、28→14 ／ 3 22→8、6→24;
-    /// the slits then stand one notch further clockwise.
-    static let juniKongoSDisk = kongoDisk(
-        "the textbook p.41 (12S-スパイラル), one printed dan and its drift",
-        startingSlits: juniKongoStartingSlits,
-        printedDan: [(17, 3), (1, 19), (12, 30), (28, 14), (22, 8), (6, 24)],
-        driftPerDan: 1
-    )
-
-    /// p.40 (12Z-スパイラル): 1 2→16、18→32 ／ 2 7→21、23→5 ／ 3 29→11、13→27;
-    /// the slits then stand one notch further anticlockwise.
-    static let juniKongoZDisk = kongoDisk(
-        "the textbook p.40 (12Z-スパイラル), one printed dan and its drift",
-        startingSlits: juniKongoStartingSlits,
-        printedDan: [(2, 16), (18, 32), (7, 21), (23, 5), (29, 11), (13, 27)],
-        driftPerDan: -1
-    )
-
-    /// p.45 (16S-スパイラル): 1 17→3、1→19 ／ 2 13→31、29→15 ／ 3 9→27、25→11 ／
-    /// 4 5→23、21→7; the slits then stand one notch further clockwise.
-    static let jurokuKongoSDisk = kongoDisk(
-        "the textbook p.45 (16S-スパイラル), one printed dan and its drift",
-        startingSlits: jurokuKongoStartingSlits,
-        printedDan: [(17, 3), (1, 19), (13, 31), (29, 15), (9, 27), (25, 11), (5, 23), (21, 7)],
-        driftPerDan: 1
-    )
-
-    /// p.44 (16Z-スパイラル): 1 2→16、18→32 ／ 2 6→20、22→4 ／ 3 10→24、26→8 ／
-    /// 4 14→28、30→12; the slits then stand one notch further anticlockwise.
-    static let jurokuKongoZDisk = kongoDisk(
-        "the textbook p.44 (16Z-スパイラル), one printed dan and its drift",
-        startingSlits: jurokuKongoStartingSlits,
-        printedDan: [(2, 16), (18, 32), (6, 20), (22, 4), (10, 24), (26, 8), (14, 28), (30, 12)],
-        driftPerDan: -1
-    )
-
-    /// **The textbook's own colouring for 十二金剛組** (p.40–41 組みはじめ,
-    /// written slit by slit): 1・2 and 17・18 vermilion, 6・7 and 22・23 salmon,
-    /// 12・13 and 28・29 a greyish mauve — a pair and the pair opposite it one
-    /// colour, 「計4本が1組となって、2本のらせんをつくります」.
-    ///
-    /// **The colours are the photographs at the head of p.40 and p.41, each set
-    /// on its nearest of the 30** (Task 071, measured as in Task 063 by
-    /// `Scripts/task071/measure_kongo_colourings.py`, chosen as in Task 065):
-    /// the vermilion (p.40 0.97, 0.52, 0.38; p.41 0.97, 0.50, 0.33) is 506
-    /// オレンジ (ΔE 12.1, 9.7), the salmon (0.98, 0.69, 0.57; 0.98, 0.73, 0.59)
-    /// 504 ピーチ (7.2, 5.0), and the figure's mauve, a beige with a silver
-    /// thread in the photographs (0.94, 0.86, 0.81; 0.98, 0.88, 0.82), 529
-    /// ベージュ (6.9, 7.7). No two came to one colour. **504 and 529 are 8.0
-    /// apart** — the pair the author parted for 返し組 and 丸源氏組 (Task 065);
-    /// here the rule stands.
-    static let juniKongo12Colouring = bySlit(stand12, startingSlits: juniKongoStartingSlits, [
-        1: "amerry-f-506", 2: "amerry-f-506", 17: "amerry-f-506", 18: "amerry-f-506",
-        6: "amerry-f-504", 7: "amerry-f-504", 22: "amerry-f-504", 23: "amerry-f-504",
-        12: "amerry-f-529", 13: "amerry-f-529", 28: "amerry-f-529", 29: "amerry-f-529",
-    ])
-
-    /// **The textbook's own colouring for 十六金剛組** (p.44–45 組みはじめ):
-    /// 1・2 and 17・18 grey, 5・6 and 21・22 a greyish mauve, 9・10 and 25・26
-    /// pink, 13・14 and 29・30 light blue.
-    ///
-    /// **The colours are the photographs at the head of p.44 and p.45** (Task
-    /// 071, as for 十二金剛組): the pink (p.44 0.92, 0.71, 0.70; p.45 0.93,
-    /// 0.72, 0.71) is 504 ピーチ (ΔE 10.4, 11.3), the light blue (0.77, 0.87,
-    /// 0.89; 0.79, 0.89, 0.91) 512 水色 (8.4, 8.9). **The figure's grey and
-    /// mauve are two beiges in the photographs**, a cream (0.94, 0.93, 0.90;
-    /// 0.96, 0.92, 0.89), 501 オフホワイト (4.4, 6.5), and a greyish beige with
-    /// a gold thread (0.88, 0.80, 0.73; 0.89, 0.80, 0.74), 529 ベージュ (4.0,
-    /// 4.5). **Which is which is read off the order of the spirals**: along
-    /// both braids the cream lies beside the blue and the greyish beige beside
-    /// the pink, and round the disk the grey pair (1・2) lies beside the blue
-    /// (29・30) and the mauve (5・6) beside the pink (9・10).
-    static let jurokuKongo16Colouring = bySlit(stand16, startingSlits: jurokuKongoStartingSlits, [
-        1: "amerry-f-501", 2: "amerry-f-501", 17: "amerry-f-501", 18: "amerry-f-501",
-        5: "amerry-f-529", 6: "amerry-f-529", 21: "amerry-f-529", 22: "amerry-f-529",
-        9: "amerry-f-504", 10: "amerry-f-504", 25: "amerry-f-504", 26: "amerry-f-504",
-        13: "amerry-f-512", 14: "amerry-f-512", 29: "amerry-f-512", 30: "amerry-f-512",
-    ])
-
-    /// Where the book's figure puts each place's thread, **drawn the way the
-    /// figure is, pair 1・2 up and to the left** (`BookDiskKongo.slitAtTheTop`).
-    private static func kongoStartingSlits(_ slits: [Int]) -> BraidStartingSlits {
-        BraidStartingSlits(
-            notchCount: BookDiskKongo.notchCount, placeOneOnward: slits,
-            slitAtTheTop: BookDiskKongo.slitAtTheTop
-        )
-    }
-
-    /// **The measured values are empty, as yatsu-kongo's are**: what the drawing
-    /// rests on belongs to the one-way family's drawer, read for twelve and
-    /// sixteen threads (`RoundTube8SurfaceMesh.shape(threads:)`).
-    static let juniKongoS12Recipe = BraidRecipe(
-        id: "juni-kongo-s-12",
-        name: "十二金剛組S",
-        source: BraidSource(book: .textbook, page: 41),
-        notation: juniKongoSDisk,
-        colouring: juniKongo12Colouring,
-        shape: BraidShapeValues(),
-        startingSlits: kongoStartingSlits(juniKongoStartingSlits),
-        // p.41 「1段目終了」 after three numbers.
-        handsADan: 3
-    )
-
-    static let juniKongoZ12Recipe = BraidRecipe(
-        id: "juni-kongo-z-12",
-        name: "十二金剛組Z",
-        source: BraidSource(book: .textbook, page: 40),
-        notation: juniKongoZDisk,
-        colouring: juniKongo12Colouring,
-        shape: BraidShapeValues(),
-        startingSlits: kongoStartingSlits(juniKongoStartingSlits),
-        handsADan: 3
-    )
-
-    static let jurokuKongoS16Recipe = BraidRecipe(
-        id: "juroku-kongo-s-16",
-        name: "十六金剛組S",
-        source: BraidSource(book: .textbook, page: 45),
-        notation: jurokuKongoSDisk,
-        colouring: jurokuKongo16Colouring,
-        shape: BraidShapeValues(),
-        startingSlits: kongoStartingSlits(jurokuKongoStartingSlits),
-        // p.45 「1段目終了」 after four numbers.
-        handsADan: 4
-    )
-
-    static let jurokuKongoZ16Recipe = BraidRecipe(
-        id: "juroku-kongo-z-16",
-        name: "十六金剛組Z",
-        source: BraidSource(book: .textbook, page: 44),
-        notation: jurokuKongoZDisk,
-        colouring: jurokuKongo16Colouring,
-        shape: BraidShapeValues(),
-        startingSlits: kongoStartingSlits(jurokuKongoStartingSlits),
-        handsADan: 4
-    )
-
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, edoYatsu8Recipe,
-        juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe,
+        maruYotsu4Recipe,
     ]
 
     /// The recipe a preset stands for.
@@ -1230,9 +766,11 @@ enum BraidMethodCatalog {
 }
 
 /// **The disk book's spiral tables, read into this repository's disk
-/// notation** (Task 053; twelve and sixteen threads since Task 071). The disk
-/// book is the textbook (`docs/sources.md`); its 江戸八つ組 is read here too
-/// (Task 057).
+/// notation** (Task 053). The disk book is the textbook (`docs/sources.md`).
+///
+/// **八つ金剛組 S and Z are what is read here now.** 返し組, 江戸八つ組, 十二金剛組
+/// and 十六金剛組 were too, until Task 098 took them out of the app; the reading is
+/// one piece and still says below what each of them asked of it.
 ///
 /// The book prints one dan (段) and says the slit numbers then stand one notch
 /// further round; its later dan are the printed one moved round by that drift.
@@ -1270,13 +808,6 @@ enum BraidMethodCatalog {
 enum BookDiskKongo {
     /// The book's disk: thirty-two slits.
     static let notchCount = 32
-
-    /// **Where the textbook's figures have the top of the disk** (Task 071):
-    /// between slits 4 and 5. The book draws every disk the same way round —
-    /// 八つ金剛's pair 4・5 at the top (p.36–37), 十二金剛組's and 十六金剛組's
-    /// pair 1・2 up and to the left of it (p.40–45) — so the step animation
-    /// draws a braid given this the way its figure is drawn.
-    static let slitAtTheTop = 4.5
 
     /// The stand's disk for `places` threads: four notches a place.
     static func standNotchCount(places: Int) -> Int { 4 * places }

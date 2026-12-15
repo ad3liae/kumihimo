@@ -44,7 +44,6 @@ struct YatsuKongoTests {
         #expect(worked.derivation.passingsWithinOneInstant.isEmpty)
         // A tube: nothing runs along the braid, so there is no fold.
         #expect(worked.derivation.fold == nil)
-        #expect(BraidFamily.family(of: worked.derivation) == .roundTube(threads: 8, turning: .oneWay))
         // The stand is found from the table, not named by hand.
         #expect(BraidMethodCatalog.stand(for: recipe) == stand)
     }
@@ -162,9 +161,7 @@ struct YatsuKongoTests {
         #expect(s.steps.count == z.steps.count)
         // Dan by dan. **Inside a dan the two books print opposite pairs in
         // different orders** — p.37 starts S with the left and right pairs'
-        // mirror images the other way round — and the order inside a dan does not
-        // reach the drawing (`RoundTube8SurfaceTests
-        // .swappingTheOrderInsideADanDoesNotMoveTheMesh`).
+        // mirror images the other way round.
         for dan in 0..<2 {
             let mine = Set(s.steps[(4 * dan)..<(4 * dan + 4)].flatMap(\.moves).map {
                 BraidMove(from: 9 - $0.from, to: 9 - $0.to)
@@ -195,22 +192,16 @@ struct YatsuKongoTests {
     @Test func theyAreOfferedOnlyForEightThreads() {
         for count in [4, 12, 16] {
             #expect(!BraidPresetCatalog.availablePresets(threadCount: count)
-                .contains { [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8].contains($0.id) })
+                .contains { [.yatsuKongoS8, .yatsuKongoZ8].contains($0.id) })
         }
-        // 返し組 beside them since Task 053 (`YatsuKongoGaeshiTests`), and
-        // 江戸八つ since Task 009 (`EdoYatsuTests`).
         #expect(BraidPresetCatalog.availablePresets(threadCount: 8)
-                == [BraidPresetCatalog.yatsuKongoS, BraidPresetCatalog.yatsuKongoZ,
-                    BraidPresetCatalog.yatsuKongoGaeshi, BraidPresetCatalog.edoYatsu])
+                == [BraidPresetCatalog.yatsuKongoS, BraidPresetCatalog.yatsuKongoZ])
     }
 
-    /// **The figure needs no drawer.** It was the whole of what this braid could
-    /// show while the eight-thread family had none; Task 031 gave the family a
-    /// drawer, and the figure is unchanged by that, which is the point — a figure
-    /// is built from the move table and a colouring and from nothing else.
+    /// **A figure is built from the move table and a colouring and from nothing
+    /// else.**
     @Test(arguments: [BraidMethodCatalog.yatsuKongoS8Recipe, BraidMethodCatalog.yatsuKongoZ8Recipe])
-    func theFigureIsDrawnWhateverTheFamilyHasForADrawer(recipe: BraidRecipe) throws {
-        #expect(BraidFamilyDrawing.drawer(for: recipe) == RoundTube8SurfaceMesh.family)
+    func theFigureIsDrawnFromTheTableAndAColouring(recipe: BraidRecipe) throws {
         guard case let .tube(figure) = BraidPatternForRecipe.figure(
             for: recipe, assignments: recipe.colouring
         ) else {
@@ -257,6 +248,32 @@ struct YatsuKongoTests {
         // Nothing about the shape has been measured, and nothing pretends otherwise.
         #expect(BraidMethodCatalog.yatsuKongoS8Recipe.shape.all.isEmpty)
         #expect(BraidMethodCatalog.yatsuKongoZ8Recipe.shape.all.isEmpty)
+    }
+
+    // MARK: - The disk, which the screens show
+
+    /// **What the steps are drawn from is the book's disk, and it makes another
+    /// braid than the eight places do** (Task 082, Task 098): on the disk every hand
+    /// passes over two threads, and in one pass every thread goes fourteen slits,
+    /// 157.5°, all the same way — anticlockwise for S, clockwise for Z. On the eight
+    /// places a thread goes a quarter turn. The solved shape is the disk's
+    /// (`Scripts/task097`).
+    @Test(arguments: [
+        (BraidMethodCatalog.yatsuKongoS8Recipe, BraidStepWay.anticlockwise),
+        (BraidMethodCatalog.yatsuKongoZ8Recipe, BraidStepWay.clockwise),
+    ])
+    func everyHandPassesTwoThreadsAndEveryThreadGoesFourteenSlits(
+        recipe: BraidRecipe, way: BraidStepWay
+    ) throws {
+        let working = try #require(BraidBookWorking(recipe: recipe, stand: stand))
+        #expect(working.hands.allSatisfy { $0.carries.allSatisfy { $0.over.count == 2 && $0.way == way } })
+        #expect(working.hands.flatMap(\.carries).map(\.thread).sorted() == Array(1...8))
+
+        let slits = recipe.rounds.flatMap(\.bookSteps).flatMap(\.moves).map { move in
+            let forward = ((move.to - move.from) % 32 + 32) % 32
+            return forward <= 16 ? forward : forward - 32
+        }
+        #expect(slits == Array(repeating: way == .clockwise ? 14 : -14, count: 8))
     }
 
     // MARK: - Working the grids out

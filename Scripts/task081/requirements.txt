@@ -1,0 +1,5 @@
+# Task 081. Tested 2026-12-13 with Python 3.12.12 in Task 075's venv (.build/task075/venv). The same as Task 080's; pdftoppm (poppler) renders the pages.
+numpy>=2.2        # tested 2.5.5
+scipy>=1.16       # tested 1.18.1 (through Task 078's braid.py: L-BFGS-B, the KD tree, PCHIP; Task 080's photo.py)
+pyvista>=0.49     # tested 0.49.3, with vtk 9.7.2 (measure.py, sheets.py: the solve drawn off screen)
+pillow>=11        # tested 13.0.0 (sheets.py; Task 080's photo.py)

@@ -27,15 +27,17 @@ enum ProjectEditorStrings {
     static func noCompatiblePresetMessage(standKind: BraidStandKind) -> String {
         switch standKind {
         case .round:
-            "16本を選ぶと、丸源氏の試作シミュレーションを表示できます。配色はこのまま保存できます。"
+            "4本・8本・16本を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
         case .square:
-            "丸台を選ぶと、試作シミュレーションを表示できます。配色はこのまま保存できます。"
+            "丸台を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
         }
     }
     /// The card for choosing no braid (Task 058 追補1). What a project saved this
     /// way is called on the home screen is `KumihimoProject.undecidedBraidName`.
     static let noBraidTitle = "組み方を選ばない"
     static let noBraidMessage = "台と本数、色の組み合わせだけを保存します"
+    /// A braid a project was saved with and the app has since let go of (Task 098).
+    static let unhandledBraidMessage = "この組みは今は扱っていません。組み方・本数・台を変えるまで、保存した内容はそのまま残ります。"
     static let selectionSelected = "選択中"
     static let selectionNotSelected = "未選択"
     /// A braid the app cannot draw in three dimensions yet. **Short**, because it
@@ -46,26 +48,14 @@ enum ProjectEditorStrings {
     /// new wording.
     static func thumbnail3DLabel(_ name: String) -> String { "\(name)を3Dで見る" }
 
-    static let maruGenjiThumbnail3DLabel = "丸源氏を3Dで見る"
-    static let maruGenjiThumbnail3DHint = "3D詳細を開きます"
-    static let maruGenjiPreviewTitle = "丸源氏・3D試作"
-    static let maruGenjiPrototypeNotice = "実物3例で配色傾向を照合した試作です。糸の上下関係と締め具合は未検証です。"
-    static let hiraGenjiThumbnail3DLabel = "平源氏を3Dで見る"
-    static let hiraGenjiPreviewTitle = "平源氏・3D試作"
-    static let hiraGenjiPrototypeNotice = "反復色を使った複数例で配色傾向を照合した試作です。16位置をすべて異なる色にした対応と、糸の上下関係・締め具合は未検証です。"
-    static let hiraGenji3DAccessibilityLabel = "平源氏の立体完成イメージ"
-    static let hiraGenji3DAccessibilityHint = "横ドラッグで表、裏、左右の縁を回転して観察できます。ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます"
-    static let maruGenjiGestureHelp = "1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
-    static let maruGenji3DAccessibilityLabel = "丸源氏の立体完成イメージ"
-    static let maruGenji3DAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます"
-    /// **The braid's own name, not a second copy of the wording.** The eight-bobbin
-    /// braids come in two, S and Z, so what they are called is built from the name
-    /// the recipe carries rather than written out twice.
-    static func previewTitle(_ name: String) -> String { "\(name)・3D試作" }
+    static let thumbnail3DHint = "3D詳細を開きます"
+    static let solidGestureHelp = "1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
+    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます"
+    static let solidRenderComplete = "表示完了"
+    static let solidRenderPending = "表示準備中"
+    /// Built from the name the recipe carries, so a new braid needs no new wording.
     static func surfaceAccessibilityLabel(_ name: String) -> String { "\(name)の立体完成イメージ" }
 
-    static let maruGenji3DRenderComplete = "表示完了"
-    static let maruGenji3DRenderPending = "表示準備中"
     /// The canvas's custom actions for VoiceOver (Task 060). There are no
     /// buttons with these names any more.
     static let rotateLeft = "左へ回転"

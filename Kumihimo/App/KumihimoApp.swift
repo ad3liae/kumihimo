@@ -29,85 +29,26 @@ struct KumihimoApp: App {
                         simulationState: .failed
                     )
                 } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.surfaceFixture1LaunchArgument
+                    ProjectEditorPreviewData.unhandledBraidEditorLaunchArgument
                 ) {
-                    RoundTube16PreviewView(
-                        assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture1
+                    ProjectEditorPreview(project: ProjectEditorPreviewData.unhandledBraidProject)
+                } else if let fixture = ProjectEditorPreviewData.surfaceFixture(
+                    in: CommandLine.arguments
+                ) {
+                    BraidComparisonSolid(recipe: fixture.recipe, assignments: fixture.assignments)
+                } else if CommandLine.arguments.contains(
+                    BraidComparisonPreviewData.solidLaunchArgument
+                ) {
+                    BraidComparisonSolid(
+                        recipe: BraidComparisonPreviewData.recipe,
+                        assignments: BraidComparisonPreviewData.assignments,
+                        rollDegrees: BraidComparisonPreviewData.rollDegrees,
+                        zoom: BraidComparisonPreviewData.zoom
                     )
                 } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.surfaceFixture2LaunchArgument
+                    BraidComparisonPreviewData.cardLaunchArgument
                 ) {
-                    RoundTube16PreviewView(
-                        assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture2
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.surfaceFixture3LaunchArgument
-                ) {
-                    RoundTube16PreviewView(
-                        assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture3
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.maruSurfacePlainLaunchArgument
-                ) {
-                    RoundTube16PreviewView(
-                        assignments: ProjectEditorPreviewData.maruGenjiSurfacePlain
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfaceFixtureALaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureA,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfaceFixtureBLaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureB,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfaceFixtureCLaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureC,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfaceArrowFeatherLaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceArrowFeather,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfaceLadderLaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceLadder,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
-                } else if CommandLine.arguments.contains(
-                    YatsuKongoComparisonPreviewData.solidLaunchArgument
-                ) {
-                    YatsuKongoComparisonSolid()
-                } else if CommandLine.arguments.contains(
-                    YatsuKongoComparisonPreviewData.cardLaunchArgument
-                ) {
-                    YatsuKongoComparisonCard()
-                } else if CommandLine.arguments.contains(
-                    ProjectEditorPreviewData.hiraSurfacePlainLaunchArgument
-                ) {
-                    Flat16PreviewView(
-                        assignments: ProjectEditorPreviewData.hiraGenjiSurfacePlain,
-                        controller: RoundTube16ViewerController(),
-                        isEmbedded: false
-                    )
+                    BraidComparisonCard()
                 } else {
                     AppRootView()
                 }

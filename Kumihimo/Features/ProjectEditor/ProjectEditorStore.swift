@@ -93,6 +93,12 @@ final class ProjectEditorStore {
         )
     }
 
+    /// What the thread count's menu lists: what the app offers, and the project's
+    /// own count when it was saved with another.
+    var threadCountChoices: [Int] {
+        Set(ProjectDraft.supportedThreadCounts + [draft.threadCount]).sorted()
+    }
+
     var isProposedNameValid: Bool {
         !proposedName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -193,8 +199,7 @@ final class ProjectEditorStore {
 
     func selectBraidPreset(_ id: BraidPresetID?) {
         guard let id else {
-            draft.selectedBraidPresetID = nil
-            draft.braidTypeName = KumihimoProject.undecidedBraidName
+            draft.chooseBraid(nil)
             return
         }
         guard
@@ -204,8 +209,7 @@ final class ProjectEditorStore {
         else {
             return
         }
-        draft.selectedBraidPresetID = preset.id
-        draft.braidTypeName = preset.displayName
+        draft.chooseBraid(preset)
     }
 
     private func applyThreadCount(_ count: Int) {
@@ -214,11 +218,13 @@ final class ProjectEditorStore {
         clearBraidPresetIfUnavailable()
     }
 
+    /// **A braid the app does not handle goes with the first change of count or
+    /// stand**: what it was braided with is no longer what the project has.
     private func clearBraidPresetIfUnavailable() {
-        guard let selectedBraidPresetID = draft.selectedBraidPresetID else { return }
-        if !availableBraidPresets.contains(where: { $0.id == selectedBraidPresetID }) {
-            selectBraidPreset(nil)
+        guard !availableBraidPresets.contains(where: { $0.id == draft.selectedBraidPresetID }) else {
+            return
         }
+        selectBraidPreset(nil)
     }
 
     private func perform(_ save: PendingSave) {

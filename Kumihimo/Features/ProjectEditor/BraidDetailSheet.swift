@@ -3,7 +3,7 @@ import SwiftUI
 /// A braid's detail, opened from its card: **the solid above, the steps below**,
 /// in a sheet at every width (Task 058, Task 061).
 ///
-/// The title is the braid's own name — the recipe's, 「江戸八つ組」 — and the way
+/// The title is the braid's own name — the recipe's, 「丸四つ組」 — and the way
 /// out is 閉じる at the top right, or a swipe down. **Nothing scrolls over the
 /// solid**, because dragging it turns the braid. The upper part holds the solid
 /// alone and does not move; the lower part holds the notes and the steps on a
@@ -15,7 +15,7 @@ import SwiftUI
 struct BraidDetailSheet: View {
     let preset: BraidPreset
     let assignments: [ThreadAssignment]
-    let controller: RoundTube16ViewerController
+    let controller: BraidViewerController
 
     @Environment(\.dismiss) private var dismiss
     /// How tall the notes in the lower part stand, measured, so the steps can
@@ -55,7 +55,7 @@ struct BraidDetailSheet: View {
         }
     }
 
-    /// **The recipe's name**, 「江戸八つ組」, not the shorter one on the card.
+    /// **The recipe's name**, 「丸四つ組」, not the shorter one on the card.
     static func title(for preset: BraidPreset) -> String {
         BraidMethodCatalog.recipe(for: preset.id)?.name ?? preset.displayName
     }
@@ -64,18 +64,13 @@ struct BraidDetailSheet: View {
         BraidMethodCatalog.recipe(for: preset.id)
     }
 
-    /// The drawer in its embedded form: the braid alone, with no bar, dismiss
+    /// The solid: the braid alone, with no bar, dismiss
     /// button, notes or buttons of its own (Task 060).
     @ViewBuilder
     private var solid: some View {
         if let recipe {
-            BraidPreviewForFamily(
-                recipe: recipe,
-                assignments: assignments,
-                controller: controller,
-                isEmbedded: true,
-                nothingDrawsIt: ProjectEditorStrings.nothingDrawsThisBraid,
-                prototypeNotice: preset.prototypeNotice
+            BraidSolidPreview(
+                recipe: recipe, assignments: assignments, controller: controller
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
@@ -83,8 +78,8 @@ struct BraidDetailSheet: View {
     }
 
     /// The notes, then the steps. The steps take what the notes leave, down to
-    /// `minimumStepsHeight`. **Drawn from the table alone**, so a braid no drawer
-    /// takes still has them.
+    /// `minimumStepsHeight`. **Drawn from the table alone**, so a braid the app has
+    /// no shape for still has them.
     private var lowerPart: some View {
         GeometryReader { geometry in
             ScrollView {
@@ -120,7 +115,7 @@ struct BraidDetailSheet: View {
             Text(preset.prototypeNotice)
                 .font(.footnote.weight(.semibold))
             if drawsSolid {
-                Text(ProjectEditorStrings.maruGenjiGestureHelp)
+                Text(ProjectEditorStrings.solidGestureHelp)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -131,7 +126,7 @@ struct BraidDetailSheet: View {
     }
 
     private var drawsSolid: Bool {
-        recipe.flatMap(BraidFamilyDrawing.drawer(for:)) != nil
+        recipe.flatMap(BraidSilkLibrary.section(for:)) != nil
     }
 }
 

@@ -66,11 +66,9 @@ struct BraidBookWorkingTests {
     // MARK: 1. Hands and adjustments
 
     /// **As many hands and adjustments a pass as the books have**: 八つ金剛 8 and
-    /// none, 江戸八つ組 8 and 2 (figures 5 and 10), 返し組 56 and none, and on the
-    /// round stand 丸四つ組 2 (p.52), 丸源氏 4 and 平源氏 6.
+    /// none, and on the round stand 丸四つ組 2 (p.52), 丸源氏 4 and 平源氏 6.
     @Test(arguments: [
-        ("yatsu-kongo-s-8", 8, 0), ("yatsu-kongo-z-8", 8, 0), ("edo-yatsu-8", 8, 2),
-        ("yatsu-kongo-gaeshi-8", 56, 0), ("maru-yotsu-4", 2, 0),
+        ("yatsu-kongo-s-8", 8, 0), ("yatsu-kongo-z-8", 8, 0), ("maru-yotsu-4", 2, 0),
         ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0),
     ])
     func handsAndAdjustmentsAPass(recipeID: String, hands: Int, adjustments: Int) throws {
@@ -80,11 +78,10 @@ struct BraidBookWorkingTests {
     }
 
     /// **A dan as the books print it** (Task 068 1.2.1): 八つ金剛 S・Z 4 hands
-    /// (p.36–38), 返し組 4 — its S and Z dan, and the hand-overs together —,
-    /// 江戸八つ組 8 (p.65), 丸四つ組 2 (p.52), 丸源氏 4 (p.95), 平源氏 6 (p.96–97).
+    /// (p.36–37), 丸四つ組 2 (p.52), 丸源氏 4 (p.95), 平源氏 6 (p.96–97).
     @Test(arguments: [
-        ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("yatsu-kongo-gaeshi-8", 4), ("edo-yatsu-8", 8),
-        ("maru-yotsu-4", 2), ("maru-genji-16", 4), ("hira-genji-16", 6),
+        ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("maru-yotsu-4", 2),
+        ("maru-genji-16", 4), ("hira-genji-16", 6),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
         let working = try working(try recipe(recipeID))
@@ -92,22 +89,9 @@ struct BraidBookWorkingTests {
         #expect(working.hands.count % hands == 0, "\(recipeID)")
     }
 
-    /// 返し組's hand-overs are a dan's four hands of their own, not split
-    /// between two.
-    @Test func gaeshiHandOversAreADanTogether() throws {
-        let working = try working(try recipe("yatsu-kongo-gaeshi-8"))
-        let overs = working.hands.indices.filter { working.hands[$0].isHandOver }
-        #expect(overs.count == 8)
-        for start in stride(from: 0, to: overs.count, by: 4) {
-            let group = Array(overs[start..<(start + 4)])
-            #expect(group == Array(group[0]..<(group[0] + 4)))
-            #expect(group[0] % 4 == 0 && working.hands[group[3]].endsADan)
-        }
-    }
-
     /// **On a disk, every hand's carry goes over a thread and every adjustment
     /// over none.**
-    @Test(arguments: ["yatsu-kongo-s-8", "yatsu-kongo-z-8", "edo-yatsu-8", "yatsu-kongo-gaeshi-8"])
+    @Test(arguments: ["yatsu-kongo-s-8", "yatsu-kongo-z-8"])
     func aHandGoesOverAThreadAndAnAdjustmentOverNone(recipeID: String) throws {
         let working = try working(try recipe(recipeID))
         for hand in working.hands {
@@ -194,10 +178,8 @@ struct BraidBookWorkingTests {
         #expect(most <= half + 1e-9, "\(recipeID): \(most) against \(half)")
     }
 
-    @Test func maruYotsuAndEdoYatsuHaveNothingToSetBack() throws {
+    @Test func maruYotsuHasNothingToSetBack() throws {
         #expect(try working(try recipe("maru-yotsu-4")).hands.allSatisfy { $0.setting == nil })
-        // 江戸八つ組's figures 5 and 10 lay the threads back in the slits the dan began in.
-        #expect(try working(try recipe("edo-yatsu-8")).hands.allSatisfy { $0.setting == nil })
         let kongo = try working(try recipe("yatsu-kongo-s-8"))
         let notch = kongo.geometry.notchTurn(notches: BookDiskKongo.notchCount)
         for hand in kongo.hands {
@@ -320,10 +302,9 @@ struct BraidBookWorkingTests {
 
     /// **A round is the hands until they come round again on the stand**
     /// (Task 068 追補1): the same dan running is shown once. 八つ金剛 S・Z 4
-    /// hands (the book's 「【1】〜【4】をくり返す」), 江戸八つ組 8, 丸四つ組 2,
-    /// 丸源氏 4, 平源氏 6.
+    /// hands (the book's 「【1】〜【4】をくり返す」), 丸四つ組 2, 丸源氏 4, 平源氏 6.
     @Test(arguments: [
-        ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("edo-yatsu-8", 8), ("maru-yotsu-4", 2),
+        ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("maru-yotsu-4", 2),
         ("maru-genji-16", 4), ("hira-genji-16", 6),
     ])
     func aRoundIsOneDan(recipeID: String, hands: Int) throws {
@@ -342,17 +323,6 @@ struct BraidBookWorkingTests {
         // The threads do not stand where they began: the next round goes on from them.
         let ends = try #require(working.round.first?.ends)
         #expect(ends.contains { $0.key != $0.value })
-    }
-
-    /// **返し組 shows its S dan, the hand-over, its Z dan and the hand-over
-    /// back, once each** — 16 hands — the S and Z dans each said to be worked
-    /// six times (p.38–39).
-    @Test func gaeshiShowsEachOfItsDansOnce() throws {
-        let working = try working(try recipe("yatsu-kongo-gaeshi-8"))
-        #expect(working.round.map(\.hands.count) == [4, 4, 4, 4])
-        #expect(working.round.map(\.repeats) == [6, 1, 6, 1])
-        #expect(working.round.map { $0.hands.first?.name } == ["Sの組み", "持ち替え", "Zの組み", "持ち替え"])
-        #expect(working.round[1].hands.allSatisfy(\.isHandOver) && working.round[3].hands.allSatisfy(\.isHandOver))
     }
 
     /// **A dan ends with every thread at a place**, and where each goes is a

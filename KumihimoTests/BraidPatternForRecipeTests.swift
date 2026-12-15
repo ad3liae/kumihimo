@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import Kumihimo
 
-/// Task 027-3: **the figure comes from the recipe**, and a braid no drawer will
-/// take still has a figure — a figure needs no drawer.
+/// Task 027-3: **the figure comes from the recipe**, and a braid the app has no
+/// shape for still has a figure — a figure needs no shape.
 @MainActor
 struct BraidPatternForRecipeTests {
     /// The flat braid gets two faces, and **they are the figures the existing
@@ -50,9 +50,9 @@ struct BraidPatternForRecipeTests {
         #expect(figure.unsettled.contains { $0.contains("Task 004") })
     }
 
-    /// **A figure needs no drawer.** The second flat braid has no drawer, and still
-    /// has a figure.
-    @Test func abraidWithNoDrawerStillHasAFigure() throws {
+    /// **A figure needs no shape.** The second flat braid has no solved section, and
+    /// still has a figure.
+    @Test func aBraidWithNoShapeStillHasAFigure() throws {
         let secondFlat = BraidRecipe(
             id: "another-flat-braid", name: "別の平らな紐",
             notation: BraidMethodCatalog.hiraGenjiDisk,
@@ -60,11 +60,11 @@ struct BraidPatternForRecipeTests {
             shape: BraidMethodCatalog.hiraGenji16Shape,
             orderRoundTheBraid: BraidMethodCatalog.hiraGenji16CrossSection
         )
-        #expect(BraidFamilyDrawing.drawer(for: secondFlat, on: BraidMethodCatalog.stand16) == nil)
+        #expect(BraidSilkLibrary.section(for: secondFlat) == nil)
         guard case let .faces(faces) = BraidPatternForRecipe.figure(
             for: secondFlat, assignments: BraidMethodCatalog.hiraGenji16Colouring
         ) else {
-            Issue.record("a braid with no drawer should still have a figure")
+            Issue.record("a braid with no shape should still have a figure")
             return
         }
         #expect(faces.count == 2)

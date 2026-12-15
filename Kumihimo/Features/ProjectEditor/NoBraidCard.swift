@@ -26,9 +26,30 @@ struct NoBraidCard: View {
         .accessibilityHint(ProjectEditorStrings.noBraidMessage)
         .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.undecidedPresetButton)
     }
+}
 
-    /// No braid is chosen exactly when the draft names none.
-    static func isSelected(selectedPresetID: BraidPresetID?) -> Bool {
-        selectedPresetID == nil
+/// The braid a project was saved with, when the app does not handle it any more
+/// (Task 098). **It only tells**: the braid stays as it was saved until another
+/// card is chosen, or the thread count or the stand is changed.
+struct UnhandledBraidCard: View {
+    let name: String
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.headline)
+                Text(ProjectEditorStrings.unhandledBraidMessage)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: "info.circle")
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .braidChoiceCard(isSelected: false)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.unhandledBraid)
     }
 }

@@ -5,7 +5,7 @@ struct ProjectEditorView: View {
     /// The braid whose detail is open. **A sheet at every width** (Task 058), so
     /// turning the device or resizing the window neither closes it nor moves it.
     @State private var detailPreset: BraidPreset?
-    @StateObject private var previewController = RoundTube16ViewerController()
+    @StateObject private var previewController = BraidViewerController()
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -174,7 +174,7 @@ struct ProjectEditorView: View {
                     set: store.requestThreadCount
                 )
             ) {
-                ForEach(ProjectDraft.supportedThreadCounts, id: \.self) { count in
+                ForEach(store.threadCountChoices, id: \.self) { count in
                     Text(ProjectEditorStrings.threadCountValue(count)).tag(count)
                 }
             }
@@ -201,11 +201,13 @@ struct ProjectEditorView: View {
 
     /// Choosing no braid: **above the results' heading**, not in the section
     /// (Task 058 追補1).
+    @ViewBuilder
     private var noBraidCard: some View {
+        if let braid = store.draft.unhandledBraid {
+            UnhandledBraidCard(name: braid.name)
+        }
         NoBraidCard(
-            isSelected: NoBraidCard.isSelected(
-                selectedPresetID: store.draft.selectedBraidPresetID
-            ),
+            isSelected: store.draft.hasNoBraid,
             select: { store.selectBraidPreset(nil) }
         )
     }

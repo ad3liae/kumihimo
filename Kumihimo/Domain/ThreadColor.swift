@@ -54,6 +54,12 @@ enum ThreadColorRendering {
         )
     }
 
+    /// The colour with `light` of the light on it, 0 to 1: darker, and the same
+    /// colour still.
+    static func lit(_ sRGB: SIMD3<Float>, by light: Float) -> SIMD3<Float> {
+        transformed(transformed(sRGB, using: sRGBToLinear) * light, using: linearToSRGB)
+    }
+
     static func relativeLuminance(of sRGB: SIMD3<Float>) -> Float {
         let clamped = SIMD3<Float>(
             clampedComponent(Double(sRGB.x)),
