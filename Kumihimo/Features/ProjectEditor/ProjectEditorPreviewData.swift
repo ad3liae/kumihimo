@@ -8,17 +8,34 @@ enum ProjectEditorPreviewData {
     static let colorfulEditorLaunchArgument = "--ui-testing-colorful-editor"
     static let selectedCalculatingEditorLaunchArgument = "--ui-testing-selected-calculating-editor"
     static let selectedFailedEditorLaunchArgument = "--ui-testing-selected-failed-editor"
-    static let surfaceFixture1LaunchArgument = "--ui-testing-surface-fixture-1"
-    static let surfaceFixture2LaunchArgument = "--ui-testing-surface-fixture-2"
-    static let surfaceFixture3LaunchArgument = "--ui-testing-surface-fixture-3"
-    static let hiraSurfaceFixtureALaunchArgument = "--ui-testing-hira-surface-fixture-a"
-    static let hiraSurfaceFixtureBLaunchArgument = "--ui-testing-hira-surface-fixture-b"
-    static let hiraSurfaceFixtureCLaunchArgument = "--ui-testing-hira-surface-fixture-c"
-    static let hiraSurfaceArrowFeatherLaunchArgument = "--ui-testing-hira-surface-arrow-feather"
-    static let hiraSurfacePlainLaunchArgument = "--ui-testing-hira-surface-plain"
-    static let maruSurfacePlainLaunchArgument = "--ui-testing-maru-surface-plain"
-    static let hiraSurfaceLadderLaunchArgument = "--ui-testing-hira-surface-ladder"
+    static let unhandledBraidEditorLaunchArgument = "--ui-testing-unhandled-braid-editor"
     static let darkModeLaunchArgument = "--ui-testing-dark-mode"
+
+    /// A braid and a colouring a launch argument opens the solid on.
+    struct SurfaceFixture {
+        let recipe: BraidRecipe
+        let assignments: [ThreadAssignment]
+    }
+
+    static func surfaceFixture(in arguments: [String]) -> SurfaceFixture? {
+        let maru = BraidMethodCatalog.maruGenji16Recipe
+        let hira = BraidMethodCatalog.hiraGenji16Recipe
+        let fixtures = [
+            "--ui-testing-surface-fixture-1": SurfaceFixture(recipe: maru, assignments: maruGenjiSurfaceFixture1),
+            "--ui-testing-surface-fixture-2": SurfaceFixture(recipe: maru, assignments: maruGenjiSurfaceFixture2),
+            "--ui-testing-surface-fixture-3": SurfaceFixture(recipe: maru, assignments: maruGenjiSurfaceFixture3),
+            "--ui-testing-maru-surface-plain": SurfaceFixture(recipe: maru, assignments: surfacePlain),
+            "--ui-testing-hira-surface-fixture-a": SurfaceFixture(recipe: hira, assignments: hiraGenjiSurfaceFixtureA),
+            "--ui-testing-hira-surface-fixture-b": SurfaceFixture(recipe: hira, assignments: hiraGenjiSurfaceFixtureB),
+            "--ui-testing-hira-surface-fixture-c": SurfaceFixture(recipe: hira, assignments: hiraGenjiSurfaceFixtureC),
+            "--ui-testing-hira-surface-arrow-feather": SurfaceFixture(
+                recipe: hira, assignments: hiraGenjiSurfaceArrowFeather
+            ),
+            "--ui-testing-hira-surface-ladder": SurfaceFixture(recipe: hira, assignments: hiraGenjiSurfaceLadder),
+            "--ui-testing-hira-surface-plain": SurfaceFixture(recipe: hira, assignments: surfacePlain),
+        ]
+        return arguments.lazy.compactMap { fixtures[$0] }.first
+    }
 
     /// Twelve colours told apart, written out rather than read off the catalogue,
     /// so that which threads share a colour does not move when the catalogue does.
@@ -67,11 +84,8 @@ enum ProjectEditorPreviewData {
         ])
     }
 
-    /// Every thread one colour, for the same reason as `hiraGenjiSurfacePlain`:
-    /// the silhouette and the lengthwise shading both move with the colouring of
-    /// the strand that happens to be at the edge, which has nothing to do with
-    /// the shape being measured.
-    static var maruGenjiSurfacePlain: [ThreadAssignment] {
+    /// Every thread one colour, to read the shape alone.
+    static var surfacePlain: [ThreadAssignment] {
         (1...16).map { ThreadAssignment(position: $0, colorID: ThreadColorID(rawValue: "amerry-f-513")) }
     }
 
@@ -154,14 +168,6 @@ enum ProjectEditorPreviewData {
         }
     }
 
-    /// Every thread one colour. Measuring apparatus, not a sample: the braid's
-    /// silhouette is what says how far a yarn stands proud, and a braid whose
-    /// edge changes colour from stitch to stitch moves the measured edge for a
-    /// reason that has nothing to do with its shape.
-    static var hiraGenjiSurfacePlain: [ThreadAssignment] {
-        (1...16).map { ThreadAssignment(position: $0, colorID: ThreadColorID(rawValue: "amerry-f-513")) }
-    }
-
     static var undecidedProject: KumihimoProject {
         KumihimoProject(
             name: "春の配色案",
@@ -184,6 +190,17 @@ enum ProjectEditorPreviewData {
             selectedBraidRecipeID: BraidPresetID.maruGenji16.rawValue,
             threadCount: 16,
             threadAssignments: colorfulAssignments
+        )
+    }
+
+    /// Saved with a braid and a thread count from before Task 098.
+    static var unhandledBraidProject: KumihimoProject {
+        KumihimoProject(
+            name: "十二金剛の試し組み",
+            braidTypeName: "十二金剛S",
+            selectedBraidRecipeID: "juni-kongo-s-12",
+            threadCount: 12,
+            threadAssignments: Array(colorfulAssignments.prefix(12))
         )
     }
 
@@ -291,39 +308,17 @@ struct ProjectEditorPreview: View {
     .environment(\.dynamicTypeSize, .accessibility5)
 }
 
-#Preview("丸源氏表面 Fixture 1・細かな山形") {
-    RoundTube16PreviewView(assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture1)
-}
-
-#Preview("丸源氏表面 Fixture 2・長手方向の色分け") {
-    RoundTube16PreviewView(assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture2)
-}
-
-#Preview("丸源氏表面 Fixture 3・位相のずれた山形") {
-    RoundTube16PreviewView(assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture3)
-}
-
-#Preview("平源氏 Fixture A・水色系と白黒") {
-    Flat16PreviewView(
-        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureA,
-        controller: RoundTube16ViewerController(),
-        isEmbedded: false
-    )
-}
-
-#Preview("平源氏 Fixture B・矢絣状の縁取り") {
-    Flat16PreviewView(
-        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureB,
-        controller: RoundTube16ViewerController(),
-        isEmbedded: false
+#Preview("丸源氏 Fixture 2・長手方向の色分け") {
+    BraidComparisonSolid(
+        recipe: BraidMethodCatalog.maruGenji16Recipe,
+        assignments: ProjectEditorPreviewData.maruGenjiSurfaceFixture2
     )
 }
 
 #Preview("平源氏 Fixture C・表裏反転する梯子状模様") {
-    Flat16PreviewView(
-        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureC,
-        controller: RoundTube16ViewerController(),
-        isEmbedded: false
+    BraidComparisonSolid(
+        recipe: BraidMethodCatalog.hiraGenji16Recipe,
+        assignments: ProjectEditorPreviewData.hiraGenjiSurfaceFixtureC
     )
 }
 #endif

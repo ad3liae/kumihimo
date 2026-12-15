@@ -73,13 +73,13 @@ struct ProjectEditorPersistenceService {
     }
 
     private func validate(_ project: KumihimoProject) throws {
-        guard ProjectDraft.supportedThreadCounts.contains(project.threadCount) else {
+        guard ProjectDraft.savableThreadCounts.contains(project.threadCount) else {
             throw ProjectEditorPersistenceError.invalidProjectData
         }
         // **A braid this build does not carry does not make the project invalid.**
-        // The project opens, and the screen shows that nothing draws it -- the same
-        // road a braid with no drawer takes. Only a braid this build *does* carry
-        // has to agree with what was saved beside it.
+        // The project opens, and the screen says the braid is not handled now.
+        // Only a braid this build *does* carry has to agree with what was saved
+        // beside it.
         if let presetID = project.braidPresetID {
             guard
                 let preset = BraidPresetCatalog.preset(for: presetID),
@@ -99,7 +99,7 @@ struct ProjectEditorPersistenceService {
 
     private func validate(_ draft: ProjectDraft) throws {
         guard
-            ProjectDraft.supportedThreadCounts.contains(draft.threadCount),
+            ProjectDraft.savableThreadCounts.contains(draft.threadCount),
             draft.hasValidAssignments
         else {
             throw ProjectEditorPersistenceError.invalidProjectData

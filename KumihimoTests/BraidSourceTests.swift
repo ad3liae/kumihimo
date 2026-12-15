@@ -10,15 +10,9 @@ struct BraidSourceTests {
     private static let textbookPages: [String: ClosedRange<Int>] = [
         "yatsu-kongo-s-8": 37...37,
         "yatsu-kongo-z-8": 36...36,
-        "yatsu-kongo-gaeshi-8": 38...39,
-        "edo-yatsu-8": 64...65,
         "maru-yotsu-4": 52...52,
         "maru-genji-16": 94...95,
         "hira-genji-16": 96...97,
-        "juni-kongo-z-12": 40...40,
-        "juni-kongo-s-12": 41...41,
-        "juroku-kongo-z-16": 44...44,
-        "juroku-kongo-s-16": 45...45,
     ]
 
     /// The names this repository has called the books by, never shown.
@@ -64,17 +58,12 @@ struct BraidSourceTests {
         #expect(!withoutTheTitle.contains("教科書"), "\(preset.id.rawValue)")
     }
 
-    /// **A notice that names a book cites what the step animation does**: the
-    /// same book and pages. 丸源氏 and 平源氏's notices name none.
+    /// **Every notice cites what the step animation does**: the same book and pages.
     @Test(arguments: BraidPresetCatalog.presets)
     func aNoticeCitesTheRecipesSource(preset: BraidPreset) throws {
         let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
         let source = try #require(recipe.source)
-        let namesABook = preset.prototypeNotice.contains("『")
-        #expect(namesABook == ![BraidPresetID.maruGenji16, .hiraGenji16].contains(preset.id))
-        if namesABook {
-            #expect(preset.prototypeNotice.contains(BraidStepsStrings.citation(source)),
-                    "\(preset.id.rawValue)")
-        }
+        #expect(preset.prototypeNotice.contains(BraidStepsStrings.citation(source)),
+                "\(preset.id.rawValue)")
     }
 }

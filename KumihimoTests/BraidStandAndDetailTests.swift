@@ -26,10 +26,8 @@ struct BraidStandAndDetailTests {
             BraidPresetCatalog.availablePresets(threadCount: count, standKind: .round).map(\.id)
         }
         #expect(ids(4) == [.maruYotsu4])
-        #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8, .edoYatsu8])
-        // 十二金剛組 and 十六金剛組 since Task 071.
-        #expect(ids(12) == [.juniKongoS12, .juniKongoZ12])
-        #expect(ids(16) == [.maruGenji16, .hiraGenji16, .jurokuKongoS16, .jurokuKongoZ16])
+        #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8])
+        #expect(ids(16) == [.maruGenji16, .hiraGenji16])
     }
 
     /// **The stand is read off the recipe's stand**, not written on the preset.
@@ -81,7 +79,7 @@ struct BraidStandAndDetailTests {
         // itself.
         store.selectStandKind(.round)
         #expect(store.availableBraidPresets.map(\.id)
-                == [.maruGenji16, .hiraGenji16, .jurokuKongoS16, .jurokuKongoZ16])
+                == [.maruGenji16, .hiraGenji16])
         #expect(store.draft.selectedBraidPresetID == nil)
         #expect(store.draft.threadAssignments == colours)
     }
@@ -160,7 +158,7 @@ struct BraidStandAndDetailTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appending(path: "before-stands.store")
         let id = UUID()
-        let colouring = BraidMethodCatalog.edoYatsu8Colouring.sorted { $0.position < $1.position }
+        let colouring = BraidMethodCatalog.yatsuKongoS8Colouring.sorted { $0.position < $1.position }
 
         try autoreleasepool {
             let old = try ModelContainer(
@@ -170,8 +168,8 @@ struct BraidStandAndDetailTests {
             let context = ModelContext(old)
             context.insert(KumihimoSchemaBeforeStands.KumihimoProject(
                 id: id, name: "古い保存",
-                braidTypeName: BraidPresetCatalog.edoYatsu.displayName,
-                selectedBraidRecipeID: BraidPresetID.edoYatsu8.rawValue,
+                braidTypeName: BraidPresetCatalog.yatsuKongoS.displayName,
+                selectedBraidRecipeID: BraidPresetID.yatsuKongoS8.rawValue,
                 threadCount: 8,
                 threadAssignmentsData: try JSONEncoder().encode(colouring)
             ))
@@ -186,12 +184,12 @@ struct BraidStandAndDetailTests {
             try ProjectEditorPersistenceService(context: current.mainContext).load(id: id)
         )
         #expect(loaded.standKind == .round)
-        #expect(loaded.braidPresetID == .edoYatsu8)
+        #expect(loaded.braidPresetID == .yatsuKongoS8)
         #expect(try loaded.validatedThreadAssignments() == colouring)
         let draft = ProjectDraft(project: loaded)
         #expect(draft.standKind == .round)
         #expect(draft.hasValidAssignments)
-        #expect(ProjectRow.summary(of: loaded) == "江戸八つ ・ 丸台 ・ 糸 8本")
+        #expect(ProjectRow.summary(of: loaded) == "八つ金剛S ・ 丸台 ・ 糸 8本")
     }
 
     // MARK: what the home screen says
@@ -199,21 +197,21 @@ struct BraidStandAndDetailTests {
     @Test func theHomeRowNamesTheBraidTheStandAndTheThreads() {
         let updatedAt = Date(timeIntervalSince1970: 1_790_000_000)
         let round = KumihimoProject(
-            name: "江戸八つの案",
-            braidTypeName: BraidPresetCatalog.edoYatsu.displayName,
-            selectedBraidRecipeID: BraidPresetID.edoYatsu8.rawValue,
+            name: "金剛の案",
+            braidTypeName: BraidPresetCatalog.yatsuKongoS.displayName,
+            selectedBraidRecipeID: BraidPresetID.yatsuKongoS8.rawValue,
             threadCount: 8,
             updatedAt: updatedAt
         )
         let square = KumihimoProject(
             name: "角台の案", threadCount: 16, standKind: .square, updatedAt: updatedAt
         )
-        #expect(ProjectRow.summary(of: round) == "江戸八つ ・ 丸台 ・ 糸 8本")
+        #expect(ProjectRow.summary(of: round) == "八つ金剛S ・ 丸台 ・ 糸 8本")
         #expect(ProjectRow.summary(of: square) == "組み方未選択 ・ 角台 ・ 糸 16本")
 
         let date = updatedAt.formatted(.dateTime.year().month().day().hour().minute())
         #expect(ProjectRow.accessibilityLabel(of: round)
-                == "江戸八つの案、江戸八つ、丸台、糸8本、最終更新 \(date)")
+                == "金剛の案、八つ金剛S、丸台、糸8本、最終更新 \(date)")
         #expect(ProjectRow.accessibilityLabel(of: square)
                 == "角台の案、組み方未選択、角台、糸16本、最終更新 \(date)")
     }
@@ -226,7 +224,7 @@ struct BraidStandAndDetailTests {
 
     // MARK: the detail sheet
 
-    /// **The sheet is titled with the recipe's name**, 「江戸八つ組」, not the
+    /// **The sheet is titled with the recipe's name**, 「丸四つ組」, not the
     /// card's shorter one.
     @Test(arguments: BraidPresetCatalog.presets)
     func theDetailIsTitledWithTheRecipesName(preset: BraidPreset) throws {
@@ -235,7 +233,7 @@ struct BraidStandAndDetailTests {
     }
 
     @Test func theDetailTitlesByExample() {
-        #expect(BraidDetailSheet.title(for: BraidPresetCatalog.edoYatsu) == "江戸八つ組")
+        #expect(BraidDetailSheet.title(for: BraidPresetCatalog.maruYotsu) == "丸四つ組")
         #expect(BraidDetailSheet.title(for: BraidPresetCatalog.maruGenji) == "丸源氏組")
     }
 
@@ -251,7 +249,7 @@ struct BraidStandAndDetailTests {
         store.confirmThreadCountReduction()
         func chosen() -> (noBraid: Bool, count: Int) {
             let selected = store.draft.selectedBraidPresetID
-            let noBraid = NoBraidCard.isSelected(selectedPresetID: selected)
+            let noBraid = store.draft.hasNoBraid
             let braids = store.availableBraidPresets.filter {
                 SimulationResultsBoundaryView.isSelected($0, selectedPresetID: selected)
             }.count

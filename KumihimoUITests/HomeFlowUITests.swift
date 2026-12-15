@@ -123,9 +123,7 @@ final class HomeFlowUITests: XCTestCase {
         // canvas's custom actions, which XCUITest cannot list (see the task's
         // result for how they were checked).
         assertNoViewButtons(in: app)
-        XCTAssertTrue(app.staticTexts[
-            "実物3例で配色傾向を照合した試作です。糸の上下関係と締め具合は未検証です。"
-        ].exists)
+        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.94–95")].exists)
 
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         screenshot.name = "maru-genji-3d-preview"
@@ -153,24 +151,22 @@ final class HomeFlowUITests: XCTestCase {
         thumbnail.tap()
 
         XCTAssertTrue(app.navigationBars["平源氏組"].waitForExistence(timeout: 10))
-        let surface = app.descendants(matching: .any)["hira-genji-3d-surface"].firstMatch
+        let surface = app.descendants(matching: .any)["hira-genji-16-3d-surface"].firstMatch
         XCTAssertTrue(surface.waitForExistence(timeout: 10))
         let rendered = expectation(
             for: NSPredicate(format: "value == %@", "表示完了"),
             evaluatedWith: surface
         )
         wait(for: [rendered], timeout: 15)
-        XCTAssertTrue(app.staticTexts[
-            "反復色を使った複数例で配色傾向を照合した試作です。16位置をすべて異なる色にした対応と、糸の上下関係・締め具合は未検証です。"
-        ].exists)
+        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.96–97")].exists)
         addScreenshot(named: "hira-genji-3d-preview")
     }
 
     func testHiraGenjiReferenceFixtureRenders() {
         let app = launch(arguments: ["--ui-testing-hira-surface-fixture-a"])
 
-        XCTAssertTrue(app.navigationBars["平源氏・3D試作"].waitForExistence(timeout: 10))
-        let surface = app.descendants(matching: .any)["hira-genji-3d-surface"].firstMatch
+        XCTAssertTrue(app.navigationBars["平源氏組"].waitForExistence(timeout: 10))
+        let surface = app.descendants(matching: .any)["hira-genji-16-3d-surface"].firstMatch
         XCTAssertTrue(surface.waitForExistence(timeout: 10))
         let rendered = expectation(
             for: NSPredicate(format: "value == %@", "表示完了"),
@@ -189,7 +185,7 @@ final class HomeFlowUITests: XCTestCase {
 
         for (index, fixture) in fixtures.enumerated() {
             let app = launch(arguments: [fixture])
-            XCTAssertTrue(app.navigationBars["丸源氏・3D試作"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 10))
             let surface = assertSurfaceRendered(in: app)
             XCTAssertFalse(app.staticTexts["完成イメージを生成できませんでした"].exists)
             addScreenshot(named: "fixture-\(index + 1)-front")
@@ -286,13 +282,11 @@ final class HomeFlowUITests: XCTestCase {
             "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
         ])
 
-        XCTAssertTrue(app.navigationBars["丸源氏・3D試作"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 20))
         assertSurfaceRendered(in: app)
         assertNoViewButtons(in: app)
         addScreenshot(named: "fixture-2-dark-surface")
-        let notice = app.staticTexts[
-            "実物3例で配色傾向を照合した試作です。糸の上下関係と締め具合は未検証です。"
-        ]
+        let notice = app.staticTexts[Self.notice(pages: "p.94–95")]
         XCTAssertTrue(notice.exists)
         app.swipeUp()
         XCTAssertTrue(notice.isHittable)
@@ -314,19 +308,23 @@ final class HomeFlowUITests: XCTestCase {
     }
 
     func testNoCompatiblePresetStillShowsUndecidedSelection() {
-        let app = launch(arguments: ["--ui-testing-new-editor"])
-        // Four threads have a braid since Task 054 (丸四つ); twelve still have none.
-        selectThreadCount(12, in: app, pickerIdentifier: "project-editor.thread-count-picker")
+        // Every count offered has a braid since Task 098; a project saved with twelve
+        // threads is the one that has none, and its braid is not handled now.
+        let app = launch(arguments: ["--ui-testing-unhandled-braid-editor"])
+        XCTAssertTrue(element(in: app, identifier: "project-editor.unhandled-braid").exists)
 
         let undecided = element(
             in: app,
             identifier: "project-editor.preset-undecided",
             scrollingIfNeeded: true
         )
-        XCTAssertEqual(undecided.value as? String, "選択中")
+        XCTAssertEqual(undecided.value as? String, "未選択")
         undecided.tap()
         XCTAssertEqual(undecided.value as? String, "選択中")
         XCTAssertTrue(app.staticTexts["この台と本数の組み方はまだありません"].exists)
+        XCTAssertFalse(
+            app.descendants(matching: .any)["project-editor.unhandled-braid"].firstMatch.exists
+        )
     }
 
     func testDeleteCanBeCancelledThenConfirmed() {
@@ -391,6 +389,12 @@ final class HomeFlowUITests: XCTestCase {
         XCTAssertEqual(undecided.value as? String, "選択中")
     }
 
+    /// What the app says of a braid: where its steps are from, and what the solid is.
+    private static func notice(pages: String) -> String {
+        "手順は『かわいい組ひもの教科書』\(pages)から。"
+            + "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+    }
+
     private func addScreenshot(named name: String) {
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         screenshot.name = name
@@ -400,7 +404,7 @@ final class HomeFlowUITests: XCTestCase {
 
     @discardableResult
     private func assertSurfaceRendered(in app: XCUIApplication) -> XCUIElement {
-        let surface = app.descendants(matching: .any)["maru-genji-3d-surface"].firstMatch
+        let surface = app.descendants(matching: .any)["maru-genji-16-3d-surface"].firstMatch
         XCTAssertTrue(surface.waitForExistence(timeout: 3))
         let rendered = expectation(
             for: NSPredicate(format: "value == %@", "表示完了"),
@@ -417,7 +421,7 @@ final class HomeFlowUITests: XCTestCase {
         }
     }
 
-    /// A one-finger drag across the middle of the solid; the drawers turn it
+    /// A one-finger drag across the middle of the solid; the solid turns
     /// 0.008 radians a point.
     private func turn(_ surface: XCUIElement, byPoints points: CGFloat) {
         let middle = surface.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))

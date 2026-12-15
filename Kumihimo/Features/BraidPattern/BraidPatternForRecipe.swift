@@ -4,8 +4,8 @@ import SwiftUI
 ///
 /// **Which figure a braid has follows from the braid**: one whose courses fold it
 /// has two faces, and one whose threads all travel is a tube and has one surface
-/// folded into columns. **This works for a braid no drawer will take**, because a
-/// figure needs no drawer — only the move table and a colouring.
+/// folded into columns. **This works for a braid the app has no shape for**, because a
+/// figure needs no shape — only the move table and a colouring.
 struct BraidPatternForRecipe: View {
     let recipe: BraidRecipe
     let assignments: [ThreadAssignment]

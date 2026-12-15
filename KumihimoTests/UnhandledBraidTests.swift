@@ -1,0 +1,166 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import Kumihimo
+
+/// Task 098: **a project saved with a braid the app has let go of** — 江戸八つ組,
+/// 返し組, 十二金剛組 S and Z, 十六金剛組 S and Z — opens, says so, and loses nothing
+/// until another choice is made.
+@MainActor
+struct UnhandledBraidTests {
+    struct LetGo: Sendable, CustomTestStringConvertible {
+        let key: String
+        let name: String
+        let threadCount: Int
+        var testDescription: String { key }
+    }
+
+    /// The keys and names the app saved until Task 098.
+    nonisolated static let six = [
+        LetGo(key: "edo-yatsu-8", name: "江戸八つ", threadCount: 8),
+        LetGo(key: "yatsu-kongo-gaeshi-8", name: "八つ金剛返し", threadCount: 8),
+        LetGo(key: "juni-kongo-s-12", name: "十二金剛S", threadCount: 12),
+        LetGo(key: "juni-kongo-z-12", name: "十二金剛Z", threadCount: 12),
+        LetGo(key: "juroku-kongo-s-16", name: "十六金剛S", threadCount: 16),
+        LetGo(key: "juroku-kongo-z-16", name: "十六金剛Z", threadCount: 16),
+    ]
+
+    private static func colours(_ count: Int) -> [ThreadAssignment] {
+        (1...count).map { ThreadAssignment(position: $0, colorID: ThreadColorCatalog.colors[$0].id) }
+    }
+
+    /// A project opened in the editor, and the store it was saved in — **held for as
+    /// long as the editor is**: a context does not keep its container.
+    private struct Opened {
+        let container: ModelContainer
+        let editor: ProjectEditorStore
+        let id: UUID
+
+        @MainActor func saved() throws -> KumihimoProject {
+            container.mainContext.rollback()
+            return try #require(
+                try ProjectEditorPersistenceService(context: container.mainContext).load(id: id)
+            )
+        }
+    }
+
+    private func open(_ braid: LetGo) throws -> Opened {
+        let container = try ModelContainer(
+            for: KumihimoProject.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let id = UUID()
+        container.mainContext.insert(KumihimoProject(
+            id: id, name: "前の版の作品", braidTypeName: braid.name, selectedBraidRecipeID: braid.key,
+            threadCount: braid.threadCount, threadAssignments: Self.colours(braid.threadCount)
+        ))
+        try container.mainContext.save()
+        let service = ProjectEditorPersistenceService(context: container.mainContext)
+        return Opened(
+            container: container, editor: ProjectEditorStore(persistence: service, projectID: id), id: id
+        )
+    }
+
+    @Test(arguments: six)
+    func itOpensAndSaysWhichBraidItWas(_ braid: LetGo) throws {
+        let opened = try open(braid)
+        let store = opened.editor
+        #expect(!store.hasLoadError)
+        #expect(store.draft.unhandledBraid == .init(key: braid.key, name: braid.name))
+        #expect(store.draft.selectedBraidPresetID == nil)
+        // The card for no braid is not the one chosen.
+        #expect(!store.draft.hasNoBraid)
+        #expect(store.draft.threadAssignments == Self.colours(braid.threadCount))
+        #expect(!store.hasUnsavedChanges)
+        #expect(try opened.saved().braidDisplayName == braid.name)
+        // Nothing shows it as a braid the app has.
+        #expect(!store.availableBraidPresets.contains { $0.id.rawValue == braid.key })
+    }
+
+    /// **Saved again with a colour changed, it is still that braid.**
+    @Test(arguments: six)
+    func savingAgainKeepsTheBraid(_ braid: LetGo) throws {
+        let opened = try open(braid)
+        let store = opened.editor
+        store.selectedThreadPosition = 1
+        store.selectColor(ThreadColorID(rawValue: "amerry-f-513"))
+        #expect(store.canOverwrite)
+        store.overwrite()
+        #expect(!store.showsSaveError && !store.hasUnsavedChanges)
+        let project = try opened.saved()
+        #expect(project.selectedBraidRecipeID == braid.key)
+        #expect(project.braidTypeName == braid.name)
+        #expect(project.threadCount == braid.threadCount)
+        #expect(project.threadAssignments.first?.colorID.rawValue == "amerry-f-513")
+        #expect(store.draft.unhandledBraid?.key == braid.key)
+    }
+
+    /// Choosing another braid, or none, lets go of it; so does changing the stand or
+    /// the thread count.
+    @Test func anotherChoiceLetsGoOfIt() throws {
+        let edo = Self.six[0]
+        let choices: [(ProjectEditorStore) -> Void] = [
+            { $0.selectBraidPreset(.yatsuKongoS8) },
+            { $0.selectBraidPreset(nil) },
+            { $0.selectStandKind(.square) },
+            { $0.requestThreadCount(16) },
+            { $0.requestThreadCount(4); $0.confirmThreadCountReduction() },
+        ]
+        for (index, choose) in choices.enumerated() {
+            let opened = try open(edo)
+            let store = opened.editor
+            choose(store)
+            #expect(store.draft.unhandledBraid == nil, "\(index)")
+            store.overwrite()
+            let project = try opened.saved()
+            #expect(project.selectedBraidRecipeID == (index == 0 ? "yatsu-kongo-s-8" : nil), "\(index)")
+            #expect(project.braidTypeName == (index == 0 ? "八つ金剛S" : KumihimoProject.undecidedBraidName))
+        }
+        // Asked to reduce and thought better of it: nothing changes.
+        let opened = try open(edo)
+        let store = opened.editor
+        store.requestThreadCount(4)
+        store.cancelThreadCountReduction()
+        #expect(try opened.saved().selectedBraidRecipeID == edo.key)
+        #expect(store.draft.unhandledBraid?.key == edo.key && !store.hasUnsavedChanges)
+    }
+
+    // MARK: Twelve threads
+
+    /// **4, 8 and 16 are offered** — the counts there are braids for.
+    @Test func theCountsOfferedAreTheOnesWithBraids() throws {
+        #expect(ProjectDraft.supportedThreadCounts == [4, 8, 16])
+        for count in ProjectDraft.supportedThreadCounts {
+            #expect(!BraidPresetCatalog.availablePresets(threadCount: count).isEmpty)
+        }
+        let container = try ModelContainer(
+            for: KumihimoProject.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let store = ProjectEditorStore(
+            persistence: ProjectEditorPersistenceService(context: container.mainContext)
+        )
+        #expect(store.threadCountChoices == [4, 8, 16])
+        store.requestThreadCount(12)
+        #expect(store.draft.threadCount == 4 && store.selectedThreadCount == 4)
+    }
+
+    /// **A project of twelve shows its own count**, until it is changed to another;
+    /// then twelve is not offered again.
+    @Test func aProjectOfTwelveListsTwelveUntilItIsChanged() throws {
+        let opened = try open(Self.six[2])
+        let store = opened.editor
+        #expect(store.threadCountChoices == [4, 8, 12, 16])
+        #expect(store.selectedThreadCount == 12)
+        #expect(store.availableBraidPresets.isEmpty)
+        store.requestThreadCount(16)
+        #expect(store.draft.threadCount == 16)
+        #expect(store.threadCountChoices == [4, 8, 16])
+        store.overwrite()
+        #expect(try opened.saved().threadCount == 16)
+    }
+
+    @Test func theCardSaysItIsNotHandledNow() {
+        #expect(ProjectEditorStrings.unhandledBraidMessage.hasPrefix("この組みは今は扱っていません。"))
+    }
+}

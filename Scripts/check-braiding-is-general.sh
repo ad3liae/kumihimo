@@ -8,10 +8,9 @@
 # data. If a braid's name appears in any of them, that separation has been lost and
 # the third braid will cost what the first two did.
 #
-# Kumihimo/Features/BraidSimulation/ joined the list at Task 025-4 step 4. It draws
-# solid braids, and everything in it is now named for the family it draws -- sixteen
-# threads flat, or sixteen in a tube -- rather than for a braid. The shape values it
-# holds stayed exactly as they were; only the names moved.
+# Kumihimo/Features/BraidSimulation/ joined the list at Task 025-4 step 4. Since Task
+# 098 it draws every braid one way, from its solved section (Domain/BraidSilk), which
+# it looks up by the recipe's identifier.
 #
 # Kumihimo/Features/BraidSteps/ joined at Task 061. It draws a braid's working hand
 # by hand on a round stand, from the book's working (Domain/Braiding/BraidBookWorking,
@@ -19,8 +18,7 @@
 #
 # Still outside the list, and why: Kumihimo/Domain/ holds the per-braid data (the
 # move tables, the colourings, the measured values) and that is where a braid's name
-# belongs, plus HiraGenjiWeaveDerivation, which the flat drawing still asks for its
-# arrival phases -- held on book A's clock by the author's ruling of 2026-09-09.
+# belongs, as do the solved sections' file names (Kumihimo/Resources/BraidSections/).
 #
 # Run from the repository root:
 #     sh Scripts/check-braiding-is-general.sh
