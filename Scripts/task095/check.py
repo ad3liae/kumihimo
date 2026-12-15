@@ -100,6 +100,6 @@ def passing() -> None:
 if __name__ == "__main__":
     np.seterr(all="ignore")
     passing()
-    for nm in sys.argv[1:] or ("yatsu4", "yatsu3", "maru2.4", "hira2.5"):
+    for nm in sys.argv[1:] or ("yatsu4", "yatsu3", "yatsu2.75", "maru2.4", "hira2.5"):
         gradient(nm)
         first_shape(nm)

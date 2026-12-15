@@ -37,6 +37,8 @@ FILES = {
     "yatsu4": "task089/runs/periodic_8S_lam4_n10.npz",
     "yatsu3": "task091/runs/finer_8S_lam3_k128.npz",
     "yatsu3k64": "task090/runs/tighten_8S_lam3.npz",
+    "yatsu2.75": "task091/runs/finer_8S_lam2.75_k128.npz",
+    "yatsu2.75k64": "task090/runs/tighten_8S_lam2.75.npz",
     "maru2.4": "task094/runs/silks_lam2.4_from5.75_p48.npz",
     "hira2.5": "task092/runs/silks_lam2.5_from5.75_p48.npz",
 }

@@ -15,6 +15,8 @@ Task 075 の venv（`.build/task075/venv`）をそのまま使う（`requirement
 | `yatsu4` | 八つ金剛 4 D（2 サイクル） | 089、1 サイクル 64 面 |
 | `yatsu3` | 八つ金剛 3 D（2 サイクル） | 091、1 サイクル 128 面 |
 | `yatsu3k64` | 同じ 3 D（落ち着く形が出発点で変わるかの確かめ） | 090、1 サイクル 64 面 |
+| `yatsu2.75` | 八つ金剛 2.75 D（2 サイクル） | 091、1 サイクル 128 面 |
+| `yatsu2.75k64` | 同じ 2.75 D（出発点を替えた確かめ） | 090、1 サイクル 64 面 |
 | `maru2.4` | 十六丸源氏 2.4 D（1 段） | 094、1 段 48 面 |
 | `hira2.5` | 十六平源氏 2.5 D（1 段） | 092、1 段 48 面 |
 
@@ -44,7 +46,7 @@ Task 075 の venv（`.build/task075/venv`）をそのまま使う（`requirement
 | `.build/task075/venv/bin/python Scripts/task095/shapes.py` | 形だけの測り（横へ寝る連なり、逆に戻る所、折れ角）の表。面の解と自由な解を並べる |
 | `.build/task075/venv/bin/python Scripts/task095/brute.py` | めり込みを別の作り（細かい点どうしの距離）で確かめる |
 | `.build/task075/venv/bin/python Scripts/task095/agree.py` | 2 つの解いた形の離れ（出発点・間隔を替えた解きどうし、面の解との差） |
-| `.build/task075/venv/bin/python Scripts/task095/report_yatsu.py [--pictures]` | 八つ金剛の表・検査・段差の拡大図・写真との比べ |
+| `.build/task075/venv/bin/python Scripts/task095/report_yatsu.py [--pictures] [--lam 4,3,2.75]` | 八つ金剛の表・検査・段差の拡大図・写真との比べ・写真と合う λ |
 | `.build/task075/venv/bin/python Scripts/task095/report_maru.py [--pictures]` | 丸源氏の表・写真 a との比べ |
 | `.build/task075/venv/bin/python Scripts/task095/report_hira.py [--pictures]` | 平源氏の表・写真との比べ |
 

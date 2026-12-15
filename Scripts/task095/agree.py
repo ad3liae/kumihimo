@@ -20,6 +20,7 @@ import free as fr  # noqa: E402
 import shapes as sp  # noqa: E402
 
 PAIRS = [("yatsu3", "yatsu3k64"), ("yatsu3", "yatsu3_s35"), ("面 yatsu3", "面 yatsu3k64"), ("面 yatsu3", "yatsu3"),
+         ("yatsu2.75", "yatsu2.75k64"), ("yatsu2.75", "yatsu2.75_s35"), ("面 yatsu2.75", "面 yatsu2.75k64"), ("面 yatsu2.75", "yatsu2.75"),
          ("面 yatsu4", "yatsu4"), ("yatsu4", "yatsu4_s35"), ("面 maru2.4", "maru2.4"), ("maru2.4", "maru2.4_s35"),
          ("面 hira2.5", "hira2.5"), ("hira2.5", "hira2.5_s35")]
 

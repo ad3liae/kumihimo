@@ -1,6 +1,6 @@
 """Task 095: 八つ金剛組, the plane solves (089, 091) and the free ones beside each other: table, checks, pictures.
 
-    .build/task075/venv/bin/python Scripts/task095/report_yatsu.py [--pictures] [--runs yatsu4,yatsu4_s35,yatsu3,yatsu3_s35]
+    .build/task075/venv/bin/python Scripts/task095/report_yatsu.py [--pictures] [--lam 2.75] [--runs yatsu4,yatsu4_s35,yatsu3,yatsu3_s35,yatsu2.75,...]
 
 The measures are the older tasks' own (Task 090's `measure`, 089's per cycle, 087's reading of the band and the colour
 period, 091's zoom). They want the silks on planes or as arrays of one length:
@@ -34,7 +34,7 @@ import finer as fn  # noqa: E402
 tg, pd, w, sw, pp = fn.tg, fn.pd, fn.w, fn.sw, fn.pp
 PEEK = os.path.join(so.BUILD, "task095", "peek")
 pd.PEEK = PEEK
-PER = {4.0: 64, 3.0: 128}                # planes a cycle the free silks are cut at: those of the plane solve beside it
+PER = {4.0: 64, 3.0: 128, 2.75: 128}     # planes a cycle the free silks are cut at: those of the plane solve beside it
 CYCLES = 2
 
 
@@ -103,9 +103,10 @@ def cases(lam: float, names: list[str]) -> list[Case]:
     out = [Case(f"{'089' if lam == 4 else '091'}（面 {pl.per // 2}）", poly, lam, s, dict(seconds=pl.seconds, done="settled"))]
     for nm in names:
         path = os.path.join(sp.RUNS, nm + ".npz")
-        if nm.split("_")[0] == name and os.path.exists(path):
+        if nm.split("_")[0] in (name, name + "k64") and os.path.exists(path):
             sh, g = fr.load(path)
-            out.append(Case(f"095（{g['s_max']:g} d_f{'・' + nm.split('_', 1)[1] if '_' in nm and not nm.endswith('s35') else ''}）", sh, lam, None, g))
+            more = "・090 から" if nm.startswith(name + "k64") else "・" + nm.split("_", 1)[1] if "_" in nm and not nm.endswith("s35") else ""
+            out.append(Case(f"095（{g['s_max']:g} d_f{more}）", sh, lam, None, g))
     return out
 
 
@@ -180,35 +181,68 @@ def beside(panels: list[tuple[str, Image.Image]], path: str, gap: int = 24, head
     return path
 
 
-def place() -> tuple[int, int, float, float]:
+def place(lam: float) -> tuple[int, int, float, float]:
     """Task 091's zoom: (yarn, 090's gap, the turn about the axis, x in the middle of three copies)."""
-    s64 = tg.load(3.0)
+    s64 = tg.load(lam)
     y, g, _ = fn.bundle_step(s64)
     return y, g, fn.facing(s64, y, g), 0.5 * float(s64.t[g] + s64.t[g + 1]) + float(s64.t[-1])
+
+
+def matching(read: dict[float, list]) -> None:
+    """The lambda at which the photograph's band and colour period / width are met, straight between two solved ones; the
+    same kind of solve (091, 095 at 0.5, 095 at 0.35) at both. Outside the two it says so."""
+    photo = pp.photographs()["S"][0]
+    lams = sorted(read)
+    for lo, hi in zip(lams, lams[1:]):
+        kinds = {c.label: rd for c, rd, _ in read[lo]}
+        for c, rd, _ in read[hi]:
+            if c.label not in kinds:
+                continue
+            said = []
+            for nm, want, a, b in (("帯", photo.band, kinds[c.label].reading.band, rd.reading.band), ("色の縦周期 ÷ 幅", photo.ratio, kinds[c.label].ratio, rd.ratio)):
+                at = lo + (want - a) / (b - a) * (hi - lo)
+                said.append(f"{nm} {a:.3f}〜{b:.3f} → {at:.2f} D（{'内挿' if lo <= at <= hi else '外挿'}）")
+            print(f"- {lo:g} と {hi:g} D、{c.label}: " + "、".join(said))
 
 
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pictures", action="store_true")
     ap.add_argument("--no-table", action="store_true")
-    ap.add_argument("--runs", default="yatsu4,yatsu4_s35,yatsu3,yatsu3_s35")
+    ap.add_argument("--lam", default="4,3,2.75")
+    ap.add_argument("--runs", default="yatsu4,yatsu4_s35,yatsu3,yatsu3_s35,yatsu2.75,yatsu2.75_s35,yatsu2.75k64")
     a = ap.parse_args(argv)
     np.seterr(all="ignore")
-    names = a.runs.split(",")
-    for lam in (4.0, 3.0):
+    names, read = a.runs.split(","), {}
+    for lam in (float(v) for v in a.lam.split(",")):
         cs = cases(lam, names)
         if len(cs) < 2:
             continue
-        got = []
         if not a.no_table:
-            got = table(cs)
+            read[lam] = table(cs)
             checks(cs)
-        if a.pictures and lam == 3.0:
-            y, g, turn, xc = place()
+        if a.pictures and lam in (3.0, 2.75):
+            y, g, turn, xc = place(lam)
+            end = "" if lam == 3.0 else f"-{lam:g}"
             print(f"拡大図の所（091 と同じ）: 糸 {y}、090 の面 {g}〜{g + 1}")
-            print(beside([(f"{c.label}、3 D", c.zoom(xc, turn, 2.0, fn.ZOOM_PX)) for c in cs], os.path.join(PEEK, "yatsu-steps-zoom.png")))
-            if got:
-                print(pd.compare_picture([(f"{c.label}、3 D", img) for c, _, img in got[:2]]))
+            print(beside([(f"{c.label}、{lam:g} D", c.zoom(xc, turn, 2.0, fn.ZOOM_PX)) for c in cs[:3]], os.path.join(PEEK, f"yatsu-steps-zoom{end}.png")))
+            if lam in read:
+                shown = [(f"{c.label}、{lam:g} D", img) for c, _, img in read[lam][:2]]
+                if lam != 3.0 and 3.0 in read:
+                    shown.append((f"{read[3.0][1][0].label}、3 D", read[3.0][1][2]))
+                keep = pd.PEEK
+                pd.PEEK = os.path.join(PEEK, "_new")                       # the older tool always writes compare-photo.png
+                try:
+                    made = pd.compare_picture(shown)
+                finally:
+                    pd.PEEK = keep
+                path = os.path.join(PEEK, f"compare-photo{end}.png")
+                os.replace(made, path)
+                os.rmdir(os.path.join(PEEK, "_new"))
+                print(path)
+    if len(read) > 1:
+        print()
+        matching(read)
 
 
 if __name__ == "__main__":

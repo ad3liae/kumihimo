@@ -231,7 +231,7 @@ def row(m: dict, base: float) -> str:
 
 def main() -> None:
     print(HEAD)
-    for name in ("yatsu4", "yatsu3", "maru2.4", "hira2.5"):
+    for name in ("yatsu4", "yatsu3", "yatsu2.75", "maru2.4", "hira2.5"):
         poly, pl = plane_shape(name)
         base, gap = float(poly.lengths().sum()), float(pl.t[1] - pl.t[0])
         print(row(measured(f"{name} 面（{pl.per} 面、隙間 {gap:.4f}）", poly, poly, pl.unit, gap), base), flush=True)

@@ -1,6 +1,6 @@
 """Task 095: one solve with the nodes free, from a plane solve.
 
-    .build/task075/venv/bin/python Scripts/task095/run.py yatsu4|yatsu3|yatsu3k64|maru2.4|hira2.5 [--s-max 0.5] [--spring 200] [--threads 4]
+    .build/task075/venv/bin/python Scripts/task095/run.py yatsu4|yatsu3|yatsu3k64|yatsu2.75|yatsu2.75k64|maru2.4|hira2.5 [--s-max 0.5] [--spring 200] [--threads 4]
         [--limit 3600] [--iterations 2000] [--tag T] [--from RUN.npz]
 
 Saved after every round to .build/task095/runs/{name}[_tag].npz (`done`: why it stopped; "running" while it runs).

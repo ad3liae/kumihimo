@@ -35,7 +35,7 @@ def least(sh: fr.Shape) -> tuple[float, int]:
 
 def main() -> None:
     print("| 形 | 絹糸どうしの最短（d_f） | 1.002 d_f より近い点の組 |\n|---|---|---|")
-    for name in ("yatsu4", "yatsu3", "maru2.4", "hira2.5"):
+    for name in ("yatsu4", "yatsu3", "yatsu2.75", "maru2.4", "hira2.5"):
         pl = sp.so.load(name)
         print("| {} 面の解を 0.5 で引き直し（解く前） | {:.4f} | {} |".format(name, *least(fr.from_planes(pl.t, pl.yz, pl.psi, pl.src, 0.5))), flush=True)
     for path in sorted(glob.glob(os.path.join(sp.RUNS, "*.npz"))):
