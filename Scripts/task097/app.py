@@ -9,8 +9,8 @@ begins at**, and a recipe's colours go by it). From it, for each of the five bra
 - how the threads go round each other in the cord (`Worked.paths`): a carried thread goes the short way, over those it passes. The exported silks are checked
   against that (`check.py numbers`), so the numbers are held by the app's table and not only by this repository's notes on them.
 
-**Over on the disk is inside in the cord** (`inside`, Task 084: the reading that the photographs and the textbook's 特徴 bore out for 八つ金剛, 平源氏 and 丸源氏)
-**or outside** (Tasks 078-081, which 丸四つ組 was solved by and never after). The two are different braids; `READING` says which each solve has.
+**Over on the disk is inside in the cord** (`inside`, Task 084: the reading that the photographs and the textbook's 特徴 bore out for 八つ金剛, 平源氏 and 丸源氏;
+丸四つ組 too since 2026-12-16, the author's decision) **or outside** (Tasks 078-081). The two are different braids; `READING` says which each exported solve has.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import numpy as np
 CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Kumihimo", "Domain", "BraidMethodCatalog.swift")
 NOTCHES = 32                            # numbered clockwise seen from above
 CARRY = {"inside": 0.4, "outside": 1.6}  # the radius a carried thread goes at; resting ones 1
-READING = {"maru-yotsu-4": "outside", "yatsu-kongo-s-8": "inside", "yatsu-kongo-z-8": "inside", "hira-genji-16": "inside", "maru-genji-16": "inside"}
+READING = {"maru-yotsu-4": "inside", "yatsu-kongo-s-8": "inside", "yatsu-kongo-z-8": "inside", "hira-genji-16": "inside", "maru-genji-16": "inside"}
 
 
 def _text() -> str:

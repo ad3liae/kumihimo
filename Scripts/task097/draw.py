@@ -2,7 +2,7 @@
 
     .build/task075/venv/bin/python Scripts/task097/draw.py            # the five pictures, .build/task097/peek/<recipe id>.png
 
-Above the photo, in the middle an earlier solve (Tasks 081, 096, 090 and 095), below ten sections of the exported file (`read.py`
+Above the photo, in the middle an earlier solve (Tasks 096, 090 and 095; for 丸四つ組 this task's own with the carried threads outside), below ten sections of the exported file (`read.py`
 only), whole, the start at the left. Both drawings are made by the same function (`strip`): every silk a string of balls of its thickness, Task 093's slanting
 light, the header's `checkColouring`, seen from the side the earlier pictures are. All braids of a picture are equally wide.
 """
@@ -37,10 +37,11 @@ class View:
     deg: float                          # seen from this side (about the axis, from the east toward the north)
     below: bool                         # the light comes from below, as in the photo laid the start at the left
     earlier: str                        # what the middle strip is
+    earlier_deg: float | None = None    # the side it is seen from, where not the same
 
 
 VIEWS = {
-    "maru-yotsu-4": View(180.0, False, "081 の N = 19、3 D（両端を留めた 4 サイクル）"),
+    "maru-yotsu-4": View(205.0, False, "外を通る読みで解いたもの、3 D（ねじらず）", 335.0),     # each the side most like the photo (`yotsu_photo.py`)
     "yatsu-kongo-s-8": View(30.0, True, "096 の N = 10・ねじらず、2.75 D"),
     "yatsu-kongo-z-8": View(150.0, False, "090 の 8Z（直接解いたもの）、3 D"),
     "hira-genji-16": View(270.0, False, "095 の N = 10、2.5 D"),
@@ -65,8 +66,7 @@ def strip(lines: list[np.ndarray], thick: float, colours: np.ndarray, deg: float
     hi, lo = np.full(k.max() + 1, -np.inf), np.full(k.max() + 1, np.inf)
     np.maximum.at(hi, k, allq[:, 1])
     np.minimum.at(lo, k, allq[:, 1])
-    ext = (hi - lo)[20:-20]
-    across = float(np.median(ext[np.isfinite(ext)])) + 1.0                  # 081's planes are farther apart than these slices
+    across = float(np.median((hi - lo)[20:-20])) + 1.0
     cell = across / (wide * FINE)
     _, _, h, g = fa.relief(_Uneven(q), 1, x0, x1, cell)
     pad = int(0.12 * wide * FINE)
@@ -93,8 +93,7 @@ def colours_of(sec: rd.Section, numbers) -> np.ndarray:
 
 
 def photo_apart(name: str, wide: float) -> tuple[str, Image.Image]:
-    """`photo` in a process of its own: 丸四つ組's modules (Task 081) and the light's (Task 094) do not load together. For 丸四つ組 that process leaves 081's
-    solve beside the photo too."""
+    """`photo` in a process of its own: 丸四つ組's modules (Task 081) and the light's (Task 094) do not load together."""
     path = os.path.join(ss.BUILD, "photos", name + ".png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     done = subprocess.run([sys.executable, os.path.abspath(__file__), name, "photo", str(wide), path], check=True, capture_output=True, text=True)
@@ -134,13 +133,10 @@ def earlier(name: str, sec: rd.Section, long: float) -> tuple[list[np.ndarray], 
     """(the silks of the earlier solve followed over at least `long` D, d_f; their thickness; their colours). Its yarns are named as that task named them, so the colours
     are laid on by the numbers those names have."""
     import export as ex
-    if name == "maru-yotsu-4":
-        with np.load(os.path.join(ss.BUILD, "photos", name + ".npz")) as f:             # laid there by `photo_apart`
-            return list(f["nodes"]), 1.0, colours_of(sec, f["yarn_of"] + 1)
-    path = {"yatsu-kongo-s-8": "task096/runs/yatsu2.75_n10_least.npz", "yatsu-kongo-z-8": "task097/starts/yatsuZ3.npz", "hira-genji-16": "task095/runs/hira2.5.npz",
+    path = {"maru-yotsu-4": "task097/runs/yotsu3_n19_least.npz", "yatsu-kongo-s-8": "task096/runs/yatsu2.75_n10_least.npz", "yatsu-kongo-z-8": "task097/starts/yatsuZ3.npz", "hira-genji-16": "task095/runs/hira2.5.npz",
             "maru-genji-16": "task096/runs/maru2.4_n10.npz"}[name]
     sh, g = fr.load(os.path.join(fa.REPO, ".build", path))
-    number = {"yatsu-kongo-s-8": lambda: list(range(1, 9)), "yatsu-kongo-z-8": lambda: [ex.MIRRORED[i] for i in range(1, 9)],
+    number = {"maru-yotsu-4": lambda: [1, 2, 3, 4], "yatsu-kongo-s-8": lambda: list(range(1, 9)), "yatsu-kongo-z-8": lambda: [ex.MIRRORED[i] for i in range(1, 9)],
               "hira-genji-16": lambda: ex.genji_numbers(ex._after_a_dan("hira")), "maru-genji-16": lambda: ex.genji_numbers(ex._after_a_dan("maru"))}[name]()
     n = int(math.ceil(long * float(g["unit"]) / sh.L))
     return [sh.followed(f, n) for f in range(sh.silks)], 1.0, colours_of(sec, [number[int(y)] for y in g["yarn_of"]])
@@ -154,7 +150,7 @@ def picture(name: str) -> str:
     wide = min(230.0, WIDE / (long / sec.head["outline"]["widest"]))
     shot = photo_apart(name, wide)
     old, t, cols = earlier(name, sec, long)
-    items = [shot, (v.earlier, strip(old, t, cols, v.deg, wide, v.below)),
+    items = [shot, (v.earlier, strip(old, t, cols, v.deg if v.earlier_deg is None else v.earlier_deg, wide, v.below)),
              (f"書き出したファイルから（{sec.head['pitch']:g} D、{SECTIONS} 区間）", strip(lines, thick, colours_of(sec, threads), v.deg, wide, v.below))]
     font = ImageFont.truetype(FONT, 18)
     full = max(items[1][1].width, items[2][1].width)
@@ -177,9 +173,6 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         text, im = photo(sys.argv[1], float(sys.argv[3]))
         im.save(sys.argv[4])
-        if sys.argv[1] == "maru-yotsu-4":
-            s081 = importlib.import_module("measure").sv.load(19, 3.0)
-            np.savez(sys.argv[4][:-4] + ".npz", nodes=s081.nodes, yarn_of=s081.yarn_of)
         print(text)
     elif len(sys.argv) > 1:
         print(picture(sys.argv[1]))

@@ -86,18 +86,18 @@ def yotsu() -> None:
     sys.path.insert(0, os.path.join(fa._SCRIPTS, "task081"))
     import measure as ms
     tp, tb = ms.textbook_period(), ms.textbook_reading()
-    print(f"教科書 p.52 の写真: 1 サイクル ÷ 紐幅 {tp.ratio:.3f}、紫・中心の帯の筋 {tb.get('紫・中心の帯', ms.ph.COARSE).mean:+.1f}°（粗い読み）\n")
-    print("| 形 | Σℓ / (絹糸 × 長さ) | 1 サイクル（糸の回りから、D） | 1 サイクル ÷ 横から見た幅 | 横から見た幅（D） | 外径（D） | 束の W/T | 横の対の絹糸の傾き（細かい / 粗い） | 糸の回り（中央 2 サイクル、北 東 南 西） |\n|" + "---|" * 9)
+    print(f"教科書 p.52 の写真: 1 サイクル ÷ 紐幅 {tp.ratio:.3f}、紫・中心の帯の筋 {tb.get('紫・中心の帯', ms.ph.COARSE).mean:+.1f}°、緑・下の縁 {tb.get('緑・下の縁', ms.ph.COARSE).mean:+.1f}°（粗い読み）\n")
+    print("| 形 | Σℓ / (絹糸 × 長さ) | 1 サイクル（糸の回りから、D） | 1 サイクル ÷ 横から見た幅 | 横から見た幅（D） | 外径（D） | 束の W/T | 紫（横の対）の絹糸の傾き（細かい / 粗い） | 緑の下の縁の傾き（粗い） | 糸の回り（中央 2 サイクル、北 東 南 西） |\n|" + "---|" * 10)
     rows = []
-    for name in _runs("yotsu"):
+    for name in _runs("yotsuOut") + _runs("yotsu"):                                     # the carried threads outside (as 081), then inside
         sh, g = fr.load(os.path.join(rv.RUNS, name + ".npz"))
         old, new = yotsu_as_081(sh, g, ms)
         if not rows:
             rows.append((OLD["yotsu"], old, old.report.total_length / (old.braid.filaments * old.braid.length)))
-        rows.append((f"097 {name}（{g['done']}）", new, float(sh.lengths().sum() / (sh.silks * sh.L))))
+        rows.append((f"097 {'内' if 'yotsu3in' in name else '外'}の読み、{'ねじらない' if name.endswith('least') else '出発と同じ回り方'}（{g['done']}）", new, float(sh.lengths().sum() / (sh.silks * sh.L))))
     for label, s, ratio in rows:
         m, w, r = ms.br.measure(s), ms.lm.side_width(s), ms.read(s)
-        print(f"| {label} | {ratio:.4f} | {m.cycle / s.braid.unit:.3f} | {m.cycle / w:.3f} | {w / s.braid.unit:.3f} | {m.outer / s.braid.unit:.3f} | {m.ratio:.2f} | {r['fuji_fine']:+.1f}° / {r['fuji_coarse']:+.1f}° | "
+        print(f"| {label} | {ratio:.4f} | {m.cycle / s.braid.unit:.3f} | {m.cycle / w:.3f} | {w / s.braid.unit:.3f} | {m.outer / s.braid.unit:.3f} | {m.ratio:.2f} | {r['fuji_fine']:+.1f}° / {r['fuji_coarse']:+.1f}° | {r['white_lower_coarse']:+.1f}° | "
               + " ".join(f"{t:+.2f}" for t in m.turns) + " |", flush=True)
 
 

@@ -1,11 +1,14 @@
 """Task 097: the repeats that the solves of this task start from, where Task 095 has none.
 
-    .build/task075/venv/bin/python Scripts/task097/starts.py            # builds both, with their checks
+    .build/task075/venv/bin/python Scripts/task097/starts.py [yotsu3in yotsu3 yatsuZ3]            # builds them, with their checks
 
 - `yotsu3`: 丸四つ組 3 D from Task 081's N = 19 solve. That one is four cycles between two held ends, its nodes on planes. The section here is **one cycle
   with its yarns renamed** (the yarn that begins it at a place, 0 north, 1 east, 2 south, 3 west; after a cycle the pairs have changed places, so yarn
   y goes on as yarn y + 2). The shape is the mean of the two middle cycles, what its end is off from its start (renamed, turned by psi)
   shared out along it in a straight line. Only its bundles' cores and their turning are read (Task 096's `bundles`), so it need not be free of overlaps.
+- `yotsu3in`: 丸四つ組 3 D **with the carried threads inside**, as the four others are (the author, 2026-12-16): what is exported. Task 084 solved that reading with
+  a yarn as one tube, at 3 D; its cores are cut into the same one-cycle section. 19 silks are laid along them the way Task 081 laid its own (the section faces out
+  from the braid's axis all the way, so it turns once while the yarn goes round once), so that `own` in `resolve.py` means for it what it means for `yotsu3`.
 - `yatsuZ3`: 八つ金剛 Z 3 D, Task 090's own solve of 8Z, for the check that the mirror of S is enough.
 
 Saved to .build/task097/starts/ as Task 095's runs are (`free.save`), with lam, unit, yarn_of, source.
@@ -43,6 +46,48 @@ def _plan_cycle(br, pl, braid, per: int) -> fr.Shape:
     c = br.plan_centres(pl)
     x = pl.stations[:per + 1] - pl.stations[0]
     return fr.from_chains([np.column_stack([x, c[y, :per + 1]]) for y in range(4)], (np.arange(4) + HALF) % 4, 0.0, float(braid.cycle))
+
+
+def yotsu_in() -> str:
+    """Nothing but the cores and the bundles' turning is read from this (096's `bundles`): the silks overlap."""
+    n = 19
+    s096 = by_path("bundles096", "task096", "bundles.py")
+    source = os.path.join(fa.REPO, ".build", "task084", "cache", "inside", "maru-yotsu_text_from16_free_lam3_c4_ka192.yarns.npz")
+    with np.load(source) as f:
+        c4 = f["solved_D"]                                                 # (4 yarns, planes, (y, z)), D; four cycles, yarn 0 set out at the north, 1 the east, ...
+    unit, lam = s096.outer(n), 3.0
+    k = (c4.shape[1] - 1) // 4
+    to = (np.arange(4) + HALF) % 4
+    one = np.stack([np.stack([c4[(p + HALF * (m % 2)) % 4, m * k:(m + 1) * k + 1] for p in range(4)]) for m in (1, 2)])
+    q = one.mean(axis=0)
+    a, b = q[to, 0], q[:, -1]
+    psi = math.atan2(float((a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum()), float((a * b).sum()))
+    turned = np.array([[math.cos(psi), math.sin(psi)], [-math.sin(psi), math.cos(psi)]])
+    off = q[to, 0] @ turned - q[:, -1]
+    q = q + off[:, None] * np.linspace(0.0, 1.0, k + 1)[None, :, None]
+    x, L = np.linspace(0.0, lam, k + 1), lam
+    cores = fr.from_chains([np.column_stack([x, v]) for v in q], to, psi, L)
+    print(f"yotsu3in: L {L:g} D, psi {math.degrees(psi):+.3f} deg; the two middle cycles of 084 apart {np.linalg.norm(one[0] - one[1], axis=-1).max():.3f} D at most; "
+          f"shared out {np.linalg.norm(off, axis=1).max():.3f} D at most")
+    sec = s096.packed(n) / unit                                            # (out from the axis, round it), D
+    chains = []
+    for y in range(4):
+        three = np.concatenate([cores.image(cores.chain(int(np.argsort(to)[y])), -1)[:-1], cores.chain(y)[:-1], cores.image(cores.chain(int(to[y])), 1)])
+        t = np.gradient(three, axis=0)[k:2 * k + 1]
+        t /= np.linalg.norm(t, axis=1)[:, None]
+        c = three[k:2 * k + 1]
+        out = c * np.array([0.0, 1.0, 1.0])
+        out = out - (out * t).sum(axis=1)[:, None] * t                     # Task 078's `_swept_frame`
+        out /= np.linalg.norm(out, axis=1)[:, None]
+        w = np.cross(t, out)
+        chains += [c + a * out + b * w for a, b in sec]
+    src = np.concatenate([np.arange(n) + n * int(g) for g in to])
+    sh = fr.from_chains([v * unit for v in chains], src, psi, L * unit)
+    gap = max(float(np.linalg.norm(v[-1] * unit - e)) for v, e in zip(chains, sh.ends()))
+    print(f"  {sh.silks} silks laid the way 081 laid its own, their ends {gap:.1e} d_f from where the next section has them")
+    path = os.path.join(STARTS, "yotsu3in.npz")
+    fr.save(path, sh, name="yotsu3in", lam=lam, unit=unit, yarn_of=np.repeat(np.arange(4), n), source=os.path.basename(source))
+    return path
 
 
 def yotsu() -> str:
@@ -97,5 +142,6 @@ def yatsu_z() -> str:
 if __name__ == "__main__":
     np.seterr(all="ignore")
     os.makedirs(STARTS, exist_ok=True)
-    print(yotsu())
-    print(yatsu_z())
+    made = {"yotsu3in": yotsu_in, "yotsu3": yotsu, "yatsuZ3": yatsu_z}
+    for nm in sys.argv[1:] or made:
+        print(made[nm]())

@@ -1,12 +1,12 @@
 """Task 097: the five braids solved again, all the same way (Task 095's free nodes, no bending, the repeat), each with its bundles laid both ways.
 
     .build/task075/venv/bin/python Scripts/task097/resolve.py laid                       # what each way of laying turns the bundles by; no solve
-    .build/task075/venv/bin/python Scripts/task097/resolve.py solve yotsu|yatsu|hira|maru|yatsuZ own|least [--threads 3] [--limit 3600]
+    .build/task075/venv/bin/python Scripts/task097/resolve.py solve yotsu|yotsuOut|yatsu|hira|maru|yatsuZ own|least [--threads 3] [--limit 3600]
 
 The solver, the laying and the growing are Task 096's (`solve.py`, `bundles.py`, `fast.py`), as they are; here only
 
 - where they write: .build/task097/ instead of .build/task096/ (the C kernel is 096's, already built there),
-- two starts that Task 095 has no solve of (`starts.py`),
+- three starts that Task 095 has no solve of (`starts.py`),
 - how many silks the cores come from: 096 reads ten; 丸四つ組's come from 19.
 
 `own`: the bundles turn as the start's do (096's `--no-least`); `least`: the least turn that closes (`--least`). The one with the shorter sum of lengths is kept (096's rule).
@@ -38,12 +38,14 @@ class Braid:
 
 
 BRAIDS = {
-    "yotsu": Braid("yotsu3", 3.0, 19),
+    "yotsu": Braid("yotsu3in", 3.0, 19),            # the carried threads inside, as in the other four (the author, 2026-12-16)
+    "yotsuOut": Braid("yotsu3", 3.0, 19),           # outside, as Task 081 solved it: only to be compared with `yotsu`
     "yatsu": Braid("yatsu2.75", 2.67, 10),
     "hira": Braid("hira2.5", 2.6, 10),
     "maru": Braid("maru2.4", 2.5, 10),
     "yatsuZ": Braid("yatsuZ3", 2.67, 10),           # only to check the mirror of `yatsu`
 }
+OURS = ("yotsu3in", "yotsu3", "yatsuZ3")           # `starts.py` makes them
 WAYS = ("own", "least")
 
 
@@ -57,14 +59,14 @@ def use(name: str) -> Braid:
     """Task 096's modules turned to this task's files for this braid."""
     b = BRAIDS[name]
     fa.BUILD, s096.RUNS, bu.counts = BUILD, RUNS, _counts
-    bu.RUNS095 = ss.STARTS if b.start in ("yotsu3", "yatsuZ3") else os.path.join(fa.REPO, ".build", "task095", "runs")
+    bu.RUNS095 = ss.STARTS if b.start in OURS else os.path.join(fa.REPO, ".build", "task095", "runs")
     return b
 
 
 def stem(name: str, way: str) -> str:
     """The name Task 096's `solve` saves under."""
     b = BRAIDS[name]
-    lam = "" if abs(b.lam - 3.0) < 1e-9 and b.start == "yotsu3" else f"lam{b.lam:g}_"
+    lam = "" if abs(b.lam - 3.0) < 1e-9 and b.start.startswith("yotsu3") else f"lam{b.lam:g}_"
     return f"{b.start}_n{b.n}_{lam}" + ("least" if way == "least" else "own")
 
 
