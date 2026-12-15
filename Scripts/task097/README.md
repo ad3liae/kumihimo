@@ -3,6 +3,8 @@
 指示書と結果は `docs/tasks/097-export-for-app.md`、書き出した形の説明は `FORMAT.md`。研究用の Python で、製品コード（Swift）は読むだけである。
 Task 075〜096 のスクリプトは読んで使う（書き換えない）。解く決まり（長さの和が最小、重なり無し、曲げ無し、点は 3 次元で自由、繰り返し）は Task 095、敷き方と C の核は Task 096 のまま。
 
+**2026-12-16 から、`export/` の丸四つ組・平源氏組・丸源氏組は Task 099 が書いたもの**（区間のねじの角を 0 に固定して解き直した。`Scripts/task099/README.md`）。八つ金剛組 S・Z はこの Task のまま。
+
 **書き出したもの（`export/`）はコミットしてある。**読むだけなら `read.py` と numpy で足り、下の入れ方は要らない。
 
 ## 入れ方
@@ -23,7 +25,7 @@ Task 075〜096 のスクリプトは読んで使う（書き換えない）。�
 | `$P Scripts/task097/resolve.py laid` | 2 通りの敷き方で束がどれだけ回るか。解かない |
 | `$P Scripts/task097/resolve.py solve <yotsu / yotsuOut / yatsu / hira / maru / yatsuZ> <own / least> [--threads 3] [--limit 3600]` | 1 本解く（1〜4 分）。`yotsuOut`（外の読み）と `yatsuZ` は比べるためだけで、書き出さない。`own` は出発の解と同じ回り方、`least` は一番回らない敷き方 |
 | `$P Scripts/task097/export.py layings` | 2 通りの Σℓ と、採った方 |
-| `$P Scripts/task097/export.py` | 5 組みを `export/` に書く。同じ解からは同じバイトが出る |
+| `$P Scripts/task097/export.py` | 八つ金剛組 S・Z を `export/` に書く。同じ解からは同じバイトが出る。ほかの 3 つは `Scripts/task099/write.py` が書く（`LATER`） |
 | `$P Scripts/task097/read.py` | 書き出したファイルの中身 |
 | `$P Scripts/task097/check.py <cords / numbers / mirror / sees / weight>` | 10 区間の紐の継ぎ目と重なり / 番号とアプリの手順表 / 鏡 / わざと壊したファイルに気づくか / 描く重さ |
 | `$P Scripts/task097/app.py` | アプリの手順表（`BraidMethodCatalog.swift`）から、区間のあとの番号を出す |

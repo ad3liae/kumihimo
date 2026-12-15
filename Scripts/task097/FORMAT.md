@@ -48,7 +48,7 @@ Task 097 が解いた組みを、アプリへ渡す形。1 組みに 2 つのフ
 | `axes` | 上の座標の取り決めを文で |
 | `pitch` | λ。1 サイクル（源氏組は 1 段）の長さ、D |
 | `cyclesPerSection` | 区間に入っているサイクルの数（八つ金剛組は 2、ほかは 1） |
-| `section.length`、`section.turn` | 区間の長さ（D）と、区間ごとのねじの角 |
+| `section.length`、`section.turn` | 区間の長さ（D）と、区間ごとのねじの角。丸四つ組と源氏組は 0（Task 099 で 0 に固定して解いた）。0 でも、読む側は上の式のまま置く |
 | `section.yarnsHomeAfter`、`silksHomeAfter` | 何区間で番号が元に戻るか。糸と、絹糸 |
 | `silkDiameter` | 絹糸の太さ d_f（D） |
 | `yarns[]` | `number`、`silks`（絹糸の本数）、`diameter`（束の太さ、D）、`next` |
@@ -59,5 +59,7 @@ Task 097 が解いた組みを、アプリへ渡す形。1 組みに 2 つのフ
 | `checkColouring` | **確かめ用の配色 1 つ**。本の頁、色（0〜1 の RGB）、番号ごとの色の名前。アプリの配色ではない |
 | `making` | 作り: 決まり、束の敷き方と Σℓ ÷（絹糸の本数 × 区間の長さ）、採らなかった敷き方の値、最大めり込み（D）、元の解の名前と sha256、鏡の元 |
 
-元の解（`making.solve`）は git の外の `.build/task097/runs/` にあり、`README.md` の手順で作り直せる。
+元の解（`making.solve`）は git の外にある。`making.solve.task` がその Task の番号で、97 なら `.build/task097/runs/`（`README.md` の手順で作り直せる）、
+99 なら `.build/task099/runs/`（`Scripts/task099/README.md`）。99 のものの「採らなかった敷き方の値」（`making.lengthOverAxisOtherLaying`）は、
+Task 097 がねじを自由にして解いた値のままで、0 に固定して解き直したものではない。
 形を変えるときは `formatVersion` を上げる。
