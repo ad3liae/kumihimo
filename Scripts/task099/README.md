@@ -32,6 +32,7 @@ Task 075 の venv（`.build/task075/venv`、`Scripts/task097/requirements.txt`�
 
 ## 気をつけること
 
+- `edge.py` の「8 角（アプリ）」は Task 099 のときのアプリである。**Task 100 から、アプリの管は「角を 1.082 倍外へ」の方で描いている。**
 - `edge.py` は差し替える前の書き出しを `.build/task099/before/` から読む。無ければ `git show 481cea0:Scripts/task097/export/hira-genji-16.json`（と `.f32`）で取り出せる。
 - **`Scripts/task097/export.py` は、この 3 つを書かない**（`LATER`）。書くと、ゆっくり回る前の形に戻ってしまうため。
 - モジュールの名前は、ほかの Task の `solve`・`export`・`check` と重ならないように付けてある。
