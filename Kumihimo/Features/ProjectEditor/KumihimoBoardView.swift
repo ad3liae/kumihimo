@@ -2,7 +2,14 @@ import SwiftUI
 
 struct KumihimoBoardView: View {
     let assignments: [ThreadAssignment]
+    /// The thread picked out on the solid (Task 107): its ball has a ring, and the
+    /// others are drawn faint behind it unless they are not to be.
+    var selected: Int?
+    var fadesOthers = true
     let selectPosition: (Int) -> Void
+
+    /// How much of the threads not picked out is left: as on the stand of the steps.
+    private static let faint: Double = 0.35
 
     var body: some View {
         GeometryReader { geometry in
@@ -20,7 +27,11 @@ struct KumihimoBoardView: View {
                     .frame(width: boardRadius * 2, height: boardRadius * 2)
 
                 Canvas { context, _ in
-                    for assignment in assignments {
+                    // The thread picked out over all the others.
+                    for assignment in assignments.filter({ $0.position != selected })
+                        + assignments.filter({ $0.position == selected }) {
+                        var context = context
+                        context.opacity = opacity(of: assignment.position)
                         let endpoint = point(
                             position: assignment.position,
                             count: assignments.count,
@@ -69,6 +80,12 @@ struct KumihimoBoardView: View {
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(color(for: assignment.colorID).numberColor)
                         }
+                        .opacity(opacity(of: assignment.position))
+                        .overlay {
+                            if assignment.position == selected {
+                                Circle().stroke(.primary, lineWidth: 3).padding(-5)
+                            }
+                        }
                         .frame(width: 44, height: 44)
                         .contentShape(.circle)
                     }
@@ -83,6 +100,7 @@ struct KumihimoBoardView: View {
                         )
                     )
                     .accessibilityHint(ProjectEditorStrings.threadAccessibilityHint)
+                    .accessibilityAddTraits(assignment.position == selected ? .isSelected : [])
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -90,6 +108,10 @@ struct KumihimoBoardView: View {
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(ProjectEditorStrings.boardAccessibilityLabel)
+    }
+
+    private func opacity(of position: Int) -> Double {
+        selected == nil || position == selected || !fadesOthers ? 1 : Self.faint
     }
 
     private func point(

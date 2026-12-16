@@ -5,11 +5,13 @@ import SwiftUI
 struct ProjectEditorContainerView: View {
     @State private var store: ProjectEditorStore
 
-    init(context: ModelContext, projectID: UUID? = nil) {
+    /// An existing project, or a new one: of a braid, or of none yet.
+    init(context: ModelContext, projectID: UUID? = nil, startingWith presetID: BraidPresetID? = nil) {
         let persistence = ProjectEditorPersistenceService(context: context)
         _store = State(initialValue: ProjectEditorStore(
             persistence: persistence,
-            projectID: projectID
+            projectID: projectID,
+            startingWith: presetID
         ))
     }
 

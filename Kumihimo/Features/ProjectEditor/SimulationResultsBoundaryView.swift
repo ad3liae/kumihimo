@@ -13,12 +13,16 @@ struct SimulationResultsBoundaryView: View {
     /// **Only braids.** Choosing no braid is a card of its own above this
     /// section's heading (`NoBraidCard`, Task 058 追補1).
     var body: some View {
-        VStack(spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: Self.cardWidth), spacing: 12)], spacing: 12) {
             resultsContent
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
     }
+
+    /// The narrowest a card is: beside each other where there is room for two, to be
+    /// compared. Never wide enough to outgrow the pictures the app carries
+    /// (`BraidSilkPictureFile.width`).
+    private static let cardWidth: CGFloat = 300
 
     static func isSelected(_ preset: BraidPreset, selectedPresetID: BraidPresetID?) -> Bool {
         selectedPresetID == preset.id
@@ -44,7 +48,7 @@ struct SimulationResultsBoundaryView: View {
                             showDetail(preset)
                         } label: {
                             thumbnail(for: preset)
-                                .frame(height: 112)
+                                .frame(height: CGFloat(BraidSilkPictureFile.cardHeight))
                                 .overlay(alignment: .bottomTrailing) {
                                     Image(systemName: "view.3d")
                                         .font(.body.weight(.semibold))
@@ -61,23 +65,22 @@ struct SimulationResultsBoundaryView: View {
                             ProjectEditorAccessibilityIdentifiers.thumbnail3DButton(preset.id)
                         )
 
-                        Button {
-                            selectPreset(preset.id)
-                        } label: {
-                            BraidSelectionRow(
-                                title: preset.displayName,
-                                subtitle: ProjectEditorStrings.threadCountValue(threadCount),
-                                isSelected: Self.isSelected(preset, selectedPresetID: selectedPresetID)
+                        HStack(spacing: 12) {
+                            Button {
+                                selectPreset(preset.id)
+                            } label: {
+                                BraidSelectionRow(
+                                    title: preset.displayName,
+                                    subtitle: ProjectEditorStrings.threadCountValue(threadCount),
+                                    isSelected: Self.isSelected(preset, selectedPresetID: selectedPresetID)
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier(
+                                ProjectEditorAccessibilityIdentifiers.presetButton(preset.id)
                             )
+                            BraidNotesButton(preset: preset, explainsGestures: false)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier(
-                            ProjectEditorAccessibilityIdentifiers.presetButton(preset.id)
-                        )
-
-                        Text(prototypeNotice(for: preset))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
                     }
                     .braidChoiceCard(
                         isSelected: Self.isSelected(preset, selectedPresetID: selectedPresetID)
@@ -107,11 +110,6 @@ struct SimulationResultsBoundaryView: View {
 
     private func thumbnailAccessibilityLabel(for preset: BraidPreset) -> String {
         ProjectEditorStrings.thumbnail3DLabel(preset.displayName)
-    }
-
-    /// The preset carries its own notice, so this reads it rather than choosing it.
-    private func prototypeNotice(for preset: BraidPreset) -> String {
-        preset.prototypeNotice
     }
 }
 
@@ -158,7 +156,7 @@ extension View {
             .background(.quaternary.opacity(0.35), in: RoundedRectangle(cornerRadius: 16))
             .overlay {
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(isSelected ? Color.accentColor : .clear, lineWidth: 2)
+                    .strokeBorder(isSelected ? Color.accentColor : .clear, lineWidth: 2)
             }
     }
 }

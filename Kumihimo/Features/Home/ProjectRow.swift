@@ -6,12 +6,12 @@ struct ProjectRow: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .center, spacing: 12) {
-                ProjectThumbnailView(thumbnailData: project.thumbnailData)
+                ProjectThumbnailView(project: project)
                 projectDetails
             }
 
             VStack(alignment: .leading, spacing: 10) {
-                ProjectThumbnailView(thumbnailData: project.thumbnailData)
+                ProjectThumbnailView(project: project)
                 projectDetails
             }
         }

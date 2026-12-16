@@ -44,6 +44,33 @@ struct BraidPreset: Identifiable, Equatable, Sendable {
     func supports(standKind: BraidStandKind) -> Bool {
         self.standKind == standKind
     }
+
+    /// How many threads the braid is made with, off its recipe. `nil` with none.
+    var threadCount: Int? {
+        BraidMethodCatalog.recipe(for: id)?.colouring.count
+    }
+
+    /// What kind of cord the braid comes out as. **Read off what a cut across it is
+    /// and whether the solved section goes round**, not written braid by braid
+    /// (Task 107): a flat cut that goes round along the braid is a twisted cord, and
+    /// a round one that does is still a round cord.
+    var cordShape: BraidCordShape {
+        switch crossSectionProfile {
+        case .round: .round
+        case .square: .square
+        case .flat:
+            BraidMethodCatalog.recipe(for: id).flatMap(BraidSilkLibrary.section(for:))
+                .map { $0.turn == 0 ? .flat : .twistedFlat } ?? .flat
+        }
+    }
+}
+
+/// A finished cord, as a person choosing a braid tells one from another.
+enum BraidCordShape: Equatable, Sendable {
+    case round
+    case flat
+    case square
+    case twistedFlat
 }
 
 extension BraidPresetID {
@@ -180,6 +207,14 @@ enum BraidPresetCatalog {
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu, kakuYatsu,
         jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
+
+    /// Every braid, **fewest threads first**, and those of as many in the order above:
+    /// the list a new project starts from (Task 107).
+    static var fewestThreadsFirst: [BraidPreset] {
+        Dictionary(grouping: presets) { $0.threadCount ?? .max }
+            .sorted { $0.key < $1.key }
+            .flatMap(\.value)
+    }
 
     /// The braids that take this many threads, **whatever the stand**.
     static func availablePresets(threadCount: Int) -> [BraidPreset] {

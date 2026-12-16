@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 
 /// A braid on its card: the solid's own shape, seen from its front.
 struct BraidThumbnailView: View {
@@ -46,7 +47,8 @@ struct BraidThumbnailView: View {
         let assignments: [ThreadAssignment]
     }
 
-    /// Away from the main thread: the first drawing of a braid builds its surface.
+    /// Away from the main thread: a size the app carries no picture of is drawn here,
+    /// which builds the braid's surface.
     private nonisolated static func draw(
         _ request: Request, of section: BraidSilkSection
     ) async -> CGImage? {
@@ -64,7 +66,7 @@ struct BraidThumbnailView: View {
     }
 }
 
-/// The last picture drawn of each braid, so that a change of colour only paints.
+/// The last picture shown of each braid, so that a change of colour only paints.
 enum BraidSilkPictures {
     private final class Store: @unchecked Sendable {
         private let lock = NSLock()
@@ -84,11 +86,31 @@ enum BraidSilkPictures {
         if let picture = store[section.id], picture.width == width, picture.height == height {
             return picture
         }
-        let picture = BraidSilkPicture(
-            section: section, mesh: BraidSilkMeshes.mesh(for: section),
-            width: width, height: height
-        )
+        let picture = carried(id: section.id, width: width, height: height)
+            ?? BraidSilkPicture(
+                section: section, mesh: BraidSilkMeshes.mesh(for: section),
+                width: width, height: height
+            )
         store[section.id] = picture
         return picture
     }
+
+    /// The picture the app was built with (`BraidSilkPictureFile`), cut to the width
+    /// asked for. `nil` at a height or a width it was not drawn for.
+    static func carried(id: String, width: Int, height: Int) -> BraidSilkPicture? {
+        guard
+            BraidSilkPictureFile.heights.contains(height), width <= BraidSilkPictureFile.width
+        else { return nil }
+        do {
+            return try BraidSilkPictureFile.read(id: id, height: height, from: .main)
+                .middle(ofWidth: width)
+        } catch {
+            logger.error(
+                "No picture for \(id, privacy: .public): \(String(describing: error), privacy: .public)"
+            )
+            return nil
+        }
+    }
+
+    private static let logger = Logger(subsystem: "com.example.Kumihimo", category: "BraidSilkPictures")
 }

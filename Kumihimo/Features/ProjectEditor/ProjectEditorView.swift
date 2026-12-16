@@ -94,11 +94,19 @@ struct ProjectEditorView: View {
             )
 
             Group {
-                switch layout {
-                case .singleColumn:
-                    singleColumnContent
-                case .twoColumn:
-                    twoColumnContent
+                if let preset = store.selectedBraidPreset {
+                    BraidEditorContent(
+                        store: store, preset: preset, layout: layout, showDetail: { detailPreset = $0 }
+                    )
+                } else {
+                    // No braid yet, or one the app does not handle: the stand and the
+                    // thread count are still to be chosen, and every braid of them shown.
+                    switch layout {
+                    case .singleColumn:
+                        singleColumnContent
+                    case .twoColumn:
+                        twoColumnContent
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -215,16 +223,8 @@ struct ProjectEditorView: View {
 
     private var simulationSection: some View {
         section(ProjectEditorStrings.simulationSection) {
-            SimulationResultsBoundaryView(
-                state: store.simulationResultsState,
-                standKind: store.draft.standKind,
-                threadCount: store.draft.threadCount,
-                assignments: store.draft.threadAssignments,
-                presets: store.availableBraidPresets,
-                selectedPresetID: store.draft.selectedBraidPresetID,
-                selectPreset: store.selectBraidPreset,
-                showDetail: { detailPreset = $0 }
-            )
+            ProjectBraidResults(store: store, showDetail: { detailPreset = $0 })
+            ChangeBraidButton(store: store)
         }
     }
 
