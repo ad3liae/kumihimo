@@ -14,6 +14,8 @@ struct BraidSourceTests {
         "maru-genji-16": 94...95,
         "hira-genji-16": 96...97,
         "kaku-yatsu-8": 58...59,
+        "jyuroku-kongo-nejiri-16": 88...88,
+        "jyuroku-kongo-nejiri-s-16": 89...89,
     ]
 
     /// The names this repository has called the books by, never shown.

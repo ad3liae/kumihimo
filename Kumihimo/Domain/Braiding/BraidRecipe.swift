@@ -56,10 +56,8 @@ struct BraidStartingSlits: Equatable, Sendable {
     let placeOneOnward: [Int]
     /// **Where the book's figure has the top of its disk**, in slits — 4.5,
     /// between slits 4 and 5, in the textbook (Task 071) — so the stand is
-    /// drawn the way the figure is. `nil` draws place 1's pair at the top,
-    /// which is where yatsu-kongo S and Z have their pair 4・5 in the book too.
-    /// Those two are the disk braids the app has since Task 098, so nothing sets
-    /// this now.
+    /// drawn the way the figure is. `nil` draws place 1's pair at the top, for a
+    /// braid whose place 1 the figure has there too.
     let slitAtTheTop: Double?
 
     init(notchCount: Int, placeOneOnward: [Int], slitAtTheTop: Double? = nil) {

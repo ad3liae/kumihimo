@@ -191,8 +191,11 @@ struct ThreadColorCatalogTests {
         let current = Set(ThreadColorCatalog.colors.map(\.id))
         #expect(recipe.colouring.allSatisfy { current.contains($0.colorID) }, "\(recipe.id)")
 
-        // 角八つ組 came after the 30 (Task 102) and had no colours before them.
-        guard recipe.id != "kaku-yatsu-8" else { return }
+        // 角八つ組 (Task 102) and 十六金剛ねじり組 (Task 104) came after the 30 and had
+        // no colours before them.
+        guard !["kaku-yatsu-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16"].contains(recipe.id) else {
+            return
+        }
         let before = try #require(Self.formerColourings[recipe.id])
         let now = recipe.colouring.sorted { $0.position < $1.position }.map(\.colorID.rawValue)
         #expect(now.count == before.count)

@@ -9,9 +9,10 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
-# 丸四つ組・八つ金剛組 S/Z・平源氏組・丸源氏組は 097（099 が書いた3つも同じ所）、角八つ組は 101。
+# 丸四つ組・八つ金剛組 S/Z・平源氏組・丸源氏組は 097（099 が書いた3つも同じ所）、角八つ組は 101、
+# 十六金剛ねじり組は Z が 103、その鏡の S が 104。
 # **足したら KumihimoTests/BraidSilkSectionTests.swift の sources にも足すこと。**
-sources="Scripts/task097/export Scripts/task101/export"
+sources="Scripts/task097/export Scripts/task101/export Scripts/task103/export Scripts/task104/export"
 to="$root/Kumihimo/Resources/BraidSections"
 
 # 正本を1つに集めたもの。これと写しを比べる。

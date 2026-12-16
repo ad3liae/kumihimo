@@ -9,6 +9,8 @@ Task 097 が解いた組みを、アプリへ渡す形。1 組みに 2 つのフ
 
 入っている id は `maru-yotsu-4`、`yatsu-kongo-s-8`、`yatsu-kongo-z-8`、`hira-genji-16`、`maru-genji-16`。
 **同じ形式の `kaku-yatsu-8`（角八つ組）は `Scripts/task101/export/` にある。**アプリへはどちらも `Scripts/task098/copy_sections.sh` が写す。
+**`jyuroku-kongo-nejiri-16`（十六金剛ねじり組。教科書の名前は Z-凹凸ねじり16本組）は `Scripts/task103/export/` にある**。欄を 1 つ足してある: `tension`＝糸ごとの張力 wᵢ。`section.turn` は 0 ではない（1 区間 +18.8°）。
+その鏡の `jyuroku-kongo-nejiri-s-16`（S）は `Scripts/task104/export/` にある（`mirror.py` が Z から書く）。アプリへは同じ写し手が写す（Task 104）。
 読み方の見本は `read.py`（このファイルと `export/` だけで動く）。
 
 ## 座標

@@ -10,7 +10,8 @@ struct MaruGenjiSimulationTests {
                 .contains(BraidPresetCatalog.maruGenji))
         }
         #expect(BraidPresetCatalog.availablePresets(threadCount: 16)
-                == [BraidPresetCatalog.maruGenji, BraidPresetCatalog.hiraGenji])
+                == [BraidPresetCatalog.maruGenji, BraidPresetCatalog.hiraGenji,
+                    BraidPresetCatalog.jurokuKongoNejiriZ, BraidPresetCatalog.jurokuKongoNejiriS])
     }
 
     @Test func oneCycleKeepsTheFourOrderedMoveEvents() throws {

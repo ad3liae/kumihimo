@@ -125,12 +125,16 @@ struct BraidStepStage {
         } else {
             onAPlace = working.geometry.faceTurn / 2
         }
-        func spot(at turn: Double) -> BraidStepsStrings.Spot {
-            let nearest = homeTurns.min {
-                abs(BraidBookWorking.between(turn, $0.value)) < abs(BraidBookWorking.between(turn, $1.value))
-            }
-            let onIt = nearest.map { abs(BraidBookWorking.between(turn, $0.value)) < onAPlace } ?? false
-            return BraidStepsStrings.Spot(place: nearest?.key ?? 1, isBeside: !onIt)
+        // **Midway between two places, it is beside the one the thread takes once
+        // the dan is done** (Task 104): a slit between two pairs is a notch from
+        // both, and the thread it lands beside there is its new partner.
+        func spot(at turn: Double, taking place: Int?) -> BraidStepsStrings.Spot {
+            let away = homeTurns.mapValues { abs(BraidBookWorking.between(turn, $0)) }
+            let least = away.values.min() ?? .infinity
+            let nearest = away.filter { $0.value < least + 1e-9 }.keys
+            return BraidStepsStrings.Spot(
+                place: nearest.first { $0 == place } ?? nearest.min() ?? 1, isBeside: least >= onAPlace
+            )
         }
 
         var steps = [[Part]]()
@@ -160,8 +164,8 @@ struct BraidStepStage {
                 } else {
                     sentence = BraidStepsStrings.diskSentence(
                         carries: hand.carries.map { carry in
-                            (from: spot(at: before[carry.thread]?.turn ?? 0),
-                             to: spot(at: afterCarrying[carry.thread]?.turn ?? 0),
+                            (from: spot(at: before[carry.thread]?.turn ?? 0, taking: nil),
+                             to: spot(at: afterCarrying[carry.thread]?.turn ?? 0, taking: dan.ends[carry.thread]),
                              way: carry.way)
                         },
                         isHandOver: hand.isHandOver,

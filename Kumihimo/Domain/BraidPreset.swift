@@ -53,14 +53,20 @@ extension BraidPresetID {
     static let yatsuKongoZ8 = BraidPresetID(rawValue: "yatsu-kongo-z-8")
     static let maruYotsu4 = BraidPresetID(rawValue: "maru-yotsu-4")
     static let kakuYatsu8 = BraidPresetID(rawValue: "kaku-yatsu-8")
+    static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
+    static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
 
 enum BraidPresetCatalog {
     /// **Where the steps are from, and what the solid is**: a shape worked out, not
     /// a photograph's (Task 098). What it does not say is how tight the braider
     /// pulls.
-    private static func notice(textbookPages pages: String) -> String {
+    ///
+    /// `nameFrom` is the book and page a braid's name is from, when the textbook
+    /// prints the braid under another (Task 104).
+    private static func notice(textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil) -> String {
         "手順は『\(BraidBook.textbook.title)』\(pages)から。"
+            + (name.map { "名前は『\($0.book.title)』\($0.page)から。" } ?? "")
             + "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
     }
 
@@ -132,8 +138,35 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: "p.58–59")
     )
 
+    /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
+    /// (p.65; the author, 2026-12-16), so the notice cites it beside the
+    /// textbook's hands; the textbook's own name for the braid is kept off the
+    /// screen (`docs/sources.md`).
+    ///
+    /// **`.flat`**: a cut across it is flat, 7.68 D by 4.54 D, and this says what
+    /// a cut is. That the flat side goes round along the braid is the solved
+    /// section's own turn, not another kind of cut.
+    static let jurokuKongoNejiriZ = BraidPreset(
+        id: .jurokuKongoNejiriZ16,
+        displayName: "十六金剛ねじりZ",
+        supportedThreadCounts: [16],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: "p.88", nameFrom: (.recipeBook, "p.65"))
+    )
+
+    static let jurokuKongoNejiriS = BraidPreset(
+        id: .jurokuKongoNejiriS16,
+        displayName: "十六金剛ねじりS",
+        supportedThreadCounts: [16],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: "p.89", nameFrom: (.recipeBook, "p.65"))
+    )
+
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu, kakuYatsu,
+        jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// The braids that take this many threads, **whatever the stand**.

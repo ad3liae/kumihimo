@@ -165,7 +165,8 @@ struct BraidSilkMeshTests {
                     - BraidSolidLayout.radius) < 1e-6)
         // The direction turned to the camera, which looks along the angles' z.
         let towards = Double.pi / 2 - Double(layout.frontTurn)
-        let expected = id == "hira-genji-16" ? outline.narrowestAngle : outline.widestAngle
+        let flat = ["hira-genji-16", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16"]
+        let expected = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-5)
     }
 
@@ -192,7 +193,11 @@ struct BraidSilkMeshTests {
         let tallest = Double(picture.sampleHeight) * BraidSilkPicture.fill
         let widest = try #require(widths.max()), narrowest = try #require(widths.min())
         #expect(widest <= tallest + 2 && widest >= tallest * 0.85, "\(widest) of \(tallest)")
-        #expect(narrowest >= widest * 0.6, "\(narrowest) of \(widest)")
+        // A flat braid that goes round along its length shows its edge in turn, so
+        // it is no narrower than it is thick (十六金剛ねじり組, Task 104: 0.59).
+        let outline = section.outline
+        let neck = section.turn == 0 ? 0.6 : min(0.6, 0.95 * outline.narrowest / outline.widest)
+        #expect(narrowest >= widest * neck, "\(narrowest) of \(widest)")
         let shown = Set(picture.threads).subtracting([BraidSilkPicture.nothing])
         #expect(shown.allSatisfy { Int($0) < section.threads.count } && shown.count > 1)
     }

@@ -59,13 +59,22 @@ enum BraidMethodCatalog {
         1: 1, 9: 2, 17: 3, 25: 4,
     ]
 
-    private static func disk(_ source: String, _ moves: [(Int, Int)]) -> BraidDiskNotation {
+    /// `bookSteps` are the moves as a book's own disk prints them, one list a
+    /// figure, for a braid whose step animation works that disk (Task 104).
+    private static func disk(
+        _ source: String,
+        _ moves: [(Int, Int)],
+        stepReading: BraidDiskNotation.StepReading = .oneThreadAnInstant,
+        bookSteps: [[(Int, Int)]] = []
+    ) -> BraidDiskNotation {
         BraidDiskNotation(
             source: source,
             notchCount: 32,
             standPositionByRestingNotch: diskRestingNotches,
             moves: moves.map(BraidMove.init(from:to:)),
-            threadsPerStep: 2
+            threadsPerStep: 2,
+            stepReading: stepReading,
+            bookSteps: bookSteps.map { BraidBookStep(moves: $0.map(BraidMove.init(from:to:))) }
         )
     }
 
@@ -845,9 +854,127 @@ enum BraidMethodCatalog {
         standHands: kakuYatsu8StandHands
     )
 
+    // MARK: - Juroku-kongo-nejiri (Task 104)
+
+    /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
+    /// four hands a dan, two threads each, and one dan here leaves every thread
+    /// where the next solved section has it (`JurokuKongoNejiriTests`).
+    ///
+    /// **The name is the recipe book's** (p.65; the author, 2026-12-16). The
+    /// textbook prints the same braid as 「Z-凹凸ねじり16本組」; Task 103 worked
+    /// the recipe book's four hands on the round stand and these four on the disk
+    /// and they are one braid. The textbook's name for it is not shown.
+    ///
+    /// The book's slits are the book steps, as printed, and the step animation
+    /// works those. **The places are the solved section's thread numbers**
+    /// (`Scripts/task103/export/`, `numbering`): slit 8 is place 1 and they run
+    /// clockwise, a pair of the book to a pair of places
+    /// (`jurokuKongoNejiriStartingSlits`).
+    ///
+    /// **Written as the 源氏 tables are**: a thread is carried to the notch just
+    /// short of the place it takes, before the thread still there — the side the
+    /// book lays it on (17→31, beside 32) — and after the dan every thread is
+    /// tidied one notch on. The book's figure draws both
+    /// threads of a hand at once and does not say which goes first, so a hand is
+    /// one instant.
+    static let jurokuKongoNejiriZDisk = disk(
+        "the textbook p.88, its four figures set down on this repository's disk",
+        [
+            (30, 12), (14, 28),    // 1 左斜め: 1→15、17→31
+            (10, 16), (18, 8),     // 2 手前の右斜め: 12→20、22→10
+            (6, 20), (22, 4),      // 3 中央の右斜め: 9→23、25→7
+            (2, 24), (26, 32),     // 4 奥の右斜め: 6→26、28→4
+            (29, 30), (13, 14), (9, 10), (17, 18), (5, 6), (21, 22), (1, 2), (25, 26),
+            (12, 13), (28, 29), (16, 17), (8, 9), (20, 21), (4, 5), (24, 25), (32, 1),
+        ],
+        stepReading: .oneStepAnInstant,
+        bookSteps: [
+            [(1, 15), (17, 31)], [(12, 20), (22, 10)], [(9, 23), (25, 7)], [(6, 26), (28, 4)],
+        ]
+    )
+
+    /// **十六金剛ねじり組 S, the textbook's p.89, from its own figures** and not
+    /// reflected from Z. It starts in the same slits; that every slit of it is
+    /// p.88's n at 33 − n is a check (`JurokuKongoNejiriTests`). A carried thread
+    /// is laid on the other side of the one still there, so it lands a notch
+    /// past the place and is tidied one notch back.
+    static let jurokuKongoNejiriSDisk = disk(
+        "the textbook p.89, its four figures set down on this repository's disk",
+        [
+            (13, 31), (29, 15),    // 1 左斜め: 16→2、32→18
+            (17, 11), (9, 19),     // 2 手前の右斜め: 21→13、11→23
+            (21, 7), (5, 23),      // 3 中央の右斜め: 24→10、8→26
+            (25, 3), (1, 27),      // 4 奥の右斜め: 27→7、5→29
+            (30, 29), (14, 13), (10, 9), (18, 17), (6, 5), (22, 21), (2, 1), (26, 25),
+            (31, 30), (15, 14), (11, 10), (19, 18), (7, 6), (23, 22), (3, 2), (27, 26),
+        ],
+        stepReading: .oneStepAnInstant,
+        bookSteps: [
+            [(16, 2), (32, 18)], [(21, 13), (11, 23)], [(24, 10), (8, 26)], [(27, 7), (5, 29)],
+        ]
+    )
+
+    /// p.88–89's starting slits, places 1 to 16: 8・9, 11・12, 16・17, 21・22,
+    /// 24・25, 27・28, 32・1, 5・6. **Not evenly apart**, unlike 八つ金剛's: the
+    /// four threads at 32・1 and 16・17 stand four slits from their neighbours and
+    /// the rest in threes. Drawn the way the figure is, slits 4 and 5 either side
+    /// of the top.
+    static let jurokuKongoNejiriStartingSlits = BraidStartingSlits(
+        notchCount: 32,
+        placeOneOnward: [8, 9, 11, 12, 16, 17, 21, 22, 24, 25, 27, 28, 32, 1, 5, 6],
+        slitAtTheTop: 4.5
+    )
+
+    /// **The colours of the textbook's starting figures** (p.88 for Z, p.89 for
+    /// S), which are the same in the same slits, each set on its nearest of the
+    /// 30 by CIEDE2000 (`Scripts/task104/choose_colouring.py`). The disk figure has
+    /// no bobbins, so its printed threads are what was measured: the pink of 32・1
+    /// and 16・17 (p.88 0.88, 0.32, 0.55; p.89 0.90, 0.28, 0.52) 505 ローズ (ΔE
+    /// 12.1, 12.1), the greenish grey of 8・9 and 24・25 (0.72, 0.72, 0.67; 0.75,
+    /// 0.76, 0.71) 522 ライトグレー (3.5, 4.5) and the purplish grey of the other
+    /// eight (0.52, 0.47, 0.54; 0.52, 0.47, 0.53) 523 グレー (13.7, 13.5).
+    ///
+    /// **The photographs above the figures are darker**: navy where the figure
+    /// prints the purplish grey, and white where it prints the greenish.
+    static let jurokuKongoNejiri16Colouring = byPlace(stand16, [
+        "amerry-f-522", "amerry-f-522",  // 8・9
+        "amerry-f-523", "amerry-f-523",  // 11・12
+        "amerry-f-505", "amerry-f-505",  // 16・17
+        "amerry-f-523", "amerry-f-523",  // 21・22
+        "amerry-f-522", "amerry-f-522",  // 24・25
+        "amerry-f-523", "amerry-f-523",  // 27・28
+        "amerry-f-505", "amerry-f-505",  // 32・1
+        "amerry-f-523", "amerry-f-523",  // 5・6
+    ])
+
+    /// **The measured values are empty**, as 角八つ組's are. The order round the
+    /// braid is the stand's own: no thread runs along it.
+    static let jurokuKongoNejiriZ16Recipe = BraidRecipe(
+        id: "jyuroku-kongo-nejiri-16",
+        name: "十六金剛ねじり組Z",
+        source: BraidSource(book: .textbook, page: 88),
+        notation: jurokuKongoNejiriZDisk,
+        colouring: jurokuKongoNejiri16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: jurokuKongoNejiriStartingSlits,
+        // p.88 「1段目終了」 after four figures.
+        handsADan: 4
+    )
+
+    static let jurokuKongoNejiriS16Recipe = BraidRecipe(
+        id: "jyuroku-kongo-nejiri-s-16",
+        name: "十六金剛ねじり組S",
+        source: BraidSource(book: .textbook, page: 89),
+        notation: jurokuKongoNejiriSDisk,
+        colouring: jurokuKongoNejiri16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: jurokuKongoNejiriStartingSlits,
+        handsADan: 4
+    )
+
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        maruYotsu4Recipe, kakuYatsu8Recipe,
+        maruYotsu4Recipe, kakuYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.
