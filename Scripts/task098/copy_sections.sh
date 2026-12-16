@@ -1,23 +1,40 @@
 #!/bin/sh
-# Task 098: 解いた組みの区間（Task 097 の書き出し）を、アプリの資源へ写す。
+# Task 098: 解いた組みの区間（研究側の書き出し）を、アプリの資源へ写す。
 #
-# 正本は研究側の Scripts/task097/export/ である。**アプリ側の写しを直接書き換えないこと。**
+# 正本は研究側の、それを書いた Task の export/ である（Task 102 から複数。下の sources）。
+# **アプリ側の写しを直接書き換えないこと。**同じ名前のファイルが2つの正本にあれば、写さずに止まる。
 #
 #     sh Scripts/task098/copy_sections.sh           # 写す
 #     sh Scripts/task098/copy_sections.sh --check   # 写しが正本と同じかだけを見る（違えば 1 で終わる）
 set -eu
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
-from="$root/Scripts/task097/export"
+# 丸四つ組・八つ金剛組 S/Z・平源氏組・丸源氏組は 097（099 が書いた3つも同じ所）、角八つ組は 101。
+# **足したら KumihimoTests/BraidSilkSectionTests.swift の sources にも足すこと。**
+sources="Scripts/task097/export Scripts/task101/export"
 to="$root/Kumihimo/Resources/BraidSections"
 
+# 正本を1つに集めたもの。これと写しを比べる。
+gathered=$(mktemp -d)
+trap 'rm -rf "$gathered"' EXIT
+for source in $sources; do
+    for file in "$root/$source"/*.json "$root/$source"/*.f32; do
+        name=$(basename "$file")
+        if [ -e "$gathered/$name" ]; then
+            echo "$name が2つの正本にある（$source とその前）" >&2
+            exit 1
+        fi
+        cp "$file" "$gathered/"
+    done
+done
+
 if [ "${1:-}" = "--check" ]; then
-    diff -r "$from" "$to" && echo "写しは正本と同じ（$(ls "$to" | wc -l | tr -d ' ') ファイル）"
+    diff -r "$gathered" "$to" && echo "写しは正本と同じ（$(ls "$to" | wc -l | tr -d ' ') ファイル）"
     exit
 fi
 
 mkdir -p "$to"
 rm -f "$to"/*.json "$to"/*.f32
-cp "$from"/*.json "$from"/*.f32 "$to"/
-diff -r "$from" "$to"
+cp "$gathered"/* "$to"/
+diff -r "$gathered" "$to"
 echo "写した（$(ls "$to" | wc -l | tr -d ' ') ファイル）: $to"
