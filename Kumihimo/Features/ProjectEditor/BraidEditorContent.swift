@@ -29,7 +29,7 @@ struct BraidEditorContent: View {
 
     /// The solid's share of the height in one column. **As much as leaves the whole
     /// stand in sight under it, and the heading after the stand**, on an iPhone 16.
-    private static let solidShare: CGFloat = 0.31
+    private static let solidShare: CGFloat = 0.28
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
     private static let restOfTheColumn: CGFloat = 600
@@ -93,17 +93,27 @@ struct BraidEditorContent: View {
         }
     }
 
-    /// The braid's name and notes, its threads and stand, and the way to its steps.
+    /// The braid's name and notes, its threads and stand, and the ways to its steps and to
+    /// the stand itself (Task 108).
     private var header: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 12) {
                 name
                 Spacer(minLength: 12)
                 stepsButton
+                braidButton
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                name
+                HStack(spacing: 12) {
+                    stepsButton
+                    braidButton
+                }
             }
             VStack(alignment: .leading, spacing: 8) {
                 name
                 stepsButton
+                braidButton
             }
         }
     }
@@ -124,8 +134,14 @@ struct BraidEditorContent: View {
 
     private var stepsButton: some View {
         Button(ProjectEditorStrings.showSteps, systemImage: "play.circle") { showDetail(preset) }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.bordered)
             .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.showSteps)
+    }
+
+    private var braidButton: some View {
+        Button(BraidingStrings.begin, action: store.requestBraiding)
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier(BraidingAccessibilityIdentifiers.begin)
     }
 
     @ViewBuilder

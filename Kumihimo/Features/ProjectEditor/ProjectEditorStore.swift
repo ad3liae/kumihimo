@@ -42,6 +42,17 @@ final class ProjectEditorStore {
     private(set) var pendingBraid: BraidPreset?
     var showsBraidChangeConfirmation = false
     var showsSaveError = false
+    /// How far the saved project has been braided (Task 108). **No part of the draft**: it
+    /// is kept as the braid is braided, and is nothing to save again.
+    private(set) var braidingProgress = BraidingProgress.none
+    /// The sitting at the stand, while there is one.
+    var braiding: BraidingSession?
+    /// Asked to braid a project that is not saved as it stands: it is saved first, so that
+    /// there is something to keep the dans in, and that says the colours on the stand.
+    private(set) var braidsOnceSaved = false
+    var showsSaveBeforeBraiding = false
+    var showsKeepError = false
+    private var failedToKeep = false
     var simulationResultsState: SimulationResultsState
 
     private let persistence: ProjectEditorPersistenceService
@@ -256,6 +267,70 @@ final class ProjectEditorStore {
         showsBraidChangeConfirmation = false
     }
 
+    // MARK: Braiding
+
+    /// Braids the project, saving it first if it has changed since it was, or never was.
+    func requestBraiding() {
+        guard selectedBraidPreset != nil else { return }
+        if !isExistingProject {
+            braidsOnceSaved = true
+            presentNewSaveSheet()
+        } else if hasUnsavedChanges {
+            showsSaveBeforeBraiding = true
+        } else {
+            beginBraiding()
+        }
+    }
+
+    func overwriteAndBraid() {
+        overwrite()
+        beginBraiding()
+    }
+
+    func saveAsAndBraid() {
+        braidsOnceSaved = true
+        presentDuplicateSaveSheet()
+    }
+
+    /// The name sheet has left the screen: saved, or given up.
+    func nameSheetHasGone() {
+        if braidsOnceSaved { beginBraiding() }
+        braidsOnceSaved = false
+    }
+
+    /// The braiding has left the screen. **A count that could not be kept is said now**,
+    /// not over the stand.
+    func braidingHasGone() {
+        showsKeepError = failedToKeep
+    }
+
+    func keepBraidingAgain() {
+        keep(braidingProgress)
+        showsKeepError = failedToKeep
+    }
+
+    /// Nothing unless the project is saved as it stands.
+    private func beginBraiding() {
+        guard isExistingProject, !hasUnsavedChanges,
+              let recipe = selectedBraidPreset.flatMap({ BraidMethodCatalog.recipe(for: $0.id) })
+        else { return }
+        braiding = BraidingSession(
+            recipe: recipe, assignments: draft.threadAssignments, progress: braidingProgress,
+            keep: { [weak self] in self?.keep($0) }
+        )
+    }
+
+    private func keep(_ progress: BraidingProgress) {
+        braidingProgress = progress
+        guard let currentProjectID else { return }
+        do {
+            try persistence.keep(progress, of: currentProjectID)
+            failedToKeep = false
+        } catch {
+            failedToKeep = true
+        }
+    }
+
     private func applyThreadCount(_ count: Int) {
         selectedThreadCount = count
         draft.setThreadCount(count)
@@ -304,5 +379,6 @@ final class ProjectEditorStore {
         draft = savedDraft
         selectedThreadCount = savedDraft.threadCount
         baseline = savedDraft
+        braidingProgress = project.braidingProgress
     }
 }

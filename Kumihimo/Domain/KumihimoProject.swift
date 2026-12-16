@@ -25,6 +25,11 @@ final class KumihimoProject {
     private var standKindRawValue: String = BraidStandKind.round.rawValue
     private var threadAssignmentsData: Data = Data()
     var thumbnailData: Data?
+    /// **How far it has been braided** (Task 108). Read it through `braidingProgress`.
+    /// The defaults are what a save written before there was a count opens with: not
+    /// begun.
+    private var braidedDans: Int = 0
+    private var braidedHands: Int = 0
     var createdAt: Date
     var updatedAt: Date
 
@@ -59,6 +64,14 @@ final class KumihimoProject {
     var standKind: BraidStandKind {
         get { BraidStandKind(rawValue: standKindRawValue) ?? .round }
         set { standKindRawValue = newValue.rawValue }
+    }
+
+    var braidingProgress: BraidingProgress {
+        get { BraidingProgress(dans: braidedDans, hands: braidedHands) }
+        set {
+            braidedDans = newValue.dans
+            braidedHands = newValue.hands
+        }
     }
 
     var threadAssignments: [ThreadAssignment] {

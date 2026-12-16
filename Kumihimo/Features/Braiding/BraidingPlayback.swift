@@ -1,0 +1,110 @@
+import Foundation
+
+/// **Where the braiding is and what moves it on** (Task 108). What counts is `step`, the
+/// step to be worked now; the slide of the one just done is only how it is shown.
+///
+/// **A tap is always one step**, unlike the detail's button, which cuts a hand short when
+/// it is pressed again: a tap during a slide ends it and slides the next.
+struct BraidingPlayback: Equatable {
+    /// Which part of the screen was tapped: a strip down its left side, or the rest.
+    enum Side: Equatable {
+        case back, forward
+
+        /// The strip's share of the width.
+        static let backShare = 0.25
+
+        init(x: Double, width: Double) {
+            self = x < width * Self.backShare ? .back : .forward
+        }
+    }
+
+    /// How long each step of a round takes to slide, in seconds.
+    let durations: [Double]
+    /// The steps done since the braid was begun, and so the step to be worked now.
+    private(set) var step: Int
+    private(set) var pace = BraidingPace.byTaps
+    /// When the step before began to slide; `nil` once it has.
+    private(set) var slidingSince: Date?
+    /// When the clock takes the next step; `nil` by taps, and while paused.
+    private(set) var due: Date?
+
+    init(durations: [Double], step: Int = 0) {
+        self.durations = durations.isEmpty ? [BraidStepTiming.normal.hand] : durations
+        self.step = max(0, step)
+    }
+
+    /// Waiting for a tap to go on by the clock.
+    var isPaused: Bool { pace.seconds != nil && due == nil }
+
+    /// The step drawn, and the time into it: the one before while it slides, then the one
+    /// to be worked, standing at its start.
+    func position(at date: Date) -> BraidStepPlayback.Position {
+        guard let slidingSince, !hasSlid(at: date) else { return .init(hand: step, time: 0) }
+        return .init(hand: step - 1, time: max(0, date.timeIntervalSince(slidingSince)))
+    }
+
+    /// True once a slide is over: time to `settle`.
+    func hasSlid(at date: Date) -> Bool {
+        guard let slidingSince, step > 0 else { return false }
+        return date.timeIntervalSince(slidingSince) >= durations[(step - 1) % durations.count]
+    }
+
+    mutating func settle(at date: Date) {
+        if hasSlid(at: date) { slidingSince = nil }
+    }
+
+    /// **Right is on, left is back.** By the clock, right pauses it and starts it again.
+    mutating func tap(_ side: Side, at date: Date) {
+        switch side {
+        case .back: back(at: date)
+        case .forward where pace.seconds == nil: forward(at: date)
+        case .forward: due == nil ? startClock(at: date) : pause()
+        }
+    }
+
+    mutating func forward(at date: Date) {
+        step += 1
+        slidingSince = date
+        if due != nil { startClock(at: date) }
+    }
+
+    /// To the start of the step before, with nothing slid. The clock, if it goes, gives
+    /// that step its whole time again. Nothing before the first.
+    mutating func back(at date: Date) {
+        guard step > 0 else { return }
+        step -= 1
+        slidingSince = nil
+        if due != nil { startClock(at: date) }
+    }
+
+    /// Takes the step the clock has come to. **One, however late**: time spent away from
+    /// the screen is not braided through.
+    mutating func stepIfDue(at date: Date) {
+        guard let due, date >= due else { return }
+        forward(at: date)
+    }
+
+    /// A pace chosen while braiding: by the clock, it starts.
+    mutating func choose(_ pace: BraidingPace, at date: Date) {
+        self.pace = pace
+        startClock(at: date)
+    }
+
+    /// The pace of the last time, waiting for a tap.
+    mutating func open(at pace: BraidingPace) {
+        self.pace = pace
+        pause()
+    }
+
+    mutating func pause() { due = nil }
+
+    mutating func startAgain() {
+        step = 0
+        slidingSince = nil
+        pause()
+    }
+
+    private mutating func startClock(at date: Date) {
+        due = pace.seconds.map(date.addingTimeInterval)
+    }
+}

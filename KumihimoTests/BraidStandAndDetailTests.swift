@@ -185,6 +185,8 @@ struct BraidStandAndDetailTests {
         )
         #expect(loaded.standKind == .round)
         #expect(loaded.braidPresetID == .yatsuKongoS8)
+        // Nor was there how far it has been braided (Task 108).
+        #expect(loaded.braidingProgress == .none)
         #expect(try loaded.validatedThreadAssignments() == colouring)
         let draft = ProjectDraft(project: loaded)
         #expect(draft.standKind == .round)

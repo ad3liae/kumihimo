@@ -22,10 +22,14 @@ struct BraidStandLayout {
     /// Where the middle of each label goes.
     let labelPoints: [CGPoint]
 
-    /// `measure` says how big a label is at a text size.
-    init(size: CGSize, labels: [BraidStepStage.Label], measure: (String, CGFloat) -> CGSize) {
+    /// `measure` says how big a label is at a text size. **The numbers grow with the
+    /// stand, up to 15 points**, or without end on one seen from afar (Task 108).
+    init(
+        size: CGSize, labels: [BraidStepStage.Label], seenFromAfar: Bool = false,
+        measure: (String, CGFloat) -> CGSize
+    ) {
         let half = min(size.width, size.height) / 2
-        let numberSize = min(max(half / Self.reach * 0.16, 9), 15)
+        let numberSize = min(max(half / Self.reach * 0.16, 9), seenFromAfar ? .infinity : 15)
         // How far each number reaches from its middle, out from the stand:
         // 「2面」 at the side reaches further than 「2」.
         let extents = labels.map { label in

@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct KumihimoApp: App {
+    @UIApplicationDelegateAdaptor(AppOrientation.self) private var orientation
+
     var body: some Scene {
         WindowGroup {
             Group {

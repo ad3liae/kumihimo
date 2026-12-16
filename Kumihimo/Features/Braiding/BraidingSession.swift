@@ -1,0 +1,60 @@
+import Foundation
+import Observation
+
+/// **One sitting at the stand** (Task 108): a project's braid, how far it has come, and
+/// what the taps, the keys and the clock do to it. Every step taken or taken back is
+/// handed to `keep` at once, so that nothing is lost by leaving.
+@MainActor
+@Observable
+final class BraidingSession: Identifiable {
+    let stage: BraidStepStage
+    let colours: [Int: ThreadColorID]
+    /// The book the steps come from.
+    let source: BraidSource?
+    /// Everything the round says, so that the words can be sized for the longest.
+    let sentences: [String]
+
+    private(set) var playback: BraidingPlayback
+    private let steps: BraidingSteps
+    private let keep: (BraidingProgress) -> Void
+
+    /// `nil` for a braid whose steps cannot be worked out.
+    init?(
+        recipe: BraidRecipe, assignments: [ThreadAssignment], progress: BraidingProgress,
+        keep: @escaping (BraidingProgress) -> Void
+    ) {
+        guard let stand = BraidMethodCatalog.stand(for: recipe),
+              let stage = BraidStepStage(recipe: recipe, stand: stand) else { return nil }
+        self.stage = stage
+        steps = BraidingSteps(stage: stage)
+        colours = Dictionary(
+            assignments.map { ($0.position, $0.colorID) }, uniquingKeysWith: { first, _ in first }
+        )
+        source = recipe.source
+        sentences = Array(Set((0..<stage.stepCount).map { stage.stations(ofStep: $0).sentence })).sorted()
+        playback = BraidingPlayback(durations: stage.durations, step: steps.step(at: progress))
+        self.keep = keep
+    }
+
+    var progress: BraidingProgress { steps.progress(atStep: playback.step) }
+
+    /// The dan a step belongs to, from 1.
+    func dan(ofStep step: Int) -> Int { steps.progress(atStep: step).dans + 1 }
+
+    func tap(_ side: BraidingPlayback.Side) { change { $0.tap(side, at: .now) } }
+    func forward() { change { $0.forward(at: .now) } }
+    func back() { change { $0.back(at: .now) } }
+    /// Called when the clock has been waited for, and so at no less than its time.
+    func stepIfDue() { change { $0.stepIfDue(at: max(.now, $0.due ?? .now)) } }
+    func startAgain() { change { $0.startAgain() } }
+    func choose(_ pace: BraidingPace) { change { $0.choose(pace, at: .now) } }
+    func open(at pace: BraidingPace) { change { $0.open(at: pace) } }
+    func pause() { change { $0.pause() } }
+    func settle() { change { $0.settle(at: .now) } }
+
+    private func change(_ act: (inout BraidingPlayback) -> Void) {
+        let before = playback.step
+        act(&playback)
+        if playback.step != before { keep(progress) }
+    }
+}

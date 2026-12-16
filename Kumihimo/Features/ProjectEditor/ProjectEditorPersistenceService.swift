@@ -60,6 +60,10 @@ struct ProjectEditorPersistenceService {
             throw ProjectEditorPersistenceError.projectNotFound
         }
 
+        // What was braided was the other braid.
+        if project.braidPresetID != draft.selectedBraidPresetID {
+            project.braidingProgress = .none
+        }
         project.name = draft.trimmedName
         project.braidTypeName = draft.braidTypeName
         project.selectedBraidRecipeID = draft.savedBraidKey
@@ -70,6 +74,16 @@ struct ProjectEditorPersistenceService {
         project.updatedAt = now()
         try saveOrRollback()
         return project
+    }
+
+    /// **Only how far it has been braided** (Task 108): the project is as it was, so its
+    /// `updatedAt`, which the home screen lists it by, stays.
+    func keep(_ progress: BraidingProgress, of id: UUID) throws {
+        guard let project = try load(id: id) else {
+            throw ProjectEditorPersistenceError.projectNotFound
+        }
+        project.braidingProgress = progress
+        try saveOrRollback()
     }
 
     private func thumbnail(of draft: ProjectDraft) -> Data? {
