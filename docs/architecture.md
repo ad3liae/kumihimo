@@ -76,6 +76,8 @@ struct KumihimoProject {
     var threadCount: Int
     var threadAssignments: [ThreadAssignment]
     var thumbnailData: Data?
+    var braidedDans: Int      // 組みながらモードの進み（Task 108）
+    var braidedHands: Int
     var createdAt: Date
     var updatedAt: Date
 }
@@ -92,6 +94,9 @@ struct KumihimoProject {
 既存の保存は、この既定値で丸台として開く**（前のスキーマで書いた store を開く試験 `aSaveWrittenBeforeStandsOpensOnARoundStand`）。
 知らない値も丸台として読む。プリセットの台は書かずに**レシピの台（`BraidStand.kind`）から読む**。導出は `kind` を読まない。
 組ひもディスクの組み方は `round*` の台に置いてあるので丸台に数える。
+
+`braidedDans`・`braidedHands` は、組みながらモードで**組み終えた段の数と、その段で済んだ手の数**（Task 108、`BraidingProgress`）。既定値 0 つきの列を足しただけなので移行は無く、前の版の作品は0段から開く
+（同じ試験 `aSaveWrittenBeforeStandsOpensOnARoundStand` が見ている）。
 
 ### データ上の不変条件
 
@@ -114,6 +119,13 @@ struct KumihimoProject {
 - 名前をつけて保存: 新しいIDと作成日時で複製し、元作品を変更しない。
 
 名前をつけて保存した後は、新しく作成した作品を現在の編集対象とする。
+
+### 組みながらモードの進みは、下書きに入れない（2026-12-17、Task 108）
+
+- **進みは `ProjectDraft` の外に置き、1手ごとに作品へ直接書く**（`ProjectEditorPersistenceService.keep(_:of:)`）。下書きに入れると、1手ごとに「未保存の変更」になってしまう。`updatedAt` は変えない（ホームの並び順が組むたびに動かないように）。
+- 書く先が要るので、**モードは保存してある、変更の無い作品でだけ開く。** そうでなければ先に保存させる（`ProjectEditorStore.requestBraiding`）。
+- 段と手の数は組み方の手順でしか意味を持たないので、**上書き保存で組み方が変わったら0に戻す。** 複製は0から始まる。
+- 段と手の数から手順の位置へは `BraidingSteps` が読み替える。手の数が今の手順の範囲を越えていても落ちず、その段の中に収める。
 
 ## 色カタログ
 
@@ -189,6 +201,11 @@ struct KumihimoProject {
 ```
 
 画面遷移時は、可能な限り作品全体ではなく作品IDまたは編集用状態を渡す。戻る操作はiOS標準の挙動を維持する。
+
+### iPhone の向き（2026-12-17、Task 108）
+
+**iPhone は縦だけ（Task 006）で、組みながらモードの間だけ横も許す。** ターゲットの設定は縦のままにし、`AppOrientation`（アプリのデリゲート）が許す向きを切り替える。モードを閉じると縦へ戻す。
+iPad はどの画面でもすべての向きのまま。
 
 ## サムネイル
 
@@ -1931,6 +1948,15 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - **区間を写し直したとき（`copy_sections.sh`）と、描き方・大きさを変えたときは、`sh Scripts/task107/draw_pictures.sh` も走らせる。** 忘れると `BraidSilkPictureFileTests` が落ちる。
 - **カードの高さを 112pt に揃えてある。** 縮尺は高さだけで決まるので、1つの広い絵から狭いカードを切り出せる。ほかの高さや、もっと広いカードは、端末で描く。縮めて使うことはしない。
 - 1枚の初回は 146〜326 ms から 23〜27 ms になった（シミュレータ）。大きさは 5.4 MB。表と、ほかの縮め方との比べは [Task 107 の結果](tasks/107-start-from-braid.md)。
+
+### 組みながらモード（2026-12-17、Task 108）
+
+台の絵・手の文・数・出典は、手順のアニメーションと同じもの（`BraidStepStage`、`BraidStandDrawing`、`BraidStepsStrings`）を読む。**手順を2か所に書かない。** 足したのは次だけ。
+
+- `BraidStandDrawing(seenFromAfar: true)`: 印・線・番号を台の大きさに合わせて太らせ、矢印を糸の線の上に描く。既定は `false` で、詳細シートの絵は変わらない。
+- `BraidingPlayback`: **今の手は `step` だけが決め、滑る動きは見せ方にすぎない。** 滑っている途中のタップも、ちょうど1手として数える。自動の時計は、どれだけ遅れて起きても1手しか進めない。
+- `BraidingWords`: 文の大きさは、組みのいちばん長い文が入る大きさを測って決める（手ごとには変えない）。
+- **画面を押さえるのは、キーのために集中（focus）を持つビュー1つ。** そのため、キーボードの分の余白を空けないように `.ignoresSafeArea(.keyboard)` が要る（無いと、作品名を打った後に開き直したとき下半分が空いた）。
 
 ### 扱わなくなった組み方で保存した作品
 
