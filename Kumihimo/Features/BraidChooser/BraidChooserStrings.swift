@@ -14,7 +14,7 @@ enum BraidChooserStrings {
         switch shape {
         case .round: "丸い紐"
         case .flat: "平たい紐"
-        case .square: "角い紐"
+        case .square: "四角い紐"
         case .twistedFlat: "ねじれた平紐"
         }
     }

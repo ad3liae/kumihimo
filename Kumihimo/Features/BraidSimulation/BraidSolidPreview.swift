@@ -45,7 +45,7 @@ struct BraidSolidPreview: View {
             }
         }
         .frame(minHeight: Self.minimumCanvasHeight)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .clipShape(Self.shape)
         .accessibilityLabel(ProjectEditorStrings.surfaceAccessibilityLabel(recipe.name))
         .accessibilityHint(ProjectEditorStrings.solidAccessibilityHint)
         .accessibilityValue(
@@ -57,6 +57,18 @@ struct BraidSolidPreview: View {
         .braidViewerAccessibilityActions(controller)
         .padding(.horizontal)
         .padding(.bottom)
+    }
+
+    private static let shape = RoundedRectangle(cornerRadius: 18)
+
+    /// The canvas with no braid in it, in the same place and colour.
+    static var emptyCanvas: some View {
+        shape
+            .fill(Color(uiColor: .secondarySystemBackground))
+            .frame(minHeight: minimumCanvasHeight)
+            .padding(.horizontal)
+            .padding(.bottom)
+            .accessibilityHidden(true)
     }
 }
 

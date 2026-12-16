@@ -3,17 +3,17 @@ import SwiftUI
 struct ProjectRow: View {
     let project: KumihimoProject
 
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .center, spacing: 12) {
-                ProjectThumbnailView(project: project)
-                projectDetails
-            }
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-            VStack(alignment: .leading, spacing: 10) {
-                ProjectThumbnailView(project: project)
-                projectDetails
-            }
+    var body: some View {
+        // By the text size and not by what fits: a long name goes onto a second line
+        // beside its picture, as the other rows are, and not under it.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+        layout {
+            ProjectThumbnailView(project: project)
+            projectDetails
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .ignore)

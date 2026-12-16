@@ -16,6 +16,8 @@ struct BraidEditorContent: View {
     @Bindable var store: ProjectEditorStore
     let preset: BraidPreset
     let layout: ProjectEditorLayout
+    /// Whether the detail, with a solid of its own, is over this.
+    let detailIsUp: Bool
     let showDetail: (BraidPreset) -> Void
 
     /// The solid's own: the detail has another.
@@ -128,7 +130,11 @@ struct BraidEditorContent: View {
 
     @ViewBuilder
     private var solid: some View {
-        if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
+        if detailIsUp {
+            // **One solid at a time**: with two `ARView`s up, RealityKit draws the second
+            // once and never again, and the detail's could not be turned (Task 107).
+            BraidSolidPreview.emptyCanvas
+        } else if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
                 selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 }

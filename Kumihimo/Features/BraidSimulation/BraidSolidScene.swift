@@ -16,6 +16,9 @@ import simd
 final class BraidSolidScene {
     nonisolated static let cameraDistance: Float = 4.4
     nonisolated static let verticalFieldOfView: Float = .pi / 3
+    /// How much of the view's height a braid is across when it is first shown (the
+    /// author, Task 107). It runs off both ends whatever the view's shape.
+    nonisolated static let openingShare: Float = 1 / 3
     /// Neutral three-point lighting, exposed low enough that a crest keeps the
     /// catalogue colour instead of washing out to a pale tint.
     static let keyLightIntensity: Float = 1_500
@@ -40,6 +43,14 @@ final class BraidSolidScene {
     private lazy var picker = BraidThreadPicker(
         section: section, mesh: BraidSilkMeshes.mesh(for: section)
     )
+
+    /// What to zoom a braid by for it to be `openingShare` of the view across, flat
+    /// braids and round ones alike. **Only the viewer's**: the cards' pictures are drawn
+    /// at `BraidSolidLayout`'s own size.
+    nonisolated static func openingScale(of section: BraidSilkSection) -> Float {
+        let across = Float(section.outline.widest) * BraidSolidLayout(section: section).unitsPerD
+        return openingShare * 2 * cameraDistance * tan(verticalFieldOfView / 2) / across
+    }
 
     /// `selected` is the place on the stand of the thread picked out, if one is.
     init(section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int? = nil) throws {

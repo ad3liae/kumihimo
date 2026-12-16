@@ -5,6 +5,8 @@ struct ProjectEditorView: View {
     /// The braid whose detail is open. **A sheet at every width** (Task 058), so
     /// turning the device or resizing the window neither closes it nor moves it.
     @State private var detailPreset: BraidPreset?
+    /// From when a detail is asked for until its sheet has gone from the screen.
+    @State private var detailIsUp = false
     @StateObject private var previewController = BraidViewerController()
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -55,7 +57,7 @@ struct ProjectEditorView: View {
                 )
             }
         }
-        .sheet(item: $detailPreset) { preset in
+        .sheet(item: $detailPreset, onDismiss: { detailIsUp = false }) { preset in
             BraidDetailSheet(
                 preset: preset,
                 assignments: store.draft.threadAssignments,
@@ -85,6 +87,11 @@ struct ProjectEditorView: View {
         }
     }
 
+    private func showDetail(_ preset: BraidPreset) {
+        detailIsUp = true
+        detailPreset = preset
+    }
+
     private var editorContent: some View {
         GeometryReader { geometry in
             let layout = ProjectEditorLayoutCalculator.layout(
@@ -96,7 +103,8 @@ struct ProjectEditorView: View {
             Group {
                 if let preset = store.selectedBraidPreset {
                     BraidEditorContent(
-                        store: store, preset: preset, layout: layout, showDetail: { detailPreset = $0 }
+                        store: store, preset: preset, layout: layout,
+                        detailIsUp: detailIsUp, showDetail: showDetail
                     )
                 } else {
                     // No braid yet, or one the app does not handle: the stand and the
@@ -223,7 +231,7 @@ struct ProjectEditorView: View {
 
     private var simulationSection: some View {
         section(ProjectEditorStrings.simulationSection) {
-            ProjectBraidResults(store: store, showDetail: { detailPreset = $0 })
+            ProjectBraidResults(store: store, showDetail: showDetail)
             ChangeBraidButton(store: store)
         }
     }

@@ -157,6 +157,26 @@ struct StartFromBraidTests {
         #expect(saved.thumbnailData == nil && !container.mainContext.hasChanges)
     }
 
+    /// **Its picture is painted in the colours it was saved with**, those of the
+    /// earlier lists too: each is read as the colour it became (Task 065).
+    @Test(arguments: ["maru-genji-16", nil])
+    func thePictureOfAnOldProjectIsInItsOwnColours(recipeID: String?) throws {
+        func picture(_ even: String, _ odd: String) throws -> Data {
+            try #require(ProjectThumbnail.data(
+                braid: recipeID.map(BraidPresetID.init(rawValue:)),
+                assignments: (1...16).map {
+                    ThreadAssignment(
+                        position: $0,
+                        colorID: ThreadColorID(rawValue: $0.isMultiple(of: 2) ? even : odd)
+                    )
+                }
+            ))
+        }
+        let blueAndWhite = try picture("amerry-f-513", "amerry-f-501")
+        #expect(try picture("blue", "amerry-f-501") == blueAndWhite)
+        #expect(try picture("amerry-f-501", "amerry-f-501") != blueAndWhite)
+    }
+
     // MARK: -
 
     private static let blue = ThreadColorID(rawValue: "amerry-f-513")
