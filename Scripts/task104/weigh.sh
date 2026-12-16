@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 app=$1; udid=$2; shift 2
-id=com.example.Kumihimo; out=.build/task104/weight
+id=com.example.Kumihimo; out=${OUT:-.build/task104}/weight      # OUT: 別の Task が測るとき、104 の記録に重ねない
 mkdir -p "$out"
 xcrun swiftc -O -o "$out/opened" Scripts/task104/opened.swift
 xcrun simctl install "$udid" "$app"

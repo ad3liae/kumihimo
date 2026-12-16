@@ -6,8 +6,8 @@ import Testing
 /// Task 098: **the solved sections, read as `Scripts/task097/FORMAT.md` says.**
 struct BraidSilkSectionTests {
     /// What the research's own tables say: of the five, FORMAT.md (Task 097), of
-    /// 角八つ組, Task 101, and of 十六金剛ねじり組, Task 103 (its S is the Z's mirror,
-    /// Task 104).
+    /// 角八つ組, Task 101, and of 十六金剛ねじり組, Task 105 (written out with its
+    /// mirror, the S, by Task 110).
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -30,8 +30,8 @@ struct BraidSilkSectionTests {
         ),
         Expected(id: "maru-genji-16", silksByThread: even(16, 10), points: 5_085, homeAfter: 4),
         Expected(id: "kaku-yatsu-8", silksByThread: even(8, 10), points: 1_852, homeAfter: 4),
-        Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_241, homeAfter: 4),
-        Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_241, homeAfter: 4),
+        Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
+        Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
     ]
 
     private static func even(_ threads: Int, _ silks: Int) -> [Int: Int] {
@@ -42,7 +42,7 @@ struct BraidSilkSectionTests {
 
     /// Where the research writes them: `copy_sections.sh`'s own list.
     private static let sources = [
-        "Scripts/task097/export", "Scripts/task101/export", "Scripts/task103/export", "Scripts/task104/export",
+        "Scripts/task097/export", "Scripts/task101/export", "Scripts/task110/export",
     ]
 
     // MARK: The files

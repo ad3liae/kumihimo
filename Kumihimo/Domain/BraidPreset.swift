@@ -63,11 +63,15 @@ enum BraidPresetCatalog {
     /// pulls.
     ///
     /// `nameFrom` is the book and page a braid's name is from, when the textbook
-    /// prints the braid under another (Task 104).
-    private static func notice(textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil) -> String {
+    /// prints the braid under another (Task 104). `solved` is what was solved for,
+    /// where the silks were not all pulled alike (Task 110).
+    private static func notice(
+        textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
+        solved shape: String = "絹糸の長さの和が最小になる形"
+    ) -> String {
         "手順は『\(BraidBook.textbook.title)』\(pages)から。"
             + (name.map { "名前は『\($0.book.title)』\($0.page)から。" } ?? "")
-            + "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+            + "立体は、\(shape)を計算で解いたものです。締め具合は実物と違うことがあります。"
     }
 
     static let maruGenji = BraidPreset(
@@ -143,26 +147,34 @@ enum BraidPresetCatalog {
     /// textbook's hands; the textbook's own name for the braid is kept off the
     /// screen (`docs/sources.md`).
     ///
-    /// **`.flat`**: a cut across it is flat, 7.68 D by 4.54 D, and this says what
+    /// **`.flat`**: a cut across it is flat, 8.58 D by 3.75 D, and this says what
     /// a cut is. That the flat side goes round along the braid is the solved
     /// section's own turn, not another kind of cut.
+    ///
+    /// **Solved with its crossing threads (5, 6, 13, 14) pulled half as hard as
+    /// the others**, the only braid whose silks are not all pulled alike. The
+    /// author chose the half by the recipe book's photograph (p.20, Task 110); it
+    /// is no evidence of how hard a real braid's threads are pulled. The notice
+    /// says so in its place (`crossingThreadsPulledHalf`).
     static let jurokuKongoNejiriZ = BraidPreset(
         id: .jurokuKongoNejiriZ16,
         displayName: "十六金剛ねじりZ",
         supportedThreadCounts: [16],
-        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.88", nameFrom: (.recipeBook, "p.65"))
+        prototypeNotice: notice(textbookPages: "p.88", nameFrom: (.recipeBook, "p.65"), solved: crossingThreadsPulledHalf)
     )
 
     static let jurokuKongoNejiriS = BraidPreset(
         id: .jurokuKongoNejiriS16,
         displayName: "十六金剛ねじりS",
         supportedThreadCounts: [16],
-        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.89", nameFrom: (.recipeBook, "p.65"))
+        prototypeNotice: notice(textbookPages: "p.89", nameFrom: (.recipeBook, "p.65"), solved: crossingThreadsPulledHalf)
     )
+
+    private static let crossingThreadsPulledHalf = "横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形"
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu, kakuYatsu,
