@@ -89,13 +89,15 @@ struct BraidStandHands: Equatable, Sendable {
     }
 
     /// One thread of a hand: taken from `face`, the `fromTheEnd`th from its
-    /// `end` (0 for the end itself) — or, with no end, the face's one thread —
-    /// and laid on `toFace` at `spot`.
+    /// `end` (0 for the end itself) — or, with no end, the face's one thread, or
+    /// its middle one (`isTheMiddle`) — and laid on `toFace` at `spot`.
     struct Carry: Equatable, Sendable {
         let hand: Hand
         let face: Int
         let end: End?
         let fromTheEnd: Int
+        /// 「中央の糸」 of an odd number on the face (Task 102).
+        let isTheMiddle: Bool
         let toFace: Int
         let spot: Spot
 
@@ -104,6 +106,18 @@ struct BraidStandHands: Equatable, Sendable {
             self.face = face
             self.end = end
             self.fromTheEnd = fromTheEnd
+            isTheMiddle = false
+            self.toFace = toFace
+            self.spot = spot
+        }
+
+        /// 「2面の中央の糸」: the middle one of the face's three.
+        init(hand: Hand, middleOf face: Int, toFace: Int, spot: Spot) {
+            self.hand = hand
+            self.face = face
+            end = nil
+            fromTheEnd = 0
+            isTheMiddle = true
             self.toFace = toFace
             self.spot = spot
         }

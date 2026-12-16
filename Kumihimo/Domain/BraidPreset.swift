@@ -1,7 +1,12 @@
 import Foundation
 
+/// **What a braid's section is, said as data**: nothing drawn reads it — the
+/// solid and the card take their shape and their turn from the solved outline
+/// (`BraidSolidLayout`).
 enum BraidCrossSectionProfile: Equatable, Sendable {
     case round
+    /// 角八つ組 (Task 102).
+    case square
     case flat(widthToThicknessRatio: Float)
 }
 
@@ -47,6 +52,7 @@ extension BraidPresetID {
     static let yatsuKongoS8 = BraidPresetID(rawValue: "yatsu-kongo-s-8")
     static let yatsuKongoZ8 = BraidPresetID(rawValue: "yatsu-kongo-z-8")
     static let maruYotsu4 = BraidPresetID(rawValue: "maru-yotsu-4")
+    static let kakuYatsu8 = BraidPresetID(rawValue: "kaku-yatsu-8")
 }
 
 enum BraidPresetCatalog {
@@ -112,8 +118,22 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: "p.52 ")
     )
 
+    /// 角八つ組 (Task 102), the first braid with corners. **`.movementRules`**,
+    /// as for the other braids whose hands are the textbook's and whose solid
+    /// has been held against the books' photographs only
+    /// (`docs/tasks/101-kaku-yatsu-from-silks.md`), not against a braid in the
+    /// hand.
+    static let kakuYatsu = BraidPreset(
+        id: .kakuYatsu8,
+        displayName: "角八つ",
+        supportedThreadCounts: [8],
+        crossSectionProfile: .square,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: "p.58–59")
+    )
+
     static let presets = [
-        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu,
+        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu, kakuYatsu,
     ]
 
     /// The braids that take this many threads, **whatever the stand**.

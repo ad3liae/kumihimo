@@ -149,8 +149,9 @@ enum BraidStepsStrings {
             .joined(separator: "、") + "（\(aside)）"
     }
 
-    /// 「3面の左端の糸」, or 「1面の糸」 for a face's one thread.
+    /// 「3面の左端の糸」, 「2面の中央の糸」, or 「1面の糸」 for a face's one thread.
     private static func taken(_ carry: BraidStandHands.Carry) -> String {
+        if carry.isTheMiddle { return "\(carry.face)面の中央の糸" }
         guard let end = carry.end else { return "\(carry.face)面の糸" }
         return "\(carry.face)面の\(pick(end, carry.fromTheEnd))の糸"
     }

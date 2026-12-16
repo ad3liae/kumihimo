@@ -66,10 +66,11 @@ struct BraidBookWorkingTests {
     // MARK: 1. Hands and adjustments
 
     /// **As many hands and adjustments a pass as the books have**: 八つ金剛 8 and
-    /// none, and on the round stand 丸四つ組 2 (p.52), 丸源氏 4 and 平源氏 6.
+    /// none, and on the round stand 丸四つ組 2 (p.52), 丸源氏 4, 平源氏 6 and
+    /// 角八つ組 4 (p.58–59).
     @Test(arguments: [
         ("yatsu-kongo-s-8", 8, 0), ("yatsu-kongo-z-8", 8, 0), ("maru-yotsu-4", 2, 0),
-        ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0),
+        ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0), ("kaku-yatsu-8", 4, 0),
     ])
     func handsAndAdjustmentsAPass(recipeID: String, hands: Int, adjustments: Int) throws {
         let pass = try working(try recipe(recipeID)).hands
@@ -78,10 +79,11 @@ struct BraidBookWorkingTests {
     }
 
     /// **A dan as the books print it** (Task 068 1.2.1): 八つ金剛 S・Z 4 hands
-    /// (p.36–37), 丸四つ組 2 (p.52), 丸源氏 4 (p.95), 平源氏 6 (p.96–97).
+    /// (p.36–37), 丸四つ組 2 (p.52), 丸源氏 4 (p.95), 平源氏 6 (p.96–97), 角八つ組 4
+    /// (p.58–59).
     @Test(arguments: [
         ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("maru-yotsu-4", 2),
-        ("maru-genji-16", 4), ("hira-genji-16", 6),
+        ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
         let working = try working(try recipe(recipeID))
@@ -251,9 +253,10 @@ struct BraidBookWorkingTests {
     }
 
     /// **On the textbook's round stand, one dan leaves every thread in the very
-    /// place book C's table leaves it after one cycle** — 丸源氏 (p.94–95 against
-    /// Fig.32) and 平源氏 (p.96–97 against Fig.20), place for place.
-    @Test(arguments: ["maru-genji-16", "hira-genji-16"])
+    /// place the table leaves it after one cycle** — 丸源氏 (p.94–95 against book C
+    /// Fig.32), 平源氏 (p.96–97 against Fig.20) and 角八つ組 (p.58–59, the hands
+    /// against the same figures set down as a table), place for place.
+    @Test(arguments: ["maru-genji-16", "hira-genji-16", "kaku-yatsu-8"])
     func aDanOnTheRoundStandIsACycleOfBookC(recipeID: String) throws {
         let recipe = try recipe(recipeID)
         let working = try working(recipe)
@@ -302,10 +305,11 @@ struct BraidBookWorkingTests {
 
     /// **A round is the hands until they come round again on the stand**
     /// (Task 068 追補1): the same dan running is shown once. 八つ金剛 S・Z 4
-    /// hands (the book's 「【1】〜【4】をくり返す」), 丸四つ組 2, 丸源氏 4, 平源氏 6.
+    /// hands (the book's 「【1】〜【4】をくり返す」), 丸四つ組 2, 丸源氏 4, 平源氏 6,
+    /// 角八つ組 4.
     @Test(arguments: [
         ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("maru-yotsu-4", 2),
-        ("maru-genji-16", 4), ("hira-genji-16", 6),
+        ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4),
     ])
     func aRoundIsOneDan(recipeID: String, hands: Int) throws {
         let working = try working(try recipe(recipeID))

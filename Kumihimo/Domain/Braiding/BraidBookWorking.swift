@@ -551,6 +551,9 @@ struct BraidBookWorking: Equatable, Sendable {
                 let at: Int
                 if let end = carry.end {
                     at = end == face.clockwiseFirst ? carry.fromTheEnd : threads.count - 1 - carry.fromTheEnd
+                } else if carry.isTheMiddle {
+                    guard threads.count % 2 == 1 else { return nil }
+                    at = threads.count / 2
                 } else {
                     guard threads.count == 1 else { return nil }
                     at = 0

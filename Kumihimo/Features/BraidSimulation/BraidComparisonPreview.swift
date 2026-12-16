@@ -15,13 +15,14 @@ import os
 ///
 ///     --ui-testing-yatsu-kongo-solid   the solid, full screen
 ///     --ui-testing-yatsu-kongo-card    the card, as the results list lays it out
-///     --yatsu-kongo-recipe=s|z|yotsu|maru|hira           which braid (default s)
+///     --yatsu-kongo-recipe=s|z|yotsu|maru|hira|kaku      which braid (default s)
 ///     --yatsu-kongo-colouring=plain|book|each|fixture1|fixture2|fixture3|weft|arrow|ladder
 ///                                      one colour (the default), the recipe's own,
 ///                                      every thread told apart, and — sixteen
 ///                                      threads only — the editor's fixtures: 丸源氏
 ///                                      1 to 3, 平源氏's weft, arrow feather and
-///                                      ladder
+///                                      ladder. Or colour numbers from place 1 on,
+///                                      505,528,…: a photograph's, to put beside it
 ///     --yatsu-kongo-zoom=<factor>      zoomed in, as a pinch would (clamped)
 ///     --yatsu-kongo-roll=<degrees>     turned about the braid's own axis
 ///     --braid-frames                   turns the solid on and on and logs how long
@@ -38,6 +39,7 @@ enum BraidComparisonPreviewData {
         case "yotsu": BraidMethodCatalog.maruYotsu4Recipe
         case "maru": BraidMethodCatalog.maruGenji16Recipe
         case "hira": BraidMethodCatalog.hiraGenji16Recipe
+        case "kaku": BraidMethodCatalog.kakuYatsu8Recipe
         default: BraidMethodCatalog.yatsuKongoS8Recipe
         }
     }
@@ -53,7 +55,11 @@ enum BraidComparisonPreviewData {
         case "weft": ProjectEditorPreviewData.hiraGenjiSurfaceFixtureC
         case "arrow": ProjectEditorPreviewData.hiraGenjiSurfaceArrowFeather
         case "ladder": ProjectEditorPreviewData.hiraGenjiSurfaceLadder
-        default: nil
+        case let numbers?: numbers.split(separator: ",").enumerated().compactMap { index, number in
+            ThreadColorCatalog.colors.first { $0.code == number }
+                .map { ThreadAssignment(position: index + 1, colorID: $0.id) }
+        }
+        case nil: nil
         }
         return (1...recipe.colouring.count).map { position in
             named?.first { $0.position == position }
