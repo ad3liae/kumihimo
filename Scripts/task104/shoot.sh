@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 app=$1; udid=$2
-id=com.example.Kumihimo; out=.build/task104/shots
+id=com.example.Kumihimo; out=${OUT:-.build/task104}/shots      # beside.py も同じ OUT を読む
 mkdir -p "$out"
 xcrun simctl install "$udid" "$app"
 xcrun simctl launch "$udid" "$id" >/dev/null; sleep 6        # 入れた直後の最初の起動は遅い

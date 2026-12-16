@@ -37,6 +37,7 @@ def write() -> None:
         ex.rv.BRAIDS["neji"] = ex.rv.Braid(f"neji5_w{w:g}", lam, wk.sk.N)    # only its start's name is read
         head, raw = ex.header(replace(was.TASK, id=name), sh, g, path, way, {way: rows[0][0]}, was.TASK.number, False)
         head["making"]["rule"] = "Σ wᵢ ℓᵢ（wᵢ は糸の張力、ℓᵢ は長さ）が最小、重なり無し、曲げ無し（ℓ_b = 0）。点は 3 次元で自由、区間の繰り返しの条件つき（Task 095・103・105）。区間のねじの角は自由"
+        head["making"]["layingText"] = ex.WAY_TEXT[way] + "。もう一方（ねじる）は、この解では試していない"
         head["making"]["solve"].update(start=f"neji5_w{w:g}", task=105, tried={os.path.basename(p)[:-4]: round(e, 5) for e, p in rows})
         head["tension"] = {"rule": "糸ごとの張力 wᵢ。比だけに意味がある。横方向の糸（黄、5・6・13・14）とほかの糸", "across": w, "others": 1.0, "yarns": {str(n): (w if nj.ACROSS[n - 1] else 1.0) for n in range(1, 17)}}
         head["numbering"] = {"rule": "区間の始まりで糸が居る場所。レシピ本 p.65「糸の配色と配置」の図を、北の左から上から見て時計回りに数えた（Task 103 の書き出しと同じ番号）",

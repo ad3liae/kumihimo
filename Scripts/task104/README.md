@@ -4,7 +4,7 @@
 ここにあるのは、S の鏡を書く道具とその書き出し、色選び、重さの測り、写真と並べる道具。
 Python は Task 075 の venv（`.build/task075/venv`）。写真と頁の画像の取り出し方は `Scripts/task103/README.md`。絵と録画はどれも git の外に出る（本の写真が入るため）。
 
-**`export/jyuroku-kongo-nejiri-s-16.json`・`.f32` が S の正本。** アプリへは `Scripts/task098/copy_sections.sh` が写す。
+`export/jyuroku-kongo-nejiri-s-16.json`・`.f32` は、Task 103 の解（w = 1）の鏡で、**Task 110 までアプリの S の正本だった。** いまの正本は `Scripts/task110/export/`（w = 0.5 の解）で、ここのものは写さない。
 
 `P=.build/task075/venv/bin/python` として、リポジトリの根から。
 

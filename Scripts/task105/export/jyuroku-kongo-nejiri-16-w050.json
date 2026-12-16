@@ -49,7 +49,7 @@
   "making": {
     "rule": "Σ wᵢ ℓᵢ（wᵢ は糸の張力、ℓᵢ は長さ）が最小、重なり無し、曲げ無し（ℓ_b = 0）。点は 3 次元で自由、区間の繰り返しの条件つき（Task 095・103・105）。区間のねじの角は自由",
     "laying": "least",
-    "layingText": "束は一番回らない（ねじらない）。両方の敷き方が同じになる組み",
+    "layingText": "束は一番回らない（ねじらない）。もう一方（ねじる）は、この解では試していない",
     "lengthOverAxis": 1.91019,
     "lengthOverAxisOtherLaying": null,
     "greatestOverlap": 1.61e-05,

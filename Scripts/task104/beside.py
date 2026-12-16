@@ -19,8 +19,8 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "task103"))
 import photo as ph  # noqa: E402
 
-SHOTS = ".build/task104/shots"
-PEEK = ".build/task104/peek"
+OUT = os.environ.get("OUT", ".build/task104")
+SHOTS, PEEK = os.path.join(OUT, "shots"), os.path.join(OUT, "peek")
 FONT = "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc"
 APART = 12                              # 地の色からこれだけ離れた画素が紐
 WIDE, LONG, PAD = 150, 1500, 8          # px
