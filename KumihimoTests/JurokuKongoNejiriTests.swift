@@ -147,4 +147,21 @@ struct JurokuKongoNejiriTests {
             }
         }
     }
+
+    /// **The notice says what this braid's solid was solved for** (Task 110, the
+    /// reviewer's words): the crossing threads pulled half as hard. Every other
+    /// braid's silks were pulled alike, and their notices say the plain sum.
+    @Test func onlyThisBraidsNoticeSaysTheCrossingThreadsWerePulledHalf() {
+        let half = "立体は、横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+        let alike = "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+        #expect(BraidPresetCatalog.jurokuKongoNejiriZ.prototypeNotice
+                == "手順は『かわいい組ひもの教科書』p.88から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
+        #expect(BraidPresetCatalog.jurokuKongoNejiriS.prototypeNotice
+                == "手順は『かわいい組ひもの教科書』p.89から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
+        let others = BraidPresetCatalog.presets.filter { ![Self.z.id, Self.s.id].contains($0.id.rawValue) }
+        #expect(others.count == 6)
+        for preset in others {
+            #expect(preset.prototypeNotice.hasSuffix("から。" + alike), "\(preset.displayName)")
+        }
+    }
 }
