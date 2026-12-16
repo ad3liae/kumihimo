@@ -1955,6 +1955,7 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 
 - `BraidStandDrawing(seenFromAfar: true)`: 印・線・番号を台の大きさに合わせて太らせ、矢印を糸の線の上に描く。既定は `false` で、詳細シートの絵は変わらない。
 - `BraidingPlayback`: **今の手は `step` だけが決め、滑る動きは見せ方にすぎない。** 滑っている途中のタップも、ちょうど1手として数える。自動の時計は、どれだけ遅れて起きても1手しか進めない。
+- **戻る動きは、同じ手の時刻を減らして見せる**（追補1、2026-12-17）。玉の所は手と時刻だけの関数（`BraidStepFrame.at`）なので、逆向きの絵は別に書かない。`BraidStepPlayback` と `BraidingPlayback` の位置が `isGoingBack` を持ち、次の3つだけがそれを読む: 矢印（玉が元の場所に着くまで出さない。行き先を指す矢印は、戻る玉と逆を向くため）、段の数（`BraidingSession.stepCounted`）、「視差効果を減らす」（`Position.shown` で、戻った先をすぐ出す）。手の終わりの休み 0.4 秒は飛ばす（押してから動き出すまで間が空くため）。
 - `BraidingWords`: 文の大きさは、組みのいちばん長い文が入る大きさを測って決める（手ごとには変えない）。
 - **画面を押さえるのは、キーのために集中（focus）を持つビュー1つ。** そのため、キーボードの分の余白を空けないように `.ignoresSafeArea(.keyboard)` が要る（無いと、作品名を打った後に開き直したとき下半分が空いた）。
 
