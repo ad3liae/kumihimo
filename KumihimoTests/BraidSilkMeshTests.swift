@@ -194,7 +194,7 @@ struct BraidSilkMeshTests {
         let widest = try #require(widths.max()), narrowest = try #require(widths.min())
         #expect(widest <= tallest + 2 && widest >= tallest * 0.85, "\(widest) of \(tallest)")
         // A flat braid that goes round along its length shows its edge in turn, so
-        // it is no narrower than it is thick (十六金剛ねじり組, Task 104: 0.59).
+        // it is no narrower than it is thick (十六金剛ねじり組, Task 110: 0.44).
         let outline = section.outline
         let neck = section.turn == 0 ? 0.6 : min(0.6, 0.95 * outline.narrowest / outline.widest)
         #expect(narrowest >= widest * neck, "\(narrowest) of \(widest)")

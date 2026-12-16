@@ -143,14 +143,19 @@ enum BraidPresetCatalog {
     /// textbook's hands; the textbook's own name for the braid is kept off the
     /// screen (`docs/sources.md`).
     ///
-    /// **`.flat`**: a cut across it is flat, 7.68 D by 4.54 D, and this says what
+    /// **`.flat`**: a cut across it is flat, 8.58 D by 3.75 D, and this says what
     /// a cut is. That the flat side goes round along the braid is the solved
     /// section's own turn, not another kind of cut.
+    ///
+    /// **Solved with its crossing threads (5, 6, 13, 14) pulled half as hard as
+    /// the others**, the only braid whose silks are not all pulled alike. The
+    /// author chose the half by the recipe book's photograph (p.20, Task 110); it
+    /// is no evidence of how hard a real braid's threads are pulled.
     static let jurokuKongoNejiriZ = BraidPreset(
         id: .jurokuKongoNejiriZ16,
         displayName: "十六金剛ねじりZ",
         supportedThreadCounts: [16],
-        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
         prototypeNotice: notice(textbookPages: "p.88", nameFrom: (.recipeBook, "p.65"))
     )
@@ -159,7 +164,7 @@ enum BraidPresetCatalog {
         id: .jurokuKongoNejiriS16,
         displayName: "十六金剛ねじりS",
         supportedThreadCounts: [16],
-        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
         prototypeNotice: notice(textbookPages: "p.89", nameFrom: (.recipeBook, "p.65"))
     )

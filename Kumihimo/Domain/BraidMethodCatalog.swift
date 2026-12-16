@@ -867,7 +867,7 @@ enum BraidMethodCatalog {
     ///
     /// The book's slits are the book steps, as printed, and the step animation
     /// works those. **The places are the solved section's thread numbers**
-    /// (`Scripts/task103/export/`, `numbering`): slit 8 is place 1 and they run
+    /// (`Scripts/task110/export/`, `numbering`): slit 8 is place 1 and they run
     /// clockwise, a pair of the book to a pair of places
     /// (`jurokuKongoNejiriStartingSlits`).
     ///
