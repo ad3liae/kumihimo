@@ -32,9 +32,9 @@ pdfimages -j -f 88 -l 89 ".build/sources/かわいい組ひもの教科書.pdf" 
 | `$P Scripts/task103/ribbon.py` | 平たさ・らせん・縁の糸の測り方を、答えの分かる帯で | すぐ |
 | `$P Scripts/task103/tubes.py ladder 1`、`1.5`、`2`、`3` | 一段目（管 16 本）。5 D から詰める | 4 本並べて 3 分 |
 | `$P Scripts/task103/tubes.py across`、`table` | 別の w の解から解き直して同じ所に着くか。一段目の表 | 二段目と並べて 19 分、すぐ |
-| `$P Scripts/task103/silks.py ladder 1 least --to 1`、`1 own`、`1.5 least`、`1.5 own` | 二段目（絹糸 10 本の束）。1.25 D で絹糸がすり抜けて止まる | 4 本並べて 35 分 |
+| `$P Scripts/task103/silks.py ladder 1 least --to 1`、`1 own`、`1.5 least`、`1.5 own` | 二段目（絹糸 10 本の束）。1.25 D で「すり抜けた」と止まる（**検査の誤り**。`Scripts/task105/README.md`） | 4 本並べて 35 分 |
 | `$P Scripts/task103/silks.py rung 1 least 1.5 1.45`、`1.5 1.4`、`1.4 1.35`、`1.35 1.3`、`rung 1 own` も同じ（1.35 まで） | 写真に合う λ のまわりの細かい段。**採ったのは `1 least` の 1.45** | 1 段 1〜3 分 |
-| `$P Scripts/task103/silks.py pull 1 least 1.5 --at 2`、`3`、`0.5` | 同じ λ のまま w だけ変えて解き続ける | 1〜3 分（0.5 はすり抜けて止まる） |
+| `$P Scripts/task103/silks.py pull 1 least 1.5 --at 2`、`3`、`0.5` | 同じ λ のまま w だけ変えて解き続ける | 1〜3 分（0.5 は「すり抜けた」と止まる。同じ検査の誤り） |
 | `$P Scripts/task103/silks.py table` | 二段目の表 | 数秒 |
 | `$P Scripts/task103/photo.py known`、（引数なし） | 答えの分かる帯、写真（レシピ本と教科書） | 数秒 |
 | `$P Scripts/task103/picture.py solves` | 全部の解を写真と同じ読みで。合う λ | 1.5 分 |
