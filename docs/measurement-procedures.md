@@ -518,9 +518,10 @@ bookA p.8–9 の拡大（3584×2058）。角は紐を横切る向きからの�
 **測る手順ではなく、見比べる画像を作り直せるようにするための手順である。**数は読まない（読んだのは頂点数と生成時間だけ）。
 
 1. デバッグビルドの起動引数で、八つ金剛の立体（またはカード）を直接開く
-   （`Kumihimo/Features/BraidSimulation/BraidComparisonPreview.swift`。本番UIには何も足していない。名前は八つ金剛のときのまま、5つの組みに使える）:
-   `--ui-testing-yatsu-kongo-solid`／`--ui-testing-yatsu-kongo-card`、`--yatsu-kongo-recipe=s|z|yotsu|hira|maru`、
-   `--yatsu-kongo-colouring=plain|book|each`（1色・レシピの見本配色・12色を場所の順に。Task 098 で `eight` を `each` に改めた）、`--yatsu-kongo-roll=<度>`（長軸まわり）。
+   （`Kumihimo/Features/BraidSimulation/BraidComparisonPreview.swift`。本番UIには何も足していない。名前は八つ金剛のときのまま、6つの組みに使える）:
+   `--ui-testing-yatsu-kongo-solid`／`--ui-testing-yatsu-kongo-card`、`--yatsu-kongo-recipe=s|z|yotsu|hira|maru|kaku`、
+   `--yatsu-kongo-colouring=plain|book|each`（1色・レシピの見本配色・12色を場所の順に。Task 098 で `eight` を `each` に改めた。
+   Task 102 から、`505,528,…` のように色番号を場所1から並べても渡せる＝写真に近い色で撮るため）、`--yatsu-kongo-roll=<度>`（長軸まわり）。
    `--braid-frames` を付けると、紐を毎コマ回し、2秒ごとのコマ数といちばん長い1コマをログ（区分 `BraidFrames`）に出す（Task 098）。
    描くのはエディタと同じ `BraidSolidPreview`／`BraidThumbnailView` で、素材・照明・カメラは同じ。
 2. `sh Scripts/task045/render.sh <UDID> <app> .build/task045/<状態> <状態>` が、S/Z × 3配色 × 回転 0・30・60・90・180・270° と
