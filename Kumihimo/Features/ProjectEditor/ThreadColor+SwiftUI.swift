@@ -10,6 +10,13 @@ extension ThreadColor {
         Color(sRGB: renderColor.sRGB)
     }
 
+    /// Black or white, whichever a number written on this colour is read in: the
+    /// board's balls and the step stand's picked out one.
+    var numberColor: Color {
+        let luminance = 0.299 * value.red + 0.587 * value.green + 0.114 * value.blue
+        return luminance > 0.58 ? .black : .white
+    }
+
     var uiColor: UIColor {
         UIColor(sRGB: renderColor.sRGB)
     }

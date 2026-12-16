@@ -27,6 +27,7 @@ struct BraidStepsView: View {
     /// The thread picked out, by the place it began at, and what picks one
     /// (Task 106).
     private let selected: Int?
+    private let fadesOthers: Bool
     private let select: (Int?) -> Void
 
     @State private var playback: BraidStepPlayback
@@ -41,7 +42,7 @@ struct BraidStepsView: View {
 
     init(
         recipe: BraidRecipe?, assignments: [ThreadAssignment], room: CGSize,
-        selected: Int? = nil, select: @escaping (Int?) -> Void = { _ in }
+        selected: Int? = nil, fadesOthers: Bool = true, select: @escaping (Int?) -> Void = { _ in }
     ) {
         let colours = Dictionary(
             assignments.map { ($0.position, $0.colorID) }, uniquingKeysWith: { first, _ in first }
@@ -54,6 +55,7 @@ struct BraidStepsView: View {
         self.source = recipe?.source
         self.room = room
         self.selected = selected
+        self.fadesOthers = fadesOthers
         self.select = select
         // The playback steps through the hands, the settings and the
         // fast-forwards, on and on: the stage plays its round again, the
@@ -85,7 +87,8 @@ struct BraidStepsView: View {
                             stage: stage,
                             colours: colours,
                             threads: moment.threads,
-                            selected: selected
+                            selected: selected,
+                            fadesOthers: fadesOthers
                         )
                         .accessibilityElement()
                         .accessibilityLabel(BraidStepsStrings.standAccessibilityLabel)

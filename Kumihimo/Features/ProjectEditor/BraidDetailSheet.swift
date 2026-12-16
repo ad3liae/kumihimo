@@ -27,6 +27,9 @@ struct BraidDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// The place on the stand of the thread picked out.
     @State private var selectedPlace: Int?
+    /// **While its colours are open the braid is shown in all its colours**, the
+    /// others not set back: a colour is chosen for how the whole comes out.
+    @State private var showsColors = false
     @State private var showsNotes = false
     /// How tall the thread's row stands, measured, so the steps can take the rest
     /// of the lower part.
@@ -103,7 +106,7 @@ struct BraidDetailSheet: View {
         if let recipe {
             BraidSolidPreview(
                 recipe: recipe, assignments: assignments, controller: controller,
-                selected: selectedPlace, select: { selectedPlace = $0 }
+                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 }
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
@@ -117,7 +120,9 @@ struct BraidDetailSheet: View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: Self.spacing) {
-                    SelectedThreadRow(assignment: selectedAssignment, setColor: setColor)
+                    SelectedThreadRow(
+                        assignment: selectedAssignment, setColor: setColor, showsColors: $showsColors
+                    )
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                             rowHeight = $0
                         }
@@ -130,6 +135,7 @@ struct BraidDetailSheet: View {
                             height: stepsHeight(inPartOfHeight: geometry.size.height)
                         ),
                         selected: selectedPlace,
+                        fadesOthers: !showsColors,
                         select: { selectedPlace = $0 }
                     )
                 }
@@ -170,7 +176,7 @@ struct BraidDetailSheet: View {
     private func announceSelection() {
         guard UIAccessibility.isVoiceOverRunning, let selectedAssignment else { return }
         AccessibilityNotification.Announcement(BraidStepsStrings.thread(
-            atPlace: selectedAssignment.position,
+            begunAt: selectedAssignment.position,
             color: ThreadColorCatalog.color(for: selectedAssignment.colorID)
         )).post()
     }

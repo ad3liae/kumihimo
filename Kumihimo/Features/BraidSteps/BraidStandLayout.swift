@@ -53,8 +53,15 @@ struct BraidStandLayout {
         CGPoint(x: middle.x + point.x * scale, y: middle.y + point.y * scale)
     }
 
+    /// The thread a finger means, by the place it began at: the one in the nearest
+    /// ball **now**, wherever the steps have taken it. `threads` says which thread
+    /// each ball is.
+    func place(at location: CGPoint, of balls: [BraidStepFrame.Ball], threads: [Int: Int]) -> Int? {
+        ball(at: location, of: balls).flatMap { threads[$0.thread] }
+    }
+
     /// The ball nearest a finger, if one is near enough.
-    func ball(at location: CGPoint, of balls: [BraidStepFrame.Ball]) -> BraidStepFrame.Ball? {
+    private func ball(at location: CGPoint, of balls: [BraidStepFrame.Ball]) -> BraidStepFrame.Ball? {
         func distance(to ball: BraidStepFrame.Ball) -> CGFloat {
             let point = onCanvas(ball.point)
             return hypot(point.x - location.x, point.y - location.y)

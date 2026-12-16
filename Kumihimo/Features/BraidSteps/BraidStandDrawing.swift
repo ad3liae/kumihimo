@@ -7,14 +7,20 @@ struct BraidStandDrawing: View {
     let colours: [Int: ThreadColorID]
     /// Which thread each ball is, for its colour.
     let threads: [Int: Int]
-    /// The thread picked out, by the place it began at (Task 106): the others are
-    /// drawn faint, and its ball has a ring of its own.
+    /// The thread picked out, by the place it began at (Task 106): its ball has a
+    /// ring of its own and that place's number on it, as on the board the colours
+    /// are set out on, and takes both with it as the steps move it.
     var selected: Int?
+    /// Whether the others are drawn faint behind it.
+    var fadesOthers = true
 
     private static let boardRadius: Double = 1.07
     private static let holeRadius: Double = 0.11
     /// How much of the threads not picked out is left.
     private static let faint: Double = 0.35
+    /// The least radius of the ball picked out, so that its number can be read: the
+    /// balls of sixteen threads on an iPhone are smaller.
+    private static let leastNumberedRadius: CGFloat = 8
 
     var body: some View {
         Canvas { context, size in
@@ -64,23 +70,35 @@ struct BraidStandDrawing: View {
             for ball in balls {
                 let centre = onCanvas(ball.point)
                 let isSelected = isSelected(ball)
+                let radius = isSelected ? max(ballRadius, Self.leastNumberedRadius) : ballRadius
+                // Closer in round a ball drawn larger than the rest, whose neighbours
+                // it would hide.
+                let (ring, ringWidth): (CGFloat, CGFloat) = radius > ballRadius ? (2.75, 2) : (4, 3)
                 if ball.isCarried {
                     // Outside the selected ball's own ring.
                     context.stroke(
-                        circle(at: centre, radius: ballRadius + (isSelected ? 8 : 4)),
+                        circle(at: centre, radius: radius + (isSelected ? ring + ringWidth + 1 : 4)),
                         with: .color(.accentColor), lineWidth: 3
                     )
                 }
                 if isSelected {
                     context.stroke(
-                        circle(at: centre, radius: ballRadius + 4), with: .color(.primary), lineWidth: 3
+                        circle(at: centre, radius: radius + ring), with: .color(.primary), lineWidth: ringWidth
                     )
                 }
-                let bobbin = circle(at: centre, radius: ballRadius)
+                let bobbin = circle(at: centre, radius: radius)
                 var context = context
                 context.opacity = opacity(of: ball)
                 context.fill(bobbin, with: .color(colour(of: ball.thread)))
                 context.stroke(bobbin, with: .color(.primary.opacity(0.7)), lineWidth: 1.5)
+                if isSelected, let selected {
+                    context.draw(
+                        Text(verbatim: "\(selected)")
+                            .font(.system(size: min(radius * 1.1, 16), weight: .bold))
+                            .foregroundStyle(threadColour(of: ball.thread)?.numberColor ?? .primary),
+                        at: centre
+                    )
+                }
             }
         }
         .aspectRatio(1, contentMode: .fit)
@@ -98,11 +116,15 @@ struct BraidStandDrawing: View {
     }
 
     private func opacity(of ball: BraidStepFrame.Ball) -> Double {
-        selected == nil || isSelected(ball) ? 1 : Self.faint
+        selected == nil || !fadesOthers || isSelected(ball) ? 1 : Self.faint
     }
 
     private func colour(of thread: Int) -> Color {
-        colours[threads[thread] ?? thread].flatMap(ThreadColorCatalog.color(for:))?.swiftUIColor ?? .gray
+        threadColour(of: thread)?.swiftUIColor ?? .gray
+    }
+
+    private func threadColour(of thread: Int) -> ThreadColor? {
+        colours[threads[thread] ?? thread].flatMap(ThreadColorCatalog.color(for:))
     }
 
     private func circle(at centre: CGPoint, radius: CGFloat) -> Path {

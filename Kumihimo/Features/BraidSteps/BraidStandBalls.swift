@@ -26,7 +26,7 @@ struct BraidStandBalls: View {
                 Color.clear
                     .contentShape(.rect)
                     .onTapGesture { location in
-                        select(layout.ball(at: location, of: frame.balls).flatMap { threads[$0.thread] })
+                        select(layout.place(at: location, of: frame.balls, threads: threads))
                     }
                     .accessibilityHidden(true)
                 ForEach(balls, id: \.place) { ball in
@@ -53,7 +53,7 @@ struct BraidStandBalls: View {
 
     private func label(of place: Int) -> String {
         BraidStepsStrings.thread(
-            atPlace: place, color: colours[place].flatMap(ThreadColorCatalog.color(for:))
+            begunAt: place, color: colours[place].flatMap(ThreadColorCatalog.color(for:))
         )
     }
 }

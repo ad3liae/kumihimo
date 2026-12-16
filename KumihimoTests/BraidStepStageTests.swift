@@ -243,6 +243,40 @@ struct BraidStepStageTests {
         }
     }
 
+    /// **A finger on a ball means the thread in it now, by the place it began at**
+    /// (Task 106 追補1). 丸源氏's first two hands by the book: 10 and 7, the ends of
+    /// 3面, to the middle of 1面; then 15 and 2, its ends, to the middle of 3面. Once
+    /// the dan is done and set back, the next begins with the balls named afresh.
+    @Test func aFingerOnABallMeansTheThreadInItNow() throws {
+        let stage = try stage(try recipe("maru-genji-16"))
+        let layout = BraidStandLayout(size: CGSize(width: 300, height: 300), labels: stage.labels) { _, size in
+            CGSize(width: size, height: size)
+        }
+        let expected: [(step: Int, top: [Int], bottom: [Int])] = [
+            (0, [15, 16, 1, 2], [10, 9, 8, 7]),
+            (2, [16, 10, 7, 1], [9, 15, 2, 8]),
+            (stage.stepCount, [16, 10, 7, 1], [9, 15, 2, 8]),
+        ]
+        for (step, top, bottom) in expected {
+            let moment = stage.moment(atStep: step, time: 0, reduceMotion: false)
+            let balls = BraidStepFrame.at(
+                0, of: moment.stations, carried: moment.stations.carried, reduceMotion: false
+            ).balls
+            func touched(_ isThere: (CGPoint) -> Bool) -> [Int?] {
+                balls.map(\.point).filter(isThere).sorted { $0.x < $1.x }.map { point in
+                    // A little off the ball's middle, as a finger is.
+                    let on = layout.onCanvas(point)
+                    return layout.place(
+                        at: CGPoint(x: on.x + 2, y: on.y - 3), of: balls, threads: moment.threads
+                    )
+                }
+            }
+            #expect(touched { $0.y < -abs($0.x) } == top, "step \(step)")
+            #expect(touched { $0.y > abs($0.x) } == bottom, "step \(step)")
+            #expect(layout.place(at: layout.middle, of: balls, threads: moment.threads) == nil)
+        }
+    }
+
     // MARK: 7. No dan is worked again
 
     /// **Every step is a normal hand's length, with no fast-forward** (Task 069):
