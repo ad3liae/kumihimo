@@ -37,6 +37,10 @@ final class ProjectEditorStore {
     var selectedThreadPosition: Int?
     var pendingThreadCount: Int?
     var showsThreadCountReductionConfirmation = false
+    /// A braid of another thread count or stand, waiting to be confirmed: it takes the
+    /// colours there are with it (Task 107).
+    private(set) var pendingBraid: BraidPreset?
+    var showsBraidChangeConfirmation = false
     var showsSaveError = false
     var simulationResultsState: SimulationResultsState
 
@@ -46,9 +50,11 @@ final class ProjectEditorStore {
     init(
         persistence: ProjectEditorPersistenceService,
         projectID: UUID? = nil,
+        startingWith presetID: BraidPresetID? = nil,
         simulationResultsState: SimulationResultsState = .available
     ) {
-        let initialDraft = ProjectDraft()
+        let initialDraft = presetID.flatMap(BraidPresetCatalog.preset(for:))
+            .map(ProjectDraft.init(startingWith:)) ?? ProjectDraft()
         self.persistence = persistence
         self.draft = initialDraft
         self.selectedThreadCount = initialDraft.threadCount
@@ -84,6 +90,12 @@ final class ProjectEditorStore {
 
     var canOverwrite: Bool {
         canSave && isExistingProject && hasUnsavedChanges
+    }
+
+    /// The braid the project is of, or `nil` with none chosen, or one the app does not
+    /// handle. **What the editor is laid out by** (Task 107).
+    var selectedBraidPreset: BraidPreset? {
+        draft.selectedBraidPresetID.flatMap(BraidPresetCatalog.preset(for:))
     }
 
     var availableBraidPresets: [BraidPreset] {
@@ -216,6 +228,32 @@ final class ProjectEditorStore {
             return
         }
         draft.chooseBraid(preset)
+    }
+
+    /// Chooses any braid there is (Task 107). **The colours stay with one of the same
+    /// stand and thread count**; another has to be confirmed first, because it brings its
+    /// own in their place.
+    func requestBraid(_ preset: BraidPreset) {
+        if draft.takes(preset) {
+            selectBraidPreset(preset.id)
+        } else {
+            pendingBraid = preset
+            showsBraidChangeConfirmation = true
+        }
+    }
+
+    func confirmBraidChange() {
+        if let pendingBraid {
+            draft.startAgain(with: pendingBraid)
+            selectedThreadCount = draft.threadCount
+            selectedThreadPosition = nil
+        }
+        cancelBraidChange()
+    }
+
+    func cancelBraidChange() {
+        pendingBraid = nil
+        showsBraidChangeConfirmation = false
     }
 
     private func applyThreadCount(_ count: Int) {

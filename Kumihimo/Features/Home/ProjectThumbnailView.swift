@@ -2,14 +2,20 @@ import ImageIO
 import SwiftUI
 
 struct ProjectThumbnailView: View {
-    let thumbnailData: Data?
+    let project: KumihimoProject
+
+    /// For a project saved before its picture was saved with it (Task 107). **Drawn to
+    /// be shown and not written**: looking at the list changes no project.
+    @State private var drawn: Data?
 
     var body: some View {
         Group {
             if let image = decodedImage {
                 Image(decorative: image, scale: 1)
                     .resizable()
+                    .interpolation(.high)
                     .scaledToFill()
+                    .background(.quaternary.opacity(0.35))
             } else {
                 ZStack {
                     LinearGradient(
@@ -30,12 +36,19 @@ struct ProjectThumbnailView: View {
                 .stroke(.separator, lineWidth: 0.5)
         }
         .accessibilityHidden(true)
+        .task(id: project.updatedAt) {
+            guard project.thumbnailData == nil else { return }
+            let (braid, assignments) = (project.braidPresetID, project.threadAssignments)
+            drawn = await Task.detached(priority: .userInitiated) {
+                ProjectThumbnail.data(braid: braid, assignments: assignments)
+            }.value
+        }
     }
 
     private var decodedImage: CGImage? {
         guard
-            let thumbnailData,
-            let source = CGImageSourceCreateWithData(thumbnailData as CFData, nil)
+            let data = project.thumbnailData ?? drawn,
+            let source = CGImageSourceCreateWithData(data as CFData, nil)
         else {
             return nil
         }

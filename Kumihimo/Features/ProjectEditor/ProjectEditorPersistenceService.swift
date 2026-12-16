@@ -45,7 +45,7 @@ struct ProjectEditorPersistenceService {
             threadCount: draft.threadCount,
             standKind: draft.standKind,
             threadAssignments: draft.threadAssignments,
-            thumbnailData: draft.thumbnailData,
+            thumbnailData: thumbnail(of: draft),
             createdAt: timestamp,
             updatedAt: timestamp
         )
@@ -66,10 +66,16 @@ struct ProjectEditorPersistenceService {
         project.threadCount = draft.threadCount
         project.standKind = draft.standKind
         project.threadAssignments = draft.threadAssignments
-        project.thumbnailData = draft.thumbnailData
+        project.thumbnailData = thumbnail(of: draft)
         project.updatedAt = now()
         try saveOrRollback()
         return project
+    }
+
+    private func thumbnail(of draft: ProjectDraft) -> Data? {
+        ProjectThumbnail.data(
+            braid: draft.selectedBraidPresetID, assignments: draft.threadAssignments
+        )
     }
 
     private func validate(_ project: KumihimoProject) throws {

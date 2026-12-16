@@ -32,7 +32,6 @@ struct ProjectDraft: Equatable, Sendable {
     var standKind: BraidStandKind
     var threadCount: Int
     var threadAssignments: [ThreadAssignment]
-    var thumbnailData: Data?
 
     init(
         name: String = "",
@@ -40,8 +39,7 @@ struct ProjectDraft: Equatable, Sendable {
         braidTypeName: String = KumihimoProject.undecidedBraidName,
         standKind: BraidStandKind = .round,
         threadCount: Int = 4,
-        threadAssignments: [ThreadAssignment]? = nil,
-        thumbnailData: Data? = nil
+        threadAssignments: [ThreadAssignment]? = nil
     ) {
         self.name = name
         self.selectedBraidPresetID = selectedBraidPresetID
@@ -50,8 +48,14 @@ struct ProjectDraft: Equatable, Sendable {
         self.threadCount = threadCount
         self.threadAssignments = threadAssignments
             ?? Self.defaultAssignments(count: threadCount)
-        self.thumbnailData = thumbnailData
         normalizeAssignments()
+    }
+
+    /// A new project of a braid (Task 107): its stand, its threads and the colours its
+    /// recipe is shown in.
+    init(startingWith preset: BraidPreset) {
+        self.init()
+        startAgain(with: preset)
     }
 
     init(project: KumihimoProject) {
@@ -61,8 +65,7 @@ struct ProjectDraft: Equatable, Sendable {
             braidTypeName: project.braidTypeName,
             standKind: project.standKind,
             threadCount: project.threadCount,
-            threadAssignments: project.threadAssignments,
-            thumbnailData: project.thumbnailData
+            threadAssignments: project.threadAssignments
         )
         if let key = project.selectedBraidRecipeID, project.braidPresetID == nil {
             unhandledBraid = UnhandledBraid(key: key, name: project.braidTypeName)
@@ -98,6 +101,26 @@ struct ProjectDraft: Equatable, Sendable {
         selectedBraidPresetID = preset?.id
         braidTypeName = preset?.displayName ?? KumihimoProject.undecidedBraidName
         unhandledBraid = nil
+    }
+
+    /// Whether the braid is worked on the stand and with the threads there are now, so
+    /// that it can be chosen and the colours stay.
+    func takes(_ preset: BraidPreset) -> Bool {
+        preset.supports(threadCount: threadCount) && preset.supports(standKind: standKind)
+    }
+
+    /// Takes the braid with all that is its own: **the stand, the thread count, and its
+    /// recipe's colours in place of the ones there were**. Nothing for a braid without a
+    /// recipe, which the app cannot braid.
+    mutating func startAgain(with preset: BraidPreset) {
+        guard let recipe = BraidMethodCatalog.recipe(for: preset.id), let stand = preset.standKind else {
+            return
+        }
+        standKind = stand
+        threadCount = recipe.colouring.count
+        threadAssignments = recipe.colouring
+        normalizeAssignments()
+        chooseBraid(preset)
     }
 
     mutating func setThreadCount(_ newCount: Int) {

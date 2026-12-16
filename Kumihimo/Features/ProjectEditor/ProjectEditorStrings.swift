@@ -17,6 +17,12 @@ enum ProjectEditorStrings {
     static let boardAccessibilityLabel = "組ひも台の糸配置"
     static let chooseColorTitle = "糸の色"
     static let simulationSection = "組み方別のシミュレーション結果"
+    /// The editor of a project with its braid (Task 107).
+    static let showSteps = "手順を見る"
+    static let compareSection = "この配色でほかの組み方と比べる"
+    static let chooseFromAllBraids = "すべての組み方から選ぶ…"
+    /// Nothing to compare with, as yet.
+    static func onlyBraid(facts: String) -> String { "\(facts)の組み方は、いまのところこれだけです。" }
     static let simulationCalculating = "完成イメージを計算中"
     static let simulationFailedTitle = "完成イメージを生成できませんでした"
     static let simulationFailedMessage = "配色はこのまま保存できます。"
@@ -50,7 +56,7 @@ enum ProjectEditorStrings {
 
     static let thumbnail3DHint = "3D詳細を開きます"
     static let solidGestureHelp = "糸をタップで選択・1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
-    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます。糸は下の台の玉から選べます"
+    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます。糸は台の玉から選べます"
     /// The ⓘ beside the braid's name: how far the braid has been checked, and how
     /// to turn the solid (Task 106).
     static let braidNotes = "この組みについて"

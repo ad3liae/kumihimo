@@ -10,7 +10,7 @@ struct HomeView: View {
         NavigationStack {
             List {
                 NavigationLink {
-                    ProjectEditorContainerView(context: modelContext)
+                    BraidChooserView(context: modelContext)
                 } label: {
                     NewProjectRow()
                 }

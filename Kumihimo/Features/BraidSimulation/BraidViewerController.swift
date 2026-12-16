@@ -6,7 +6,10 @@ import simd
 /// screen; the drag, the pinch and VoiceOver's actions all go through it.
 @MainActor
 final class BraidViewerController: ObservableObject {
+    /// The smallest, whatever the braid opens at: the sections laid are counted for it
+    /// (`BraidViewportCoverage`).
     static let minimumScale: Float = 0.65
+    /// The largest, times what the braid opens at.
     static let maximumScale: Float = 1.8
 
     @Published private(set) var didFailToRender = false
@@ -15,9 +18,16 @@ final class BraidViewerController: ObservableObject {
     private weak var modelRoot: Entity?
     private(set) var roll: Float = 0
     private(set) var scale: Float = 1
+    /// What the braid is first shown at and goes back to (`BraidSolidScene`).
+    private var openingScale: Float = 1
 
-    func connect(modelRoot: Entity) {
+    /// A braid in place of another keeps the turn, and how much closer or further
+    /// than its opening the other was held.
+    func connect(modelRoot: Entity, openingScale: Float = 1) {
         self.modelRoot = modelRoot
+        let zoomed = scale / self.openingScale
+        self.openingScale = openingScale
+        scale = within(zoomed * openingScale)
         applyTransform()
         publishRenderState(didRender: true, didFail: false)
     }
@@ -33,14 +43,18 @@ final class BraidViewerController: ObservableObject {
     }
 
     func zoom(by factor: Float) {
-        scale = min(max(scale * factor, Self.minimumScale), Self.maximumScale)
+        scale = within(scale * factor)
         applyTransform()
     }
 
     func reset() {
         roll = 0
-        scale = 1
+        scale = openingScale
         applyTransform()
+    }
+
+    private func within(_ scale: Float) -> Float {
+        min(max(scale, Self.minimumScale), Self.maximumScale * openingScale)
     }
 
     private func applyTransform() {

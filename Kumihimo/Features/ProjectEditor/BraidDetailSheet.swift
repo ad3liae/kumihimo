@@ -30,7 +30,6 @@ struct BraidDetailSheet: View {
     /// **While its colours are open the braid is shown in all its colours**, the
     /// others not set back: a colour is chosen for how the whole comes out.
     @State private var showsColors = false
-    @State private var showsNotes = false
     /// How tall the thread's row stands, measured, so the steps can take the rest
     /// of the lower part.
     @State private var rowHeight: CGFloat = SelectedThreadRow.minimumHeight
@@ -90,12 +89,7 @@ struct BraidDetailSheet: View {
                 .font(.headline)
                 .lineLimit(1)
                 .accessibilityAddTraits(.isHeader)
-            Button(ProjectEditorStrings.braidNotes, systemImage: "info.circle") { showsNotes = true }
-                .labelStyle(.iconOnly)
-                .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.braidNotes)
-                .popover(isPresented: $showsNotes) {
-                    notes.presentationCompactAdaptation(.popover)
-                }
+            BraidNotesButton(preset: preset)
         }
     }
 
@@ -148,29 +142,6 @@ struct BraidDetailSheet: View {
     private func stepsHeight(inPartOfHeight height: CGFloat) -> CGFloat {
         let left = height - rowHeight - Self.spacing - 2 * Self.verticalPadding
         return max(Self.minimumStepsHeight, left.rounded(.down))
-    }
-
-    /// What the braid says about how far it has been checked, and — when there
-    /// is a solid to turn — how to turn it.
-    private var notes: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(preset.prototypeNotice)
-                if drawsSolid {
-                    Text(ProjectEditorStrings.solidGestureHelp)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .font(.footnote)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding()
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .frame(idealWidth: 320, maxWidth: 360)
-    }
-
-    private var drawsSolid: Bool {
-        recipe.flatMap(BraidSilkLibrary.section(for:)) != nil
     }
 
     private func announceSelection() {

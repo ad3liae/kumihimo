@@ -125,7 +125,10 @@ struct BraidSolidRealityView: UIViewRepresentable {
                     )
                     scene.stand(in: view)
                     self.scene = scene
-                    controller.connect(modelRoot: scene.modelRoot)
+                    controller.connect(
+                        modelRoot: scene.modelRoot,
+                        openingScale: BraidSolidScene.openingScale(of: section)
+                    )
                 }
             } catch {
                 Self.logger.error(

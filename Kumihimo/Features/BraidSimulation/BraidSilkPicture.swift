@@ -61,6 +61,40 @@ struct BraidSilkPicture: Sendable {
         lights = canvas.lights
     }
 
+    /// Samples already drawn, row by row from the top. `nil` when there are not as
+    /// many as the size takes.
+    init?(width: Int, height: Int, threads: [UInt8], lights: [UInt8]) {
+        let count = width * height * Self.samples * Self.samples
+        guard width > 0, height > 0, threads.count == count, lights.count == count else { return nil }
+        self.width = width
+        self.height = height
+        self.threads = threads
+        self.lights = lights
+    }
+
+    /// The middle of the picture, `width` pixels of it: what shows of the same
+    /// braid, as large, where there is less room. `nil` when the picture is not
+    /// that wide.
+    func middle(ofWidth width: Int) -> BraidSilkPicture? {
+        guard width > 0, width <= self.width else { return nil }
+        if width == self.width { return self }
+        let count = width * Self.samples
+        // Whole samples, with two to a pixel, even where half a pixel is cut off.
+        let first = (sampleWidth - count) / 2
+        func middle(_ samples: [UInt8]) -> [UInt8] {
+            var cut = [UInt8]()
+            cut.reserveCapacity(count * sampleHeight)
+            for row in 0..<sampleHeight {
+                let start = row * sampleWidth + first
+                cut.append(contentsOf: samples[start..<(start + count)])
+            }
+            return cut
+        }
+        return BraidSilkPicture(
+            width: width, height: height, threads: middle(threads), lights: middle(lights)
+        )
+    }
+
     /// The picture painted: `colours` is sRGB, thread by thread in the order of
     /// `BraidSilkSection.threads`. Clear where there is no braid.
     func image(colours: [SIMD3<Float>]) -> CGImage? {
