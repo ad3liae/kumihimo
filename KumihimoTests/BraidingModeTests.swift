@@ -36,7 +36,28 @@ struct BraidingModeTests {
         #expect(playback.position(at: start + 1) == .init(hand: 1, time: 0.5))
         #expect(playback.position(at: start + 3) == .init(hand: 2, time: 0))
         for _ in 0..<3 { playback.tap(.back, at: start + 4) }
-        #expect(playback.step == 0 && playback.position(at: start + 4) == .init(hand: 0, time: 0))
+        #expect(playback.step == 0 && playback.position(at: start + 6) == .init(hand: 0, time: 0))
+    }
+
+    /// **A step taken back slides back over it** (追補1), and a tap on the way ends that and
+    /// begins its own, so that taps never queue.
+    @Test func aStepTakenBackSlidesBack() {
+        let whole = 2 - BraidStepTiming.normal.rest
+        var playback = BraidingPlayback(durations: [2, 2], step: 3)
+        playback.back(at: start)
+        #expect(playback.step == 2)
+        #expect(playback.position(at: start + 0.5) == .init(hand: 2, time: whole - 0.5, isGoingBack: true))
+        #expect(playback.position(at: start + 0.5).shown(reduceMotion: true) == .init(hand: 2, time: 0))
+        playback.back(at: start + 0.5)
+        #expect(playback.step == 1)
+        #expect(playback.position(at: start + 0.5) == .init(hand: 1, time: whole, isGoingBack: true))
+        playback.forward(at: start + 1)
+        #expect(playback.step == 2 && playback.position(at: start + 1.5) == .init(hand: 1, time: 0.5))
+        // Taken back while it slides on: from where it is.
+        playback.back(at: start + 1.5)
+        #expect(playback.step == 1)
+        #expect(playback.position(at: start + 1.5) == .init(hand: 1, time: 0.5, isGoingBack: true))
+        #expect(playback.hasSlid(at: start + 2) && playback.position(at: start + 2) == .init(hand: 1, time: 0))
     }
 
     // MARK: The clock
@@ -79,6 +100,10 @@ struct BraidingModeTests {
         #expect(session.dan(ofStep: session.playback.step) == 2)
         session.back()
         #expect(session.progress == BraidingProgress(dans: 0, hands: steps - 1))
+        // Undoing the setting, the dan shown goes down once it is undone (追補1).
+        let last = steps - 1, isSetting = session.stage.stations(ofStep: last).isSetting
+        #expect(session.stepCounted(at: .init(hand: last, time: 0.5, isGoingBack: true)) == (isSetting ? steps : last))
+        #expect(session.stepCounted(at: .init(hand: last, time: 0)) == last)
     }
 
     /// Every braid can be braided, and how far it has come says the step to go on from.

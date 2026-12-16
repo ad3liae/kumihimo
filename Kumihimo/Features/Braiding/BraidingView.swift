@@ -2,7 +2,7 @@ import SwiftUI
 
 /// **The stand over the whole screen, to braid beside** (Task 108): the hand to be worked
 /// now, large enough to read from where the hands are, and moved on without aiming —
-/// a tap anywhere is the next hand, and one in the strip down the left the last.
+/// a tap anywhere is the next hand, and one down the left side the last.
 ///
 /// The steps, the drawing and the words are the detail's (`BraidStepStage`,
 /// `BraidStandDrawing`, `BraidStepsStrings`). What is new here is the dan it has come to,
@@ -36,7 +36,6 @@ struct BraidingView: View {
                 largest: UIFontMetrics(forTextStyle: .largeTitle).scaledValue(for: Self.largestWords)
             )
             ZStack {
-                backStrip
                 shown(in: layout, wordSize: wordSize)
                     .padding(.horizontal, Self.padding)
                     .accessibilityHidden(true)
@@ -90,7 +89,7 @@ struct BraidingView: View {
 
     private func shown(in layout: BraidingLayout, wordSize: CGFloat) -> some View {
         TimelineView(.animation(minimumInterval: nil, paused: session.playback.slidingSince == nil)) { context in
-            let position = session.playback.position(at: context.date)
+            let position = session.playback.position(at: context.date).shown(reduceMotion: reduceMotion)
             let moment = session.stage.moment(
                 atStep: position.hand, time: position.time, reduceMotion: reduceMotion
             )
@@ -98,14 +97,16 @@ struct BraidingView: View {
             let stand = BraidStandDrawing(
                 frame: BraidStepFrame.at(
                     moment.time, of: stations, carried: stations.carried,
-                    reduceMotion: reduceMotion, timing: moment.timing
+                    reduceMotion: reduceMotion, timing: moment.timing, goingBack: position.isGoingBack
                 ),
                 stage: session.stage, colours: session.colours, threads: moment.threads, seenFromAfar: true
             )
             .frame(width: layout.standSide, height: layout.standSide)
+            let countedStep = session.stepCounted(at: position)
+            let counted = session.stage.stations(ofStep: countedStep)
             let words = BraidingWords(
-                dan: session.dan(ofStep: position.hand),
-                count: BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan),
+                dan: session.dan(ofStep: countedStep),
+                count: BraidStepsStrings.count(counted.hand + 1, of: counted.handsInDan),
                 sentence: stations.sentence, source: session.source, size: wordSize
             )
             .frame(width: layout.words.width, height: layout.words.height)
@@ -133,16 +134,6 @@ struct BraidingView: View {
 
     // MARK: What it is moved on by
 
-    /// The strip that goes back, just told apart from the rest.
-    private var backStrip: some View {
-        GeometryReader { geometry in
-            Color(uiColor: .quaternarySystemFill)
-                .frame(width: geometry.size.width * BraidingPlayback.Side.backShare)
-        }
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
-    }
-
     /// **The whole screen, its edges too**, under the two buttons. VoiceOver finds one
     /// thing here, which reads the hand: activating it is a tap, and one hand on and one
     /// back are its actions.
@@ -166,7 +157,8 @@ struct BraidingView: View {
         .accessibilityIdentifier(BraidingAccessibilityIdentifiers.stand)
     }
 
-    /// What the strip leaves for its own words: a word of 「戻る」 outside it would go forward.
+    /// The room for 「1手戻る」 in the side that goes back: a word of it outside would go
+    /// forward. **Nothing else shows the side** (the author, 追補1), so it has to be right.
     private static func backHintWidth(in geometry: GeometryProxy) -> CGFloat {
         let insets = geometry.safeAreaInsets
         let whole = geometry.size.width + insets.leading + insets.trailing
@@ -194,7 +186,7 @@ struct BraidingView: View {
             .frame(height: BraidingLayout.barHeight)
             Spacer(minLength: 0)
             HStack {
-                HStack {
+                HStack(spacing: 4) {
                     Image(systemName: "chevron.left")
                     Text(BraidingStrings.tapBack)
                 }
@@ -202,13 +194,13 @@ struct BraidingView: View {
                 .minimumScaleFactor(0.5)
                 .frame(width: backHintWidth, alignment: .leading)
                 Spacer(minLength: BraidingLayout.spacing)
-                Group {
+                HStack(spacing: 4) {
                     Text(tapHint)
                     Image(systemName: tapSymbol)
                 }
                 .foregroundStyle(session.playback.isPaused ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
             }
-            .font(.subheadline.weight(.medium))
+            .font(.callout.weight(.semibold))
             .foregroundStyle(.secondary)
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .frame(height: BraidingLayout.hintHeight)
