@@ -15,12 +15,14 @@ struct BraidSolidLayout: Equatable, Sendable {
     /// round one and thinner.
     let unitsPerD: Float
     /// Turned about the axis before it is shown. **A flat braid has its flat side to
-    /// the camera; a round one has a ridge of threads there**, which is where it is
-    /// widest, rather than the valley between two.
+    /// the camera; any other is turned with its widest there**: a round one's ridge
+    /// of threads, rather than the valley between two, and **a square one's corner**,
+    /// as the books photograph it (Task 102).
     let frontTurn: Float
 
     /// From how many times as wide as it is thick a braid is flat. The flat braid is
-    /// 2.1 times, and the round ones within a tenth of as wide as they are thick.
+    /// 2.1 times, the round ones within a tenth of as wide as they are thick, and the
+    /// square one 1.24 times, corner to corner against side to side.
     static let flatFrom = 1.5
 
     init(section: BraidSilkSection) {

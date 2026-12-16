@@ -750,9 +750,104 @@ enum BraidMethodCatalog {
         ]
     )
 
+    // MARK: - Kaku-yatsu (Task 102)
+
+    /// **角八つ組, the textbook's p.58–59, set down in the disk notation**: four
+    /// hands a dan, two threads each.
+    ///
+    /// The book works it on the round stand, four faces of two, and the faces'
+    /// threads are this stand's places taken clockwise from 1面's left: 1面
+    /// 1・2, 4面 3・4, 3面 5・6, 2面 7・8 — **the numbers the solved section's
+    /// threads have** (`Scripts/task101/export/kaku-yatsu-8.json`, `numbering`),
+    /// so one dan here leaves every thread where the next section has it
+    /// (`KakuYatsuTests`).
+    ///
+    /// **Written as `maruYotsuDisk` is**: a carry lands on the notch just short
+    /// of the place it takes, on the side it comes from — which is the side of
+    /// the thread still there that the book lays it on (hand 1 to 4面's 奥, notch
+    /// 8, before the thread at 9 has gone) — and after the dan every thread is
+    /// tidied one notch on. Hands 1 and 2 go clockwise and 3 and 4
+    /// anticlockwise, the book's arrows. **A hand is one instant**: the book
+    /// draws its two threads in one figure and says 左手 and 右手, not which
+    /// goes first.
+    ///
+    /// The recipe book's p.49 prints the same four in another order of places;
+    /// Task 101 worked both and they are one braid.
+    static let kakuYatsuDisk = diskOfEight("the textbook p.58-59, its four figures set down in this "
+        + "repository's disk notation", [
+        (5, 8), (21, 24),      // 1: 1面の右 → 4面の奥、3面の左 → 2面の手前
+        (25, 4), (9, 20),      // 2: 2面の中央 → 1面の右、4面の中央 → 3面の左
+        (1, 30), (17, 14),     // 3: 1面の左 → 2面の奥、3面の右 → 4面の手前
+        (29, 18), (13, 2),     // 4: 2面の中央 → 3面の右、4面の中央 → 1面の左
+        (8, 9), (24, 25), (4, 5), (20, 21),
+        (30, 29), (14, 13), (18, 17), (2, 1),
+    ])
+
+    /// **The hands as the textbook's figures draw them** (p.58–59), for the step
+    /// animation: 1 and 3 round the rim, to the outer end of the next face; 2
+    /// and 4 over the mirror, the middle thread of a face of three to the place
+    /// 1 and 3 left. 「1段目終了」 after four; 「糸の色は4段ごとに戻ります」.
+    ///
+    /// **The start has 1面's right thread under its left and 3面's left under
+    /// its right** (「1面は右側の糸が下に、3面は左側の糸が下になるように交差して
+    /// 配置します」), which is how every dan leaves them: hand 4's two are laid
+    /// over hand 2's. The stand draws each thread to the middle and not which
+    /// of two lies over the other there, for this braid as for the others.
+    static let kakuYatsu8StandHands = BraidStandHands(
+        faces: [
+            BraidStandHands.Face(number: 1, turn: 0, places: [1, 2], clockwiseFirst: .left),
+            BraidStandHands.Face(number: 4, turn: 0.25, places: [3, 4], clockwiseFirst: .far),
+            BraidStandHands.Face(number: 3, turn: 0.5, places: [5, 6], clockwiseFirst: .right),
+            BraidStandHands.Face(number: 2, turn: 0.75, places: [7, 8], clockwiseFirst: .near),
+        ],
+        hands: [
+            // 1: 1面の右側の糸を右手で取り4面の奥へ、3面の左側の糸を左手で取り2面の手前に。
+            .init([.init(hand: .right, face: 1, end: .right, toFace: 4, spot: .end(.far)),
+                   .init(hand: .left, face: 3, end: .left, toFace: 2, spot: .end(.near))], way: .clockwise),
+            // 2: 2面の中央の糸を左手で取り1面の右側へ、4面の中央の糸を右手で取り3面の左側に。
+            .init([.init(hand: .left, middleOf: 2, toFace: 1, spot: .end(.right)),
+                   .init(hand: .right, middleOf: 4, toFace: 3, spot: .end(.left))]),
+            // 3: 1面の左側の糸を左手で取り2面の奥へ、3面の右側の糸を右手で取り4面の手前に。
+            .init([.init(hand: .left, face: 1, end: .left, toFace: 2, spot: .end(.far)),
+                   .init(hand: .right, face: 3, end: .right, toFace: 4, spot: .end(.near))], way: .anticlockwise),
+            // 4: 2面の中央の糸を左手で取り3面の右側へ、4面の中央の糸を右手で取り1面の左側に。
+            .init([.init(hand: .left, middleOf: 2, toFace: 3, spot: .end(.right)),
+                   .init(hand: .right, middleOf: 4, toFace: 1, spot: .end(.left))]),
+        ]
+    )
+
+    /// **The colours of the textbook's starting figure** (p.58 「組みはじめ」),
+    /// not of the photograph above it, whose four and four stand the other way
+    /// round (Task 101).
+    ///
+    /// Each is its nearest of the 30 by CIEDE2000, measured on the figure's
+    /// bobbins (`Scripts/task102/choose_colouring.py`): the vermilion (0.95,
+    /// 0.39, 0.29) 505 ローズ (ΔE 12.5, 506 オレンジ 13.8 next), the blue (0.01,
+    /// 0.58, 0.68) 528 ターコイズ (9.8), the green (0.71, 0.74, 0.39) 516 黄緑
+    /// (12.1) and the yellow (0.93, 0.75, 0.51) 529 ベージュ (9.1).
+    static let kakuYatsu8Colouring = byPlace(stand8, [
+        "amerry-f-505", "amerry-f-528",  // 1面 左・右
+        "amerry-f-516", "amerry-f-505",  // 4面 奥・手前
+        "amerry-f-505", "amerry-f-529",  // 3面 右・左
+        "amerry-f-529", "amerry-f-505",  // 2面 手前・奥
+    ])
+
+    /// **The measured values are empty**, as 丸四つ組's are: the solid is the
+    /// solved shape and asks for none. The order round the braid is the stand's
+    /// own — a tube with corners is a tube.
+    static let kakuYatsu8Recipe = BraidRecipe(
+        id: "kaku-yatsu-8",
+        name: "角八つ組",
+        source: BraidSource(book: .textbook, pages: 58...59),
+        notation: kakuYatsuDisk,
+        colouring: kakuYatsu8Colouring,
+        shape: BraidShapeValues(),
+        standHands: kakuYatsu8StandHands
+    )
+
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        maruYotsu4Recipe,
+        maruYotsu4Recipe, kakuYatsu8Recipe,
     ]
 
     /// The recipe a preset stands for.

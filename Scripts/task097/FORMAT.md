@@ -8,6 +8,7 @@ Task 097 が解いた組みを、アプリへ渡す形。1 組みに 2 つのフ
 | `export/<id>.f32` | 点の座標。little-endian の float32 を x y z の順に詰めただけで、先頭に何も無い |
 
 入っている id は `maru-yotsu-4`、`yatsu-kongo-s-8`、`yatsu-kongo-z-8`、`hira-genji-16`、`maru-genji-16`。
+**同じ形式の `kaku-yatsu-8`（角八つ組）は `Scripts/task101/export/` にある。**アプリへはどちらも `Scripts/task098/copy_sections.sh` が写す。
 読み方の見本は `read.py`（このファイルと `export/` だけで動く）。
 
 ## 座標
