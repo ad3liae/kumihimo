@@ -3,6 +3,9 @@ enum ProjectEditorAccessibilityIdentifiers {
     static let threadCountPicker = "project-editor.thread-count-picker"
     static let undecidedPresetButton = "project-editor.preset-undecided"
     static let unhandledBraid = "project-editor.unhandled-braid"
+    static let selectedThread = "braid-detail.selected-thread"
+    static let changeThreadColor = "braid-detail.change-thread-color"
+    static let braidNotes = "braid-detail.notes"
 
     static func presetButton(_ id: BraidPresetID) -> String {
         "project-editor.preset-\(id.rawValue)"

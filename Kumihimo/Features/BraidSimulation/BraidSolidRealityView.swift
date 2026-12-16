@@ -10,6 +10,11 @@ struct BraidSolidRealityView: UIViewRepresentable {
     let assignments: [ThreadAssignment]
     let controller: BraidViewerController
     let viewportSize: CGSize
+    /// The place on the stand of the thread picked out, if one is.
+    var selected: Int?
+    /// Called with the thread tapped, or `nil` where there is none. Without it a
+    /// tap does nothing.
+    var select: ((Int?) -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -50,13 +55,24 @@ struct BraidSolidRealityView: UIViewRepresentable {
         doubleTap.numberOfTapsRequired = 2
         view.addGestureRecognizer(doubleTap)
 
-        context.coordinator.show(section, assignments: assignments, in: view)
+        // Waits for the double tap to fail, so that going back to the front does
+        // not select on the way.
+        let tap = UITapGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handleTap(_:))
+        )
+        tap.require(toFail: doubleTap)
+        view.addGestureRecognizer(tap)
+
+        context.coordinator.select = select
+        context.coordinator.show(section, assignments: assignments, selected: selected, in: view)
         return view
     }
 
     func updateUIView(_ uiView: ARView, context: Context) {
         updateBackground(of: uiView)
-        context.coordinator.show(section, assignments: assignments, in: uiView)
+        context.coordinator.select = select
+        context.coordinator.show(section, assignments: assignments, selected: selected, in: uiView)
         context.coordinator.cover(viewportSize)
     }
 
@@ -76,24 +92,37 @@ struct BraidSolidRealityView: UIViewRepresentable {
 
         private let controller: BraidViewerController
         private var scene: BraidSolidScene?
-        private var shown: (sectionID: String, assignments: [ThreadAssignment])?
+        private var shown: Shown?
+        var select: ((Int?) -> Void)?
 #if DEBUG
         var meter: BraidFrameMeter?
 #endif
+
+        private struct Shown: Equatable {
+            let sectionID: String
+            let assignments: [ThreadAssignment]
+            let selected: Int?
+        }
 
         init(controller: BraidViewerController) {
             self.controller = controller
         }
 
-        /// Builds the braid the first time, paints it when only the colours have
-        /// changed, and does nothing when nothing has.
-        func show(_ section: BraidSilkSection, assignments: [ThreadAssignment], in view: ARView) {
-            if let shown, shown.sectionID == section.id, shown.assignments == assignments { return }
+        /// Builds the braid the first time, paints it when only the colours or the
+        /// thread picked out have changed, and does nothing when nothing has.
+        func show(
+            _ section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int?,
+            in view: ARView
+        ) {
+            let showing = Shown(sectionID: section.id, assignments: assignments, selected: selected)
+            guard showing != shown else { return }
             do {
                 if let scene, shown?.sectionID == section.id {
-                    try scene.paint(assignments)
+                    try scene.paint(assignments, selected: selected)
                 } else {
-                    let scene = try BraidSolidScene(section: section, assignments: assignments)
+                    let scene = try BraidSolidScene(
+                        section: section, assignments: assignments, selected: selected
+                    )
                     scene.stand(in: view)
                     self.scene = scene
                     controller.connect(modelRoot: scene.modelRoot)
@@ -109,7 +138,7 @@ struct BraidSolidRealityView: UIViewRepresentable {
                 scene = nil
                 controller.reportFailure()
             }
-            shown = (section.id, assignments)
+            shown = showing
         }
 
         func cover(_ viewportSize: CGSize) {
@@ -129,6 +158,14 @@ struct BraidSolidRealityView: UIViewRepresentable {
 
         @objc func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
             controller.reset()
+        }
+
+        @objc func handleTap(_ gesture: UITapGestureRecognizer) {
+            guard let view = gesture.view, let scene, let select else { return }
+            select(scene.place(
+                at: gesture.location(in: view), in: view.bounds.size,
+                roll: controller.roll, scale: controller.scale
+            ))
         }
     }
 }

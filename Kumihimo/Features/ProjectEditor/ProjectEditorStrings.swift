@@ -49,8 +49,13 @@ enum ProjectEditorStrings {
     static func thumbnail3DLabel(_ name: String) -> String { "\(name)を3Dで見る" }
 
     static let thumbnail3DHint = "3D詳細を開きます"
-    static let solidGestureHelp = "1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
-    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます"
+    static let solidGestureHelp = "糸をタップで選択・1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
+    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます。糸は下の台の玉から選べます"
+    /// The ⓘ beside the braid's name: how far the braid has been checked, and how
+    /// to turn the solid (Task 106).
+    static let braidNotes = "この組みについて"
+    static let selectThreadHint = "糸をタップすると、台の場所が分かります"
+    static let changeThreadColor = "色を変える"
     static let solidRenderComplete = "表示完了"
     static let solidRenderPending = "表示準備中"
     /// Built from the name the recipe carries, so a new braid needs no new wording.

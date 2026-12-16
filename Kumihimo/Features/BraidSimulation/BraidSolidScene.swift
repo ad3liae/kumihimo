@@ -14,8 +14,8 @@ import simd
 /// colours of that section's threads side by side, each from dark to light.
 @MainActor
 final class BraidSolidScene {
-    static let cameraDistance: Float = 4.4
-    static let verticalFieldOfView: Float = .pi / 3
+    nonisolated static let cameraDistance: Float = 4.4
+    nonisolated static let verticalFieldOfView: Float = .pi / 3
     /// Neutral three-point lighting, exposed low enough that a crest keeps the
     /// catalogue colour instead of washing out to a pale tint.
     static let keyLightIntensity: Float = 1_500
@@ -37,12 +37,16 @@ final class BraidSolidScene {
     /// One a section until the thread numbers come home, and then round again.
     private var materials: [PhysicallyBasedMaterial]
     private var entities = [Int: ModelEntity]()
+    private lazy var picker = BraidThreadPicker(
+        section: section, mesh: BraidSilkMeshes.mesh(for: section)
+    )
 
-    init(section: BraidSilkSection, assignments: [ThreadAssignment]) throws {
+    /// `selected` is the place on the stand of the thread picked out, if one is.
+    init(section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int? = nil) throws {
         self.section = section
         layout = BraidSolidLayout(section: section)
         mesh = try Self.mesh(for: section)
-        materials = try Self.materials(for: section, assignments: assignments)
+        materials = try Self.materials(for: section, assignments: assignments, selected: selected)
 
         braid.scale = SIMD3(repeating: layout.unitsPerD)
         braid.orientation = simd_quatf(angle: layout.frontTurn, axis: SIMD3(1, 0, 0))
@@ -96,9 +100,16 @@ final class BraidSolidScene {
         }
     }
 
-    /// Colours the braid afresh. **Nothing is built again.**
-    func paint(_ assignments: [ThreadAssignment]) throws {
-        materials = try Self.materials(for: section, assignments: assignments)
+    /// The place on the stand of the thread seen at a point of the view, or `nil`
+    /// where there is no braid (`BraidThreadPicker`).
+    func place(at point: CGPoint, in viewportSize: CGSize, roll: Float, scale: Float) -> Int? {
+        picker.place(at: point, in: viewportSize, roll: roll, scale: scale)
+    }
+
+    /// Colours the braid afresh, one thread picked out if one is `selected`.
+    /// **Nothing is built again.**
+    func paint(_ assignments: [ThreadAssignment], selected: Int? = nil) throws {
+        materials = try Self.materials(for: section, assignments: assignments, selected: selected)
         for (index, entity) in entities {
             entity.model?.materials = [material(inSection: index)]
         }
@@ -138,14 +149,16 @@ final class BraidSolidScene {
     // MARK: - The colours
 
     private static func materials(
-        for section: BraidSilkSection, assignments: [ThreadAssignment]
+        for section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int?
     ) throws -> [PhysicallyBasedMaterial] {
         let sampler = MTLSamplerDescriptor()
         sampler.minFilter = .linear
         sampler.magFilter = .linear
         sampler.sAddressMode = .clampToEdge
         sampler.tAddressMode = .clampToEdge
-        return try BraidSilkColours.bySection(of: section, assignments: assignments).map { colours in
+        return try BraidSilkColours.bySection(
+            of: section, assignments: assignments, selected: selected
+        ).map { colours in
             var material = PhysicallyBasedMaterial()
             material.baseColor = .init(texture: .init(try palette(of: colours), sampler: .init(sampler)))
             material.metallic = .init(floatLiteral: 0)

@@ -13,10 +13,18 @@ enum BraidSilkColours {
 
     /// sRGB, thread by thread in the order of `BraidSilkSection.threads`: once for
     /// each section until the numbers come home, after which it goes round again.
+    ///
+    /// With a thread `selected`, by its place on the stand, the others are set back
+    /// from it (`setBack`) and it keeps its colour.
     static func bySection(
-        of section: BraidSilkSection, assignments: [ThreadAssignment]
+        of section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int? = nil
     ) throws -> [[SIMD3<Float>]] {
-        let colours = try colours(of: section, assignments: assignments)
+        var colours = try colours(of: section, assignments: assignments)
+        if let selected, let its = colours[selected] {
+            for (place, colour) in colours where place != selected {
+                colours[place] = setBack(colour, from: its)
+            }
+        }
         return (0..<section.threadsHomeAfter).map { index in
             let origin = section.threadsOfSectionZero(inSection: index)
             return section.threads.compactMap { thread in
@@ -38,5 +46,25 @@ enum BraidSilkColours {
             colours[thread.number] = colour.renderColor.sRGB
         }
         return colours
+    }
+
+    // MARK: - One thread selected
+
+    /// How far the other threads go towards `dark` or `pale` when one is selected.
+    /// **Far enough to be told by lightness alone**: of the catalogue's 30 colours,
+    /// no one of them set back comes within L* 16 of a selected one (Task 106).
+    /// They keep enough of their own to say which colour they are.
+    static let setBackShare: Float = 0.65
+    private static let dark = SIMD3<Float>(repeating: 0.05)
+    private static let pale = SIMD3<Float>(repeating: 0.97)
+    /// The luminance half way between black and white to the eye (L* 50).
+    private static let middleLuminance: Float = 0.184
+
+    /// A colour as it is drawn behind the selected one: **darkened behind a light
+    /// thread, and made pale behind a dark one**. One way alone would hide a thread
+    /// of that lightness among the others.
+    static func setBack(_ colour: SIMD3<Float>, from selected: SIMD3<Float>) -> SIMD3<Float> {
+        let isLight = ThreadColorRendering.relativeLuminance(of: selected) > middleLuminance
+        return simd_mix(colour, isLight ? dark : pale, SIMD3(repeating: setBackShare))
     }
 }

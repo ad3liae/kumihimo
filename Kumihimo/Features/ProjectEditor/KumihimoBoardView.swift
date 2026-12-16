@@ -67,7 +67,7 @@ struct KumihimoBoardView: View {
                                 }
                             Text("\(assignment.position)")
                                 .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(labelColor(for: assignment.colorID))
+                                .foregroundStyle(color(for: assignment.colorID).numberColor)
                         }
                         .frame(width: 44, height: 44)
                         .contentShape(.circle)
@@ -109,11 +109,5 @@ struct KumihimoBoardView: View {
 
     private func color(for id: ThreadColorID) -> ThreadColor {
         ThreadColorCatalog.color(for: id) ?? ThreadColorCatalog.defaultColor
-    }
-
-    private func labelColor(for id: ThreadColorID) -> Color {
-        let value = color(for: id).value
-        let luminance = 0.299 * value.red + 0.587 * value.green + 0.114 * value.blue
-        return luminance > 0.58 ? .black : .white
     }
 }
