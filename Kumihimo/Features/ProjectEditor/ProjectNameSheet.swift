@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ProjectNameSheet: View {
     let title: String
+    /// Why it is asked now, where that is not plain.
+    var note: String?
     @Binding var name: String
     @Binding var showsSaveError: Bool
     let isSaving: Bool
@@ -14,15 +16,19 @@ struct ProjectNameSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField(ProjectEditorStrings.projectName, text: $name)
-                    .textInputAutocapitalization(.sentences)
-                    .submitLabel(.done)
-                    .focused($isNameFocused)
-                    .onSubmit {
-                        if isNameValid && !isSaving {
-                            save()
+                Section {
+                    TextField(ProjectEditorStrings.projectName, text: $name)
+                        .textInputAutocapitalization(.sentences)
+                        .submitLabel(.done)
+                        .focused($isNameFocused)
+                        .onSubmit {
+                            if isNameValid && !isSaving {
+                                save()
+                            }
                         }
-                    }
+                } footer: {
+                    if let note { Text(note) }
+                }
             }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)

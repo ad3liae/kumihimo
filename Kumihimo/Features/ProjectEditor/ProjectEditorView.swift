@@ -7,6 +7,8 @@ struct ProjectEditorView: View {
     @State private var detailPreset: BraidPreset?
     /// From when a detail is asked for until its sheet has gone from the screen.
     @State private var detailIsUp = false
+    /// The detail was closed to braid: one thing is over the editor at a time.
+    @State private var braidsAfterDetail = false
     @StateObject private var previewController = BraidViewerController()
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -32,11 +34,12 @@ struct ProjectEditorView: View {
         .navigationTitle(store.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { saveToolbar }
-        .sheet(item: $store.nameSheetPurpose) { purpose in
+        .sheet(item: $store.nameSheetPurpose, onDismiss: store.nameSheetHasGone) { purpose in
             ProjectNameSheet(
                 title: purpose == .newProject
                     ? ProjectEditorStrings.saveNewTitle
                     : ProjectEditorStrings.saveAsTitle,
+                note: store.braidsOnceSaved ? BraidingStrings.saveFirstNote : nil,
                 name: $store.proposedName,
                 showsSaveError: $store.showsSaveError,
                 isSaving: store.isSaving,
@@ -57,14 +60,35 @@ struct ProjectEditorView: View {
                 )
             }
         }
-        .sheet(item: $detailPreset, onDismiss: { detailIsUp = false }) { preset in
+        .sheet(item: $detailPreset, onDismiss: detailHasGone) { preset in
             BraidDetailSheet(
                 preset: preset,
                 assignments: store.draft.threadAssignments,
                 controller: previewController,
-                setColor: store.setColor
+                setColor: store.setColor,
+                // Another braid compared with it is not the one the project is of.
+                beginBraiding: preset.id == store.selectedBraidPreset?.id ? {
+                    braidsAfterDetail = true
+                    detailPreset = nil
+                } : nil
             )
             .braidDetailSheetSizing()
+        }
+        .fullScreenCover(item: $store.braiding, onDismiss: store.braidingHasGone) { session in
+            BraidingView(session: session, close: { store.braiding = nil })
+        }
+        .alert(BraidingStrings.saveFirstTitle, isPresented: $store.showsSaveBeforeBraiding) {
+            Button(BraidingStrings.overwriteAndBegin, action: store.overwriteAndBraid)
+            Button(BraidingStrings.saveAsAndBegin, action: store.saveAsAndBraid)
+            Button(BraidingStrings.cancel, role: .cancel) {}
+        } message: {
+            Text(BraidingStrings.saveFirstMessage)
+        }
+        .alert(BraidingStrings.keepErrorTitle, isPresented: $store.showsKeepError) {
+            Button(ProjectEditorStrings.dismiss, role: .cancel) {}
+            Button(ProjectEditorStrings.retry, action: store.keepBraidingAgain)
+        } message: {
+            Text(BraidingStrings.keepErrorMessage)
         }
         .alert(
             ProjectEditorStrings.reduceThreadCountTitle,
@@ -90,6 +114,12 @@ struct ProjectEditorView: View {
     private func showDetail(_ preset: BraidPreset) {
         detailIsUp = true
         detailPreset = preset
+    }
+
+    private func detailHasGone() {
+        detailIsUp = false
+        if braidsAfterDetail { store.requestBraiding() }
+        braidsAfterDetail = false
     }
 
     private var editorContent: some View {

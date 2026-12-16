@@ -23,6 +23,8 @@ struct BraidDetailSheet: View {
     let controller: BraidViewerController
     /// Colours the thread at a place of the stand.
     let setColor: (ThreadColorID, Int) -> Void
+    /// 「組みはじめる」 at the foot of the sheet (Task 108); `nil` where the braid is not the project's own.
+    var beginBraiding: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     /// The place on the stand of the thread picked out.
@@ -48,14 +50,25 @@ struct BraidDetailSheet: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
-                let solidHeight = (geometry.size.height * Self.solidShare).rounded()
-                VStack(spacing: 0) {
-                    solid
-                        .padding(.top, 8)
-                        .frame(height: solidHeight)
-                    Divider()
-                    lowerPart
+            VStack(spacing: 0) {
+                GeometryReader { geometry in
+                    let solidHeight = (geometry.size.height * Self.solidShare).rounded()
+                    VStack(spacing: 0) {
+                        solid
+                            .padding(.top, 8)
+                            .frame(height: solidHeight)
+                        Divider()
+                        lowerPart
+                    }
+                }
+                if let beginBraiding {
+                    // At the foot and not beside the title, which it cut short: 「十六金剛ね…」
+                    // is the Z as well as the S.
+                    Button(BraidingStrings.begin, action: beginBraiding)
+                        .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.capsule)
+                        .accessibilityIdentifier(BraidingAccessibilityIdentifiers.begin)
+                        .padding(.bottom, Self.verticalPadding)
                 }
             }
             .navigationTitle(Self.title(for: preset))

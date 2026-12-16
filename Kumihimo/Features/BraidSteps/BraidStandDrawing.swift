@@ -13,6 +13,9 @@ struct BraidStandDrawing: View {
     var selected: Int?
     /// Whether the others are drawn faint behind it.
     var fadesOthers = true
+    /// **Read from beside the stand while braiding** (Task 108): the arrows, the rings and
+    /// the numbers grow with the drawing instead of staying as they are in the detail.
+    var seenFromAfar = false
 
     private static let boardRadius: Double = 1.07
     private static let holeRadius: Double = 0.11
@@ -24,10 +27,13 @@ struct BraidStandDrawing: View {
 
     var body: some View {
         Canvas { context, size in
-            let layout = BraidStandLayout(size: size, labels: stage.labels) { text, numberSize in
+            let layout = BraidStandLayout(
+                size: size, labels: stage.labels, seenFromAfar: seenFromAfar
+            ) { text, numberSize in
                 context.resolve(Self.number(text, size: numberSize)).measure(in: size)
             }
             let (middle, scale) = (layout.middle, layout.scale)
+            let marks = seenFromAfar ? Marks(scale: scale) : Marks()
             let onCanvas = layout.onCanvas
             let ballRadius = stage.geometry.ballRadius * scale
 
@@ -39,9 +45,7 @@ struct BraidStandDrawing: View {
                 context.draw(Self.number(label.text, size: layout.numberSize), at: point)
             }
 
-            for arrow in frame.arrows {
-                drawArrow(arrow, in: &context, onCanvas: onCanvas, scale: scale)
-            }
+            if !seenFromAfar { drawArrows(marks: marks, in: &context, onCanvas: onCanvas) }
 
             // The thread picked out over all the others.
             let balls = frame.balls.filter { !isSelected($0) } + frame.balls.filter(isSelected)
@@ -63,6 +67,9 @@ struct BraidStandDrawing: View {
                 context.stroke(line, with: .color(colour(of: ball.thread)), lineWidth: lineWidth)
             }
 
+            // Over the threads, which hide where it points.
+            if seenFromAfar { drawArrows(marks: marks, in: &context, onCanvas: onCanvas) }
+
             let hole = circle(at: middle, radius: Self.holeRadius * scale)
             context.fill(hole, with: .color(Color(uiColor: .systemBackground)))
             context.stroke(hole, with: .color(.primary.opacity(0.5)), lineWidth: 2)
@@ -77,8 +84,8 @@ struct BraidStandDrawing: View {
                 if ball.isCarried {
                     // Outside the selected ball's own ring.
                     context.stroke(
-                        circle(at: centre, radius: radius + (isSelected ? ring + ringWidth + 1 : 4)),
-                        with: .color(.accentColor), lineWidth: 3
+                        circle(at: centre, radius: radius + (isSelected ? ring + ringWidth + 1 : marks.ringGap)),
+                        with: .color(.accentColor), lineWidth: marks.ringWidth
                     )
                 }
                 if isSelected {
@@ -103,6 +110,27 @@ struct BraidStandDrawing: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    /// What shows the hand, in points: the ring round a ball carried, and the arrow.
+    private struct Marks {
+        var ringGap: CGFloat = 4
+        var ringWidth: CGFloat = 3
+        var arrowWidth: CGFloat = 2.5
+        var arrowHead: CGFloat = 10
+        /// How far from the arrow's tip its line ends.
+        var lineStopsShort: CGFloat = 0
+
+        init() {}
+
+        /// For a stand of this radius seen from afar, and never less than the others.
+        init(scale: CGFloat) {
+            ringGap = max(ringGap, scale * 0.035)
+            ringWidth = max(ringWidth, scale * 0.032)
+            arrowWidth = max(arrowWidth, scale * 0.035)
+            arrowHead = max(arrowHead, scale * 0.14)
+            lineStopsShort = arrowHead * 0.7
+        }
     }
 
     /// The numbers are part of the drawing, so they go with its size rather than
@@ -131,12 +159,20 @@ struct BraidStandDrawing: View {
         Path(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: 2 * radius, height: 2 * radius))
     }
 
+    private func drawArrows(
+        marks: Marks, in context: inout GraphicsContext, onCanvas: (CGPoint) -> CGPoint
+    ) {
+        for arrow in frame.arrows {
+            drawArrow(arrow, marks: marks, in: &context, onCanvas: onCanvas)
+        }
+    }
+
     /// An arc just outside the rim from the place left to the place reached,
     /// the way the thread goes, with its head at the end; straight over the
     /// middle for a thread carried across.
     private func drawArrow(
-        _ arrow: BraidStepFrame.Arrow, in context: inout GraphicsContext,
-        onCanvas: (CGPoint) -> CGPoint, scale: CGFloat
+        _ arrow: BraidStepFrame.Arrow, marks: Marks, in context: inout GraphicsContext,
+        onCanvas: (CGPoint) -> CGPoint
     ) {
         let from = arrow.from, to = arrow.to
         var points = [CGPoint]()
@@ -160,13 +196,20 @@ struct BraidStandDrawing: View {
             }
         }
         guard points.count >= 2, let tip = points.last else { return }
-        var path = Path()
-        path.addLines(points)
-        context.stroke(path, with: .color(.accentColor), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-
         let back = points[points.count - 2]
         let angle = atan2(tip.y - back.y, tip.x - back.x)
-        let length: CGFloat = 10, spread: CGFloat = .pi / 7
+        var line = points
+        if marks.lineStopsShort > 0 {
+            // A thick line ends inside its head, which it would blunt.
+            let short = marks.lineStopsShort
+            line.removeAll { hypot(tip.x - $0.x, tip.y - $0.y) < short }
+            line.append(CGPoint(x: tip.x - short * cos(angle), y: tip.y - short * sin(angle)))
+        }
+        var path = Path()
+        path.addLines(line)
+        context.stroke(path, with: .color(.accentColor), style: StrokeStyle(lineWidth: marks.arrowWidth, lineCap: .round))
+
+        let length = marks.arrowHead, spread: CGFloat = .pi / 7
         var head = Path()
         head.move(to: tip)
         head.addLine(to: CGPoint(x: tip.x - length * cos(angle - spread), y: tip.y - length * sin(angle - spread)))
