@@ -124,6 +124,8 @@ struct ProjectEditorPresentationStateTests {
         #expect(store.availableBraidPresets == [
             BraidPresetCatalog.maruGenji,
             BraidPresetCatalog.hiraGenji,
+            BraidPresetCatalog.jurokuKongoNejiriZ,
+            BraidPresetCatalog.jurokuKongoNejiriS,
         ])
 
         store.requestThreadCount(8)

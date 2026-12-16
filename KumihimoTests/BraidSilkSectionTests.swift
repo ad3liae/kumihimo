@@ -5,8 +5,9 @@ import Testing
 
 /// Task 098: **the solved sections, read as `Scripts/task097/FORMAT.md` says.**
 struct BraidSilkSectionTests {
-    /// What the research's own tables say: of the five, FORMAT.md (Task 097), and of
-    /// 角八つ組, Task 101.
+    /// What the research's own tables say: of the five, FORMAT.md (Task 097), of
+    /// 角八つ組, Task 101, and of 十六金剛ねじり組, Task 103 (its S is the Z's mirror,
+    /// Task 104).
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -15,7 +16,7 @@ struct BraidSilkSectionTests {
         var testDescription: String { id }
     }
 
-    static let six: [Expected] = [
+    static let eight: [Expected] = [
         Expected(id: "maru-yotsu-4", silksByThread: even(4, 19), points: 3_192, homeAfter: 2),
         Expected(id: "yatsu-kongo-s-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
         Expected(id: "yatsu-kongo-z-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
@@ -29,18 +30,22 @@ struct BraidSilkSectionTests {
         ),
         Expected(id: "maru-genji-16", silksByThread: even(16, 10), points: 5_085, homeAfter: 4),
         Expected(id: "kaku-yatsu-8", silksByThread: even(8, 10), points: 1_852, homeAfter: 4),
+        Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_241, homeAfter: 4),
+        Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_241, homeAfter: 4),
     ]
 
     private static func even(_ threads: Int, _ silks: Int) -> [Int: Int] {
         Dictionary(uniqueKeysWithValues: (1...threads).map { ($0, silks) })
     }
 
-    private static let ids = six.map(\.id)
+    private static let ids = eight.map(\.id)
 
     /// Where the research writes them: `copy_sections.sh`'s own list.
-    private static let sources = ["Scripts/task097/export", "Scripts/task101/export"]
+    private static let sources = [
+        "Scripts/task097/export", "Scripts/task101/export", "Scripts/task103/export", "Scripts/task104/export",
+    ]
 
-    // MARK: The six files
+    // MARK: The files
 
     @Test func everyBraidOfTheAppHasItsSection() {
         #expect(Set(BraidMethodCatalog.recipes.map(\.id)) == Set(Self.ids))
@@ -50,7 +55,7 @@ struct BraidSilkSectionTests {
         }
     }
 
-    @Test(arguments: six)
+    @Test(arguments: eight)
     func aFileHoldsTheThreadsAndSilksTheFormatSays(_ expected: Expected) throws {
         let section = try BraidSilkSectionFile.read(id: expected.id, from: .main)
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == expected.id })

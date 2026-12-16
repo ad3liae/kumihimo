@@ -27,7 +27,7 @@ struct BraidStandAndDetailTests {
         }
         #expect(ids(4) == [.maruYotsu4])
         #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .kakuYatsu8])
-        #expect(ids(16) == [.maruGenji16, .hiraGenji16])
+        #expect(ids(16) == [.maruGenji16, .hiraGenji16, .jurokuKongoNejiriZ16, .jurokuKongoNejiriS16])
     }
 
     /// **The stand is read off the recipe's stand**, not written on the preset.
@@ -79,7 +79,7 @@ struct BraidStandAndDetailTests {
         // itself.
         store.selectStandKind(.round)
         #expect(store.availableBraidPresets.map(\.id)
-                == [.maruGenji16, .hiraGenji16])
+                == [.maruGenji16, .hiraGenji16, .jurokuKongoNejiriZ16, .jurokuKongoNejiriS16])
         #expect(store.draft.selectedBraidPresetID == nil)
         #expect(store.draft.threadAssignments == colours)
     }
