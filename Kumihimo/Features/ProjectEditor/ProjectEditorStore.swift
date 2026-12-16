@@ -194,7 +194,13 @@ final class ProjectEditorStore {
     func selectColor(_ colorID: ThreadColorID) {
         guard let selectedThreadPosition else { return }
         self.selectedThreadPosition = nil
-        draft.setColor(colorID, at: selectedThreadPosition)
+        setColor(colorID, at: selectedThreadPosition)
+    }
+
+    /// Colours a thread of the draft, whatever the board has selected: the braid's
+    /// detail keeps its own selection (Task 106).
+    func setColor(_ colorID: ThreadColorID, at position: Int) {
+        draft.setColor(colorID, at: position)
     }
 
     func selectBraidPreset(_ id: BraidPresetID?) {

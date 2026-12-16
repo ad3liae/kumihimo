@@ -123,7 +123,8 @@ final class HomeFlowUITests: XCTestCase {
         // canvas's custom actions, which XCUITest cannot list (see the task's
         // result for how they were checked).
         assertNoViewButtons(in: app)
-        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.94–95")].exists)
+        openNotes(in: app)
+        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.94–95")].waitForExistence(timeout: 3))
 
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         screenshot.name = "maru-genji-3d-preview"
@@ -158,7 +159,8 @@ final class HomeFlowUITests: XCTestCase {
             evaluatedWith: surface
         )
         wait(for: [rendered], timeout: 15)
-        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.96–97")].exists)
+        openNotes(in: app)
+        XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.96–97")].waitForExistence(timeout: 3))
         addScreenshot(named: "hira-genji-3d-preview")
     }
 
@@ -412,6 +414,13 @@ final class HomeFlowUITests: XCTestCase {
         )
         wait(for: [rendered], timeout: 10)
         return surface
+    }
+
+    /// Task 106: the braid's notes are behind the ⓘ beside its name.
+    private func openNotes(in app: XCUIApplication) {
+        let notes = app.buttons["braid-detail.notes"]
+        XCTAssertTrue(notes.waitForExistence(timeout: 3))
+        notes.tap()
     }
 
     /// The buttons under the solid that Task 060 took away.

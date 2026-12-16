@@ -7,6 +7,10 @@ struct BraidSolidPreview: View {
     let recipe: BraidRecipe
     let assignments: [ThreadAssignment]
     @ObservedObject var controller: BraidViewerController
+    /// The place on the stand of the thread picked out, if one is (Task 106).
+    var selected: Int?
+    /// Called with the thread tapped, or `nil` for a tap beside the braid.
+    var select: ((Int?) -> Void)?
 
     static let minimumCanvasHeight: CGFloat = 160
 
@@ -27,7 +31,9 @@ struct BraidSolidPreview: View {
                     section: section,
                     assignments: assignments,
                     controller: controller,
-                    viewportSize: geometry.size
+                    viewportSize: geometry.size,
+                    selected: selected,
+                    select: select
                 )
                 if controller.didFailToRender {
                     ContentUnavailableView(

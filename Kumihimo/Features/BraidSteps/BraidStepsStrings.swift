@@ -9,6 +9,15 @@ enum BraidStepsStrings {
     static let stepBack = "1手戻る"
     static let stepForward = "1手進む"
     static let standAccessibilityLabel = "丸台を上から見た、玉を動かす手順"
+    /// **A thread by the place on the stand it began at, and its colour** (Task
+    /// 106): 「場所7の糸（503 サンド）」. Read by VoiceOver too.
+    static func thread(atPlace place: Int, color: ThreadColor?) -> String {
+        guard let color else { return "場所\(place)の糸" }
+        return "場所\(place)の糸（\(color.code) \(color.name)）"
+    }
+
+    static let ballAccessibilityHint = "この糸を選びます。選んだ糸の色は「色を変える」で変えられます"
+
     /// A braid whose steps cannot be worked out. **Short**, because it stands
     /// where the stand would be.
     static let nothingToShow = "この組み方の手順はまだ描けません"

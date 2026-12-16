@@ -59,7 +59,8 @@ struct ProjectEditorView: View {
             BraidDetailSheet(
                 preset: preset,
                 assignments: store.draft.threadAssignments,
-                controller: previewController
+                controller: previewController,
+                setColor: store.setColor
             )
             .braidDetailSheetSizing()
         }

@@ -3,12 +3,17 @@ import SwiftUI
 /// A braid's detail, opened from its card: **the solid above, the steps below**,
 /// in a sheet at every width (Task 058, Task 061).
 ///
-/// The title is the braid's own name — the recipe's, 「丸四つ組」 — and the way
-/// out is 閉じる at the top right, or a swipe down. **Nothing scrolls over the
-/// solid**, because dragging it turns the braid. The upper part holds the solid
-/// alone and does not move; the lower part holds the notes and the steps on a
-/// round stand, and scrolls when they do not fit — at large text sizes, the
-/// notes alone can be taller than the screen.
+/// The title is the braid's own name — the recipe's, 「丸四つ組」 — with the notes
+/// behind the ⓘ beside it (Task 106), and the way out is 閉じる at the top right,
+/// or a swipe down. **Nothing scrolls over the solid**, because dragging it turns
+/// the braid. The upper part holds the solid alone and does not move; the lower
+/// part holds the thread picked out and the steps on a round stand, and scrolls
+/// when they do not fit, as at large text sizes.
+///
+/// **A thread tapped on the solid, or its ball on the stand, is picked out on
+/// both**, with its place on the stand in words (Task 106): what the braid looks
+/// like says which place to put which colour at. Its colour is changed from here
+/// and goes straight into the project being edited.
 ///
 /// **The pattern figure is no longer shown here** (the author, 2026-09-25: 「見ても
 /// 人間は理解できない」). Its code and tests stay, for development.
@@ -16,22 +21,28 @@ struct BraidDetailSheet: View {
     let preset: BraidPreset
     let assignments: [ThreadAssignment]
     let controller: BraidViewerController
+    /// Colours the thread at a place of the stand.
+    let setColor: (ThreadColorID, Int) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    /// How tall the notes in the lower part stand, measured, so the steps can
-    /// take the rest of the part.
-    @State private var notesHeight: CGFloat = 0
+    /// The place on the stand of the thread picked out.
+    @State private var selectedPlace: Int?
+    @State private var showsNotes = false
+    /// How tall the thread's row stands, measured, so the steps can take the rest
+    /// of the lower part.
+    @State private var rowHeight: CGFloat = SelectedThreadRow.minimumHeight
 
     /// The upper part's share of the sheet's height, under the navigation bar.
     /// Half: on an iPhone held upright it leaves the canvas about as tall as the
-    /// steps below it, and the steps the room their notes do not take.
+    /// steps below it.
     static let solidShare: CGFloat = 0.5
 
     /// The steps' least height; below it the lower part scrolls instead.
-    static let minimumStepsHeight: CGFloat = 260
+    static let minimumStepsHeight: CGFloat = 200
 
-    private static let spacing: CGFloat = 12
+    private static let spacing: CGFloat = 8
     private static let padding: CGFloat = 16
+    private static let verticalPadding: CGFloat = 8
 
     var body: some View {
         NavigationStack {
@@ -48,11 +59,13 @@ struct BraidDetailSheet: View {
             .navigationTitle(Self.title(for: preset))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { titleWithNotes }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(ProjectEditorStrings.dismiss) { dismiss() }
                 }
             }
         }
+        .onChange(of: selectedPlace) { announceSelection() }
     }
 
     /// **The recipe's name**, 「丸四つ組」, not the shorter one on the card.
@@ -64,29 +77,49 @@ struct BraidDetailSheet: View {
         BraidMethodCatalog.recipe(for: preset.id)
     }
 
+    private var selectedAssignment: ThreadAssignment? {
+        selectedPlace.flatMap { place in assignments.first { $0.position == place } }
+    }
+
+    private var titleWithNotes: some View {
+        HStack(spacing: 4) {
+            Text(Self.title(for: preset))
+                .font(.headline)
+                .lineLimit(1)
+                .accessibilityAddTraits(.isHeader)
+            Button(ProjectEditorStrings.braidNotes, systemImage: "info.circle") { showsNotes = true }
+                .labelStyle(.iconOnly)
+                .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.braidNotes)
+                .popover(isPresented: $showsNotes) {
+                    notes.presentationCompactAdaptation(.popover)
+                }
+        }
+    }
+
     /// The solid: the braid alone, with no bar, dismiss
     /// button, notes or buttons of its own (Task 060).
     @ViewBuilder
     private var solid: some View {
         if let recipe {
             BraidSolidPreview(
-                recipe: recipe, assignments: assignments, controller: controller
+                recipe: recipe, assignments: assignments, controller: controller,
+                selected: selectedPlace, select: { selectedPlace = $0 }
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
     }
 
-    /// The notes, then the steps. The steps take what the notes leave, down to
-    /// `minimumStepsHeight`. **Drawn from the table alone**, so a braid the app has
-    /// no shape for still has them.
+    /// The thread picked out, then the steps. The steps take what the row leaves,
+    /// down to `minimumStepsHeight`. **Drawn from the table alone**, so a braid the
+    /// app has no shape for still has them.
     private var lowerPart: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: Self.spacing) {
-                    notes
+                    SelectedThreadRow(assignment: selectedAssignment, setColor: setColor)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-                            notesHeight = $0
+                            rowHeight = $0
                         }
 
                     BraidStepsView(
@@ -95,38 +128,51 @@ struct BraidDetailSheet: View {
                         room: CGSize(
                             width: geometry.size.width - 2 * Self.padding,
                             height: stepsHeight(inPartOfHeight: geometry.size.height)
-                        )
+                        ),
+                        selected: selectedPlace,
+                        select: { selectedPlace = $0 }
                     )
                 }
-                .padding(Self.padding)
+                .padding(.horizontal, Self.padding)
+                .padding(.vertical, Self.verticalPadding)
             }
         }
     }
 
     private func stepsHeight(inPartOfHeight height: CGFloat) -> CGFloat {
-        let left = height - notesHeight - Self.spacing - 2 * Self.padding
+        let left = height - rowHeight - Self.spacing - 2 * Self.verticalPadding
         return max(Self.minimumStepsHeight, left.rounded(.down))
     }
 
     /// What the braid says about how far it has been checked, and — when there
     /// is a solid to turn — how to turn it.
     private var notes: some View {
-        VStack(spacing: 4) {
-            Text(preset.prototypeNotice)
-                .font(.footnote.weight(.semibold))
-            if drawsSolid {
-                Text(ProjectEditorStrings.solidGestureHelp)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(preset.prototypeNotice)
+                if drawsSolid {
+                    Text(ProjectEditorStrings.solidGestureHelp)
+                        .foregroundStyle(.secondary)
+                }
             }
+            .font(.footnote)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding()
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .fixedSize(horizontal: false, vertical: true)
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(idealWidth: 320, maxWidth: 360)
     }
 
     private var drawsSolid: Bool {
         recipe.flatMap(BraidSilkLibrary.section(for:)) != nil
+    }
+
+    private func announceSelection() {
+        guard UIAccessibility.isVoiceOverRunning, let selectedAssignment else { return }
+        AccessibilityNotification.Announcement(BraidStepsStrings.thread(
+            atPlace: selectedAssignment.position,
+            color: ThreadColorCatalog.color(for: selectedAssignment.colorID)
+        )).post()
     }
 }
 

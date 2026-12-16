@@ -24,6 +24,10 @@ struct BraidStepsView: View {
     private let source: BraidSource?
     /// The room offered: the width to keep inside, and the height to fill.
     private let room: CGSize
+    /// The thread picked out, by the place it began at, and what picks one
+    /// (Task 106).
+    private let selected: Int?
+    private let select: (Int?) -> Void
 
     @State private var playback: BraidStepPlayback
     @State private var wordsHeight: CGFloat = 0
@@ -35,7 +39,10 @@ struct BraidStepsView: View {
     private static let minimumColumnWidth: CGFloat = 140
     private static let spacing: CGFloat = 8
 
-    init(recipe: BraidRecipe?, assignments: [ThreadAssignment], room: CGSize) {
+    init(
+        recipe: BraidRecipe?, assignments: [ThreadAssignment], room: CGSize,
+        selected: Int? = nil, select: @escaping (Int?) -> Void = { _ in }
+    ) {
         let colours = Dictionary(
             assignments.map { ($0.position, $0.colorID) }, uniquingKeysWith: { first, _ in first }
         )
@@ -46,6 +53,8 @@ struct BraidStepsView: View {
         self.colours = colours
         self.source = recipe?.source
         self.room = room
+        self.selected = selected
+        self.select = select
         // The playback steps through the hands, the settings and the
         // fast-forwards, on and on: the stage plays its round again, the
         // threads going on.
@@ -66,21 +75,29 @@ struct BraidStepsView: View {
                     // No count while fast-forwarding: the hands go by too fast to read.
                     let count = stations.isFastForward
                         ? nil : BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan)
+                    let frame = BraidStepFrame.at(
+                        moment.time, of: stations, carried: stations.carried,
+                        reduceMotion: reduceMotion, timing: moment.timing
+                    )
                     arranged(
                         stand: BraidStandDrawing(
-                            frame: BraidStepFrame.at(
-                                moment.time, of: stations, carried: stations.carried,
-                                reduceMotion: reduceMotion, timing: moment.timing
-                            ),
+                            frame: frame,
                             stage: stage,
                             colours: colours,
-                            threads: moment.threads
+                            threads: moment.threads,
+                            selected: selected
                         )
                         .accessibilityElement()
                         .accessibilityLabel(BraidStepsStrings.standAccessibilityLabel)
                         .accessibilityValue(
                             BraidStepsStrings.accessibilityValue(count: count, sentence: sentence)
-                        ),
+                        )
+                        .overlay {
+                            BraidStandBalls(
+                                frame: frame, labels: stage.labels, threads: moment.threads,
+                                colours: colours, selected: selected, select: select
+                            )
+                        },
                         words: words(sentence: sentence, count: count)
                     )
                     .onChange(of: position.hand) {
@@ -118,7 +135,7 @@ struct BraidStepsView: View {
     /// Roughly what the words and buttons take under the stand: two lines, the
     /// count, the source, the buttons; and the buttons alone.
     private static let wordsAllowance: CGFloat = 140
-    private static let controlsAllowance: CGFloat = 50
+    private static let controlsAllowance: CGFloat = 58
 
     /// **Everything kept inside `room.width`**: the words wrap in a column of
     /// fixed width, and the buttons share the full width, so a large text size
@@ -226,147 +243,5 @@ struct BraidStepsView: View {
     private func announce(_ sentence: String) {
         guard UIAccessibility.isVoiceOverRunning else { return }
         AccessibilityNotification.Announcement(sentence).post()
-    }
-}
-
-/// The stand itself, drawn from one frame.
-private struct BraidStandDrawing: View {
-    let frame: BraidStepFrame
-    let stage: BraidStepStage
-    let colours: [Int: ThreadColorID]
-    /// Which thread each ball is, for its colour.
-    let threads: [Int: Int]
-
-    /// The drawing's reach in units of the rim's radius: the numbers stand
-    /// outside the arrows, which stand outside the rim.
-    private static let reach: Double = 1.44
-    private static let boardRadius: Double = 1.07
-    private static let arrowRadius: Double = 1.17
-    private static let numberRadius: Double = 1.34
-    /// Between the arrows and the nearest edge of a number.
-    private static let numberGap: Double = 0.05
-    private static let holeRadius: Double = 0.11
-
-    var body: some View {
-        Canvas { context, size in
-            let half = min(size.width, size.height) / 2
-            // The numbers are part of the drawing, so they go with its size
-            // rather than the text size; VoiceOver reads the hand instead.
-            let numberSize = min(max(half / Self.reach * 0.16, 9), 15)
-            let numbers = stage.labels.map { label in
-                let text = context.resolve(
-                    Text(label.text).font(.system(size: numberSize)).foregroundStyle(.secondary)
-                )
-                let measured = text.measure(in: size)
-                // How far the number reaches from its middle, out from the stand:
-                // 「2面」 at the side reaches further than 「2」.
-                let angle = 2 * Double.pi * label.turn
-                let extent = measured.width / 2 * abs(sin(angle)) + measured.height / 2 * abs(cos(angle))
-                return (text: text, turn: label.turn, extent: extent)
-            }
-            // The stand drawn a little smaller when a number would not fit
-            // outside the arrows otherwise.
-            let scale = numbers.reduce(half / Self.reach) {
-                min($0, (half - 2 * $1.extent) / (Self.arrowRadius + Self.numberGap))
-            }
-            let middle = CGPoint(x: size.width / 2, y: size.height / 2)
-            func onCanvas(_ point: CGPoint) -> CGPoint {
-                CGPoint(x: middle.x + point.x * scale, y: middle.y + point.y * scale)
-            }
-            let ballRadius = stage.geometry.ballRadius * scale
-
-            let board = circle(at: middle, radius: Self.boardRadius * scale)
-            context.fill(board, with: .color(Color.brown.opacity(0.24)))
-            context.stroke(board, with: .color(Color.brown.opacity(0.55)), lineWidth: 2)
-
-            for number in numbers {
-                let radius = max(Self.numberRadius, Self.arrowRadius + Self.numberGap + number.extent / scale)
-                let point = BraidStepFrame.Polar(turn: number.turn, radius: radius).cartesian
-                context.draw(number.text, at: onCanvas(point))
-            }
-
-            for arrow in frame.arrows {
-                drawArrow(arrow, in: &context, onCanvas: onCanvas, scale: scale)
-            }
-
-            let lineWidth = max(2, ballRadius * 0.34)
-            for ball in frame.balls {
-                var line = Path()
-                line.move(to: onCanvas(ball.point))
-                line.addLine(to: middle)
-                context.stroke(line, with: .color(.primary.opacity(0.42)), lineWidth: lineWidth + 2)
-                context.stroke(line, with: .color(colour(of: ball.thread)), lineWidth: lineWidth)
-            }
-
-            let hole = circle(at: middle, radius: Self.holeRadius * scale)
-            context.fill(hole, with: .color(Color(uiColor: .systemBackground)))
-            context.stroke(hole, with: .color(.primary.opacity(0.5)), lineWidth: 2)
-
-            for ball in frame.balls {
-                let centre = onCanvas(ball.point)
-                if ball.isCarried {
-                    context.stroke(
-                        circle(at: centre, radius: ballRadius + 4), with: .color(.accentColor), lineWidth: 3
-                    )
-                }
-                let bobbin = circle(at: centre, radius: ballRadius)
-                context.fill(bobbin, with: .color(colour(of: ball.thread)))
-                context.stroke(bobbin, with: .color(.primary.opacity(0.7)), lineWidth: 1.5)
-            }
-        }
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private func colour(of thread: Int) -> Color {
-        colours[threads[thread] ?? thread].flatMap(ThreadColorCatalog.color(for:))?.swiftUIColor ?? .gray
-    }
-
-    private func circle(at centre: CGPoint, radius: CGFloat) -> Path {
-        Path(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius, width: 2 * radius, height: 2 * radius))
-    }
-
-    /// An arc just outside the rim from the place left to the place reached,
-    /// the way the thread goes, with its head at the end; straight over the
-    /// middle for a thread carried across.
-    private func drawArrow(
-        _ arrow: BraidStepFrame.Arrow, in context: inout GraphicsContext,
-        onCanvas: (CGPoint) -> CGPoint, scale: CGFloat
-    ) {
-        let from = arrow.from, to = arrow.to
-        var points = [CGPoint]()
-        if arrow.way == .across {
-            let start = BraidStepFrame.Polar(turn: from, radius: 0.8).cartesian
-            let end = BraidStepFrame.Polar(turn: to, radius: 0.8).cartesian
-            points = [onCanvas(start), onCanvas(end)]
-        } else {
-            // A little short of both places, so two arrows that meet — a hand of
-            // two carried half way round each — still read as two.
-            let gap = 0.12 / Double(max(stage.geometry.placeCount, 1)) * (arrow.way == .clockwise ? 1 : -1)
-            let startPolar = BraidStepFrame.Polar(turn: from + gap, radius: Self.arrowRadius)
-            let endPolar = BraidStepFrame.Polar(turn: to - gap, radius: Self.arrowRadius)
-            let samples = 48
-            for index in 0...samples {
-                let share = Double(index) / Double(samples)
-                let polar = BraidStepFrame.slide(
-                    from: startPolar, to: endPolar, way: arrow.way, share: share, lift: 0
-                )
-                points.append(onCanvas(polar.cartesian))
-            }
-        }
-        guard points.count >= 2, let tip = points.last else { return }
-        var path = Path()
-        path.addLines(points)
-        context.stroke(path, with: .color(.accentColor), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-
-        let back = points[points.count - 2]
-        let angle = atan2(tip.y - back.y, tip.x - back.x)
-        let length: CGFloat = 10, spread: CGFloat = .pi / 7
-        var head = Path()
-        head.move(to: tip)
-        head.addLine(to: CGPoint(x: tip.x - length * cos(angle - spread), y: tip.y - length * sin(angle - spread)))
-        head.addLine(to: CGPoint(x: tip.x - length * cos(angle + spread), y: tip.y - length * sin(angle + spread)))
-        head.closeSubpath()
-        context.fill(head, with: .color(.accentColor))
     }
 }
