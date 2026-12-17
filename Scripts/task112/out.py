@@ -3,7 +3,7 @@
     .build/task075/venv/bin/python Scripts/task112/out.py [NAME]       # export/yatsu-kongo-gaeshi-8.json, .f32 (the shortest solve at 2.67 D, or .build/task112/runs/NAME.npz)
     .build/task075/venv/bin/python Scripts/task112/out.py check        # ten sections from the files alone, the numbers against the hands, files spoilt on purpose, the weight
 
-The header is Task 097's `export.header`, with no field of its own. Yarn numbers are the app's of 八つ金剛 S: 1-8 at the slits 1, 2, 9, 10, 17, 18, 25, 26 the round begins from.
+The header is Task 097's `export.header`, and one field of its own: `front` (Task 113 追補1, `Scripts/task097/FORMAT.md`). Yarn numbers are the app's of 八つ金剛 S: 1-8 at the slits 1, 2, 9, 10, 17, 18, 25, 26 the round begins from.
 """
 from __future__ import annotations
 
@@ -24,6 +24,9 @@ import export as ex  # noqa: E402
 EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "export")
 ID, TITLE = "yatsu-kongo-gaeshi-8", "八つ金剛返し組"
 COLOURS = {"からし": (0.90, 0.76, 0.47), "桃": (0.90, 0.60, 0.65)}
+# The direction turned to the camera, from the widest (Task 113 追補1, the author's): there the card cannot be seen
+# through where the braid turns back. Looking down the widest, a gap 0.01 D across shows through the turn-back.
+FRONT_FROM_WIDEST = math.radians(20)
 TASK = ex.Task("gaeshi", ID, TITLE, [ex._book(ex.TEXTBOOK, 38)], 6, list(range(1, 9)),
                ex._colouring(ex._book(ex.TEXTBOOK, 38), "見出しの写真の配色（色の値は Task 112 が写真に合わせたもの）", COLOURS, {n + 1: c for n, c in enumerate(hd.COLOURS)}))
 
@@ -37,6 +40,8 @@ def write(name: str) -> None:
     head, raw = ex.header(TASK, sh, g, path, str(g["way"]), {str(g["way"]): ex.ratio(sh)}, TASK.number, False)
     head["making"]["rule"] += "。区間は 1 工程（S 6 段・持ち替え・Z 6 段・持ち替え）、ねじの角は 0 に固定（Task 112）"
     head["making"]["solve"]["task"] = 112
+    at = list(head).index("outline") + 1
+    head = dict(list(head.items())[:at] + [("front", round(head["outline"]["widestAngle"] + FRONT_FROM_WIDEST, 4))] + list(head.items())[at:])
     os.makedirs(EXPORT, exist_ok=True)
     with open(os.path.join(EXPORT, ID + ".json"), "w", encoding="utf-8") as f:
         f.write(ex.written(head) + "\n")

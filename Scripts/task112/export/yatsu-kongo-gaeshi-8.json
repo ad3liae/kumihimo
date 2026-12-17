@@ -33,6 +33,7 @@
     "sha256": "bc6a6d4124e785f5d754d3a0c088743feed553cbd79668bebb44383e1fc03b3f"
   },
   "outline": {"radius": 2.2631, "widest": 4.4296, "widestAngle": 2.3911, "narrowest": 4.2002, "narrowestAngle": 1.9199},
+  "front": 2.7402,
   "checkColouring": {
     "source": {"book": "かわいい組ひもの教科書", "page": 38, "colouring": "見出しの写真の配色（色の値は Task 112 が写真に合わせたもの）"},
     "colours": {"からし": [0.9, 0.76, 0.47], "桃": [0.9, 0.6, 0.65]},

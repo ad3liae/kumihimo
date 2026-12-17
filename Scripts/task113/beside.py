@@ -4,7 +4,7 @@
     .build/task075/venv/bin/python Scripts/task113/beside.py          # textbook.png
 
 **どの絵も、いちばん広い所の幅を同じに揃える。** 写真は Task 112 の `shots.photo_strip` で真っすぐにし、112 の `sheet.py` と同じく左右を返す
-（結んだ端が地の側だと、返し目の斜めの目が解と同じ縁に来る）。アプリの絵は右が天。写真に近い色（503・505）と、見本配色（図の色、504・505）を並べる。
+（結んだ端が地の側だと、返し目の斜めの目が解と同じ縁に来る）。アプリの絵は右が天。見本配色（追補1 から写真の色、503・505）と、追補1 の前の見本配色（図の刷り色、504・505）を並べる。
 1 工程の長さは、紐の真ん中の縞が自分に一番似るずらしで、写真もアプリのカードも 112 の同じコードで読む。
 """
 import os
@@ -49,10 +49,9 @@ def main() -> None:
     os.makedirs(PEEK, exist_ok=True)
     photo = st.photo_strip()[0][::-1, ::-1]
     rows = [("教科書 p.38 の写真（左右を返して、左が地）", photo),
-            ("アプリの 3D、0.65 倍、写真に近い色（503・505）", band("photo-solid", 0.7)),
-            ("アプリのカード、写真に近い色（503・505）", band("photo-card", 0.94)),
-            ("アプリの 3D、0.65 倍、見本配色（組みはじめの図の色、504・505）", band("book-solid", 0.7)),
-            ("アプリのカード、見本配色", band("book-card", 0.94))]
+            ("アプリの 3D、0.65 倍、見本配色（写真の色、503・505）", band("book-solid", 0.7)),
+            ("アプリのカード、見本配色", band("book-card", 0.94)),
+            ("アプリのカード、追補1 の前の見本配色（組みはじめの図の刷り色、504・505）", band("figure-card", 0.94))]
     font = ImageFont.truetype(FONT, 20)
     high = int(1.3 * st.OUT)
     out = Image.new("RGB", (LONG + 2 * PAD, len(rows) * (high + 30 + PAD) + PAD), "white")

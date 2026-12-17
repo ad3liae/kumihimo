@@ -16,11 +16,12 @@ shot() {  # 名前 solid/card 配色 倍率 回す角
   sleep 7
   xcrun simctl io "$udid" screenshot "$out/$1.png" 2>/dev/null
 }
-photo=503,503,505,505,503,503,505,505                        # p.38 の頁の頭の写真に近い色（からしと桃）
-shot photo-solid solid $photo 0.65
-shot photo-card card $photo 1
+# 見本配色は、追補1 から p.38 の頁の頭の写真の色（503 マスタード・505 ローズ）
 shot book-solid solid book 0.65
 shot book-card card book 1
-# 返し目の隙間から地が見える向き（結果 7 節）と、見えない向き
-for roll in 0 8 -20 -48; do shot "gap$roll" solid book 1 $roll; done
+# 追補1 の前の見本配色（組みはじめの図の刷り色、504 ピーチ・505 ローズ）
+figure=504,504,505,505,504,504,505,505
+shot figure-card card $figure 1
+# 正面（追補1 から、いちばん広い向きから 20° 回した向き。地が見えない）と、いちばん広い向き（返し目の隙間から地が見える。結果 7 節）
+for roll in 0 20; do shot "gap$roll" solid book 1 $roll; done
 xcrun simctl terminate "$udid" "$id" 2>/dev/null || true
