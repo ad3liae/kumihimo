@@ -6,8 +6,8 @@ import Testing
 /// Task 098: **the solved sections, read as `Scripts/task097/FORMAT.md` says.**
 struct BraidSilkSectionTests {
     /// What the research's own tables say: of the five, FORMAT.md (Task 097), of
-    /// 角八つ組, Task 101, and of 十六金剛ねじり組, Task 105 (written out with its
-    /// mirror, the S, by Task 110).
+    /// 角八つ組, Task 101, of 十六金剛ねじり組, Task 105 (written out with its
+    /// mirror, the S, by Task 110), and of 八つ金剛返し組, Task 112.
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -16,10 +16,11 @@ struct BraidSilkSectionTests {
         var testDescription: String { id }
     }
 
-    static let eight: [Expected] = [
+    static let all: [Expected] = [
         Expected(id: "maru-yotsu-4", silksByThread: even(4, 19), points: 3_192, homeAfter: 2),
         Expected(id: "yatsu-kongo-s-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
         Expected(id: "yatsu-kongo-z-8", silksByThread: even(8, 10), points: 6_064, homeAfter: 1),
+        Expected(id: "yatsu-kongo-gaeshi-8", silksByThread: even(8, 10), points: 18_199, homeAfter: 1),
         // The weft threads, 3 to 6 and 11 to 14, are of seven.
         Expected(
             id: "hira-genji-16",
@@ -38,11 +39,12 @@ struct BraidSilkSectionTests {
         Dictionary(uniqueKeysWithValues: (1...threads).map { ($0, silks) })
     }
 
-    private static let ids = eight.map(\.id)
+    private static let ids = all.map(\.id)
 
     /// Where the research writes them: `copy_sections.sh`'s own list.
     private static let sources = [
         "Scripts/task097/export", "Scripts/task101/export", "Scripts/task110/export",
+        "Scripts/task112/export",
     ]
 
     // MARK: The files
@@ -55,7 +57,7 @@ struct BraidSilkSectionTests {
         }
     }
 
-    @Test(arguments: eight)
+    @Test(arguments: all)
     func aFileHoldsTheThreadsAndSilksTheFormatSays(_ expected: Expected) throws {
         let section = try BraidSilkSectionFile.read(id: expected.id, from: .main)
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == expected.id })

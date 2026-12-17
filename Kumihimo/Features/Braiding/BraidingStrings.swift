@@ -9,6 +9,10 @@ enum BraidingStrings {
 
     static func dan(_ number: Int) -> String { "\(number) 段目" }
 
+    /// **Where the hands are**: the dan, or the hand-over's name where they are a
+    /// hand-over's (「持ち替え」), which the book counts in no dan (Task 113 追補1).
+    static func heading(dan number: Int, handOver: String?) -> String { handOver ?? dan(number) }
+
     static let pace = "進め方"
     static func paceName(_ pace: BraidingPace) -> String {
         pace == .byTaps ? "タップで進む" : "自動 \(pace.rawValue)秒"
@@ -25,15 +29,20 @@ enum BraidingStrings {
 
     static let startAgain = "最初から…"
     static let startAgainTitle = "最初からにしますか？"
-    static func startAgainMessage(dan: Int, hand: Int) -> String {
-        "\(dan)段目の\(hand)手目まで来た記録が消えます。"
+    static func startAgainMessage(dan: Int, hand: Int, handOver: String? = nil) -> String {
+        "\(place(dan: dan, handOver: handOver))の\(hand)手目まで来た記録が消えます。"
     }
     static let startAgainConfirm = "最初からにする"
     static let cancel = "キャンセル"
 
     /// VoiceOver: the dan, then what the steps read for the stand.
-    static func accessibilityValue(dan: Int, count: String, sentence: String) -> String {
-        "\(dan)段目、\(BraidStepsStrings.accessibilityValue(count: count, sentence: sentence))"
+    static func accessibilityValue(dan: Int, handOver: String? = nil, count: String, sentence: String) -> String {
+        "\(place(dan: dan, handOver: handOver))、\(BraidStepsStrings.accessibilityValue(count: count, sentence: sentence))"
+    }
+
+    /// 「6段目」, or 「6段目のあとの持ち替え」.
+    private static func place(dan: Int, handOver: String?) -> String {
+        handOver.map { "\(dan)段目のあとの\($0)" } ?? "\(dan)段目"
     }
 
     /// Saving first, so that there is a project to keep the dans in.

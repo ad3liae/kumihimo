@@ -631,6 +631,90 @@ enum BraidMethodCatalog {
         handsADan: 4
     )
 
+    // MARK: - Yatsu-kongo gaeshi (Task 053, Task 113)
+
+    /// **八つ金剛返し組 (8S&Z-スパイラル), from the textbook's p.38**: six dan of S, a
+    /// hand-over, six dan of Z and a hand-over back — 「[8S-スパイラル]を6段組み、次に
+    /// [8Z-スパイラル]を6段組んで1工程となります」 (p.39). After the hand-over back
+    /// every thread is on the slit it began at (p.39: 1工程終了 = 組みはじめ).
+    ///
+    /// **Its dan are p.37's and p.36's**, the disk turned (S three notches on, Z
+    /// two). The two hand-overs are printed as they are: [4] 「隣り合う糸の右側を
+    /// 動かします」 8→6, 16→14, 24→22, 32→30, and [8] 「左側を動かします」 32→2,
+    /// 8→10, 16→18, 24→26. **Each lifts the four threads the dan before it has
+    /// just laid.**
+    ///
+    /// **A hand-over is part of the dan before it, not a dan of its own** (the
+    /// author, 2026-09-22): its four threads are laid four places on in that dan
+    /// instead of two, and the braid keeps its lattice (`BookDiskKongo.rounds`).
+    /// The shape solved from the silks was set up by the same reading
+    /// (`Scripts/task112`).
+    ///
+    /// **Six tables worked in turn**: three cycles of S, the last with [4] in its
+    /// second dan, and three of Z, the last with [8].
+    static let yatsuKongoGaeshiRounds: [BraidDiskNotation] = {
+        let s = [(17, 3), (1, 19), (25, 11), (9, 27)]          // p.38 [1], [2]
+        let z = [(7, 21), (23, 5), (31, 13), (15, 29)]         // p.38 [5], [6]
+        let over = [(8, 6), (16, 14), (24, 22), (32, 30)]      // p.38 [4]
+        let back = [(32, 2), (8, 10), (16, 18), (24, 26)]      // p.38 [8]
+        func sDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(s, driftPerDan: 1, times: times) }
+        func zDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(z, driftPerDan: -1, times: times) }
+        guard let rounds = BookDiskKongo.rounds(
+            source: "the textbook p.38 (八つ金剛返し組)",
+            placeOneOnward: yatsuKongoGaeshiStartingSlits,
+            rounds: [
+                [sDan(0), sDan(1)], [sDan(2), sDan(3)], [sDan(4), sDan(5), over],
+                [zDan(0), zDan(1)], [zDan(2), zDan(3)], [zDan(4), zDan(5), back],
+            ],
+            // The book's own words, short: [8S-スパイラル] and [8Z-スパイラル]
+            // worked, and [4]・[8] 「隣り合う糸の…側を動かします」 (Task 062).
+            names: ["Sの組み", "Sの組み", "Sの組み", "Zの組み", "Zの組み", "Zの組み"],
+            handOverName: "持ち替え"
+        ) else {
+            preconditionFailure("the textbook's 返し組 does not run on the eight-place stand")
+        }
+        return rounds
+    }()
+
+    /// p.38's starting slits, places 1 to 8: 1・2, 9・10, 17・18, 25・26. **The places
+    /// are the solved section's thread numbers** (`Scripts/task112/export/`,
+    /// `numbering`), and the ones the braid had until Task 098, so a project saved
+    /// with it then has its colours where they were.
+    static let yatsuKongoGaeshiStartingSlits = BookDiskKongo.pairsAtPlaces([1, 2, 9, 10, 17, 18, 25, 26])
+
+    /// **The mustard and the pink of the textbook's p.38** (Task 113 追補1, the
+    /// author's): 503 マスタード and 505 ローズ, on the slits the starting figure has
+    /// them on. The mustard is the photograph's thread (0.90, 0.76, 0.47; ΔE 10.2 by
+    /// CIEDE2000, `Scripts/task113/choose_colouring.py`); **the figure prints it
+    /// orange** (0.92, 0.68, 0.47, nearest 504 ピーチ), which is taken for the print
+    /// bringing it near, not another thread. The figure's pink (0.93, 0.67, 0.72) is
+    /// 505 too (15.9). Until Task 098 this was 501 and 504 (Task 065).
+    static let yatsuKongoGaeshi8Colouring = byPlace(stand8, [
+        "amerry-f-503", "amerry-f-503",  // 1・2
+        "amerry-f-505", "amerry-f-505",  // 9・10
+        "amerry-f-503", "amerry-f-503",  // 17・18
+        "amerry-f-505", "amerry-f-505",  // 25・26
+    ])
+
+    static let yatsuKongoGaeshi8Recipe = BraidRecipe(
+        id: "yatsu-kongo-gaeshi-8",
+        name: "八つ金剛返し組",
+        // The steps on p.38; the rule of six dan each way and the finished round
+        // on p.39 (Task 070 追補1).
+        source: BraidSource(book: .textbook, pages: 38...39),
+        rounds: yatsuKongoGaeshiRounds,
+        colouring: yatsuKongoGaeshi8Colouring,
+        shape: BraidShapeValues(),
+        orderRoundTheBraid: yatsuKongo8CrossSection,
+        // Drawn the way the figure is, slits 4 and 5 either side of the top: 1・2 is
+        // left of it, where 八つ金剛 S and Z have their first pair at the top.
+        startingSlits: BraidStartingSlits(
+            notchCount: BookDiskKongo.notchCount, placeOneOnward: yatsuKongoGaeshiStartingSlits, slitAtTheTop: 4.5
+        ),
+        // Each dan of S and of Z four hands, and the four hand-overs together (Task 068).
+        handsADan: 4
+    )
+
     /// A colouring written place by place, 1 to 8.
     private static func byPlace(_ stand: BraidStand, _ names: [String]) -> [ThreadAssignment] {
         zip(stand.positionIDs.sorted(), names).map {
@@ -974,7 +1058,7 @@ enum BraidMethodCatalog {
 
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        maruYotsu4Recipe, kakuYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.
@@ -990,9 +1074,9 @@ enum BraidMethodCatalog {
 /// **The disk book's spiral tables, read into this repository's disk
 /// notation** (Task 053). The disk book is the textbook (`docs/sources.md`).
 ///
-/// **八つ金剛組 S and Z are what is read here now.** 返し組, 江戸八つ組, 十二金剛組
-/// and 十六金剛組 were too, until Task 098 took them out of the app; the reading is
-/// one piece and still says below what each of them asked of it.
+/// **八つ金剛組 S and Z, and 返し組 (back since Task 113), are what is read here now.**
+/// 江戸八つ組, 十二金剛組 and 十六金剛組 were too, until Task 098 took them out of the
+/// app; the reading is one piece and still says below what each of them asked of it.
 ///
 /// The book prints one dan (段) and says the slit numbers then stand one notch
 /// further round; its later dan are the printed one moved round by that drift.

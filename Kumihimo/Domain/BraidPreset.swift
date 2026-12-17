@@ -78,6 +78,7 @@ extension BraidPresetID {
     static let hiraGenji16 = BraidPresetID(rawValue: "hira-genji-16")
     static let yatsuKongoS8 = BraidPresetID(rawValue: "yatsu-kongo-s-8")
     static let yatsuKongoZ8 = BraidPresetID(rawValue: "yatsu-kongo-z-8")
+    static let yatsuKongoGaeshi8 = BraidPresetID(rawValue: "yatsu-kongo-gaeshi-8")
     static let maruYotsu4 = BraidPresetID(rawValue: "maru-yotsu-4")
     static let kakuYatsu8 = BraidPresetID(rawValue: "kaku-yatsu-8")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
@@ -142,6 +143,17 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: "p.36（8Z-スパイラル）")
     )
 
+    /// 八つ金剛返し組 (Task 113): S and Z by turns, six dan each. Taken out with the
+    /// braids not yet solved (Task 098) and back with its shape (Task 112).
+    static let yatsuKongoGaeshi = BraidPreset(
+        id: .yatsuKongoGaeshi8,
+        displayName: "八つ金剛返し",
+        supportedThreadCounts: [8],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: "p.38–39（8S&Z-スパイラル）")
+    )
+
     /// 丸四つ組 (Task 054), the first braid of four threads. **Read off book A
     /// p.56's picture**, which prints each step's two threads, one to a hand,
     /// and not which goes first; book C has no figure of it. **The notice cites
@@ -204,7 +216,7 @@ enum BraidPresetCatalog {
     private static let crossingThreadsPulledHalf = "横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形"
 
     static let presets = [
-        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, maruYotsu, kakuYatsu,
+        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu,
         jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 

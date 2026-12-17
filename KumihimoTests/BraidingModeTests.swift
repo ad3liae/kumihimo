@@ -118,6 +118,54 @@ struct BraidingModeTests {
         }
     }
 
+    /// **返し組 is braided a hand a tap, every time, and counted as the book counts it**
+    /// (Task 113 追補1): twelve dans a 工程, six of S and six of Z, and the hand-overs
+    /// between them named and counted in none. Closed anywhere, it opens there again.
+    @Test func theTurningBraidIsBraidedAHandATapInTwelveDans() throws {
+        let session = try session(of: .yatsuKongoGaeshi8)
+        let stage = session.stage
+        #expect(stage.fastForwardSteps.isEmpty)
+        #expect(stage.durations.allSatisfy { $0 == BraidStepTiming.normal.hand })
+        let all = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
+        #expect(all.filter { !$0.isSetting }.count == 12 * 4 + 2 * 4)
+        #expect(all.allSatisfy { $0.handsInDan == 4 })
+        #expect(all.filter { $0.handOver != nil && !$0.isSetting }.allSatisfy { $0.sentence.hasPrefix("持ち替え：") })
+        var headings = [session.heading(ofStep: 0)]
+        for _ in 0..<stage.stepCount {
+            session.forward()
+            let step = session.playback.step
+            if headings.last != session.heading(ofStep: step) { headings.append(session.heading(ofStep: step)) }
+            let again = try self.session(of: .yatsuKongoGaeshi8, at: session.progress)
+            #expect(again.playback.step == step)
+        }
+        let dans = { (range: ClosedRange<Int>) in range.map { BraidingStrings.dan($0) } }
+        #expect(headings == dans(1...6) + ["持ち替え"] + dans(7...12) + ["持ち替え", "13 段目"])
+        #expect(session.progress == BraidingProgress(dans: 12, hands: 0))
+        // Going back into a hand-over, it is named until its setting is undone.
+        session.back()
+        let last = session.playback.step
+        #expect(session.heading(ofStep: session.stepCounted(at: .init(hand: last, time: 0.5, isGoingBack: true)))
+                == "13 段目")
+        #expect(session.heading(ofStep: last) == "持ち替え" && session.dan(ofStep: last) == 12)
+    }
+
+    /// **Every other braid is braided as it was** (Task 113 追補1): none has a dan worked
+    /// again or a hand-over, so playing every time changes none of its steps.
+    @Test(arguments: BraidPresetCatalog.presets.filter { $0.id != .yatsuKongoGaeshi8 })
+    func everyOtherBraidIsBraidedAsItWas(preset: BraidPreset) throws {
+        let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
+        let stand = try #require(BraidMethodCatalog.stand(for: recipe))
+        let shown = try #require(BraidStepStage(recipe: recipe, stand: stand))
+        let braided = try session(of: preset.id).stage
+        #expect(braided.stepCount == shown.stepCount && braided.durations == shown.durations)
+        for step in 0..<shown.stepCount {
+            #expect(braided.stations(ofStep: step) == shown.stations(ofStep: step))
+            #expect(braided.threads(atStep: step) == shown.threads(atStep: step))
+            #expect(shown.stations(ofStep: step).handOver == nil)
+        }
+        #expect(shown.fastForwardSteps.isEmpty)
+    }
+
     // MARK: Kept with the project
 
     @Test func howFarItHasComeIsKeptAndGoneOnFrom() throws {

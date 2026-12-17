@@ -80,7 +80,8 @@ struct BraidingView: View {
         } message: {
             let stations = session.stage.stations(ofStep: session.playback.step)
             Text(BraidingStrings.startAgainMessage(
-                dan: session.dan(ofStep: session.playback.step), hand: stations.hand + 1
+                dan: session.dan(ofStep: session.playback.step), hand: stations.hand + 1,
+                handOver: stations.handOver
             ))
         }
     }
@@ -105,7 +106,7 @@ struct BraidingView: View {
             let countedStep = session.stepCounted(at: position)
             let counted = session.stage.stations(ofStep: countedStep)
             let words = BraidingWords(
-                dan: session.dan(ofStep: countedStep),
+                heading: session.heading(ofStep: countedStep),
                 count: BraidStepsStrings.count(counted.hand + 1, of: counted.handsInDan),
                 sentence: stations.sentence, source: session.source, size: wordSize
             )
@@ -254,7 +255,7 @@ struct BraidingView: View {
     private var spoken: String {
         let stations = session.stage.stations(ofStep: session.playback.step)
         return BraidingStrings.accessibilityValue(
-            dan: session.dan(ofStep: session.playback.step),
+            dan: session.dan(ofStep: session.playback.step), handOver: stations.handOver,
             count: BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan),
             sentence: stations.sentence
         )
@@ -265,7 +266,8 @@ struct BraidingView: View {
         guard UIAccessibility.isVoiceOverRunning else { return }
         let step = session.playback.step
         let stations = session.stage.stations(ofStep: step)
-        let begins = stations.hand == 0 && !stations.isSetting
+        // A hand-over's sentence says its name; it begins no dan.
+        let begins = stations.hand == 0 && !stations.isSetting && stations.handOver == nil
         AccessibilityNotification.Announcement(
             (begins ? "\(BraidingStrings.dan(session.dan(ofStep: step)))。" : "") + stations.sentence
         ).post()

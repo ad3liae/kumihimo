@@ -7,7 +7,8 @@ import UIKit
 /// **As large as the room takes the longest sentence of the braid**, and so the same size
 /// from hand to hand: sized for each, the words would jump as they go.
 struct BraidingWords: View {
-    let dan: Int
+    /// 「12 段目」, or 「持ち替え」 (`BraidingStrings.heading`).
+    let heading: String
     let count: String
     let sentence: String
     let source: BraidSource?
@@ -17,7 +18,7 @@ struct BraidingWords: View {
     var body: some View {
         VStack(spacing: size * Self.gap) {
             HStack(alignment: .firstTextBaseline, spacing: size * 0.6) {
-                Text(BraidingStrings.dan(dan))
+                Text(heading)
                     .font(.system(size: size, weight: .bold).monospacedDigit())
                 Text(count)
                     .font(.system(size: size * Self.countShare, weight: .medium).monospacedDigit())
