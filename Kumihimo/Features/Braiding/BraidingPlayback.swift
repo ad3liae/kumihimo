@@ -1,10 +1,12 @@
 import Foundation
 
 /// **Where the braiding is and what moves it on** (Task 108). What counts is `step`, the
-/// step to be worked now; the slide of the one just done is only how it is shown.
+/// step to be worked now; the slide of the one just done, or just taken back, is only how
+/// it is shown.
 ///
 /// **A tap is always one step**, unlike the detail's button, which cuts a hand short when
-/// it is pressed again: a tap during a slide ends it and slides the next.
+/// it is pressed again: a tap during a slide ends it and slides the next, so that taps
+/// never queue. Only a hand taken back while it slides turns round where it is.
 struct BraidingPlayback: Equatable {
     /// Which part of the screen was tapped: a strip down its left side, or the rest.
     enum Side: Equatable {
@@ -23,8 +25,10 @@ struct BraidingPlayback: Equatable {
     /// The steps done since the braid was begun, and so the step to be worked now.
     private(set) var step: Int
     private(set) var pace = BraidingPace.byTaps
-    /// When the step before began to slide; `nil` once it has.
+    /// When the step before began to slide on, or this one back; `nil` once it has.
     private(set) var slidingSince: Date?
+    /// How far into this step it slides back from; `nil` while it slides on.
+    private var backFrom: Double?
     /// When the clock takes the next step; `nil` by taps, and while paused.
     private(set) var due: Date?
 
@@ -36,17 +40,19 @@ struct BraidingPlayback: Equatable {
     /// Waiting for a tap to go on by the clock.
     var isPaused: Bool { pace.seconds != nil && due == nil }
 
-    /// The step drawn, and the time into it: the one before while it slides, then the one
-    /// to be worked, standing at its start.
+    /// The step drawn, and the time into it: the one before while it slides on, or this one
+    /// while it slides back; then this one, to be worked, standing at its start.
     func position(at date: Date) -> BraidStepPlayback.Position {
         guard let slidingSince, !hasSlid(at: date) else { return .init(hand: step, time: 0) }
-        return .init(hand: step - 1, time: max(0, date.timeIntervalSince(slidingSince)))
+        let elapsed = max(0, date.timeIntervalSince(slidingSince))
+        if let backFrom { return .init(hand: step, time: backFrom - elapsed, isGoingBack: true) }
+        return .init(hand: step - 1, time: elapsed)
     }
 
     /// True once a slide is over: time to `settle`.
     func hasSlid(at date: Date) -> Bool {
-        guard let slidingSince, step > 0 else { return false }
-        return date.timeIntervalSince(slidingSince) >= durations[(step - 1) % durations.count]
+        guard let slidingSince else { return false }
+        return date.timeIntervalSince(slidingSince) >= backFrom ?? duration(of: step - 1)
     }
 
     mutating func settle(at date: Date) {
@@ -65,15 +71,19 @@ struct BraidingPlayback: Equatable {
     mutating func forward(at date: Date) {
         step += 1
         slidingSince = date
+        backFrom = nil
         if due != nil { startClock(at: date) }
     }
 
-    /// To the start of the step before, with nothing slid. The clock, if it goes, gives
-    /// that step its whole time again. Nothing before the first.
+    /// To the start of the step before, **sliding back over it** as it slid on (追補1). The
+    /// clock, if it goes, gives that step its whole time again. Nothing before the first.
     mutating func back(at date: Date) {
         guard step > 0 else { return }
+        let now = position(at: date)
         step -= 1
-        slidingSince = nil
+        let whole = BraidStepPlayback.timeToGoBackFrom(duration: duration(of: step))
+        backFrom = now.hand == step ? min(now.time, whole) : whole
+        slidingSince = date
         if due != nil { startClock(at: date) }
     }
 
@@ -103,6 +113,8 @@ struct BraidingPlayback: Equatable {
         slidingSince = nil
         pause()
     }
+
+    private func duration(of step: Int) -> Double { durations[max(0, step) % durations.count] }
 
     private mutating func startClock(at date: Date) {
         due = pace.seconds.map(date.addingTimeInterval)

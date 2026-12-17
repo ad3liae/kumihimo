@@ -333,10 +333,26 @@ struct BraidStepStageTests {
         #expect(!playback.isRunning)
         #expect(playback.position(at: after) == .init(hand: 1, time: 0))
 
+        // Back over the hand, as fast as it went on, from where its threads came to rest
+        // (Task 108 追補1).
+        let whole = hand - BraidStepTiming.normal.rest
         playback.stepBack(at: after)
-        #expect(playback.position(at: after) == .init(hand: 0, time: 0))
-        // Back past the first step: the round before's last (Task 068 追補1).
+        #expect(playback.isRunning && !playback.isPlaying)
+        #expect(playback.position(at: after) == .init(hand: 0, time: whole, isGoingBack: true))
+        #expect(playback.position(at: after + 0.5) == .init(hand: 0, time: whole - 0.5, isGoingBack: true))
+        #expect(playback.position(at: after + 0.5).shown(reduceMotion: true) == .init(hand: 0, time: 0))
+        // Pressed on the way: that hand is back at its start, and the one before it goes.
+        // Past the first step it is the round before's last (Task 068 追補1).
+        playback.stepBack(at: after + 0.5)
+        #expect(playback.position(at: after + 0.5) == .init(hand: -1, time: whole, isGoingBack: true))
+        #expect(playback.hasFinishedStepping(at: after + 0.6 + whole))
+        playback.settle(at: after + 0.6 + whole)
+        #expect(!playback.isRunning && playback.position(at: after) == .init(hand: -1, time: 0))
+        // On a hand on the way back: from its start.
         playback.stepBack(at: after)
+        playback.stepForward(at: after + 0.5)
+        #expect(playback.position(at: after + 0.5) == .init(hand: -2, time: 0))
+        playback.settle(at: after + 0.5 + hand)
         #expect(playback.position(at: after) == .init(hand: -1, time: 0))
 
         playback.play(at: after)
@@ -347,7 +363,27 @@ struct BraidStepStageTests {
         playback.pause(at: later)
         #expect(!playback.isRunning)
         #expect(playback.position(at: later.addingTimeInterval(5)) == there)
+        // Back from part way through a hand: from there, to its start.
         playback.stepBack(at: later)
-        #expect(playback.position(at: later) == .init(hand: 1, time: 0))
+        #expect(playback.position(at: later) == .init(hand: 1, time: there.time, isGoingBack: true))
+        #expect(playback.position(at: later + hand) == .init(hand: 1, time: 0))
+    }
+
+    /// Going back over a hand (Task 108 追補1), its threads pass where they passed, and its
+    /// arrow — which points the way they came — waits until they are back.
+    @Test func goingBackTheArrowWaitsForTheThreads() throws {
+        let recipe = try #require(BraidMethodCatalog.recipe(for: .maruGenji16))
+        let stage = try #require(BraidMethodCatalog.stand(for: recipe).flatMap {
+            BraidStepStage(recipe: recipe, stand: $0)
+        })
+        let stations = stage.stations(ofStep: 0)
+        func frame(_ time: Double, goingBack: Bool) -> BraidStepFrame {
+            .at(time, of: stations, carried: stations.carried, reduceMotion: false, goingBack: goingBack)
+        }
+        let timing = BraidStepTiming.normal
+        let middle = timing.lead + timing.carry / 2
+        #expect(frame(middle, goingBack: true).balls == frame(middle, goingBack: false).balls)
+        #expect(frame(middle, goingBack: true).arrows.isEmpty && !frame(middle, goingBack: false).arrows.isEmpty)
+        #expect(frame(timing.lead, goingBack: true) == frame(0, goingBack: false))
     }
 }

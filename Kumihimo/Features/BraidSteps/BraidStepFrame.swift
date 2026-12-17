@@ -28,8 +28,8 @@ struct BraidStepTiming: Equatable {
 /// down, so a point can be scaled straight onto a canvas. Every thread stands
 /// where the working puts it (`BraidStepStage`, Task 067).
 ///
-/// A pure function of the hand and the time into it, so going back a hand is
-/// only asking for an earlier one.
+/// A pure function of the hand and the time into it, so going back over a hand
+/// is only asking for earlier and earlier times (Task 108 追補1).
 struct BraidStepFrame: Equatable {
     struct Ball: Equatable {
         /// Named by the place it stood at when the braid began.
@@ -62,10 +62,12 @@ struct BraidStepFrame: Equatable {
     /// after — the book's adjustments (Task 067). **A setting at the end of a
     /// dan** (Task 068) slides every thread it moves the short way to the
     /// starting form, lighting none and lifting none. **A hand fast-forwarded**
-    /// (Task 069) lights none and shows no arrow.
+    /// (Task 069) lights none and shows no arrow. **Going back over a hand, its arrow
+    /// waits for the threads**: it points the other way from the way they are going, and
+    /// shows the hand to be worked once they are back.
     static func at(
         _ time: Double, of stations: BraidStepStage.Stations, carried: Set<Int>, reduceMotion: Bool,
-        timing: BraidStepTiming = .normal
+        timing: BraidStepTiming = .normal, goingBack: Bool = false
     ) -> BraidStepFrame {
         let settled = stations.settled
         let ways = stations.ways
@@ -106,7 +108,8 @@ struct BraidStepFrame: Equatable {
             ))
         }
         balls = balls.filter { !$0.isCarried } + balls.filter(\.isCarried)
-        return BraidStepFrame(balls: balls, arrows: time < settleStart && lights ? stations.arrows : [])
+        let pointsTheWay = goingBack ? time <= carryStart : time < settleStart
+        return BraidStepFrame(balls: balls, arrows: pointsTheWay && lights ? stations.arrows : [])
     }
 
     /// A point by its angle, in turns clockwise from the top, and its distance

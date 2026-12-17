@@ -70,7 +70,7 @@ struct BraidStepsView: View {
         Group {
             if let stage {
                 TimelineView(.animation(minimumInterval: nil, paused: !playback.isRunning)) { context in
-                    let position = playback.position(at: context.date)
+                    let position = playback.position(at: context.date).shown(reduceMotion: reduceMotion)
                     let moment = stage.moment(atStep: position.hand, time: position.time, reduceMotion: reduceMotion)
                     let stations = moment.stations
                     let sentence = stations.sentence
@@ -79,7 +79,7 @@ struct BraidStepsView: View {
                         ? nil : BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan)
                     let frame = BraidStepFrame.at(
                         moment.time, of: stations, carried: stations.carried,
-                        reduceMotion: reduceMotion, timing: moment.timing
+                        reduceMotion: reduceMotion, timing: moment.timing, goingBack: position.isGoingBack
                     )
                     arranged(
                         stand: BraidStandDrawing(
