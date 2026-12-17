@@ -5,7 +5,6 @@
 /// one.
 enum BraidingStrings {
     static let begin = "組みはじめる"
-    static let close = "閉じる"
 
     static func dan(_ number: Int) -> String { "\(number) 段目" }
 
@@ -21,13 +20,14 @@ enum BraidingStrings {
         pace == .byTaps ? "タップで1手ずつ" : "自動で進む（1手 \(pace.rawValue)秒）"
     }
 
-    /// What a tap does on each side of the screen, said in its corner.
-    static let tapBack = "1手戻る"
-    static let tapForward = "1手進む"
-    static let tapPause = "一時停止"
+    /// **What a tap does, said in a line at the foot** (Task 115): there is no button
+    /// for it.
+    static let tapForward = "画面のどこをタップしても1手進みます"
+    static let tapPause = "タップで一時停止"
     static let tapResume = "タップで動かす"
 
-    static let startAgain = "最初から…"
+    /// The button at the top right, which asks first.
+    static let startAgain = "最初から"
     static let startAgainTitle = "最初からにしますか？"
     static func startAgainMessage(dan: Int, hand: Int, handOver: String? = nil) -> String {
         "\(place(dan: dan, handOver: handOver))の\(hand)手目まで来た記録が消えます。"

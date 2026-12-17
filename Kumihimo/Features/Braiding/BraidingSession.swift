@@ -53,7 +53,20 @@ final class BraidingSession: Identifiable {
         position.isGoingBack && stage.stations(ofStep: position.hand).isSetting ? position.hand + 1 : position.hand
     }
 
-    func tap(_ side: BraidingPlayback.Side) { change { $0.tap(side, at: .now) } }
+    /// **Where the stand stands at a time**: the step drawn and the time into it.
+    func position(at date: Date, reduceMotion: Bool) -> BraidStepPlayback.Position {
+        playback.position(at: date).shown(reduceMotion: reduceMotion)
+    }
+
+    /// **The stand as it is drawn there** (Task 115): the same picture, numbers and all,
+    /// whether the braid was gone on with to here or opened again here.
+    func picture(at position: BraidStepPlayback.Position, reduceMotion: Bool) -> BraidStepStage.Picture {
+        stage.picture(
+            atStep: position.hand, time: position.time, reduceMotion: reduceMotion, goingBack: position.isGoingBack
+        )
+    }
+
+    func tap() { change { $0.tap(at: .now) } }
     func forward() { change { $0.forward(at: .now) } }
     func back() { change { $0.back(at: .now) } }
     /// Called when the clock has been waited for, and so at no less than its time.

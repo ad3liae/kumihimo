@@ -32,7 +32,8 @@ struct BraidStepTiming: Equatable {
 /// is only asking for earlier and earlier times (Task 108 追補1).
 struct BraidStepFrame: Equatable {
     struct Ball: Equatable {
-        /// Named by the place it stood at when the braid began.
+        /// Named by the place it stood at as its dan began (`BraidStepStage`); which
+        /// thread that is, and so its colour, the stage's `threads` says.
         let thread: Int
         let point: CGPoint
         /// Lit: carried in this hand, or moved by its settling.
@@ -110,6 +111,19 @@ struct BraidStepFrame: Equatable {
         balls = balls.filter { !$0.isCarried } + balls.filter(\.isCarried)
         let pointsTheWay = goingBack ? time <= carryStart : time < settleStart
         return BraidStepFrame(balls: balls, arrows: pointsTheWay && lights ? stations.arrows : [])
+    }
+
+    /// **How far the carries of a hand have gone at a time into it**, from 0 to 1, as
+    /// its balls slide: a setting's numbers turn over as its threads are set back
+    /// (Task 115).
+    static func carried(at time: Double, timing: BraidStepTiming, reduceMotion: Bool) -> Double {
+        if reduceMotion { return time < timing.lead + timing.carry / 2 ? 0 : 1 }
+        return eased((time - timing.lead) / timing.carry)
+    }
+
+    /// The angle of a point of the frame, in turns clockwise from the top.
+    static func turn(of point: CGPoint) -> Double {
+        atan2(point.x, -point.y) / (2 * .pi)
     }
 
     /// A point by its angle, in turns clockwise from the top, and its distance

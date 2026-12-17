@@ -8,18 +8,6 @@ import Foundation
 /// it is pressed again: a tap during a slide ends it and slides the next, so that taps
 /// never queue. Only a hand taken back while it slides turns round where it is.
 struct BraidingPlayback: Equatable {
-    /// Which part of the screen was tapped: a strip down its left side, or the rest.
-    enum Side: Equatable {
-        case back, forward
-
-        /// The strip's share of the width.
-        static let backShare = 0.25
-
-        init(x: Double, width: Double) {
-            self = x < width * Self.backShare ? .back : .forward
-        }
-    }
-
     /// How long each step of a round takes to slide, in seconds.
     let durations: [Double]
     /// The steps done since the braid was begun, and so the step to be worked now.
@@ -59,12 +47,15 @@ struct BraidingPlayback: Equatable {
         if hasSlid(at: date) { slidingSince = nil }
     }
 
-    /// **Right is on, left is back.** By the clock, right pauses it and starts it again.
-    mutating func tap(_ side: Side, at date: Date) {
-        switch side {
-        case .back: back(at: date)
-        case .forward where pace.seconds == nil: forward(at: date)
-        case .forward: due == nil ? startClock(at: date) : pause()
+    /// **A tap anywhere is the next step** (Task 115: no strip of the screen goes back any
+    /// more; ‹ does). By the clock, it pauses it and starts it again.
+    mutating func tap(at date: Date) {
+        if pace.seconds == nil {
+            forward(at: date)
+        } else if due == nil {
+            startClock(at: date)
+        } else {
+            pause()
         }
     }
 

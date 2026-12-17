@@ -10,7 +10,8 @@ import SwiftUI
 ///   the solid, because dragging it turns the braid.
 ///
 /// **A thread tapped on the solid is picked out on it and on the stand**, with its
-/// place in words and the button to change its colour, as in the detail (Task 106).
+/// place in words and the button to change its colour, as in the detail (Task 106),
+/// **on a band over the foot of the solid** (Task 115), away from the stand's balls.
 /// A ball tapped on the stand opens the colours at once, as it always has.
 struct BraidEditorContent: View {
     @Bindable var store: ProjectEditorStore
@@ -33,6 +34,9 @@ struct BraidEditorContent: View {
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
     private static let restOfTheColumn: CGFloat = 600
+    /// **The room the thread's row took between the name and the stand**, and its
+    /// spacing, until it went over the solid (Task 115): the solid's now.
+    private static let rowGivenBack: CGFloat = SelectedThreadRow.minimumHeight + 12
     /// The stand is drawn inside a square with room to spare above and below it. This
     /// much of it is given back; a ball's 44-point target still fits inside.
     private static let standsSpareRoom: CGFloat = 20
@@ -51,15 +55,14 @@ struct BraidEditorContent: View {
                 VStack(spacing: 0) {
                     solid
                         .padding(.top, 8)
-                        .frame(height: max(
+                        .frame(height: (max(
                             geometry.size.height * Self.solidShare,
                             geometry.size.height - Self.restOfTheColumn
-                        ).rounded())
+                        ) + Self.rowGivenBack).rounded())
                     Divider()
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
                             header
-                            threadRow
                             board
                             ComparedBraidsSection(store: store, showDetail: showDetail)
                         }
@@ -81,12 +84,9 @@ struct BraidEditorContent: View {
 
                 Divider()
 
-                VStack(spacing: 8) {
-                    solid
-                    threadRow
-                }
-                .padding(.vertical)
-                .frame(minWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
+                solid
+                    .padding(.vertical)
+                    .frame(minWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
             }
             .padding(.horizontal, 24)
             .frame(maxWidth: 1_400, maxHeight: .infinity)
@@ -153,7 +153,8 @@ struct BraidEditorContent: View {
         } else if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
-                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 }
+                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 },
+                foot: AnyView(threadRow)
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)

@@ -2,7 +2,11 @@ import SwiftUI
 
 /// **The stand over the whole screen, to braid beside** (Task 108): the hand to be worked
 /// now, large enough to read from where the hands are, and moved on without aiming —
-/// a tap anywhere is the next hand, and one down the left side the last.
+/// a tap anywhere is the next hand.
+///
+/// **Everything else is the system's own** (Task 115, the author: 「純正UI部品をできるだけ
+/// 用いる」): × at the top left, 「最初から」 and the pace at the top right, and ‹ › at the
+/// foot, one hand back and one on, together.
 ///
 /// The steps, the drawing and the words are the detail's (`BraidStepStage`,
 /// `BraidStandDrawing`, `BraidStepsStrings`). What is new here is the dan it has come to,
@@ -24,37 +28,38 @@ struct BraidingView: View {
     private static let padding: CGFloat = 12
 
     var body: some View {
-        GeometryReader { geometry in
-            let layout = BraidingLayout(
-                room: CGSize(
-                    width: max(0, geometry.size.width - 2 * Self.padding), height: geometry.size.height
-                ),
-                largeText: dynamicTypeSize.isAccessibilitySize
-            )
-            let wordSize = BraidingWords.size(
-                of: session.sentences, in: layout.words,
-                largest: UIFontMetrics(forTextStyle: .largeTitle).scaledValue(for: Self.largestWords)
-            )
-            ZStack {
-                shown(in: layout, wordSize: wordSize)
-                    .padding(.horizontal, Self.padding)
-                    .accessibilityHidden(true)
-                tapArea
-                buttons(in: layout, backHintWidth: Self.backHintWidth(in: geometry))
-                    .padding(.horizontal, Self.padding)
+        NavigationStack {
+            GeometryReader { geometry in
+                let layout = BraidingLayout(
+                    room: CGSize(
+                        width: max(0, geometry.size.width - 2 * Self.padding), height: geometry.size.height
+                    ),
+                    largeText: dynamicTypeSize.isAccessibilitySize
+                )
+                let wordSize = BraidingWords.size(
+                    of: session.sentences, in: layout.words,
+                    largest: UIFontMetrics(forTextStyle: .largeTitle).scaledValue(for: Self.largestWords)
+                )
+                ZStack {
+                    shown(in: layout, wordSize: wordSize)
+                        .padding(.horizontal, Self.padding)
+                        .accessibilityHidden(true)
+                    tapArea
+                }
             }
+            // It has the focus for the keys, and room was made under it for a keyboard.
+            .ignoresSafeArea(.keyboard)
+            .background(Color(uiColor: .systemBackground))
+            .focusable()
+            .focusEffectDisabled()
+            .focused($takesKeys)
+            .onKeyPress(keys: [.rightArrow, .space, .leftArrow], phases: .down) { press in
+                press.key == .leftArrow ? session.back() : session.forward()
+                return .handled
+            }
+            .toolbar { toolbar }
         }
-        // It has the focus for the keys, and room was made under it for a keyboard.
-        .ignoresSafeArea(.keyboard)
-        .background(Color(uiColor: .systemBackground))
         .persistentSystemOverlays(.hidden)
-        .focusable()
-        .focusEffectDisabled()
-        .focused($takesKeys)
-        .onKeyPress(keys: [.rightArrow, .space, .leftArrow], phases: .down) { press in
-            press.key == .leftArrow ? session.back() : session.forward()
-            return .handled
-        }
         .onAppear {
             session.open(at: pace)
             takesKeys = true
@@ -90,17 +95,12 @@ struct BraidingView: View {
 
     private func shown(in layout: BraidingLayout, wordSize: CGFloat) -> some View {
         TimelineView(.animation(minimumInterval: nil, paused: session.playback.slidingSince == nil)) { context in
-            let position = session.playback.position(at: context.date).shown(reduceMotion: reduceMotion)
-            let moment = session.stage.moment(
-                atStep: position.hand, time: position.time, reduceMotion: reduceMotion
-            )
-            let stations = moment.stations
+            let position = session.position(at: context.date, reduceMotion: reduceMotion)
+            let picture = session.picture(at: position, reduceMotion: reduceMotion)
+            let stations = picture.moment.stations
             let stand = BraidStandDrawing(
-                frame: BraidStepFrame.at(
-                    moment.time, of: stations, carried: stations.carried,
-                    reduceMotion: reduceMotion, timing: moment.timing, goingBack: position.isGoingBack
-                ),
-                stage: session.stage, colours: session.colours, threads: moment.threads, seenFromAfar: true
+                frame: picture.frame, stage: session.stage, colours: session.colours,
+                threads: picture.moment.threads, labels: picture.labels, seenFromAfar: true
             )
             .frame(width: layout.standSide, height: layout.standSide)
             let countedStep = session.stepCounted(at: position)
@@ -115,15 +115,17 @@ struct BraidingView: View {
                 if layout.isWide {
                     HStack(spacing: BraidingLayout.besideSpacing) {
                         stand
-                        words
+                        VStack(spacing: BraidingLayout.spacing) {
+                            words
+                            hint
+                        }
                     }
                 } else {
                     VStack(spacing: BraidingLayout.spacing) {
                         stand
                         words
+                        hint
                     }
-                    .padding(.top, BraidingLayout.barHeight)
-                    .padding(.bottom, BraidingLayout.hintHeight)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -133,100 +135,78 @@ struct BraidingView: View {
         }
     }
 
-    // MARK: What it is moved on by
-
-    /// **The whole screen, its edges too**, under the two buttons. VoiceOver finds one
-    /// thing here, which reads the hand: activating it is a tap, and one hand on and one
-    /// back are its actions.
-    private var tapArea: some View {
-        GeometryReader { geometry in
-            Color.clear
-                .contentShape(.rect)
-                .onTapGesture { location in
-                    session.tap(.init(x: location.x, width: geometry.size.width))
-                }
-        }
-        .ignoresSafeArea()
-        .accessibilityElement()
-        .accessibilityLabel(BraidStepsStrings.standAccessibilityLabel)
-        .accessibilityValue(spoken)
-        .accessibilityHint(tapHint)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { session.tap(.forward) }
-        .accessibilityAction(named: BraidStepsStrings.stepForward) { session.forward() }
-        .accessibilityAction(named: BraidStepsStrings.stepBack) { session.back() }
-        .accessibilityIdentifier(BraidingAccessibilityIdentifiers.stand)
-    }
-
-    /// The room for 「1手戻る」 in the side that goes back: a word of it outside would go
-    /// forward. **Nothing else shows the side** (the author, 追補1), so it has to be right.
-    private static func backHintWidth(in geometry: GeometryProxy) -> CGFloat {
-        let insets = geometry.safeAreaInsets
-        let whole = geometry.size.width + insets.leading + insets.trailing
-        return max(0, whole * BraidingPlayback.Side.backShare - insets.leading - padding)
-    }
-
-    /// The two buttons at the top, out of the way of a tap, and what a tap does at the foot.
-    private func buttons(in layout: BraidingLayout, backHintWidth: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            HStack {
-                if layout.isWide {
-                    Color.clear.frame(width: layout.standSide, height: 1).allowsHitTesting(false)
-                }
-                paceMenu
-                Spacer(minLength: BraidingLayout.spacing)
-                Button(BraidingStrings.close, action: close)
-                    .accessibilityIdentifier(BraidingAccessibilityIdentifiers.close)
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-            // Off the very edge of a phone on its side, which has no safe area there.
-            .padding(.top, layout.isWide ? 8 : 0)
-            .frame(height: BraidingLayout.barHeight)
-            Spacer(minLength: 0)
-            HStack {
-                HStack(spacing: 4) {
-                    Image(systemName: "chevron.left")
-                    Text(BraidingStrings.tapBack)
-                }
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(width: backHintWidth, alignment: .leading)
-                Spacer(minLength: BraidingLayout.spacing)
-                HStack(spacing: 4) {
-                    Text(tapHint)
-                    Image(systemName: tapSymbol)
-                }
-                .foregroundStyle(session.playback.isPaused ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-            }
-            .font(.callout.weight(.semibold))
-            .foregroundStyle(.secondary)
+    /// **What a tap does, in a line at the foot** (Task 115): the screen is the button.
+    private var hint: some View {
+        Text(tapHint)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(session.playback.isPaused ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .frame(height: BraidingLayout.hintHeight)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-        }
     }
 
-    private var paceMenu: some View {
-        Menu {
-            // First, because an iPhone on its side has no room for the whole menu, and what is last there
-            // is only found by scrolling. It asks before it does anything.
-            Button(BraidingStrings.startAgain, systemImage: "arrow.counterclockwise", role: .destructive) {
+    // MARK: What it is moved on by
+
+    /// **The whole screen, its edges too**, under the bars. VoiceOver finds one thing
+    /// here, which reads the hand: activating it is a tap, and one hand on and one back
+    /// are its actions.
+    private var tapArea: some View {
+        Color.clear
+            .contentShape(.rect)
+            .onTapGesture { session.tap() }
+            .ignoresSafeArea()
+            .accessibilityElement()
+            .accessibilityLabel(BraidStepsStrings.standAccessibilityLabel)
+            .accessibilityValue(spoken)
+            .accessibilityHint(tapHint)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { session.tap() }
+            .accessibilityAction(named: BraidStepsStrings.stepForward) { session.forward() }
+            .accessibilityAction(named: BraidStepsStrings.stepBack) { session.back() }
+            .accessibilityIdentifier(BraidingAccessibilityIdentifiers.stand)
+    }
+
+    /// × at the top left; 「最初から」 and the pace at the top right, **together**: neither
+    /// does anything at one touch — the one asks first and the other opens a list —, so
+    /// one missed for the other costs nothing. ‹ › at the foot, together, one hand back
+    /// and one on.
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            SheetCloseButton(action: close)
+                .accessibilityIdentifier(BraidingAccessibilityIdentifiers.close)
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button(BraidingStrings.startAgain, systemImage: "arrow.counterclockwise") {
                 session.pause()
                 asksToStartAgain = true
             }
+            .labelStyle(.iconOnly)
             .disabled(session.playback.step == 0)
-            Divider()
+            .accessibilityIdentifier(BraidingAccessibilityIdentifiers.startAgain)
+            paceMenu
+        }
+        ToolbarItemGroup(placement: .bottomBar) {
+            Button(BraidStepsStrings.stepBack, systemImage: "chevron.backward") { session.back() }
+                .labelStyle(.iconOnly)
+                .disabled(session.playback.step == 0)
+                .accessibilityIdentifier(BraidingAccessibilityIdentifiers.back)
+            Button(BraidStepsStrings.stepForward, systemImage: "chevron.forward") { session.forward() }
+                .labelStyle(.iconOnly)
+                .accessibilityIdentifier(BraidingAccessibilityIdentifiers.forward)
+        }
+    }
+
+    /// **The pace chosen, and only that, is its label** (the author: 「選択したラベルが
+    /// 表示されないのは気持ち悪い」); a tick by it in the list.
+    private var paceMenu: some View {
+        Menu {
             Picker(BraidingStrings.pace, selection: paceBinding) {
                 ForEach(BraidingPace.all, id: \.self) { Text(BraidingStrings.paceChoice($0)).tag($0) }
             }
         } label: {
-            Label(
-                BraidingStrings.paceName(pace), systemImage: pace == .byTaps ? "hand.tap" : "timer"
-            )
+            Text(BraidingStrings.paceName(pace))
         }
         .accessibilityLabel(BraidingStrings.pace)
         .accessibilityValue(BraidingStrings.paceName(pace))
@@ -243,11 +223,6 @@ struct BraidingView: View {
     private var tapHint: String {
         guard pace.seconds != nil else { return BraidingStrings.tapForward }
         return session.playback.isPaused ? BraidingStrings.tapResume : BraidingStrings.tapPause
-    }
-
-    private var tapSymbol: String {
-        guard pace.seconds != nil else { return "chevron.right" }
-        return session.playback.isPaused ? "play.fill" : "pause.fill"
     }
 
     // MARK: What is said
@@ -279,4 +254,7 @@ enum BraidingAccessibilityIdentifiers {
     static let stand = "braiding.stand"
     static let pace = "braiding.pace"
     static let close = "braiding.close"
+    static let startAgain = "braiding.start-again"
+    static let back = "braiding.back"
+    static let forward = "braiding.forward"
 }

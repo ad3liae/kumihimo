@@ -60,7 +60,7 @@ enum ProjectEditorStrings {
     /// The ⓘ beside the braid's name: how far the braid has been checked, and how
     /// to turn the solid (Task 106).
     static let braidNotes = "この組みについて"
-    static let selectThreadHint = "糸をタップすると、台の場所が分かります"
+    static let selectThreadHint = "紐の糸をタップすると、台での位置がわかります"
     static let changeThreadColor = "色を変える"
     static let solidRenderComplete = "表示完了"
     static let solidRenderPending = "表示準備中"

@@ -4,10 +4,9 @@ struct ThreadColorSelectionView: View {
     let position: Int
     let selectedColorID: ThreadColorID?
     let selectColor: (ThreadColorID) -> Void
-    let cancel: () -> Void
-    /// 「キャンセル」 where choosing a colour closes the sheet, 「閉じる」 where it
-    /// stays open to try another (`BraidDetailSheet`).
-    var cancelTitle = ProjectEditorStrings.cancel
+    /// × at the top left (Task 115): **from either way in, nothing is left to confirm** —
+    /// a colour is in as it is touched.
+    let close: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -33,7 +32,7 @@ struct ThreadColorSelectionView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(cancelTitle, action: cancel)
+                    SheetCloseButton(action: close)
                 }
             }
         }

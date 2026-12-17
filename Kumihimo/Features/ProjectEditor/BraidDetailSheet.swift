@@ -4,16 +4,17 @@ import SwiftUI
 /// in a sheet at every width (Task 058, Task 061).
 ///
 /// The title is the braid's own name — the recipe's, 「丸四つ組」 — with the notes
-/// behind the ⓘ beside it (Task 106), and the way out is 閉じる at the top right,
+/// behind the ⓘ beside it (Task 106), and the way out is × at the top left (Task 115),
 /// or a swipe down. **Nothing scrolls over the solid**, because dragging it turns
-/// the braid. The upper part holds the solid alone and does not move; the lower
-/// part holds the thread picked out and the steps on a round stand, and scrolls
-/// when they do not fit, as at large text sizes.
+/// the braid. The upper part holds the solid, with the thread picked out on a band
+/// over its foot, and does not move; the lower part holds the steps on a round
+/// stand, and scrolls when they do not fit, as at large text sizes.
 ///
 /// **A thread tapped on the solid, or its ball on the stand, is picked out on
-/// both**, with its place on the stand in words (Task 106): what the braid looks
-/// like says which place to put which colour at. Its colour is changed from here
-/// and goes straight into the project being edited.
+/// both**, with its place on the stand in words (Task 106), on a band over the foot
+/// of the solid (Task 115): what the braid looks like says which place to put which
+/// colour at. Its colour is changed from here and goes straight into the project
+/// being edited.
 ///
 /// **The pattern figure is no longer shown here** (the author, 2026-09-25: 「見ても
 /// 人間は理解できない」). Its code and tests stay, for development.
@@ -32,9 +33,6 @@ struct BraidDetailSheet: View {
     /// **While its colours are open the braid is shown in all its colours**, the
     /// others not set back: a colour is chosen for how the whole comes out.
     @State private var showsColors = false
-    /// How tall the thread's row stands, measured, so the steps can take the rest
-    /// of the lower part.
-    @State private var rowHeight: CGFloat = SelectedThreadRow.minimumHeight
 
     /// The upper part's share of the sheet's height, under the navigation bar.
     /// Half: on an iPhone held upright it leaves the canvas about as tall as the
@@ -75,8 +73,8 @@ struct BraidDetailSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) { titleWithNotes }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(ProjectEditorStrings.dismiss) { dismiss() }
+                ToolbarItem(placement: .cancellationAction) {
+                    SheetCloseButton { dismiss() }
                 }
             }
         }
@@ -113,27 +111,22 @@ struct BraidDetailSheet: View {
         if let recipe {
             BraidSolidPreview(
                 recipe: recipe, assignments: assignments, controller: controller,
-                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 }
+                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 },
+                foot: AnyView(SelectedThreadRow(
+                    assignment: selectedAssignment, setColor: setColor, showsColors: $showsColors
+                ))
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
     }
 
-    /// The thread picked out, then the steps. The steps take what the row leaves,
-    /// down to `minimumStepsHeight`. **Drawn from the table alone**, so a braid the
-    /// app has no shape for still has them.
+    /// The steps, down to `minimumStepsHeight`. **Drawn from the table alone**, so a
+    /// braid the app has no shape for still has them.
     private var lowerPart: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(spacing: Self.spacing) {
-                    SelectedThreadRow(
-                        assignment: selectedAssignment, setColor: setColor, showsColors: $showsColors
-                    )
-                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-                            rowHeight = $0
-                        }
-
                     BraidStepsView(
                         recipe: recipe,
                         assignments: assignments,
@@ -153,7 +146,7 @@ struct BraidDetailSheet: View {
     }
 
     private func stepsHeight(inPartOfHeight height: CGFloat) -> CGFloat {
-        let left = height - rowHeight - Self.spacing - 2 * Self.verticalPadding
+        let left = height - 2 * Self.verticalPadding
         return max(Self.minimumStepsHeight, left.rounded(.down))
     }
 

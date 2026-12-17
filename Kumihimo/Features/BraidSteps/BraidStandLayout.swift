@@ -19,38 +19,52 @@ struct BraidStandLayout {
     let middle: CGPoint
     let scale: CGFloat
     let numberSize: CGFloat
-    /// Where the middle of each label goes.
-    let labelPoints: [CGPoint]
+    /// How big each number is, by its text.
+    private let numberSizes: [String: CGSize]
 
     /// `measure` says how big a label is at a text size. **The numbers grow with the
     /// stand, up to 15 points**, or without end on one seen from afar (Task 108).
+    /// `numbersGoRound`: the numbers go round with the balls (Task 115), and so are
+    /// given room at any angle, not only at their places.
     init(
-        size: CGSize, labels: [BraidStepStage.Label], seenFromAfar: Bool = false,
+        size: CGSize, labels: [BraidStepStage.Label], numbersGoRound: Bool = false, seenFromAfar: Bool = false,
         measure: (String, CGFloat) -> CGSize
     ) {
         let half = min(size.width, size.height) / 2
         let numberSize = min(max(half / Self.reach * 0.16, 9), seenFromAfar ? .infinity : 15)
+        let numberSizes = Dictionary(
+            labels.map { ($0.text, measure($0.text, numberSize)) }, uniquingKeysWith: { first, _ in first }
+        )
         // How far each number reaches from its middle, out from the stand:
-        // 「2面」 at the side reaches further than 「2」.
+        // 「2面」 at the side reaches further than 「2」. One that goes round may
+        // stand at any angle, where its corner reaches furthest.
         let extents = labels.map { label in
-            let measured = measure(label.text, numberSize)
-            let angle = 2 * Double.pi * label.turn
-            return measured.width / 2 * abs(sin(angle)) + measured.height / 2 * abs(cos(angle))
+            let measured = numberSizes[label.text] ?? .zero
+            return numbersGoRound
+                ? hypot(measured.width, measured.height) / 2 : Self.extent(of: measured, at: label.turn)
         }
         // The stand drawn a little smaller when a number would not fit outside
         // the arrows otherwise.
         let scale = extents.reduce(half / Self.reach) {
             min($0, (half - 2 * $1) / (Self.arrowRadius + Self.numberGap))
         }
-        let middle = CGPoint(x: size.width / 2, y: size.height / 2)
         self.numberSize = numberSize
+        self.numberSizes = numberSizes
         self.scale = scale
-        self.middle = middle
-        labelPoints = zip(labels, extents).map { label, extent in
-            let radius = max(Self.numberRadius, Self.arrowRadius + Self.numberGap + extent / scale)
-            let point = BraidStepFrame.Polar(turn: label.turn, radius: radius).cartesian
-            return CGPoint(x: middle.x + point.x * scale, y: middle.y + point.y * scale)
-        }
+        middle = CGPoint(x: size.width / 2, y: size.height / 2)
+    }
+
+    /// **Where the middle of a number goes**: out from the arrows at its angle, by as
+    /// much as it reaches there.
+    func point(of label: BraidStepStage.ShownLabel) -> CGPoint {
+        let extent = Self.extent(of: numberSizes[label.text] ?? .zero, at: label.turn)
+        let radius = max(Self.numberRadius, Self.arrowRadius + Self.numberGap + extent / scale)
+        return onCanvas(BraidStepFrame.Polar(turn: label.turn, radius: radius).cartesian)
+    }
+
+    private static func extent(of size: CGSize, at turn: Double) -> CGFloat {
+        let angle = 2 * Double.pi * turn
+        return size.width / 2 * abs(sin(angle)) + size.height / 2 * abs(cos(angle))
     }
 
     func onCanvas(_ point: CGPoint) -> CGPoint {

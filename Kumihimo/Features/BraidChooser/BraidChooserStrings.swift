@@ -1,8 +1,8 @@
 /// The list of braids a project starts from, or is changed to (Task 107).
 enum BraidChooserStrings {
     static let title = "組み方を選ぶ"
-    static let coloursOnlyTitle = "組み方を決めずに配色だけ試す"
-    static let coloursOnlyMessage = "台と糸の本数を選んで、色だけを並べます"
+    static let coloursOnlyTitle = "台の種類と使用する糸の本数から選ぶ"
+    static let coloursOnlyMessage = "組み方はあとで選べます"
     static let startHint = "見本の配色で始めます"
 
     /// 「8本・丸台」: the one way the thread count and the stand are said together.

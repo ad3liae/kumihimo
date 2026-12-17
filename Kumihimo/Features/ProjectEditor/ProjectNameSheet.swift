@@ -33,12 +33,13 @@ struct ProjectNameSheet: View {
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // × to give it up, ✓ to save (Task 115): the one sheet with something to confirm.
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(ProjectEditorStrings.cancel, action: cancel)
+                    SheetCloseButton(action: cancel)
                         .disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(ProjectEditorStrings.save, action: save)
+                    SheetConfirmButton(title: ProjectEditorStrings.save, action: save)
                         .disabled(!isNameValid || isSaving)
                 }
             }

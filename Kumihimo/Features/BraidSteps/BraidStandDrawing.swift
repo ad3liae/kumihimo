@@ -7,6 +7,9 @@ struct BraidStandDrawing: View {
     let colours: [Int: ThreadColorID]
     /// Which thread each ball is, for its colour.
     let threads: [Int: Int]
+    /// The numbers round it at this moment (`BraidStepStage.picture`): with the balls
+    /// on a disk, on the faces of a round stand (Task 115).
+    let labels: [BraidStepStage.ShownLabel]
     /// The thread picked out, by the place it began at (Task 106): its ball has a
     /// ring of its own and that place's number on it, as on the board the colours
     /// are set out on, and takes both with it as the steps move it.
@@ -28,7 +31,7 @@ struct BraidStandDrawing: View {
     var body: some View {
         Canvas { context, size in
             let layout = BraidStandLayout(
-                size: size, labels: stage.labels, seenFromAfar: seenFromAfar
+                size: size, labels: stage.labels, numbersGoRound: stage.numbersGoRound, seenFromAfar: seenFromAfar
             ) { text, numberSize in
                 context.resolve(Self.number(text, size: numberSize)).measure(in: size)
             }
@@ -41,8 +44,10 @@ struct BraidStandDrawing: View {
             context.fill(board, with: .color(Color.brown.opacity(0.24)))
             context.stroke(board, with: .color(Color.brown.opacity(0.55)), lineWidth: 2)
 
-            for (label, point) in zip(stage.labels, layout.labelPoints) {
-                context.draw(Self.number(label.text, size: layout.numberSize), at: point)
+            for label in labels {
+                var context = context
+                context.opacity = label.opacity
+                context.draw(Self.number(label.text, size: layout.numberSize), at: layout.point(of: label))
             }
 
             if !seenFromAfar { drawArrows(marks: marks, in: &context, onCanvas: onCanvas) }
