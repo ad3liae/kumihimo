@@ -84,7 +84,7 @@ struct BraidOrientationTests {
     /// 平源氏組 is not asked: its edge threads stand one behind another — 3 and 4 —
     /// and have no order round it.
     @Test(arguments: [
-        "maru-yotsu-4", "yatsu-kongo-s-8", "yatsu-kongo-z-8", "maru-genji-16", "kaku-yatsu-8",
+        "maru-yotsu-4", "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "maru-genji-16", "kaku-yatsu-8",
         "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
     ])
     func theSolidHasTheThreadsRoundItTheWayTheStandDoes(id: String) throws {

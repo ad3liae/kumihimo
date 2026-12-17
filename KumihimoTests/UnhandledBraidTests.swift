@@ -4,8 +4,9 @@ import Testing
 @testable import Kumihimo
 
 /// Task 098: **a project saved with a braid the app has let go of** — 江戸八つ組,
-/// 返し組, 十二金剛組 S and Z, 十六金剛組 S and Z — opens, says so, and loses nothing
-/// until another choice is made.
+/// 十二金剛組 S and Z, 十六金剛組 S and Z — opens, says so, and loses nothing until
+/// another choice is made. 返し組 was one of them until Task 113 brought it back
+/// (`YatsuKongoGaeshiTests`).
 @MainActor
 struct UnhandledBraidTests {
     struct LetGo: Sendable, CustomTestStringConvertible {
@@ -16,9 +17,8 @@ struct UnhandledBraidTests {
     }
 
     /// The keys and names the app saved until Task 098.
-    nonisolated static let six = [
+    nonisolated static let letGo = [
         LetGo(key: "edo-yatsu-8", name: "江戸八つ", threadCount: 8),
-        LetGo(key: "yatsu-kongo-gaeshi-8", name: "八つ金剛返し", threadCount: 8),
         LetGo(key: "juni-kongo-s-12", name: "十二金剛S", threadCount: 12),
         LetGo(key: "juni-kongo-z-12", name: "十二金剛Z", threadCount: 12),
         LetGo(key: "juroku-kongo-s-16", name: "十六金剛S", threadCount: 16),
@@ -61,7 +61,7 @@ struct UnhandledBraidTests {
         )
     }
 
-    @Test(arguments: six)
+    @Test(arguments: letGo)
     func itOpensAndSaysWhichBraidItWas(_ braid: LetGo) throws {
         let opened = try open(braid)
         let store = opened.editor
@@ -78,7 +78,7 @@ struct UnhandledBraidTests {
     }
 
     /// **Saved again with a colour changed, it is still that braid.**
-    @Test(arguments: six)
+    @Test(arguments: letGo)
     func savingAgainKeepsTheBraid(_ braid: LetGo) throws {
         let opened = try open(braid)
         let store = opened.editor
@@ -98,7 +98,7 @@ struct UnhandledBraidTests {
     /// Choosing another braid, or none, lets go of it; so does changing the stand or
     /// the thread count.
     @Test func anotherChoiceLetsGoOfIt() throws {
-        let edo = Self.six[0]
+        let edo = Self.letGo[0]
         let choices: [(ProjectEditorStore) -> Void] = [
             { $0.selectBraidPreset(.yatsuKongoS8) },
             { $0.selectBraidPreset(nil) },
@@ -148,7 +148,7 @@ struct UnhandledBraidTests {
     /// **A project of twelve shows its own count**, until it is changed to another;
     /// then twelve is not offered again.
     @Test func aProjectOfTwelveListsTwelveUntilItIsChanged() throws {
-        let opened = try open(Self.six[2])
+        let opened = try open(Self.letGo[1])
         let store = opened.editor
         #expect(store.threadCountChoices == [4, 8, 12, 16])
         #expect(store.selectedThreadCount == 12)

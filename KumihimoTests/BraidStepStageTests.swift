@@ -279,9 +279,10 @@ struct BraidStepStageTests {
 
     // MARK: 7. No dan is worked again
 
-    /// **Every step is a normal hand's length, with no fast-forward** (Task 069):
-    /// 返し組 was the one braid with a dan to work again, until Task 098.
-    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
+    /// **Every step is a normal hand's length, with no fast-forward** (Task 069),
+    /// but for 返し組, the one braid with a dan to work again
+    /// (`YatsuKongoGaeshiTests`).
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id).filter { $0 != "yatsu-kongo-gaeshi-8" })
     func noFastForwardWithoutRepeats(recipeID: String) throws {
         let stage = try stage(try recipe(recipeID))
         #expect(stage.fastForwardSteps.isEmpty)

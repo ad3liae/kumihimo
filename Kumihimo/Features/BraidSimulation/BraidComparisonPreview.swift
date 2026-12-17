@@ -17,7 +17,7 @@ import os
 ///     --ui-testing-yatsu-kongo-card    the card, as the results list lays it out
 ///     --ui-testing-yatsu-kongo-detail  the detail sheet, its colours kept here and
 ///                                      not saved (Task 106)
-///     --yatsu-kongo-recipe=s|z|yotsu|maru|hira|kaku|nejiri-z|nejiri-s
+///     --yatsu-kongo-recipe=s|z|gaeshi|yotsu|maru|hira|kaku|nejiri-z|nejiri-s
 ///                                      which braid (default s)
 ///     --yatsu-kongo-colouring=plain|book|each|fixture1|fixture2|fixture3|weft|arrow|ladder
 ///                                      one colour (the default), the recipe's own,
@@ -40,6 +40,7 @@ enum BraidComparisonPreviewData {
     static var recipe: BraidRecipe {
         switch value(of: "--yatsu-kongo-recipe") {
         case "z": BraidMethodCatalog.yatsuKongoZ8Recipe
+        case "gaeshi": BraidMethodCatalog.yatsuKongoGaeshi8Recipe
         case "yotsu": BraidMethodCatalog.maruYotsu4Recipe
         case "maru": BraidMethodCatalog.maruGenji16Recipe
         case "hira": BraidMethodCatalog.hiraGenji16Recipe

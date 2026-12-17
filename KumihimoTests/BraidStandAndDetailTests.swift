@@ -26,7 +26,7 @@ struct BraidStandAndDetailTests {
             BraidPresetCatalog.availablePresets(threadCount: count, standKind: .round).map(\.id)
         }
         #expect(ids(4) == [.maruYotsu4])
-        #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .kakuYatsu8])
+        #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8, .kakuYatsu8])
         #expect(ids(16) == [.maruGenji16, .hiraGenji16, .jurokuKongoNejiriZ16, .jurokuKongoNejiriS16])
     }
 

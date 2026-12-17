@@ -10,6 +10,7 @@ struct BraidSourceTests {
     private static let textbookPages: [String: ClosedRange<Int>] = [
         "yatsu-kongo-s-8": 37...37,
         "yatsu-kongo-z-8": 36...36,
+        "yatsu-kongo-gaeshi-8": 38...39,
         "maru-yotsu-4": 52...52,
         "maru-genji-16": 94...95,
         "hira-genji-16": 96...97,
