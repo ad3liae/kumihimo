@@ -14,6 +14,7 @@
 | `photo.py` | 写真の読み方（1 回転 ÷ 幅、溝の傾き、見かけの幅の最大 ÷ 最小）。描いた縞での確かめ |
 | `picture.py` | 解を写真の配色・斜めの光で描き、写真と同じ読み方で読む。並べた絵、断面の絵 |
 | `out.py` | Task 097 の形式で `export/` に書く（git に入れる）。その検査 |
+| `lean.py` | 三角の片寄り（追記）。1 段の上下が 1/3 回転で重ならないこと、3 つの角の半径と軸からの離れ、横から見た中心線と幅のゆれ（写真と解）、目盛りを付けた絵 |
 
 ## 作り直す順
 
@@ -36,6 +37,7 @@ Task 097 の入れ方のとおり（Python の環境、C の核）。`P=.build/t
 | `$P Scripts/task114/picture.py solves tubes`、`solves silks`、`read NAME …` | 解を写真と同じ読み方で読む、合う λ | 各 5〜10 分 |
 | `$P Scripts/task114/picture.py beside silks_loose1.25_own_c5_lam1.3 silks_own_c5_lam1.4`、`cuts silks@5 silks@2 silks_loose1.25_own_c5_lam1.3 tubes@1.9` | 並べた絵、断面の絵 | 1 分、10 秒 |
 | `$P Scripts/task114/out.py silks_loose1.25_own_c5_lam1.3`、`out.py check` | 書き出しと検査 | 数秒、10 秒 |
+| `$P Scripts/task114/lean.py hands`、`shape`、`sides`、`picture` | 追記: 1 段の上下と 1/3 回転、三角の片寄り（27 解）、横から見たゆれ（写真と 6 解）、`repeat.png`（採った解と十六金剛ねじりに段と 1 回転の目盛り） | 数秒、30 秒、1 分、12 秒 |
 
 `out.py` が書くのは、名前を渡した解が、その λ で落ち着いた、**節点の間隔が 0.5 d_f の 3% 以内**の解のうち一番短いときだけ（Task 112 と同じ）。
 
