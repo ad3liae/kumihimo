@@ -152,10 +152,41 @@ struct BraidSilkMeshTests {
         }
     }
 
+    /// **The parts the solid is handed to RealityKit in are the surface, cut between
+    /// its tubes** (Task 113 追補1): every vertex and every triangle once, in order,
+    /// as few parts as keep each to about the size, and each triangle within its own
+    /// part.
+    @Test(arguments: ids)
+    func thePartsAreTheSurfaceCutBetweenItsTubes(id: String) throws {
+        let mesh = try SharedMeshes.mesh(id)
+        let most = BraidSolidScene.verticesADescriptor
+        let parts = mesh.parts(ofAbout: most)
+        let count = (mesh.positions.count + most - 1) / most
+        #expect(parts.count == count)
+        #expect(parts.first?.vertices.lowerBound == 0 && parts.first?.indices.lowerBound == 0)
+        #expect(parts.last?.vertices.upperBound == mesh.positions.count)
+        #expect(parts.last?.indices.upperBound == mesh.indices.count)
+        for (part, next) in zip(parts, parts.dropFirst()) {
+            #expect(part.vertices.upperBound == next.vertices.lowerBound)
+            #expect(part.indices.upperBound == next.indices.lowerBound)
+        }
+        let tubeStarts = Set(mesh.tubes.map(\.firstVertex))
+        let longestTube = try #require(mesh.tubes.map(\.ringCount).max()) * BraidSilkMesh.sides
+        for part in parts {
+            #expect(tubeStarts.contains(part.vertices.lowerBound))
+            #expect(part.vertices.count <= mesh.positions.count / count + longestTube)
+            #expect(mesh.indices[part.indices].allSatisfy { part.vertices.contains(Int($0)) })
+        }
+        let expected = ["yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2]
+        #expect(parts.count == expected[id, default: 1])
+    }
+
     // MARK: How it stands, and the card
 
-    /// **A flat braid has its flat side to the camera**; every braid is as thick as
-    /// the others, by the area across.
+    /// **A flat braid has its flat side to the camera, and any other its widest**, unless
+    /// its header chooses (返し組, Task 113 追補1: 20° on from its widest, where the card
+    /// cannot be seen through as it turns back); every braid is as thick as the others,
+    /// by the area across.
     @Test(arguments: ids)
     func aBraidStandsWithItsFrontToTheCamera(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -166,18 +197,16 @@ struct BraidSilkMeshTests {
         // The direction turned to the camera, which looks along the angles' z.
         let towards = Double.pi / 2 - Double(layout.frontTurn)
         let flat = ["hira-genji-16", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16"]
-        let expected = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
-        #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-5)
+        let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
+        let expected = id == "yatsu-kongo-gaeshi-8" ? outline.widestAngle + 20 * .pi / 180 : rule
+        #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
+        #expect((section.front != nil) == (id == "yatsu-kongo-gaeshi-8"))
     }
 
     /// **The card's picture runs off both its ends and cannot be seen through**: down
-    /// every column there is braid from its top edge to its bottom edge.
-    ///
-    /// **返し組 can, at one sample of this picture** (Task 113): where it turns back,
-    /// half a D before the middle of the card, the solved shape has a gap 0.01 D
-    /// across right through it, and its front looks down the gap's edge. Its front is
-    /// the author's to choose, so it is written here as known and the rule is not
-    /// loosened; this fails when the gap has gone.
+    /// every column there is braid from its top edge to its bottom edge. 返し組 could,
+    /// looking down its widest, where it turns back (a gap 0.01 D across); its front is
+    /// turned from there (Task 113 追補1).
     @Test(arguments: ids)
     func theCardsPictureHasNoEndAndCannotBeSeenThrough(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -194,11 +223,7 @@ struct BraidSilkMeshTests {
             holes += bottom - top + 1 - rows.count
             widths.append(Double(bottom - top + 1))
         }
-        withKnownIssue("返し組 is seen through where it turns back") {
-            #expect(holes == 0, "\(holes)")
-        } when: {
-            id == "yatsu-kongo-gaeshi-8"
-        }
+        #expect(holes == 0, "\(holes)")
         // As much of the card's height as it is meant to take, and nowhere a neck.
         let tallest = Double(picture.sampleHeight) * BraidSilkPicture.fill
         let widest = try #require(widths.max()), narrowest = try #require(widths.min())

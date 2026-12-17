@@ -24,7 +24,7 @@ final class BraidingSession: Identifiable {
         keep: @escaping (BraidingProgress) -> Void
     ) {
         guard let stand = BraidMethodCatalog.stand(for: recipe),
-              let stage = BraidStepStage(recipe: recipe, stand: stand) else { return nil }
+              let stage = BraidStepStage(recipe: recipe, stand: stand, fastForwards: false) else { return nil }
         self.stage = stage
         steps = BraidingSteps(stage: stage)
         colours = Dictionary(
@@ -38,8 +38,14 @@ final class BraidingSession: Identifiable {
 
     var progress: BraidingProgress { steps.progress(atStep: playback.step) }
 
-    /// The dan a step belongs to, from 1.
+    /// The dan a step belongs to, from 1. **A hand-over's is the dan before it**: the book
+    /// does not count it as one (Task 113 追補1).
     func dan(ofStep step: Int) -> Int { steps.progress(atStep: step).dans + 1 }
+
+    /// 「12 段目」, or 「持ち替え」 for a hand-over's steps.
+    func heading(ofStep step: Int) -> String {
+        BraidingStrings.heading(dan: dan(ofStep: step), handOver: stage.stations(ofStep: step).handOver)
+    }
 
     /// The step whose dan and hand are shown. **The dan goes down once the setting at its end
     /// is undone**: until then it is the one come back from.

@@ -75,7 +75,8 @@ struct YatsuKongoGaeshiTests {
 
     /// **The dan's second to sixth times are one step, every hand really worked**
     /// (Task 069): nothing lit, no arrow, counted as they go, and said to be done at
-    /// once with 「視差効果を減らす」.
+    /// once with 「視差効果を減らす」. In the detail's steps; braided at the stand, every
+    /// time is played (Task 113 追補1, `BraidingModeTests`).
     @Test func theDanWorkedAgainIsFastForwarded() throws {
         let stage = try stage()
         let fast = stage.fastForwardSteps.sorted()
@@ -119,6 +120,14 @@ struct YatsuKongoGaeshiTests {
         }
         #expect(shown == worked)
         #expect(stage.threads(atStep: stage.stepCount) == stage.threads(atStep: 0))
+    }
+
+    /// **Mustard and rose** (Task 113 追補1): the photograph's two threads, on the slits
+    /// the starting figure has them on.
+    @Test func itsColouringIsMustardAndRose() {
+        let byPosition = Dictionary(uniqueKeysWithValues: recipe.colouring.map { ($0.position, $0.colorID.rawValue) })
+        #expect([1, 2, 5, 6].map { byPosition[$0] } == Array(repeating: "amerry-f-503", count: 4))
+        #expect([3, 4, 7, 8].map { byPosition[$0] } == Array(repeating: "amerry-f-505", count: 4))
     }
 
     // MARK: A project from before

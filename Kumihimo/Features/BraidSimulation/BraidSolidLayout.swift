@@ -17,7 +17,8 @@ struct BraidSolidLayout: Equatable, Sendable {
     /// Turned about the axis before it is shown. **A flat braid has its flat side to
     /// the camera; any other is turned with its widest there**: a round one's ridge
     /// of threads, rather than the valley between two, and **a square one's corner**,
-    /// as the books photograph it (Task 102).
+    /// as the books photograph it (Task 102). **A section's header may choose otherwise**
+    /// (`BraidSilkSection.front`, Task 113 追補1).
     let frontTurn: Float
 
     /// From how many times as wide as it is thick a braid is flat. The flat braid is
@@ -31,6 +32,6 @@ struct BraidSolidLayout: Equatable, Sendable {
         let outline = section.outline
         let isFlat = outline.widest >= Self.flatFrom * outline.narrowest
         // The camera looks from +z, a quarter turn on from the angles' y.
-        frontTurn = Float(.pi / 2 - (isFlat ? outline.narrowestAngle : outline.widestAngle))
+        frontTurn = Float(.pi / 2 - (section.front ?? (isFlat ? outline.narrowestAngle : outline.widestAngle)))
     }
 }

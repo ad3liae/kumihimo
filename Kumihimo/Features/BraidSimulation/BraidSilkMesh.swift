@@ -101,6 +101,39 @@ struct BraidSilkMesh: Sendable {
         self.tubes = tubes
     }
 
+    // MARK: - Parts
+
+    /// Some of the surface: whole tubes, their vertices and their triangles' indices.
+    struct Part: Equatable, Sendable {
+        let vertices: Range<Int>
+        let indices: Range<Int>
+    }
+
+    /// **The surface cut between its tubes into as few parts as keep each to about
+    /// `most` vertices**, near enough the same size, in order (Task 113 追補1). A
+    /// part ends with the first tube that takes it to its share or past, so it is no
+    /// larger than its share and one tube. A tube's triangles join only its own
+    /// vertices, so a part is a surface by itself.
+    func parts(ofAbout most: Int) -> [Part] {
+        let count = max(1, (positions.count + most - 1) / max(most, 1))
+        var parts = [Part]()
+        var start = (vertex: 0, index: 0)
+        var end = start
+        for (number, tube) in tubes.enumerated() {
+            let next = number + 1 < tubes.count ? tubes[number + 1].firstVertex : positions.count
+            let sides = (next - tube.firstVertex) / max(tube.ringCount, 1)
+            end = (next, end.index + max(tube.ringCount - 1, 0) * sides * 6)
+            if parts.count + 1 < count, end.vertex * count >= positions.count * (parts.count + 1) {
+                parts.append(Part(vertices: start.vertex..<end.vertex, indices: start.index..<end.index))
+                start = end
+            }
+        }
+        if end.vertex > start.vertex {
+            parts.append(Part(vertices: start.vertex..<end.vertex, indices: start.index..<end.index))
+        }
+        return parts
+    }
+
     // MARK: - The rings' directions
 
     /// A silk's points, and the way it runs at each of them.

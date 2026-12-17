@@ -49,6 +49,11 @@ struct BraidSilkSection: Equatable, Sendable {
     let threads: [Thread]
     let silks: [Silk]
     let outline: Outline
+    /// **The direction to turn to the camera, where the header chooses one** (Task 113
+    /// 追補1), measured as the outline's are. The author's choice of how to show it, and
+    /// nothing of its shape: 返し組 is seen through where it turns back, looking down its
+    /// widest. `nil` for the rule's (`BraidSolidLayout`).
+    let front: Double?
 
     /// Where section `index` has a point of section 0: turned about the axis, then
     /// moved along it. **Worked out from section 0 every time**, so nothing adds up

@@ -682,19 +682,17 @@ enum BraidMethodCatalog {
     /// with it then has its colours where they were.
     static let yatsuKongoGaeshiStartingSlits = BookDiskKongo.pairsAtPlaces([1, 2, 9, 10, 17, 18, 25, 26])
 
-    /// **The colours of the textbook's starting figure** (p.38 組みはじめ), each set
-    /// on its nearest of the 30 by CIEDE2000 (`Scripts/task113/choose_colouring.py`).
-    /// The disk figure has no bobbins, so its printed threads are what was measured:
-    /// the orange of 1・2 and 17・18 (0.92, 0.68, 0.47) 504 ピーチ (ΔE 8.8) and the
-    /// pink of 9・10 and 25・26 (0.93, 0.67, 0.72) 505 ローズ (15.9).
-    ///
-    /// **The photograph above the figure is another orange**, a mustard (0.90, 0.76,
-    /// 0.47), nearest 503 マスタード (10.2); its pink is 505 again. Until Task 098
-    /// this was 501 and 504, off that photograph (Task 065).
+    /// **The mustard and the pink of the textbook's p.38** (Task 113 追補1, the
+    /// author's): 503 マスタード and 505 ローズ, on the slits the starting figure has
+    /// them on. The mustard is the photograph's thread (0.90, 0.76, 0.47; ΔE 10.2 by
+    /// CIEDE2000, `Scripts/task113/choose_colouring.py`); **the figure prints it
+    /// orange** (0.92, 0.68, 0.47, nearest 504 ピーチ), which is taken for the print
+    /// bringing it near, not another thread. The figure's pink (0.93, 0.67, 0.72) is
+    /// 505 too (15.9). Until Task 098 this was 501 and 504 (Task 065).
     static let yatsuKongoGaeshi8Colouring = byPlace(stand8, [
-        "amerry-f-504", "amerry-f-504",  // 1・2
+        "amerry-f-503", "amerry-f-503",  // 1・2
         "amerry-f-505", "amerry-f-505",  // 9・10
-        "amerry-f-504", "amerry-f-504",  // 17・18
+        "amerry-f-503", "amerry-f-503",  // 17・18
         "amerry-f-505", "amerry-f-505",  // 25・26
     ])
 

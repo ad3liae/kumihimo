@@ -137,22 +137,37 @@ final class BraidSolidScene {
     /// built once while the app runs.
     private static var meshes = [String: MeshResource]()
 
+    /// **About as many vertices as this to one descriptor, at most** (Task 113 追補1).
+    /// RealityKit takes a great deal more than a descriptor's size for the moment it
+    /// builds it: 返し組's section, 145,592 vertices in one, took the app from 56 MB
+    /// to 95 MB, and in four parts to 68 MB. **Nothing drawn changes**: RealityKit
+    /// still works out each vertex's tangents within its own tube, and every braid's
+    /// picture is the same to the pixel. `MeshResource.Contents` took less (58 MB),
+    /// but it is given no tangents and every braid's shading moved, by up to 7 of
+    /// 255.
+    nonisolated static let verticesADescriptor = 40_000
+
     private static func mesh(for section: BraidSilkSection) throws -> MeshResource {
         if let mesh = meshes[section.id] { return mesh }
         let surface = BraidSilkMeshes.mesh(for: section)
         let palette = SIMD2(Float(section.threads.count), Float(paletteShades))
-        var descriptor = MeshDescriptor(name: section.id)
-        descriptor.positions = MeshBuffer(surface.positions)
-        descriptor.normals = MeshBuffer(surface.normals)
-        descriptor.textureCoordinates = MeshBuffer(
-            zip(surface.threadIndices, surface.openness).map { thread, openness in
-                // The middle of the thread's column; texture rows count from the
-                // bottom up, as RealityKit has them.
-                (SIMD2(Float(thread), openness * (palette.y - 1)) + 0.5) / palette
-            }
-        )
-        descriptor.primitives = .triangles(surface.indices)
-        let mesh = try MeshResource.generate(from: [descriptor])
+        let descriptors = surface.parts(ofAbout: verticesADescriptor).enumerated().map { number, part in
+            var descriptor = MeshDescriptor(name: "\(section.id)-\(number)")
+            descriptor.positions = MeshBuffer(Array(surface.positions[part.vertices]))
+            descriptor.normals = MeshBuffer(Array(surface.normals[part.vertices]))
+            descriptor.textureCoordinates = MeshBuffer(
+                part.vertices.map { vertex in
+                    // The middle of the thread's column; texture rows count from the
+                    // bottom up, as RealityKit has them.
+                    (SIMD2(Float(surface.threadIndices[vertex]), surface.openness[vertex] * (palette.y - 1))
+                        + 0.5) / palette
+                }
+            )
+            let first = UInt32(part.vertices.lowerBound)
+            descriptor.primitives = .triangles(surface.indices[part.indices].map { $0 - first })
+            return descriptor
+        }
+        let mesh = try MeshResource.generate(from: descriptors)
         meshes[section.id] = mesh
         return mesh
     }

@@ -67,7 +67,8 @@ enum BraidSilkSectionFile {
                 widestAngle: header.outline.widestAngle,
                 narrowest: header.outline.narrowest,
                 narrowestAngle: header.outline.narrowestAngle
-            )
+            ),
+            front: header.front
         )
     }
 
@@ -183,5 +184,7 @@ enum BraidSilkSectionFile {
         let silks: Silks
         let points: Points
         let outline: Outline
+        /// Optional (Task 113 追補1).
+        let front: Double?
     }
 }

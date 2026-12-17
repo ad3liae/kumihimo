@@ -16,7 +16,8 @@ import Foundation
 /// **A dan the book works again and again is shown once at the normal speed,
 /// and the rest of the times fast-forwarded** (Task 069): one step of the
 /// playback, every hand of every time really worked, so the colours are the
-/// braid's own.
+/// braid's own. **At the stand every time is played, a hand a step** (Task 113
+/// 追補1): `fastForwards` is false there.
 ///
 /// The places are named where they began: 「場所5」 on one, 「場所2の隣」
 /// between. A braid worked on a round stand's faces is said in the book's own
@@ -33,6 +34,10 @@ struct BraidStepStage {
         let isSetting: Bool
         /// **Worked again, fast-forwarded** (Task 069): nothing lit, no arrow.
         let isFastForward: Bool
+        /// **The name of the hand-over it is a hand or the setting of**
+        /// (「持ち替え」); `nil` for any other. The book counts no hand-over as a
+        /// dan (Task 113 追補1).
+        let handOver: String?
         /// The threads the step moves as it carries: a hand's carries, lit from
         /// its start until it settles; every thread a setting moves.
         let carried: Set<Int>
@@ -51,7 +56,8 @@ struct BraidStepStage {
         /// The same, fast-forwarded and said otherwise.
         func fastForwarded(saying sentence: String) -> Stations {
             Stations(
-                hand: hand, handsInDan: handsInDan, isSetting: isSetting, isFastForward: true, carried: carried,
+                hand: hand, handsInDan: handsInDan, isSetting: isSetting, isFastForward: true,
+                handOver: handOver, carried: carried,
                 before: before, afterCarrying: afterCarrying, after: after, settled: settled, ways: ways,
                 arrows: [], sentence: sentence
             )
@@ -110,7 +116,10 @@ struct BraidStepStage {
     /// The steps that fast-forward.
     var fastForwardSteps: Set<Int> { Set(doneSaying.keys) }
 
-    init?(recipe: BraidRecipe, stand: BraidStand) {
+    /// `fastForwards`: whether a dan the book works again and again is played at
+    /// the normal speed once and fast-forwarded the rest of the times, or played
+    /// every time, a hand a step.
+    init?(recipe: BraidRecipe, stand: BraidStand, fastForwards: Bool = true) {
         guard let working = BraidBookWorking(recipe: recipe, stand: stand),
               working.round.contains(where: { !$0.hands.isEmpty }) else { return nil }
         func polars(_ seats: [Int: BraidBookWorking.Seat]) -> [Int: BraidStepFrame.Polar] {
@@ -146,6 +155,7 @@ struct BraidStepStage {
             var once = [Stations]()
             let named = dan.hands.first.flatMap { working.tableCount > 1 || $0.isHandOver ? $0.name : nil }
             let name = BraidStepsStrings.danName(named, hands: dan.hands.count, repeats: dan.repeats)
+            let handOver = dan.hands.first.flatMap { $0.isHandOver ? $0.name : nil }
             for (index, hand) in dan.hands.enumerated() {
                 let before = polars(hand.before), afterCarrying = polars(hand.afterCarrying)
                 let after = polars(hand.after)
@@ -174,6 +184,7 @@ struct BraidStepStage {
                 }
                 once.append(Stations(
                     hand: index, handsInDan: dan.hands.count, isSetting: false, isFastForward: false,
+                    handOver: handOver,
                     carried: Set(hand.carries.map(\.thread)),
                     before: before, afterCarrying: afterCarrying, after: after,
                     settled: Set(hand.adjustments.map(\.thread)), ways: ways, arrows: arrows,
@@ -182,6 +193,7 @@ struct BraidStepStage {
                 if let setting = hand.setting.map(polars) {
                     once.append(Stations(
                         hand: index, handsInDan: dan.hands.count, isSetting: true, isFastForward: false,
+                        handOver: handOver,
                         carried: Set(setting.keys.filter { setting[$0] != after[$0] }),
                         before: after, afterCarrying: setting, after: setting,
                         settled: [], ways: [:], arrows: [], sentence: BraidStepsStrings.setting
@@ -193,8 +205,15 @@ struct BraidStepStage {
                 steps.append([Part(stations: stations, timing: .normal, dan: worked)])
             }
             worked += 1
+            // The second time to the last, every hand as it was the first time.
+            if !fastForwards {
+                for _ in 1..<max(dan.repeats, 1) {
+                    steps += once.map { [Part(stations: $0, timing: .normal, dan: worked)] }
+                    worked += 1
+                }
+            }
             // The second time to the last, fast-forwarded as one step.
-            if dan.repeats > 1 {
+            if fastForwards, dan.repeats > 1 {
                 var fast = [Part]()
                 for time in 2...dan.repeats {
                     let saying = BraidStepsStrings.repeating(named, hands: dan.hands.count, time: time, of: dan.repeats)

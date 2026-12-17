@@ -2,7 +2,10 @@
 /// its steps on and on from 0 (`BraidStepStage`); a dan is the hands 「3 / 4 手目」 counts,
 /// and the setting back after them where there is one.
 ///
-/// A fast-forward counts with the dan it repeats. **No braid of the app has one now.**
+/// **A hand-over is no dan** (Task 113 追補1: the book counts 返し組's 工程 as twelve, six of
+/// S and six of Z): its steps count on from the dan before it. A fast-forward would count
+/// with the dan it repeats, but the braiding mode plays every time (`BraidStepStage`'s
+/// `fastForwards`).
 struct BraidingSteps: Equatable {
     /// The step each dan of a round begins at; the first is 0.
     private let danStarts: [Int]
@@ -13,6 +16,7 @@ struct BraidingSteps: Equatable {
             danStarts: (0..<stage.stepCount).filter {
                 let stations = stage.stations(ofStep: $0)
                 return stations.hand == 0 && !stations.isSetting && !stations.isFastForward
+                    && stations.handOver == nil
             },
             stepsInARound: stage.stepCount
         )
