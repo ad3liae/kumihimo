@@ -2,14 +2,6 @@ import SwiftUI
 
 struct ProjectEditorView: View {
     @Bindable var store: ProjectEditorStore
-    /// The braid whose detail is open. **A sheet at every width** (Task 058), so
-    /// turning the device or resizing the window neither closes it nor moves it.
-    @State private var detailPreset: BraidPreset?
-    /// From when a detail is asked for until its sheet has gone from the screen.
-    @State private var detailIsUp = false
-    /// The detail was closed to braid: one thing is over the editor at a time.
-    @State private var braidsAfterDetail = false
-    @StateObject private var previewController = BraidViewerController()
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -60,20 +52,6 @@ struct ProjectEditorView: View {
                 )
             }
         }
-        .sheet(item: $detailPreset, onDismiss: detailHasGone) { preset in
-            BraidDetailSheet(
-                preset: preset,
-                assignments: store.draft.threadAssignments,
-                controller: previewController,
-                setColor: store.setColor,
-                // Another braid compared with it is not the one the project is of.
-                beginBraiding: preset.id == store.selectedBraidPreset?.id ? {
-                    braidsAfterDetail = true
-                    detailPreset = nil
-                } : nil
-            )
-            .braidDetailSheetSizing()
-        }
         .fullScreenCover(item: $store.braiding, onDismiss: store.braidingHasGone) { session in
             BraidingView(session: session, close: { store.braiding = nil })
         }
@@ -111,17 +89,6 @@ struct ProjectEditorView: View {
         }
     }
 
-    private func showDetail(_ preset: BraidPreset) {
-        detailIsUp = true
-        detailPreset = preset
-    }
-
-    private func detailHasGone() {
-        detailIsUp = false
-        if braidsAfterDetail { store.requestBraiding() }
-        braidsAfterDetail = false
-    }
-
     private var editorContent: some View {
         GeometryReader { geometry in
             let layout = ProjectEditorLayoutCalculator.layout(
@@ -132,10 +99,7 @@ struct ProjectEditorView: View {
 
             Group {
                 if let preset = store.selectedBraidPreset {
-                    BraidEditorContent(
-                        store: store, preset: preset, layout: layout,
-                        detailIsUp: detailIsUp, showDetail: showDetail
-                    )
+                    BraidEditorContent(store: store, preset: preset, layout: layout)
                 } else {
                     // No braid yet, or one the app does not handle: the stand and the
                     // thread count are still to be chosen, and every braid of them shown.
@@ -261,7 +225,7 @@ struct ProjectEditorView: View {
 
     private var simulationSection: some View {
         section(ProjectEditorStrings.simulationSection) {
-            ProjectBraidResults(store: store, showDetail: showDetail)
+            ProjectBraidResults(store: store)
             ChangeBraidButton(store: store)
         }
     }

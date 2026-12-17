@@ -15,8 +15,6 @@ import os
 ///
 ///     --ui-testing-yatsu-kongo-solid   the solid, full screen
 ///     --ui-testing-yatsu-kongo-card    the card, as the results list lays it out
-///     --ui-testing-yatsu-kongo-detail  the detail sheet, its colours kept here and
-///                                      not saved (Task 106)
 ///     --yatsu-kongo-recipe=s|z|gaeshi|yotsu|maru|hira|kaku|nejiri-z|nejiri-s
 ///                                      which braid (default s)
 ///     --yatsu-kongo-colouring=plain|book|each|fixture1|fixture2|fixture3|weft|arrow|ladder
@@ -34,7 +32,6 @@ import os
 enum BraidComparisonPreviewData {
     static let solidLaunchArgument = "--ui-testing-yatsu-kongo-solid"
     static let cardLaunchArgument = "--ui-testing-yatsu-kongo-card"
-    static let detailLaunchArgument = "--ui-testing-yatsu-kongo-detail"
     static let framesLaunchArgument = "--braid-frames"
 
     static var recipe: BraidRecipe {
@@ -161,31 +158,6 @@ final class BraidFrameMeter {
             "\(rate, format: .fixed(precision: 1)) frames a second, longest \(longest, format: .fixed(precision: 1)) ms"
         )
         frames = []
-    }
-}
-
-/// The detail sheet as the editor opens it, over nothing.
-struct BraidComparisonDetail: View {
-    @State private var assignments = BraidComparisonPreviewData.assignments
-    @StateObject private var controller = BraidViewerController()
-
-    var body: some View {
-        Color(uiColor: .systemBackground)
-            .sheet(isPresented: .constant(true)) {
-                if let preset = BraidPresetCatalog.preset(
-                    for: BraidPresetID(rawValue: BraidComparisonPreviewData.recipe.id)
-                ) {
-                    BraidDetailSheet(
-                        preset: preset, assignments: assignments, controller: controller
-                    ) { colour, place in
-                        assignments = assignments.map {
-                            $0.position == place
-                                ? ThreadAssignment(position: place, colorID: colour) : $0
-                        }
-                    }
-                    .braidDetailSheetSizing()
-                }
-            }
     }
 }
 

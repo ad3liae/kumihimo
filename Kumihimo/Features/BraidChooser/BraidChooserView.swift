@@ -106,15 +106,29 @@ struct BraidChangeSheet: View {
                 }
             }
         }
-        .alert(
+        .braidChangeConfirmation(store) { dismiss() }
+    }
+}
+
+extension View {
+    /// **Asks before a braid of another thread count or stand is taken**, as it brings its
+    /// own colours in place of the project's (Task 107). The same over the list of every
+    /// braid and under the editor's other braids (Task 116).
+    func braidChangeConfirmation(
+        _ store: ProjectEditorStore, changed: @escaping () -> Void = {}
+    ) -> some View {
+        alert(
             BraidChooserStrings.changeTitle(to: store.pendingBraid?.displayName ?? ""),
-            isPresented: $store.showsBraidChangeConfirmation,
+            isPresented: Binding(
+                get: { store.showsBraidChangeConfirmation },
+                set: { store.showsBraidChangeConfirmation = $0 }
+            ),
             presenting: store.pendingBraid
         ) { _ in
             Button(ProjectEditorStrings.cancel, role: .cancel, action: store.cancelBraidChange)
             Button(BraidChooserStrings.change, role: .destructive) {
                 store.confirmBraidChange()
-                dismiss()
+                changed()
             }
         } message: { preset in
             Text(BraidChooserStrings.changeMessage(
@@ -123,6 +137,19 @@ struct BraidChangeSheet: View {
                 ),
                 to: preset.facts
             ))
+        }
+    }
+
+    /// **A page-sized sheet, not a small form sheet**: on an iPad held sideways it stands
+    /// as a card in the middle with the editor behind it. iOS 17 has no sizing to ask for
+    /// and keeps its default sheet. (It was the braid's detail's, Task 058, until that went
+    /// in Task 116.)
+    @ViewBuilder
+    func pageSizedSheet() -> some View {
+        if #available(iOS 18.0, *) {
+            presentationSizing(.page)
+        } else {
+            self
         }
     }
 }

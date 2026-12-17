@@ -25,7 +25,9 @@ final class HomeFlowUITests: XCTestCase {
 
         element(in: app, identifier: "home.create-project").tap()
         element(in: app, identifier: "braid-chooser.maru-yotsu-4").tap()
-        XCTAssertTrue(element(in: app, identifier: "project-editor.show-steps").exists)
+        // Task 116: the steps are the braiding mode's, and there is no other way to them.
+        XCTAssertTrue(element(in: app, identifier: "braiding.begin").exists)
+        XCTAssertFalse(app.buttons["手順を見る"].exists)
         app.navigationBars["新しい組ひも"].buttons["保存"].tap()
 
         let nameField = app.textFields["作品名"]
@@ -44,7 +46,7 @@ final class HomeFlowUITests: XCTestCase {
 
         XCTAssertTrue(app.navigationBars["丸源氏・青と白"].waitForExistence(timeout: 2))
         XCTAssertTrue(app.navigationBars["丸源氏・青と白"].buttons["保存"].exists)
-        XCTAssertTrue(element(in: app, identifier: "project-editor.show-steps").exists)
+        XCTAssertTrue(element(in: app, identifier: "braiding.begin").exists)
     }
 
     func testThreadCountReductionDismissesConfirmation() {
@@ -108,37 +110,29 @@ final class HomeFlowUITests: XCTestCase {
         wait(for: [dismissed], timeout: 2)
     }
 
-    func testSixteenThreadProjectOpensMaruGenji3DPreview() {
+    /// Task 116: the braid chosen is the editor's own, its solid on the editor; there is
+    /// no detail sheet to open.
+    func testSixteenThreadProjectChoosesMaruGenjiAndShowsItsSolid() {
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
-        let thumbnailIdentifier = "project-editor.preset-maru-genji-16-thumbnail-3d"
-        let thumbnailButton = app.descendants(matching: .any)[thumbnailIdentifier].firstMatch
+        let preset = element(
+            in: app,
+            identifier: "project-editor.preset-maru-genji-16",
+            scrollingIfNeeded: true
+        )
+        preset.tap()
 
-        XCTAssertTrue(thumbnailButton.waitForExistence(timeout: 3))
-        for _ in 0..<5 where !thumbnailButton.isHittable {
-            app.swipeUp()
-        }
-        XCTAssertTrue(thumbnailButton.isHittable)
-        XCTAssertEqual(thumbnailButton.label, "丸源氏を3Dで見る")
-        XCTAssertFalse(app.buttons["3Dで見る"].exists)
-        thumbnailButton.tap()
-
-        // Task 058: a sheet at every width, titled with the recipe's name.
-        XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.navigationBars["丸源氏組"].buttons["閉じる"].exists)
+        assertSurfaceRendered(in: app)
+        XCTAssertTrue(app.staticTexts["16本・丸台"].exists)
         // Task 060: no buttons under the solid. VoiceOver turns it with the
         // canvas's custom actions, which XCUITest cannot list (see the task's
         // result for how they were checked).
         assertNoViewButtons(in: app)
         openNotes(in: app)
         XCTAssertTrue(app.staticTexts[Self.notice(pages: "p.94–95")].waitForExistence(timeout: 3))
-
-        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        screenshot.name = "maru-genji-3d-preview"
-        screenshot.lifetime = .keepAlways
-        add(screenshot)
+        addScreenshot(named: "maru-genji-3d-preview")
     }
 
-    func testSixteenThreadProjectSelectsAndOpensHiraGenji3DPreview() {
+    func testSixteenThreadProjectSelectsHiraGenjiAndShowsItsSolid() {
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
         let preset = element(
             in: app,
@@ -148,10 +142,7 @@ final class HomeFlowUITests: XCTestCase {
         XCTAssertEqual(preset.value as? String, "未選択")
         preset.tap()
 
-        // Task 107: the editor is now the braid's, and its steps are a button away.
-        element(in: app, identifier: "project-editor.show-steps").tap()
-
-        XCTAssertTrue(app.navigationBars["平源氏組"].waitForExistence(timeout: 10))
+        // Task 107: the editor is now the braid's, its solid at the top.
         let surface = app.descendants(matching: .any)["hira-genji-16-3d-surface"].firstMatch
         XCTAssertTrue(surface.waitForExistence(timeout: 10))
         let rendered = expectation(
@@ -208,7 +199,9 @@ final class HomeFlowUITests: XCTestCase {
         }
     }
 
-    func testWideIPadEditorOpensDetailAsSheetThatSurvivesRotation() throws {
+    /// Task 116: the other braids are under the stand on the left, the solid stays on the
+    /// right, and turning the iPad keeps the braid chosen.
+    func testWideIPadEditorKeepsTheBraidThroughRotation() throws {
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
@@ -224,47 +217,41 @@ final class HomeFlowUITests: XCTestCase {
         )
         XCTAssertEqual(preset.value as? String, "未選択")
         preset.tap()
-        element(in: app, identifier: "project-editor.show-steps").tap()
 
-        // Task 058: the detail is a sheet here too, and turning the iPad neither
-        // closes it nor moves it.
-        XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 10))
         assertSurfaceRendered(in: app)
-        addScreenshot(named: "ipad-landscape-detail-sheet")
+        XCTAssertTrue(app.staticTexts["16本・丸台"].waitForExistence(timeout: 3))
+        XCTAssertTrue(element(in: app, identifier: "project-editor.other-braid-hira-genji-16").exists)
+        XCTAssertFalse(
+            app.descendants(matching: .any)["project-editor.other-braid-maru-genji-16"].firstMatch.exists
+        )
+        addScreenshot(named: "ipad-landscape-editor-of-the-braid")
 
         XCUIDevice.shared.orientation = .portrait
-        XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 10))
         assertSurfaceRendered(in: app)
-        addScreenshot(named: "ipad-detail-sheet-after-turning-upright")
-        app.navigationBars["丸源氏組"].buttons["閉じる"].tap()
-
         XCTAssertTrue(app.staticTexts["16本・丸台"].waitForExistence(timeout: 3))
-        openComparison(in: app)
-        let selectedPreset = element(
-            in: app,
-            identifier: "project-editor.preset-maru-genji-16",
-            scrollingIfNeeded: true
-        )
-        XCTAssertEqual(selectedPreset.value as? String, "選択中")
+        addScreenshot(named: "ipad-editor-of-the-braid-after-turning-upright")
     }
 
-    func testIPadPortraitUsesSingleColumnAndOpensDetailSheet() throws {
+    /// Task 116: the cards under the stand are every other braid; one of another thread
+    /// count asks first.
+    func testIPadPortraitUsesSingleColumnAndChangesBraidFromItsCard() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
         guard app.frame.width > 700, app.frame.width < 900 else {
             throw XCTSkip("This check requires an iPad portrait-sized destination")
         }
 
-        let thumbnail = element(
-            in: app,
-            identifier: "project-editor.preset-maru-genji-16-thumbnail-3d",
-            scrollingIfNeeded: true
-        )
-        thumbnail.tap()
-
-        XCTAssertTrue(app.navigationBars["丸源氏組"].waitForExistence(timeout: 10))
+        element(in: app, identifier: "project-editor.preset-maru-genji-16", scrollingIfNeeded: true).tap()
         assertSurfaceRendered(in: app)
-        addScreenshot(named: "ipad-portrait-detail-sheet")
+        let eight = element(
+            in: app, identifier: "project-editor.other-braid-yatsu-kongo-s-8", scrollingIfNeeded: true
+        )
+        eight.tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 3))
+        app.alerts.firstMatch.buttons["変える"].tap()
+        XCTAssertTrue(app.staticTexts["8本・丸台"].waitForExistence(timeout: 3))
+        XCTAssertTrue(element(in: app, identifier: "project-editor.other-braid-maru-genji-16").exists)
+        addScreenshot(named: "ipad-portrait-after-changing-braid")
     }
 
     func testVerifiedSurfaceNoticeRemainsVisibleInDarkAccessibilityText() {
@@ -288,7 +275,6 @@ final class HomeFlowUITests: XCTestCase {
     func testFailedSimulationStillAllowsClearingSelectedPreset() {
         let app = launch(arguments: ["--ui-testing-selected-failed-editor"])
 
-        openComparison(in: app)
         XCTAssertTrue(app.staticTexts["完成イメージを生成できませんでした"].waitForExistence(timeout: 3))
         assertUndecidedPresetCanBeSelected(in: app)
     }
@@ -296,7 +282,6 @@ final class HomeFlowUITests: XCTestCase {
     func testCalculatingSimulationStillAllowsClearingSelectedPreset() {
         let app = launch(arguments: ["--ui-testing-selected-calculating-editor"])
 
-        openComparison(in: app)
         XCTAssertTrue(app.staticTexts["完成イメージを計算中"].waitForExistence(timeout: 3))
         assertUndecidedPresetCanBeSelected(in: app)
     }
@@ -370,16 +355,6 @@ final class HomeFlowUITests: XCTestCase {
         }
         XCTAssertTrue(element.isHittable, "Element is not hittable: \(identifier)")
         return element
-    }
-
-    /// The other braids are under a heading that is shut until it is tapped (Task 107).
-    private func openComparison(in app: XCUIApplication) {
-        let heading = app.buttons["この配色でほかの組み方と比べる"].firstMatch
-        XCTAssertTrue(heading.waitForExistence(timeout: 3))
-        for _ in 0..<8 where !heading.isHittable {
-            app.swipeUp()
-        }
-        heading.tap()
     }
 
     private func assertUndecidedPresetCanBeSelected(in app: XCUIApplication) {

@@ -51,10 +51,6 @@ struct KumihimoApp: App {
                     BraidComparisonPreviewData.cardLaunchArgument
                 ) {
                     BraidComparisonCard()
-                } else if CommandLine.arguments.contains(
-                    BraidComparisonPreviewData.detailLaunchArgument
-                ) {
-                    BraidComparisonDetail()
                 } else {
                     AppRootView()
                 }

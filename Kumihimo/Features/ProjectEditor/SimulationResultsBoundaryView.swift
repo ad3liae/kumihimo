@@ -8,7 +8,6 @@ struct SimulationResultsBoundaryView: View {
     let presets: [BraidPreset]
     let selectedPresetID: BraidPresetID?
     let selectPreset: (BraidPresetID?) -> Void
-    let showDetail: (BraidPreset) -> Void
 
     /// **Only braids.** Choosing no braid is a card of its own above this
     /// section's heading (`NoBraidCard`, Task 058 追補1).
@@ -44,26 +43,17 @@ struct SimulationResultsBoundaryView: View {
             } else {
                 ForEach(presets) { preset in
                     VStack(alignment: .leading, spacing: 12) {
+                        // **The picture chooses the braid too** (Task 116): there is no
+                        // detail to open. VoiceOver finds the one button, the name's.
                         Button {
-                            showDetail(preset)
+                            selectPreset(preset.id)
                         } label: {
                             thumbnail(for: preset)
                                 .frame(height: CGFloat(BraidSilkPictureFile.cardHeight))
-                                .overlay(alignment: .bottomTrailing) {
-                                    Image(systemName: "view.3d")
-                                        .font(.body.weight(.semibold))
-                                        .padding(8)
-                                        .background(.regularMaterial, in: Circle())
-                                        .padding(8)
-                                }
                                 .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(thumbnailAccessibilityLabel(for: preset))
-                        .accessibilityHint(ProjectEditorStrings.thumbnail3DHint)
-                        .accessibilityIdentifier(
-                            ProjectEditorAccessibilityIdentifiers.thumbnail3DButton(preset.id)
-                        )
+                        .accessibilityHidden(true)
 
                         HStack(spacing: 12) {
                             Button {
@@ -87,15 +77,8 @@ struct SimulationResultsBoundaryView: View {
                     )
                 }
             }
-        case .calculating:
-            ProgressView(ProjectEditorStrings.simulationCalculating)
-                .frame(maxWidth: .infinity, minHeight: 140)
-        case .failed:
-            ContentUnavailableView {
-                Label(ProjectEditorStrings.simulationFailedTitle, systemImage: "exclamationmark.triangle")
-            } description: {
-                Text(ProjectEditorStrings.simulationFailedMessage)
-            }
+        case .calculating, .failed:
+            SimulationUnavailableView(state: state)
         }
     }
 
@@ -107,9 +90,27 @@ struct SimulationResultsBoundaryView: View {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
     }
+}
 
-    private func thumbnailAccessibilityLabel(for preset: BraidPreset) -> String {
-        ProjectEditorStrings.thumbnail3DLabel(preset.displayName)
+/// **Where the braids would be while they cannot be drawn**: being worked out, or failed.
+/// Nothing when they can. The same in the results and under the editor's stand (Task 116).
+struct SimulationUnavailableView: View {
+    let state: ProjectEditorStore.SimulationResultsState
+
+    var body: some View {
+        switch state {
+        case .available:
+            EmptyView()
+        case .calculating:
+            ProgressView(ProjectEditorStrings.simulationCalculating)
+                .frame(maxWidth: .infinity, minHeight: 140)
+        case .failed:
+            ContentUnavailableView {
+                Label(ProjectEditorStrings.simulationFailedTitle, systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(ProjectEditorStrings.simulationFailedMessage)
+            }
+        }
     }
 }
 

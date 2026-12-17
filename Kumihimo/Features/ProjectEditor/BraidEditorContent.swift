@@ -1,27 +1,29 @@
 import SwiftUI
 
-/// The editor of a project that has its braid (Task 107): **the braid itself, solid,
-/// and the stand its colours are set out on**. The stand and the thread count are the
-/// braid's, so they are said under its name and not asked.
+/// The editor of a project that has its braid (Task 107): **the place to find colours
+/// and the pattern they braid into** (Task 116). The braid itself, solid; the stand its
+/// colours are set out on; and every other braid, in the same colours where it takes
+/// them. The stand and the thread count are the braid's, so they are said under its name
+/// and not asked.
 ///
-/// - Where there is width, the stand on the left and the solid, large, on the right.
+/// - Where there is width, the stand and the other braids under it on the left, and the
+///   solid, large, on the right.
 /// - In one column, **the solid stays at the top and the rest scrolls under it**, so
 ///   that the braid is in sight while its colours are changed. Nothing scrolls over
 ///   the solid, because dragging it turns the braid.
 ///
+/// **Its steps are the braiding mode's**, at 「組みはじめる」 (Task 116): the detail sheet
+/// with a solid and the steps went, the solid here and the stand there doing all it did.
+///
 /// **A thread tapped on the solid is picked out on it and on the stand**, with its
-/// place in words and the button to change its colour, as in the detail (Task 106),
+/// place in words and the button to change its colour (Task 106),
 /// **on a band over the foot of the solid** (Task 115), away from the stand's balls.
 /// A ball tapped on the stand opens the colours at once, as it always has.
 struct BraidEditorContent: View {
     @Bindable var store: ProjectEditorStore
     let preset: BraidPreset
     let layout: ProjectEditorLayout
-    /// Whether the detail, with a solid of its own, is over this.
-    let detailIsUp: Bool
-    let showDetail: (BraidPreset) -> Void
 
-    /// The solid's own: the detail has another.
     @StateObject private var controller = BraidViewerController()
     /// The place on the stand of the thread picked out on the solid.
     @State private var selectedPlace: Int?
@@ -29,7 +31,8 @@ struct BraidEditorContent: View {
     @State private var showsColors = false
 
     /// The solid's share of the height in one column. **As much as leaves the whole
-    /// stand in sight under it, and the heading after the stand**, on an iPhone 16.
+    /// stand in sight under it, and the heading of the other braids after the stand**,
+    /// on an iPhone 16.
     private static let solidShare: CGFloat = 0.28
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
@@ -64,19 +67,21 @@ struct BraidEditorContent: View {
                         VStack(alignment: .leading, spacing: 12) {
                             header
                             board
-                            ComparedBraidsSection(store: store, showDetail: showDetail)
+                            OtherBraidsSection(store: store)
                         }
                         .padding()
                     }
                 }
             }
         case .twoColumn:
+            // **The other braids under the stand, on the left** (Task 116): the solid
+            // stays where it is and nothing scrolls over it, as in one column.
             HStack(alignment: .top, spacing: 24) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         header
                         board
-                        ComparedBraidsSection(store: store, showDetail: showDetail)
+                        OtherBraidsSection(store: store, inAColumn: true)
                     }
                     .padding(.vertical)
                 }
@@ -93,27 +98,27 @@ struct BraidEditorContent: View {
         }
     }
 
-    /// The braid's name and notes, its threads and stand, and the ways to its steps and to
-    /// the stand itself (Task 108).
+    /// The braid's name and notes, its threads and stand, and the way to the stand itself
+    /// (Task 108) — **the one way to its steps** (Task 116).
     private var header: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) {
-                name
-                Spacer(minLength: 12)
-                stepsButton
-                braidButton
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                name
+        VStack(alignment: .leading, spacing: 4) {
+            ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
-                    stepsButton
+                    name
+                    Spacer(minLength: 12)
+                    braidButton
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    name
                     braidButton
                 }
             }
-            VStack(alignment: .leading, spacing: 8) {
-                name
-                stepsButton
-                braidButton
+            if !store.isExistingProject {
+                // Braided before it is saved, it is not kept (Task 116).
+                Text(ProjectEditorStrings.braidingNotKeptNote)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
     }
@@ -132,12 +137,6 @@ struct BraidEditorContent: View {
         }
     }
 
-    private var stepsButton: some View {
-        Button(ProjectEditorStrings.showSteps, systemImage: "play.circle") { showDetail(preset) }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.showSteps)
-    }
-
     private var braidButton: some View {
         Button(BraidingStrings.begin, action: store.requestBraiding)
             .buttonStyle(.borderedProminent)
@@ -146,11 +145,7 @@ struct BraidEditorContent: View {
 
     @ViewBuilder
     private var solid: some View {
-        if detailIsUp {
-            // **One solid at a time**: with two `ARView`s up, RealityKit draws the second
-            // once and never again, and the detail's could not be turned (Task 107).
-            BraidSolidPreview.emptyCanvas
-        } else if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
+        if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
                 selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 },

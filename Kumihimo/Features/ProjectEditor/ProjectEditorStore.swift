@@ -47,7 +47,7 @@ final class ProjectEditorStore {
     private(set) var braidingProgress = BraidingProgress.none
     /// The sitting at the stand, while there is one.
     var braiding: BraidingSession?
-    /// Asked to braid a project that is not saved as it stands: it is saved first, so that
+    /// Asked to braid a saved project that has changed since: it is saved first, so that
     /// there is something to keep the dans in, and that says the colours on the stand.
     private(set) var braidsOnceSaved = false
     var showsSaveBeforeBraiding = false
@@ -107,6 +107,22 @@ final class ProjectEditorStore {
     /// handle. **What the editor is laid out by** (Task 107).
     var selectedBraidPreset: BraidPreset? {
         draft.selectedBraidPresetID.flatMap(BraidPresetCatalog.preset(for:))
+    }
+
+    /// **Every other braid there is**, as the list of braids orders them (Task 116): the
+    /// cards under the stand, to find the colours and the pattern by. The one chosen now
+    /// is not among them; the one chosen before it is.
+    var otherBraids: [BraidPreset] {
+        BraidPresetCatalog.fewestThreadsFirst.filter { $0.id != draft.selectedBraidPresetID }
+    }
+
+    /// The colours a braid's card is drawn in: **the project's, where the braid takes
+    /// them** — the same stand and thread count —, and its recipe's own where it does not.
+    func colouring(toDraw preset: BraidPreset) -> [ThreadAssignment] {
+        guard !draft.takes(preset), let recipe = BraidMethodCatalog.recipe(for: preset.id) else {
+            return draft.threadAssignments
+        }
+        return recipe.colouring
     }
 
     var availableBraidPresets: [BraidPreset] {
@@ -269,18 +285,18 @@ final class ProjectEditorStore {
 
     // MARK: Braiding
 
-    /// Braids the project, saving it first if it has changed since it was, or never was.
+    /// Braids the project. **One never saved is braided at once, its name not asked**
+    /// (Task 116), and how far it comes is not kept: closed, it begins again. A saved one
+    /// that has changed since is saved first, so that its dans are kept with what is braided.
     func requestBraiding() {
         guard selectedBraidPreset != nil else { return }
-        if !isExistingProject {
-            braidsOnceSaved = true
-            presentNewSaveSheet()
-        } else if hasUnsavedChanges {
+        if isExistingProject && hasUnsavedChanges {
             showsSaveBeforeBraiding = true
         } else {
             beginBraiding()
         }
     }
+
 
     func overwriteAndBraid() {
         overwrite()
@@ -309,11 +325,19 @@ final class ProjectEditorStore {
         showsKeepError = failedToKeep
     }
 
-    /// Nothing unless the project is saved as it stands.
+    /// A saved project only as it was saved, and from where it came to. **One never saved
+    /// from the start, with nothing kept**: there is no project to keep it in (Task 116).
     private func beginBraiding() {
-        guard isExistingProject, !hasUnsavedChanges,
-              let recipe = selectedBraidPreset.flatMap({ BraidMethodCatalog.recipe(for: $0.id) })
-        else { return }
+        guard let recipe = selectedBraidPreset.flatMap({ BraidMethodCatalog.recipe(for: $0.id) }) else {
+            return
+        }
+        guard isExistingProject else {
+            braiding = BraidingSession(
+                recipe: recipe, assignments: draft.threadAssignments, progress: .none, keep: { _ in }
+            )
+            return
+        }
+        guard !hasUnsavedChanges else { return }
         braiding = BraidingSession(
             recipe: recipe, assignments: draft.threadAssignments, progress: braidingProgress,
             keep: { [weak self] in self?.keep($0) }
