@@ -70,6 +70,24 @@ struct BraidStepStage {
         let turn: Double
     }
 
+    /// **A number as it is drawn at a moment** (Task 115): where it stands, and how
+    /// strongly. While a ball is set back two share it, the one fading as the other
+    /// comes.
+    struct ShownLabel: Equatable {
+        let text: String
+        let turn: Double
+        var opacity: Double = 1
+    }
+
+    /// **What the stand shows at a moment of a step** (Task 115): the hand or
+    /// setting, its frame, and the numbers round it. The braiding mode, the detail's
+    /// steps and the tests all draw from this.
+    struct Picture: Equatable {
+        let moment: Moment
+        let frame: BraidStepFrame
+        let labels: [ShownLabel]
+    }
+
     /// **One hand or setting within a step of the playback**: a step is one
     /// of them, or a fast-forward of many.
     struct Part: Equatable {
@@ -288,6 +306,51 @@ struct BraidStepStage {
         }
         let last = parts[parts.count - 1]
         return Moment(stations: last.stations, time: into, timing: last.timing, threads: threads(of: last, atStep: step))
+    }
+
+    /// **Whether the numbers go round with the balls** (Task 115): a disk's places do;
+    /// a round stand's faces stay where they are.
+    var numbersGoRound: Bool {
+        if case .disk = working.form { return true }
+        return false
+    }
+
+    /// **The stand at a moment of any step**: the moment, its frame, and the numbers.
+    func picture(atStep step: Int, time: Double, reduceMotion: Bool, goingBack: Bool = false) -> Picture {
+        let moment = moment(atStep: step, time: time, reduceMotion: reduceMotion)
+        let stations = moment.stations
+        let frame = BraidStepFrame.at(
+            moment.time, of: stations, carried: stations.carried,
+            reduceMotion: reduceMotion, timing: moment.timing, goingBack: goingBack
+        )
+        return Picture(
+            moment: moment, frame: frame, labels: shownLabels(on: frame, at: moment, reduceMotion: reduceMotion)
+        )
+    }
+
+    /// **On a disk each number goes round with its ball** (Task 115, the author: 「糸位置の
+    /// ラベルは初期配置にしないで」): the place the ball stood at as its dan began,
+    /// which is what the words call it — 「場所5の糸を、左回りに場所2の隣へ」 leaves 「5」
+    /// beside 「2」. A place left empty has no number. **As the threads are set back the
+    /// number turns into the place the ball is set back at**, so that the next dan
+    /// begins with every number on its place, as the words of that dan call them.
+    /// A round stand's faces stay where they are.
+    private func shownLabels(on frame: BraidStepFrame, at moment: Moment, reduceMotion: Bool) -> [ShownLabel] {
+        guard numbersGoRound else { return labels.map { ShownLabel(text: $0.text, turn: $0.turn) } }
+        let stations = moment.stations
+        let setBack = stations.isSetting
+            ? BraidStepFrame.carried(at: moment.time, timing: moment.timing, reduceMotion: reduceMotion) : 0
+        return frame.balls.sorted { $0.thread < $1.thread }.flatMap { ball -> [ShownLabel] in
+            let turn = BraidStepFrame.turn(of: ball.point)
+            let now = ShownLabel(text: "\(ball.thread)", turn: turn, opacity: 1 - setBack)
+            guard stations.isSetting, let seat = stations.after[ball.thread],
+                  let place = working.homes.first(where: {
+                      abs(BraidBookWorking.between($0.value.turn, seat.turn)) < 1e-9
+                  })?.key, place != ball.thread
+            else { return [ShownLabel(text: "\(ball.thread)", turn: turn)] }
+            let then = ShownLabel(text: "\(place)", turn: turn, opacity: setBack)
+            return [now, then].filter { $0.opacity > 0 }
+        }
     }
 
     /// Every hand or setting of a step, each at its start.

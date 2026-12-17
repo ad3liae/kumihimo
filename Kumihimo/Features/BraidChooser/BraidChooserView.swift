@@ -5,39 +5,49 @@ import SwiftUI
 /// or 「八つ金剛」 before they think of how many threads that takes. The editor opens
 /// on the braid chosen, in its recipe's colours.
 ///
-/// At the end, the way in for colours alone, with no braid chosen.
+/// **At the foot of the screen, always there, the way in by stand and thread count**,
+/// with no braid chosen (Task 115, the author: 「ビューポートの最下端のイメージだった。いつも
+/// 同じ場所になるので」). The list scrolls under it, and its last card can still be
+/// scrolled clear of it.
 struct BraidChooserView: View {
     let context: ModelContext
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
-                BraidChoiceGrid { preset in
-                    NavigationLink {
-                        ProjectEditorContainerView(context: context, startingWith: preset.id)
-                    } label: {
-                        BraidChoiceCard(preset: preset)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(BraidChooserStrings.startHint)
-                    .accessibilityIdentifier(BraidChooserAccessibilityIdentifiers.braid(preset.id))
-                }
+            BraidChoiceGrid { preset in
                 NavigationLink {
-                    ProjectEditorContainerView(context: context)
+                    ProjectEditorContainerView(context: context, startingWith: preset.id)
                 } label: {
-                    coloursOnly
+                    BraidChoiceCard(preset: preset)
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier(BraidChooserAccessibilityIdentifiers.coloursOnly)
+                .accessibilityHint(BraidChooserStrings.startHint)
+                .accessibilityIdentifier(BraidChooserAccessibilityIdentifiers.braid(preset.id))
             }
             .padding()
-            .frame(maxWidth: 1_220)
+            .frame(maxWidth: Self.width)
             .frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            NavigationLink {
+                ProjectEditorContainerView(context: context)
+            } label: {
+                coloursOnly
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(BraidChooserAccessibilityIdentifiers.coloursOnly)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .frame(maxWidth: Self.width)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
+        }
         .navigationTitle(BraidChooserStrings.title)
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    private static let width: CGFloat = 1_220
 
     private var coloursOnly: some View {
         HStack(spacing: 12) {
@@ -92,7 +102,7 @@ struct BraidChangeSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(ProjectEditorStrings.cancel) { dismiss() }
+                    SheetCloseButton { dismiss() }
                 }
             }
         }

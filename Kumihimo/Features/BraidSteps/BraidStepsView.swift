@@ -71,22 +71,24 @@ struct BraidStepsView: View {
             if let stage {
                 TimelineView(.animation(minimumInterval: nil, paused: !playback.isRunning)) { context in
                     let position = playback.position(at: context.date).shown(reduceMotion: reduceMotion)
-                    let moment = stage.moment(atStep: position.hand, time: position.time, reduceMotion: reduceMotion)
+                    let picture = stage.picture(
+                        atStep: position.hand, time: position.time, reduceMotion: reduceMotion,
+                        goingBack: position.isGoingBack
+                    )
+                    let moment = picture.moment
                     let stations = moment.stations
                     let sentence = stations.sentence
                     // No count while fast-forwarding: the hands go by too fast to read.
                     let count = stations.isFastForward
                         ? nil : BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan)
-                    let frame = BraidStepFrame.at(
-                        moment.time, of: stations, carried: stations.carried,
-                        reduceMotion: reduceMotion, timing: moment.timing, goingBack: position.isGoingBack
-                    )
+                    let frame = picture.frame
                     arranged(
                         stand: BraidStandDrawing(
                             frame: frame,
                             stage: stage,
                             colours: colours,
                             threads: moment.threads,
+                            labels: picture.labels,
                             selected: selected,
                             fadesOthers: fadesOthers
                         )
@@ -97,7 +99,8 @@ struct BraidStepsView: View {
                         )
                         .overlay {
                             BraidStandBalls(
-                                frame: frame, labels: stage.labels, threads: moment.threads,
+                                frame: frame, labels: stage.labels, numbersGoRound: stage.numbersGoRound,
+                                threads: moment.threads,
                                 colours: colours, selected: selected, select: select
                             )
                         },

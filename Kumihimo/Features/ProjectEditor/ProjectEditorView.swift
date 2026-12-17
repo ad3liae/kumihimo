@@ -56,7 +56,7 @@ struct ProjectEditorView: View {
                         $0.position == position
                     }?.colorID,
                     selectColor: store.selectColor,
-                    cancel: { store.selectedThreadPosition = nil }
+                    close: { store.selectedThreadPosition = nil }
                 )
             }
         }

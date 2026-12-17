@@ -19,23 +19,34 @@ struct BraidingModeTests {
 
     // MARK: Taps
 
-    @Test func theLeftQuarterGoesBackAndTheRestGoesOn() {
-        typealias Side = BraidingPlayback.Side
-        #expect(Side(x: 0, width: 400) == .back && Side(x: 99, width: 400) == .back)
-        #expect(Side(x: 100, width: 400) == .forward && Side(x: 399, width: 400) == .forward)
+    /// **A tap is the next step wherever it is, and never the last** (Task 115): no strip
+    /// of the screen goes back any more — the left quarter did —; ‹ does. A tap has no
+    /// place to it, so the left edge is the rest of the screen.
+    @Test func aTapIsTheNextStepWhereverItIs() throws {
+        var playback = BraidingPlayback(durations: [2, 2], step: 3)
+        for expected in 4...6 {
+            playback.tap(at: start)
+            #expect(playback.step == expected)
+        }
+        let session = try session(of: .yatsuKongoS8, at: BraidingProgress(dans: 1, hands: 2))
+        let step = session.playback.step
+        session.tap()
+        #expect(session.playback.step == step + 1)
+        session.back()
+        #expect(session.playback.step == step)
     }
 
     /// **One tap, one step**, a tap during a slide too; none before the first.
     @Test func everyTapIsOneStep() {
         var playback = BraidingPlayback(durations: [2, 2])
-        playback.tap(.forward, at: start)
+        playback.tap(at: start)
         #expect(playback.step == 1)
         #expect(playback.position(at: start + 0.5) == .init(hand: 0, time: 0.5))
-        playback.tap(.forward, at: start + 0.5)
+        playback.tap(at: start + 0.5)
         #expect(playback.step == 2)
         #expect(playback.position(at: start + 1) == .init(hand: 1, time: 0.5))
         #expect(playback.position(at: start + 3) == .init(hand: 2, time: 0))
-        for _ in 0..<3 { playback.tap(.back, at: start + 4) }
+        for _ in 0..<3 { playback.back(at: start + 4) }
         #expect(playback.step == 0 && playback.position(at: start + 6) == .init(hand: 0, time: 0))
     }
 
@@ -71,15 +82,15 @@ struct BraidingModeTests {
         var playback = BraidingPlayback(durations: [1.85])
         playback.open(at: pace)
         #expect(playback.isPaused && playback.due == nil)
-        playback.tap(.forward, at: start)
+        playback.tap(at: start)
         #expect(playback.step == 0 && playback.due == start + seconds)
         playback.stepIfDue(at: start + seconds - 0.1)
         #expect(playback.step == 0)
         playback.stepIfDue(at: start + seconds)
         #expect(playback.step == 1 && playback.due == start + 2 * seconds)
-        playback.tap(.forward, at: start + seconds)
+        playback.tap(at: start + seconds)
         #expect(playback.isPaused && playback.step == 1)
-        playback.tap(.forward, at: start + seconds)
+        playback.tap(at: start + seconds)
         playback.stepIfDue(at: start + 1_000)
         #expect(playback.step == 2 && playback.due == start + 1_000 + seconds)
     }
@@ -164,6 +175,61 @@ struct BraidingModeTests {
             #expect(shown.stations(ofStep: step).handOver == nil)
         }
         #expect(shown.fastForwardSteps.isEmpty)
+    }
+
+    // MARK: The numbers
+
+    /// **Opened again where it was left, the stand is drawn as it was, numbers and all,
+    /// and every number is on its ball** (Task 115, the author: 「糸位置のラベルは初期配置に
+    /// しないで」): 返し組 at 「持ち替え 4 / 4 手目」, three of its four pairs crossed, and
+    /// 八つ金剛 S at its third hand. **On a disk a number goes with its ball**, and no number
+    /// stands at a place left empty.
+    @Test(arguments: [(BraidPresetID.yatsuKongoGaeshi8, 33), (.yatsuKongoS8, 2)])
+    func openedAgainTheNumbersAreOnTheBallsAsBefore(braid: BraidPresetID, steps: Int) throws {
+        let braided = try session(of: braid)
+        for _ in 0..<steps { braided.forward() }
+        let opened = try session(of: braid, at: braided.progress)
+        let later = Date.now.addingTimeInterval(60)
+        func picture(_ session: BraidingSession) -> BraidStepStage.Picture {
+            session.picture(at: session.position(at: later, reduceMotion: false), reduceMotion: false)
+        }
+        let shown = picture(braided)
+        #expect(picture(opened) == shown)
+        if braid == .yatsuKongoGaeshi8 {
+            let stations = braided.stage.stations(ofStep: steps)
+            #expect(braided.heading(ofStep: steps) == "持ち替え" && stations.hand == 3 && !stations.isSetting)
+        }
+
+        func turn(_ ball: BraidStepFrame.Ball) -> Double { BraidStepFrame.turn(of: ball.point) }
+        func isAt(_ turn: Double, _ other: Double) -> Bool { abs(BraidBookWorking.between(turn, other)) < 1e-9 }
+        // Some ball is off its place, where the places' numbers would not be on it.
+        #expect(shown.frame.balls.contains { ball in
+            !braided.stage.labels.contains { $0.text == "\(ball.thread)" && isAt($0.turn, turn(ball)) }
+        })
+        #expect(shown.labels.count == shown.frame.balls.count)
+        for ball in shown.frame.balls {
+            #expect(shown.labels.contains { $0.text == "\(ball.thread)" && isAt($0.turn, turn(ball)) && $0.opacity == 1 })
+        }
+    }
+
+    /// **No number jumps** (Task 115): at the end of every step of a round the numbers are
+    /// those the next step begins with — setting the threads back turns each number into
+    /// the place its ball is set back at —, and a round stand's faces stay where they are.
+    @Test(arguments: BraidPresetCatalog.presets)
+    func noNumberJumps(preset: BraidPreset) throws {
+        let stage = try session(of: preset.id).stage
+        func numbers(_ picture: BraidStepStage.Picture) -> [BraidStepStage.ShownLabel] {
+            picture.labels.sorted { ($0.text, $0.turn) < ($1.text, $1.turn) }
+        }
+        for step in 0..<stage.stepCount {
+            let end = numbers(stage.picture(atStep: step, time: stage.durations[step], reduceMotion: false))
+            let next = numbers(stage.picture(atStep: step + 1, time: 0, reduceMotion: false))
+            #expect(end.map(\.text) == next.map(\.text), "\(preset.id.rawValue) step \(step)")
+            #expect(zip(end, next).allSatisfy {
+                abs(BraidBookWorking.between($0.turn, $1.turn)) < 1e-9 && $0.opacity == 1 && $1.opacity == 1
+            }, "\(preset.id.rawValue) step \(step)")
+            if !stage.numbersGoRound { #expect(end.count == stage.labels.count) }
+        }
     }
 
     // MARK: Kept with the project
@@ -252,10 +318,12 @@ struct BraidingModeTests {
     }
 
     /// **No braid's words are cut or small** on an iPhone 16 or an iPad (A16), either way
-    /// up, at the standard and the largest text size.
+    /// up, at the standard and the largest text size. The rooms are those measured on
+    /// iOS 27.2 between the system's bars (Task 115): the bars took 106–135 points of
+    /// height that the screen's own buttons had before.
     @Test(arguments: [
-        CGSize(width: 369, height: 759), CGSize(width: 710, height: 372),
-        CGSize(width: 796, height: 1_136), CGSize(width: 1_156, height: 776),
+        CGSize(width: 369, height: 653), CGSize(width: 710, height: 237),
+        CGSize(width: 796, height: 1_020), CGSize(width: 1_156, height: 660),
     ])
     func everyBraidsWordsFit(room: CGSize) throws {
         for (largeText, largest) in [(false, 54.0), (true, 95.0)] {

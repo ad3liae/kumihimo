@@ -11,6 +11,8 @@ import SwiftUI
 struct BraidStandBalls: View {
     let frame: BraidStepFrame
     let labels: [BraidStepStage.Label]
+    /// Whether they go round with the balls, which gives them room (Task 115).
+    let numbersGoRound: Bool
     /// Which thread each ball is.
     let threads: [Int: Int]
     let colours: [Int: ThreadColorID]
@@ -19,7 +21,9 @@ struct BraidStandBalls: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let layout = BraidStandLayout(size: geometry.size, labels: labels) { text, size in
+            let layout = BraidStandLayout(
+                size: geometry.size, labels: labels, numbersGoRound: numbersGoRound
+            ) { text, size in
                 (text as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: size)])
             }
             ZStack {

@@ -11,6 +11,9 @@ struct BraidSolidPreview: View {
     var selected: Int?
     /// Called with the thread tapped, or `nil` for a tap beside the braid.
     var select: ((Int?) -> Void)?
+    /// **Laid over the foot of the canvas, inside it** (Task 115): the thread picked out,
+    /// or how to pick one. A touch on it is its own; the rest of the canvas is the braid's.
+    var foot: AnyView?
 
     static let minimumCanvasHeight: CGFloat = 160
 
@@ -55,6 +58,7 @@ struct BraidSolidPreview: View {
         )
         .accessibilityIdentifier("\(recipe.id)-3d-surface")
         .braidViewerAccessibilityActions(controller)
+        .overlay(alignment: .bottom) { foot }
         .padding(.horizontal)
         .padding(.bottom)
     }
