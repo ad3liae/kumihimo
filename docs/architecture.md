@@ -2011,7 +2011,11 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   塗る色を決める（`draft.takes` なら作品の配色、でなければ組みの見本の配色）。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。
   本数か台の違う組みの確認は、一覧のシートと同じ `braidChangeConfirmation` を使う。
 - **iPad の2列では、ほかの組み方を左の台の下に置き、2つずつ並べる**（`BraidChoiceGrid(inAColumn: true)`）。幅いっぱいの下段に並べる案も組んで見たが、iPad (A16) 横で3Dが高さの
-  2/3 に縮み、下段にはカードが1列も収まらなかった。左に置けば、3Dは今の高さのまま動かず、1列の画面と同じ「3Dは固定、ほかがスクロール」になる。
+  2/3 に縮み、下段にはカードが1列も収まらなかった。左に置けば、3Dは今の高さのまま動かず、左だけがスクロールする。
+- **1列の画面では、3Dも同じスクロールに載せた**（作者 2026-12-18「別に3Dビューをずっとみたいわけじゃないので」）。それまでは「3Dの回転ドラッグとスクロールが争わないよう、3Dの上に
+  縦スクロールを重ねない」として3Dを上に固定していた。**争いは、3Dの回転を横のドラッグだけにして解いた**: `BraidSolidRealityView` の1本指の `UIPanGestureRecognizer` は、
+  動き出しの速さが横向き優位のときだけ始まる（`gestureRecognizerShouldBegin`）。回転はもともと横の動きしか使っていないので、回し方は変わらない。縦のドラッグはこの認識が始まらず、
+  外側の `ScrollView` に渡る。ピンチ・ダブルタップ・タップは変えていない。2列の画面では3Dの列はスクロールしないので、今までどおりである。
 - **一度も保存していない作品の組みながらモード**は、`BraidingSession(progress: .none, keep: { _ in })` で開く。進み具合は `ProjectEditorStore` にも保存にも入らない（`braidingProgress` は `.none` のまま）。
   保存してある作品で変更があるときは、今までどおり先に保存する（`showsSaveBeforeBraiding`）。
 - 計算中・失敗の状態（Preview と UI 試験だけが使う）は、ほかの組み方のカードの代わりに同じ表示を出す（`SimulationUnavailableView`）。
