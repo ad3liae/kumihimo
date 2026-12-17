@@ -8,9 +8,10 @@ import SwiftUI
 ///
 /// - Where there is width, the stand and the other braids under it on the left, and the
 ///   solid, large, on the right.
-/// - In one column, **the solid stays at the top and the rest scrolls under it**, so
-///   that the braid is in sight while its colours are changed. Nothing scrolls over
-///   the solid, because dragging it turns the braid.
+/// - In one column, **the solid at the top scrolls away with the rest** (the author,
+///   2026-12-18: the solid need not be in sight all the time). Until then it stayed and
+///   only the rest scrolled. The solid turns to a drag across it only, so a drag up or
+///   down on it scrolls.
 ///
 /// **Its steps are the braiding mode's**, at 「組みはじめる」 (Task 116): the detail sheet
 /// with a solid and the steps went, the solid here and the stand there doing all it did.
@@ -32,7 +33,7 @@ struct BraidEditorContent: View {
 
     /// The solid's share of the height in one column. **As much as leaves the whole
     /// stand in sight under it, and the heading of the other braids after the stand**,
-    /// on an iPhone 16.
+    /// on an iPhone 16, before anything is scrolled.
     private static let solidShare: CGFloat = 0.28
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
@@ -55,15 +56,15 @@ struct BraidEditorContent: View {
         switch layout {
         case .singleColumn:
             GeometryReader { geometry in
-                VStack(spacing: 0) {
-                    solid
-                        .padding(.top, 8)
-                        .frame(height: (max(
-                            geometry.size.height * Self.solidShare,
-                            geometry.size.height - Self.restOfTheColumn
-                        ) + Self.rowGivenBack).rounded())
-                    Divider()
-                    ScrollView {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        solid
+                            .padding(.top, 8)
+                            .frame(height: (max(
+                                geometry.size.height * Self.solidShare,
+                                geometry.size.height - Self.restOfTheColumn
+                            ) + Self.rowGivenBack).rounded())
+                        Divider()
                         VStack(alignment: .leading, spacing: 12) {
                             header
                             board
