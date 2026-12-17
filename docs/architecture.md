@@ -184,6 +184,7 @@ struct KumihimoProject {
 - アプリターゲットはiPhoneとiPadをネイティブにサポートする。
 - iPhoneのコンパクト幅では、従来の1列スクロールと `NavigationStack` を維持する。
 - 十分な横幅がある場合、作品編集画面は配色設定とシミュレーション結果を左右へ分ける。**組み方の詳細（3Dと模様図）は右列を置き換えず、どの幅でもシートで開く**（iOS 18 以降は `.presentationSizing(.page)`。2026-09-24、Task 058）。回転や幅の変化で詳細が閉じたり移ったりしない。
+  **Task 116（2026-12-18）で詳細のシートを無くした**（下の「詳細のシートを無くし、手順を組みながらモードだけにする」）。`.presentationSizing(.page)` は「すべての組み方」のシートが使う（`pageSizedSheet()`）。
 - iPadという端末種別だけで分岐せず、Split View、Stage Manager、画面回転、Dynamic Typeを含む実際の利用可能幅に応じて配置を切り替える。
 - 狭いiPadウインドウではiPhone相当の1列構成へ安全に戻す。
 
@@ -1920,7 +1921,8 @@ Kumihimo/Resources/BraidSections/        アプリの資源（写し。直接書
 - **端は見せない**: いちばん小さくした倍率でも画面の外まで続く数だけ区間を並べる（`BraidViewportCoverage`）。
 - **初めの眺めは、紐の幅が枠の高さの 1/3**（作者、Task 107 追補1。`BraidSolidScene.openingScale`）。解いた形の幅から組みごとに倍率を出し、ダブルタップでもここへ戻る。
   大きい方の限りは初めの 1.8 倍、小さい方の限りは組みによらず 0.65（区間の数はこれで決まる）。**3Dを見る画面だけの倍率**で、カードの絵は `BraidSolidLayout` の大きさのまま。
-- **`ARView` は同時に1つだけ出す**（Task 107 追補1）。2つあると、2つ目は1度描かれたきり描き直されない（iOS 27.2 のシミュレータで確認）。編集画面の3Dは、詳細シートが出ている間は外す。
+- **`ARView` は同時に1つだけ出す**（Task 107 追補1）。2つあると、2つ目は1度描かれたきり描き直されない（iOS 27.2 のシミュレータで確認）。編集画面の3Dは、詳細シートが出ている間は外していた。
+  **Task 116 で詳細シートが無くなり、3Dは編集画面の1つだけになった**（外している間の空の枠 `emptyCanvas` も消した）。
   **3Dを置く画面を足すときは、ほかの3Dの上に重ならないかを見ること。** ユニット試験では捕まらない。
 
 ### 触った糸を求める（Task 106）
@@ -1932,7 +1934,7 @@ Kumihimo/Resources/BraidSections/        アプリの資源（写し。直接書
 - **カメラの距離と視野は `BraidSolidScene` の値を読む。** 2つを変えても判定はついてくる。カメラが +z から中心を見ることは、判定の側にも書いてある。
 - **RealityKit の当たり判定は採らなかった**: 衝突の形を作るのに 152〜438 ms かかり、iOS 17 では三角形の番号が取れず、3つの組みで描かれた糸と合わない点が約 1/3 あった（理由は調べていない）。
 - **選んだ糸を目立たせるのは色の表だけ**（`BraidSilkColours.setBack`）。ほかの糸を、選んだ糸が明るければ暗く、暗ければ淡くする。シェーダもメッシュも足さない。色の一覧を開いている間は、この差し替えを外して全体の色で見せる。
-- 詳細の選択は詳細が持ち、編集画面の台の選択（`selectedThreadPosition`）とは別にする。色は `ProjectEditorStore.setColor(_:at:)` で下書きへ入れる。
+- 3Dで選んだ糸は3Dを置くビューが持ち（今は `BraidEditorContent`。Task 116 までは詳細も持った）、編集画面の台の選択（`selectedThreadPosition`）とは別にする。色は `ProjectEditorStore.setColor(_:at:)` で下書きへ入れる。
 
 測った値と比べ方は [Task 106 の結果](tasks/106-tap-thread-on-solid.md)。
 
@@ -1997,6 +1999,23 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - 3Dの下の行（糸を選ぶ案内と、選んだ糸の行）は、3Dの枠の下端に重ねた帯にした（`BraidSolidPreview.foot`、`.regularMaterial`）。帯の上のタップは帯のもの、ほかは3Dのもの。
   帯の文字は xxxLarge で頭打ちにする（3Dを覆いすぎないため）。色の一覧の吹き出しはその外に付け、頭打ちされない。編集画面の1列では、空いた行の分を3Dへ返した。
 
+### 詳細のシートを無くし、手順を組みながらモードだけにする（2026-12-18、Task 116）
+
+**組み方のある作品の画面は、配色と組み上がりの模様を見つける場所**（作者 2026-12-17）。3Dを大きく見る役目は編集画面の3Dが、手順は組みながらモードが持つので、詳細のシートは入口ごと消した。
+
+- **消したもの**: `BraidDetailSheet`、手順のアニメーションのビュー `BraidStepsView` と、その上で玉を選ぶ `BraidStandBalls`（どちらも詳細でしか使っていなかった）、
+  デバッグの `--ui-testing-yatsu-kongo-detail`、詳細のための文言（「手順を見る」「〜を3Dで見る」「再生」「一時停止」、出典を折った形と読み上げ）と識別子、詳細の題の試験。
+- **残したもの**: 手順の中身（`BraidStepStage`・`BraidStepFrame`・`BraidStepPlayback`・`BraidStandDrawing`・`BraidStepsStrings`）。組みながらモードがこれを描く。
+  **くり返す段の早送り（`fastForwards: true`、`BraidStepPlayback` の `passedGoingBack`）は、画面が無くなった。** 手順の中身には触れない指示なので、作り方と試験（`YatsuKongoGaeshiTests`・`BraidStepStageTests`）は残した。消すかは別に決める。
+- **ほかの組み方の並び**: `ProjectEditorStore.otherBraids` が `BraidPresetCatalog.fewestThreadsFirst`（組み方の一覧と同じ順）から今の組みを除き、`colouring(toDraw:)` が
+  塗る色を決める（`draft.takes` なら作品の配色、でなければ組みの見本の配色）。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。
+  本数か台の違う組みの確認は、一覧のシートと同じ `braidChangeConfirmation` を使う。
+- **iPad の2列では、ほかの組み方を左の台の下に置き、2つずつ並べる**（`BraidChoiceGrid(inAColumn: true)`）。幅いっぱいの下段に並べる案も組んで見たが、iPad (A16) 横で3Dが高さの
+  2/3 に縮み、下段にはカードが1列も収まらなかった。左に置けば、3Dは今の高さのまま動かず、1列の画面と同じ「3Dは固定、ほかがスクロール」になる。
+- **一度も保存していない作品の組みながらモード**は、`BraidingSession(progress: .none, keep: { _ in })` で開く。進み具合は `ProjectEditorStore` にも保存にも入らない（`braidingProgress` は `.none` のまま）。
+  保存してある作品で変更があるときは、今までどおり先に保存する（`showsSaveBeforeBraiding`）。
+- 計算中・失敗の状態（Preview と UI 試験だけが使う）は、ほかの組み方のカードの代わりに同じ表示を出す（`SimulationUnavailableView`）。
+
 ### 扱わなくなった組み方で保存した作品
 
 `ProjectDraft.unhandledBraid` が、保存してあった組み方の識別子と名前を持つ。**別の組み方を選ぶか、本数・台を変えるまで、上書き保存しても
@@ -2009,6 +2028,7 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - **八つ金剛の台の表（8か所）は、ディスクの表とは別の組みになる**（Task 082）。画面はどれもこの表を読まない。手順のアニメーションは本のディスクの手
   （`bookSteps`、32スリット）から、3Dはディスクで解いた形から作る。このことは試験（`YatsuKongoTests`）が見ている。
 - 手順のアニメーションの持ち替えと早送りは、返し組だけが使う。Task 098 で外し、Task 113 で戻した（試験は `YatsuKongoGaeshiTests`）。組みながらモードは早送りしない（Task 113 追補1）。
+  **Task 116 で手順のアニメーションの画面（詳細シート）を無くしたので、早送りは試験だけが使う。** 持ち替えは組みながらモードが使う。
   `slitAtTheTop`（本の図の向きで描く）は、十二・十六金剛を外してから使う組み方が無かったが、十六金剛ねじり組が使う（Task 104）。
 - **手順の文の「場所◯の隣」は、2つの場所からちょうど同じ遠さに着いたとき、その段が済むと相方になる糸の場所を言う**（Task 104）。それまでは、どちらになるかが決まっていなかった。
 
