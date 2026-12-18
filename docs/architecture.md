@@ -2011,6 +2011,7 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   どれも作品の配色で塗る。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。タップは `selectBraidPreset` で、確認は要らない。
   同じ日の朝までは全部の組みを並べ、違う組みは見本の配色で塗っていた（`colouring(toDraw:)`。無くした）。
   「組み方を選ばない」（`NoBraidCard`）は、組み方のある保存した作品（`isExistingProject`）では出さない（作者 2026-12-18）。
+  `otherBraids` が空なら `OtherBraidsSection` を出さない。どちらを出すかは `BraidEditorContent.otherChoices` が決める。
 - **編集画面は、台か本数の違う組みを受け取らない**（作者 2026-12-18「戻ればすべてのメニューがあるからだ」）。Task 107 の「すべての組み方から選ぶ…」を無くし、それだけが使っていた `ChangeBraidButton`・`BraidChangeSheet`・
   確認（`braidChangeConfirmation`、`ProjectEditorStore` の `requestBraid`・`confirmBraidChange`・`pendingBraid`）・`ProjectDraft.takes`・`BraidChoiceCard` の選択の印も消した。組み方を変える道は `selectBraidPreset` 1つで、
   台と本数の合わない組みは何もせずに返す。見本の配色が入るのは、新しい作品の `ProjectDraft(startingWith:)` だけである。

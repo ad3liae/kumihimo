@@ -60,7 +60,7 @@ struct BraidEditorContent: View {
                         VStack(alignment: .leading, spacing: 12) {
                             header
                             board
-                            OtherBraidsSection(store: store)
+                            otherChoices()
                         }
                         .padding()
                     }
@@ -74,7 +74,7 @@ struct BraidEditorContent: View {
                     VStack(alignment: .leading, spacing: 20) {
                         header
                         board
-                        OtherBraidsSection(store: store, inAColumn: true)
+                        otherChoices(inAColumn: true)
                     }
                     .padding(.vertical)
                 }
@@ -88,6 +88,19 @@ struct BraidEditorContent: View {
             }
             .padding(.horizontal, 24)
             .frame(maxWidth: 1_400, maxHeight: .infinity)
+        }
+    }
+
+    /// The other braids, **where there are any**, and choosing none, **in a project not
+    /// saved yet only** (both the author, 2026-12-18): a saved one opened again ends with
+    /// the cards, or with the stand.
+    @ViewBuilder
+    private func otherChoices(inAColumn: Bool = false) -> some View {
+        if !store.otherBraids.isEmpty {
+            OtherBraidsSection(store: store, inAColumn: inAColumn)
+        }
+        if !store.isExistingProject {
+            NoBraidCard(isSelected: store.draft.hasNoBraid) { store.selectBraidPreset(nil) }
         }
     }
 
