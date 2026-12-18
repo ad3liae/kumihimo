@@ -37,10 +37,6 @@ final class ProjectEditorStore {
     var selectedThreadPosition: Int?
     var pendingThreadCount: Int?
     var showsThreadCountReductionConfirmation = false
-    /// A braid of another thread count or stand, waiting to be confirmed: it takes the
-    /// colours there are with it (Task 107).
-    private(set) var pendingBraid: BraidPreset?
-    var showsBraidChangeConfirmation = false
     var showsSaveError = false
     /// How far the saved project has been braided (Task 108). **No part of the draft**: it
     /// is kept as the braid is braided, and is nothing to save again.
@@ -247,32 +243,6 @@ final class ProjectEditorStore {
             return
         }
         draft.chooseBraid(preset)
-    }
-
-    /// Chooses any braid there is (Task 107). **The colours stay with one of the same
-    /// stand and thread count**; another has to be confirmed first, because it brings its
-    /// own in their place.
-    func requestBraid(_ preset: BraidPreset) {
-        if draft.takes(preset) {
-            selectBraidPreset(preset.id)
-        } else {
-            pendingBraid = preset
-            showsBraidChangeConfirmation = true
-        }
-    }
-
-    func confirmBraidChange() {
-        if let pendingBraid {
-            draft.startAgain(with: pendingBraid)
-            selectedThreadCount = draft.threadCount
-            selectedThreadPosition = nil
-        }
-        cancelBraidChange()
-    }
-
-    func cancelBraidChange() {
-        pendingBraid = nil
-        showsBraidChangeConfirmation = false
     }
 
     // MARK: Braiding

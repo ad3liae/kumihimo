@@ -4,8 +4,8 @@ import SwiftData
 import Testing
 @testable import Kumihimo
 
-/// Task 107: **a new project starts from a braid**, changing the braid keeps the
-/// colours only where they fit, and a project is saved with its picture.
+/// Task 107: **a new project starts from a braid**, is changed to one of its own stand and
+/// thread count only, and is saved with its picture.
 @MainActor
 struct StartFromBraidTests {
     private let container: ModelContainer
@@ -69,34 +69,15 @@ struct StartFromBraidTests {
 
     // MARK: Another braid
 
-    @Test func aBraidOfAsManyThreadsKeepsTheColoursAndDoesNotAsk() throws {
-        let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
-        store.setColor(Self.blue, at: 3)
-        let colours = store.draft.threadAssignments
-        store.requestBraid(BraidPresetCatalog.kakuYatsu)
-        #expect(store.pendingBraid == nil && !store.showsBraidChangeConfirmation)
-        #expect(store.draft.selectedBraidPresetID == .kakuYatsu8)
-        #expect(store.draft.threadAssignments == colours)
-    }
-
-    @Test func aBraidOfAnotherThreadCountAsksAndThenBringsItsOwnColours() throws {
+    /// **Another stand or thread count is a new project's** (the author, 2026-12-18): the
+    /// editor takes a braid only as the project is, and leaves it as it was for one it is
+    /// not.
+    @Test func aBraidOfAnotherThreadCountIsNotTaken() {
         let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
         store.setColor(Self.blue, at: 3)
         let before = store.draft
-        let sixteen = BraidPresetCatalog.hiraGenji
-
-        store.requestBraid(sixteen)
-        #expect(store.showsBraidChangeConfirmation && store.pendingBraid == sixteen)
+        store.selectBraidPreset(.hiraGenji16)
         #expect(store.draft == before)
-        store.cancelBraidChange()
-        #expect(!store.showsBraidChangeConfirmation && store.pendingBraid == nil)
-        #expect(store.draft == before)
-
-        store.requestBraid(sixteen)
-        store.confirmBraidChange()
-        #expect(!store.showsBraidChangeConfirmation && store.pendingBraid == nil)
-        #expect(store.draft == ProjectDraft(startingWith: sixteen))
-        #expect(store.selectedThreadCount == 16)
     }
 
     // MARK: The saved project

@@ -19,23 +19,3 @@ struct ProjectBraidResults: View {
         )
     }
 }
-
-/// Opens the list of every braid, those of other stands and thread counts too. **In the
-/// editor of a project with no braid only** (the author, 2026-12-18).
-struct ChangeBraidButton: View {
-    let store: ProjectEditorStore
-
-    @State private var showsBraids = false
-
-    var body: some View {
-        Button(ProjectEditorStrings.chooseFromAllBraids, systemImage: "square.grid.2x2") {
-            showsBraids = true
-        }
-        .buttonStyle(.bordered)
-        .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.chooseFromAllBraids)
-        .sheet(isPresented: $showsBraids) {
-            BraidChangeSheet(store: store)
-                .pageSizedSheet()
-        }
-    }
-}

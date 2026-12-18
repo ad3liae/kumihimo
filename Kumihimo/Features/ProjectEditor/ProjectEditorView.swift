@@ -226,7 +226,6 @@ struct ProjectEditorView: View {
     private var simulationSection: some View {
         section(ProjectEditorStrings.simulationSection) {
             ProjectBraidResults(store: store)
-            ChangeBraidButton(store: store)
         }
     }
 

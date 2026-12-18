@@ -18,10 +18,4 @@ enum BraidChooserStrings {
         case .twistedFlat: "ねじれた平紐"
         }
     }
-
-    static func changeTitle(to name: String) -> String { "組み方を\(name)に変えますか？" }
-    static func changeMessage(from old: String, to new: String) -> String {
-        "\(old)から\(new)に変わるので、いまの配色は消えて、見本の配色に入れ替わります。"
-    }
-    static let change = "変える"
 }

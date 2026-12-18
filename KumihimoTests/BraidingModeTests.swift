@@ -235,8 +235,7 @@ struct BraidingModeTests {
     // MARK: Kept with the project
 
     @Test func howFarItHasComeIsKeptAndGoneOnFrom() throws {
-        let store = store()
-        try saveNew(.yatsuKongoS8, with: store)
+        let store = try savedStore(of: .yatsuKongoS8)
         let id = try #require(store.currentProjectID)
         let saved = try #require(try service.load(id: id)?.updatedAt)
         store.requestBraiding()
@@ -256,8 +255,7 @@ struct BraidingModeTests {
 
     /// Other colours leave it; another braid begins again, and so does a copy.
     @Test func itStaysWithItsProjectAndItsBraid() throws {
-        let store = store()
-        try saveNew(.yatsuKongoS8, with: store)
+        let store = try savedStore(of: .yatsuKongoS8)
         let id = try #require(store.currentProjectID)
         store.requestBraiding()
         store.braiding?.forward()
@@ -273,7 +271,7 @@ struct BraidingModeTests {
         #expect(self.store(id).braidingProgress == one)
 
         let original = self.store(id)
-        original.requestBraid(BraidPresetCatalog.kakuYatsu)
+        original.selectBraidPreset(.kakuYatsu8)
         original.overwrite()
         #expect(original.braidingProgress == .none)
     }
@@ -310,8 +308,7 @@ struct BraidingModeTests {
     /// **A saved project changed since is saved first**, and only then braided: its dans
     /// are kept with what is braided. As it was before Task 116.
     @Test func aSavedProjectChangedSinceIsSavedBeforeItIsBraided() throws {
-        let store = store()
-        try saveNew(.maruYotsu4, with: store)
+        let store = try savedStore(of: .maruYotsu4)
         store.setColor(ThreadColorID(rawValue: "amerry-f-513"), at: 1)
         store.requestBraiding()
         #expect(store.showsSaveBeforeBraiding && store.braiding == nil)
@@ -375,13 +372,13 @@ struct BraidingModeTests {
         ProjectEditorStore(persistence: service, projectID: id, startingWith: braid)
     }
 
-    private func saveNew(_ braid: BraidPresetID, with store: ProjectEditorStore) throws {
-        store.requestBraid(try #require(BraidPresetCatalog.preset(for: braid)))
-        store.confirmBraidChange()
+    private func savedStore(of braid: BraidPresetID) throws -> ProjectEditorStore {
+        let store = store(startingWith: braid)
         store.presentNewSaveSheet()
         store.proposedName = "組む作品"
         store.submitNameSheet()
         try #require(store.isExistingProject && !store.hasUnsavedChanges)
+        return store
     }
 
     private func session(

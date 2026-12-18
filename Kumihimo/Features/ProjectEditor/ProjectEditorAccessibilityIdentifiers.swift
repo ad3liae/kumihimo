@@ -3,7 +3,6 @@ enum ProjectEditorAccessibilityIdentifiers {
     static let threadCountPicker = "project-editor.thread-count-picker"
     static let undecidedPresetButton = "project-editor.preset-undecided"
     static let otherBraids = "project-editor.other-braids"
-    static let chooseFromAllBraids = "project-editor.choose-from-all-braids"
     static let unhandledBraid = "project-editor.unhandled-braid"
     static let braidNotes = "braid-detail.notes"
 

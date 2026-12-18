@@ -52,22 +52,9 @@ struct OtherBraidsTests {
         let kaku = try #require(store.otherBraids.first { $0.id == .kakuYatsu8 })
 
         store.selectBraidPreset(kaku.id)
-        #expect(!store.showsBraidChangeConfirmation)
         #expect(store.selectedBraidPreset == kaku)
         #expect(store.draft.threadAssignments == colours)
         #expect(store.otherBraids.contains(BraidPresetCatalog.yatsuKongoS))
         #expect(!store.otherBraids.contains(kaku))
-    }
-
-    /// **A braid of another thread count, from the list of every braid, brings the cards of
-    /// its own stand and thread count.**
-    @Test func aBraidOfAnotherThreadCountBringsItsOwnCards() {
-        let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
-        store.requestBraid(BraidPresetCatalog.hiraGenji)
-        #expect(store.showsBraidChangeConfirmation)
-        store.confirmBraidChange()
-        #expect(store.selectedBraidPreset == BraidPresetCatalog.hiraGenji)
-        #expect(store.otherBraids.contains(BraidPresetCatalog.maruGenji))
-        #expect(store.otherBraids.allSatisfy { $0.threadCount == 16 })
     }
 }

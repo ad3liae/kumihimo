@@ -26,7 +26,6 @@ enum ProjectEditorStrings {
     static let otherBraidHint = "この組み方に切り替えます"
     /// Beside 「組みはじめる」 while the project has never been saved (Task 116).
     static let braidingNotKeptNote = "保存すると、どこまで組んだかが残ります"
-    static let chooseFromAllBraids = "すべての組み方から選ぶ…"
     static let simulationCalculating = "完成イメージを計算中"
     static let simulationFailedTitle = "完成イメージを生成できませんでした"
     static let simulationFailedMessage = "配色はこのまま保存できます。"

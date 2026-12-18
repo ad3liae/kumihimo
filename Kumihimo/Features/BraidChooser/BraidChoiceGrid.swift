@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Every braid the app has, as cards in a grid: **the list a new project starts from,
-/// the one a project's braid is changed from** (Task 107), **and the editor's other
-/// braids** (Task 116), in the same order. What a card does is the caller's.
+/// Braids as cards in a grid: **the list a new project starts from** (Task 107), with
+/// every braid the app has, **and the editor's other braids** (Task 116), in the same
+/// order. What a card does is the caller's.
 struct BraidChoiceGrid<Choice: View>: View {
     /// The braids, as `BraidPresetCatalog.fewestThreadsFirst` orders them.
     var presets = BraidPresetCatalog.fewestThreadsFirst
@@ -38,8 +38,6 @@ struct BraidChoiceGrid<Choice: View>: View {
 /// is from wait in the editor.
 struct BraidChoiceCard: View {
     let preset: BraidPreset
-    /// The one the project has now.
-    var isSelected = false
     /// The colours to draw it in; `nil` for its recipe's own.
     var assignments: [ThreadAssignment]?
     /// On the list's grey, or on the editor's plain background, where it sits on the
@@ -52,39 +50,26 @@ struct BraidChoiceCard: View {
                 BraidThumbnailView(recipe: recipe, assignments: assignments ?? recipe.colouring)
                     .frame(height: CGFloat(BraidSilkPictureFile.cardHeight))
             }
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(preset.displayName)
-                        .font(.headline)
-                    Text(facts)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(BraidChooserStrings.cordShape(preset.cordShape))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isSelected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.tint)
-                        .imageScale(.large)
-                        .accessibilityHidden(true)
-                }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(preset.displayName)
+                    .font(.headline)
+                Text(facts)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(BraidChooserStrings.cordShape(preset.cordShape))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
         .chooserCard(isOnGroupedBackground: isOnGroupedBackground)
-        .overlay {
-            if isSelected {
-                RoundedRectangle(cornerRadius: 16).stroke(.tint, lineWidth: 2)
-            }
-        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             [preset.displayName, facts, BraidChooserStrings.cordShape(preset.cordShape)].joined(separator: "、")
         )
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(.isButton)
     }
 
     private var facts: String { preset.facts }

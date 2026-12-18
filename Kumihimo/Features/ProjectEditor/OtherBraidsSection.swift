@@ -15,8 +15,8 @@ import SwiftUI
 ///   braid left comes in where it stands in that list, and the scroll stays where it was.
 ///
 /// After them, choosing no braid, **in a project not saved yet only**: a saved one opened
-/// again has the cards and nothing under them. Nor is the list of every braid here (both
-/// the author, 2026-12-18).
+/// again has the cards and nothing under them. **Another stand or thread count is a new
+/// project's**, from the list one starts from, a step back (both the author, 2026-12-18).
 struct OtherBraidsSection: View {
     @Bindable var store: ProjectEditorStore
     /// Beside the solid, in a column as narrow as an iPhone.
