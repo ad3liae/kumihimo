@@ -184,7 +184,7 @@ struct KumihimoProject {
 - アプリターゲットはiPhoneとiPadをネイティブにサポートする。
 - iPhoneのコンパクト幅では、従来の1列スクロールと `NavigationStack` を維持する。
 - 十分な横幅がある場合、作品編集画面は配色設定とシミュレーション結果を左右へ分ける。**組み方の詳細（3Dと模様図）は右列を置き換えず、どの幅でもシートで開く**（iOS 18 以降は `.presentationSizing(.page)`。2026-09-24、Task 058）。回転や幅の変化で詳細が閉じたり移ったりしない。
-  **Task 116（2026-12-18）で詳細のシートを無くした**（下の「詳細のシートを無くし、手順を組みながらモードだけにする」）。`.presentationSizing(.page)` は「すべての組み方」のシートが使う（`pageSizedSheet()`）。
+  **Task 116（2026-12-18）で詳細のシートを無くした**（下の「詳細のシートを無くし、手順を組みながらモードだけにする」）。`.presentationSizing(.page)` を使うシートは、同じ日に「すべての組み方」のシートも無くしたので、もう無い。
 - iPadという端末種別だけで分岐せず、Split View、Stage Manager、画面回転、Dynamic Typeを含む実際の利用可能幅に応じて配置を切り替える。
 - 狭いiPadウインドウではiPhone相当の1列構成へ安全に戻す。
 
@@ -2009,9 +2009,11 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   **くり返す段の早送り（`fastForwards: true`、`BraidStepPlayback` の `passedGoingBack`）は、画面が無くなった。** 手順の中身には触れない指示なので、作り方と試験（`YatsuKongoGaeshiTests`・`BraidStepStageTests`）は残した。消すかは別に決める。
 - **ほかの組み方の並び**: `ProjectEditorStore.otherBraids` は、作品の台と本数で組める `availableBraidPresets` から今の組みを除いたもの（作者 2026-12-18「台も糸の本数も変更なしで組めるものを列挙するのが良い」）。
   どれも作品の配色で塗る。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。タップは `selectBraidPreset` で、確認は要らない。
-  台か本数の違う組みへ移る `ChangeBraidButton`（「すべての組み方から選ぶ…」）は、組み方の無い作品の画面だけに置き、確認（`braidChangeConfirmation`）はその一覧のシートだけが持つ。
-  「組み方を選ばない」（`NoBraidCard`）は、保存した作品（`isExistingProject`）では出さない（どちらも作者 2026-12-18）。保存した作品で別の台・本数へ移る道は、意図して無い。
   同じ日の朝までは全部の組みを並べ、違う組みは見本の配色で塗っていた（`colouring(toDraw:)`。無くした）。
+  「組み方を選ばない」（`NoBraidCard`）は、組み方のある保存した作品（`isExistingProject`）では出さない（作者 2026-12-18）。
+- **編集画面は、台か本数の違う組みを受け取らない**（作者 2026-12-18「戻ればすべてのメニューがあるからだ」）。Task 107 の「すべての組み方から選ぶ…」を無くし、それだけが使っていた `ChangeBraidButton`・`BraidChangeSheet`・
+  確認（`braidChangeConfirmation`、`ProjectEditorStore` の `requestBraid`・`confirmBraidChange`・`pendingBraid`）・`ProjectDraft.takes`・`BraidChoiceCard` の選択の印も消した。組み方を変える道は `selectBraidPreset` 1つで、
+  台と本数の合わない組みは何もせずに返す。見本の配色が入るのは、新しい作品の `ProjectDraft(startingWith:)` だけである。
 - **iPad の2列では、ほかの組み方を左の台の下に置き、2つずつ並べる**（`BraidChoiceGrid(inAColumn: true)`）。幅いっぱいの下段に並べる案も組んで見たが、iPad (A16) 横で3Dが高さの
   2/3 に縮み、下段にはカードが1列も収まらなかった。左に置けば、3Dは今の高さのまま動かず、左だけがスクロールする。
 - **1列の画面では、3Dも同じスクロールに載せた**（作者 2026-12-18「別に3Dビューをずっとみたいわけじゃないので」）。それまでは「3Dの回転ドラッグとスクロールが争わないよう、3Dの上に

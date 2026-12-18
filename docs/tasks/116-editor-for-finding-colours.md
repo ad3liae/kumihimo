@@ -208,3 +208,15 @@
 - **確かめたこと**（iOS 27.2）: iPad (A16) 縦で、保存した八つ金剛返しの作品が3つのカードで終わる（`ipad-saved-no-extras.png`）。iPhone 16 で、新しく編む八つ金剛S の作品に「組み方を選ばない」だけが残る（`iphone-new-keeps-no-braid.png`）。
 - ユニット全件（iPhone 16、iOS 27.2）: **345 件すべて通った。打ち切りなし。** テスト段階 50.9 秒。この出し分けそのものの試験は無い。UI 試験はコンパイルだけ確かめた（走らせていない）。
 
+### 作者の指摘のあと（2026-12-18、その6）: 「すべての組み方から選ぶ…」をアプリから無くす
+
+作者「すべての組み方から選ぶ、というメニューはなくていい。戻ればすべてのメニューがあるからだ」。
+
+- その5で組み方の無い作品の画面に残していたボタンも外した。編集画面のどこにも無い。全部の組み方は、戻った先の「新しく編む」の一覧にある。
+- **それだけが使っていたものを消した**: ボタンとシート（`ChangeBraidButton`・`BraidChangeSheet`・`pageSizedSheet`）、「組み方を◯◯に変えますか？」の確認と文言、store の `requestBraid`・`confirmBraidChange`・`cancelBraidChange`・`pendingBraid`・
+  `showsBraidChangeConfirmation`、`ProjectDraft.takes`、カードの選択の印（`BraidChoiceCard.isSelected`）、識別子 `project-editor.choose-from-all-braids`。`ProjectDraft.startAgain(with:)` は新しい作品だけが使うので `private` の `start(with:)` にした。
+- 組み方の無い作品では、台と本数のピッカーで変えられるので、別の本数の組みへ移る道はその画面に残っている。組み方のある作品には無い。
+- **確かめたこと**（iOS 27.2、iPhone 16）: 「台の種類と使用する糸の本数から選ぶ」で開いた画面が、組み方のカードで終わる（`iphone-no-braid-no-button.png`）。「新しく編む」の一覧のカードは見た目が変わらない。iPad のこの画面は見ていない。
+- 試験: 確認の試験2件と、その4で足した別の本数の1件を消し、「台と本数の合わない組みを選んでも下書きが変わらない」を1件足した（`StartFromBraidTests`）。ユニット全件（iPhone 16、iOS 27.2）: **343 件すべて通った。打ち切りなし。** テスト段階 60.0 秒。
+  UI 試験はコンパイルだけ確かめた（走らせていない）。
+
