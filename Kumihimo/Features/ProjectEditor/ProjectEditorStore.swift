@@ -109,20 +109,12 @@ final class ProjectEditorStore {
         draft.selectedBraidPresetID.flatMap(BraidPresetCatalog.preset(for:))
     }
 
-    /// **Every other braid there is**, as the list of braids orders them (Task 116): the
-    /// cards under the stand, to find the colours and the pattern by. The one chosen now
-    /// is not among them; the one chosen before it is.
+    /// **The other braids of the project's stand and thread count** (Task 116): the cards
+    /// under the stand, to find the colours and the pattern by. Each can be braided as the
+    /// project is, in its colours. The one chosen now is not among them; the one chosen
+    /// before it is, where the list of braids has it.
     var otherBraids: [BraidPreset] {
-        BraidPresetCatalog.fewestThreadsFirst.filter { $0.id != draft.selectedBraidPresetID }
-    }
-
-    /// The colours a braid's card is drawn in: **the project's, where the braid takes
-    /// them** — the same stand and thread count —, and its recipe's own where it does not.
-    func colouring(toDraw preset: BraidPreset) -> [ThreadAssignment] {
-        guard !draft.takes(preset), let recipe = BraidMethodCatalog.recipe(for: preset.id) else {
-            return draft.threadAssignments
-        }
-        return recipe.colouring
+        availableBraidPresets.filter { $0.id != draft.selectedBraidPresetID }
     }
 
     var availableBraidPresets: [BraidPreset] {

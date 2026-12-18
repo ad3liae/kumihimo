@@ -3,8 +3,9 @@ import SwiftData
 import Testing
 @testable import Kumihimo
 
-/// Task 116: **the editor of a project with its braid lays out every other braid** under
-/// the stand, in the project's colours where they fit, and a card tapped is the braid.
+/// Task 116: **the editor of a project with its braid lays out the other braids of its
+/// stand and thread count** under the stand, in the project's colours, and a card tapped
+/// is the braid.
 @MainActor
 struct OtherBraidsTests {
     private let container: ModelContainer
@@ -20,62 +21,53 @@ struct OtherBraidsTests {
         )
     }
 
-    /// **Every braid but the one chosen, of every stand and thread count**, in the order of
-    /// the list of braids.
+    /// **Every braid the project can be braided as with nothing changed, but the one
+    /// chosen**, in the order of the list of braids; and none of another stand or thread
+    /// count.
     @Test(arguments: BraidPresetCatalog.presets)
-    func theCardsAreEveryBraidButTheOneChosen(preset: BraidPreset) {
+    func theCardsAreTheOtherBraidsOfTheSameStandAndThreadCount(preset: BraidPreset) {
         let store = ProjectEditorStore(persistence: service, startingWith: preset.id)
-        #expect(store.otherBraids == BraidPresetCatalog.fewestThreadsFirst.filter { $0 != preset })
-        #expect(store.otherBraids.count == BraidPresetCatalog.presets.count - 1)
+        #expect(store.otherBraids == BraidPresetCatalog.fewestThreadsFirst.filter {
+            $0 != preset && $0.threadCount == preset.threadCount && $0.standKind == preset.standKind
+        })
     }
 
-    /// The project's colours on a braid of its stand and thread count; **its recipe's own on
-    /// one of another**, which they cannot be set on.
-    @Test func aCardIsInTheProjectsColoursOnlyWhereTheyFit() throws {
-        let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
-        store.setColor(Self.blue, at: 3)
-        var ofTheSame = 0
-        for preset in store.otherBraids {
-            let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
-            if preset.threadCount == 8 && preset.standKind == .round {
-                ofTheSame += 1
-                #expect(store.colouring(toDraw: preset) == store.draft.threadAssignments, "\(preset.id)")
-            } else {
-                #expect(store.colouring(toDraw: preset) == recipe.colouring, "\(preset.id)")
-            }
+    /// How many there are beside a braid: three of eight threads and of sixteen, and
+    /// **none of four**, where the editor says so in place of the cards.
+    @Test func theOneBraidOfFourThreadsHasNoOthers() {
+        func others(of id: BraidPresetID) -> Int {
+            ProjectEditorStore(persistence: service, startingWith: id).otherBraids.count
         }
-        #expect(ofTheSame == 3)
+        #expect(others(of: .maruYotsu4) == 0)
+        #expect(others(of: .yatsuKongoS8) == 3)
+        #expect(others(of: .maruGenji16) == 3)
     }
 
-    /// **A card of the same stand and thread count is chosen at once and the colours stay**;
-    /// the braid left takes its place among the cards.
-    @Test func aCardOfTheSameStandKeepsTheColours() throws {
+    /// **A card is chosen at once and the colours stay**; the braid left takes its place
+    /// among the cards.
+    @Test func aCardKeepsTheColours() throws {
         let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
         store.setColor(Self.blue, at: 3)
         let colours = store.draft.threadAssignments
         let kaku = try #require(store.otherBraids.first { $0.id == .kakuYatsu8 })
 
-        store.requestBraid(kaku)
+        store.selectBraidPreset(kaku.id)
         #expect(!store.showsBraidChangeConfirmation)
         #expect(store.selectedBraidPreset == kaku)
         #expect(store.draft.threadAssignments == colours)
-        #expect(store.otherBraids == BraidPresetCatalog.fewestThreadsFirst.filter { $0 != kaku })
+        #expect(store.otherBraids.contains(BraidPresetCatalog.yatsuKongoS))
+        #expect(!store.otherBraids.contains(kaku))
     }
 
-    /// **A card of another thread count or stand asks first**, and then brings its own
-    /// colours.
-    @Test func aCardOfAnotherStandAsksAndBringsItsOwnColours() throws {
+    /// **A braid of another thread count, from the list of every braid, brings the cards of
+    /// its own stand and thread count.**
+    @Test func aBraidOfAnotherThreadCountBringsItsOwnCards() {
         let store = ProjectEditorStore(persistence: service, startingWith: .yatsuKongoS8)
-        store.setColor(Self.blue, at: 3)
-        let hira = try #require(store.otherBraids.first { $0.id == .hiraGenji16 })
-        let recipe = try #require(BraidMethodCatalog.recipe(for: hira.id))
-
-        store.requestBraid(hira)
-        #expect(store.showsBraidChangeConfirmation && store.selectedBraidPreset == BraidPresetCatalog.yatsuKongoS)
+        store.requestBraid(BraidPresetCatalog.hiraGenji)
+        #expect(store.showsBraidChangeConfirmation)
         store.confirmBraidChange()
-        #expect(store.selectedBraidPreset == hira)
-        #expect(store.draft.threadAssignments == recipe.colouring.sorted { $0.position < $1.position })
-        #expect(store.otherBraids.contains(BraidPresetCatalog.yatsuKongoS))
-        #expect(!store.otherBraids.contains(hira))
+        #expect(store.selectedBraidPreset == BraidPresetCatalog.hiraGenji)
+        #expect(store.otherBraids.contains(BraidPresetCatalog.maruGenji))
+        #expect(store.otherBraids.allSatisfy { $0.threadCount == 16 })
     }
 }

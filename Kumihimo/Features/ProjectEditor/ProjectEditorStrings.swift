@@ -17,11 +17,12 @@ enum ProjectEditorStrings {
     static let boardAccessibilityLabel = "組ひも台の糸配置"
     static let chooseColorTitle = "糸の色"
     static let simulationSection = "組み方別のシミュレーション結果"
-    /// The editor of a project with its braid: every other braid under the stand
-    /// (Task 116; until then 「この配色でほかの組み方と比べる」, shut, Task 107).
+    /// The editor of a project with its braid: the other braids of its stand and thread
+    /// count, under the stand (Task 116; until then 「この配色でほかの組み方と比べる」, shut,
+    /// Task 107).
     static let otherBraidsSection = "この配色のほかの組み方"
-    /// Under the heading: why some cards are not in the project's colours.
-    static let otherBraidsNote = "本数か台の違う組みは、見本の配色で描いています"
+    /// Under the heading where there is no card, as for the one braid of four threads.
+    static func onlyBraid(facts: String) -> String { "\(facts)の組み方は、いまのところこれだけです。" }
     static let otherBraidHint = "この組み方に切り替えます"
     /// Beside 「組みはじめる」 while the project has never been saved (Task 116).
     static let braidingNotKeptNote = "保存すると、どこまで組んだかが残ります"

@@ -232,8 +232,8 @@ final class HomeFlowUITests: XCTestCase {
         addScreenshot(named: "ipad-editor-of-the-braid-after-turning-upright")
     }
 
-    /// Task 116: the cards under the stand are every other braid; one of another thread
-    /// count asks first.
+    /// Task 116: the cards under the stand are the other braids of its stand and thread
+    /// count, and one tapped is the braid at once.
     func testIPadPortraitUsesSingleColumnAndChangesBraidFromItsCard() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
@@ -243,14 +243,17 @@ final class HomeFlowUITests: XCTestCase {
 
         element(in: app, identifier: "project-editor.preset-maru-genji-16", scrollingIfNeeded: true).tap()
         assertSurfaceRendered(in: app)
-        let eight = element(
-            in: app, identifier: "project-editor.other-braid-yatsu-kongo-s-8", scrollingIfNeeded: true
+        let hira = element(
+            in: app, identifier: "project-editor.other-braid-hira-genji-16", scrollingIfNeeded: true
         )
-        eight.tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 3))
-        app.alerts.firstMatch.buttons["変える"].tap()
-        XCTAssertTrue(app.staticTexts["8本・丸台"].waitForExistence(timeout: 3))
-        XCTAssertTrue(element(in: app, identifier: "project-editor.other-braid-maru-genji-16").exists)
+        XCTAssertFalse(
+            app.descendants(matching: .any)["project-editor.other-braid-yatsu-kongo-s-8"].firstMatch.exists
+        )
+        hira.tap()
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        XCTAssertTrue(element(
+            in: app, identifier: "project-editor.other-braid-maru-genji-16", scrollingIfNeeded: true
+        ).waitForExistence(timeout: 3))
         addScreenshot(named: "ipad-portrait-after-changing-braid")
     }
 

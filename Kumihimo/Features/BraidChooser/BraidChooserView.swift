@@ -112,8 +112,7 @@ struct BraidChangeSheet: View {
 
 extension View {
     /// **Asks before a braid of another thread count or stand is taken**, as it brings its
-    /// own colours in place of the project's (Task 107). The same over the list of every
-    /// braid and under the editor's other braids (Task 116).
+    /// own colours in place of the project's (Task 107).
     func braidChangeConfirmation(
         _ store: ProjectEditorStore, changed: @escaping () -> Void = {}
     ) -> some View {

@@ -1,19 +1,21 @@
 import SwiftUI
 
-/// 「この配色のほかの組み方」 (Task 116): **every other braid there is, laid out from the
-/// start**, to find the colours and the pattern by (the author: 「他の配色をタップで開くので
-/// はなく、最初からもう他の組み方もサムネイルが羅列されている方が良い」).
+/// 「この配色のほかの組み方」 (Task 116): **the other braids of the project's stand and
+/// thread count, laid out from the start in its colours**, to find the colours and the
+/// pattern by (the author: 「他の配色をタップで開くのではなく、最初からもう他の組み方も
+/// サムネイルが羅列されている方が良い」).
 ///
-/// - A braid of the same stand and thread count is drawn in the project's colours, and
-///   changes with them; one of another in its recipe's own, which the project's cannot be
-///   set on. Every card says its threads and stand.
-/// - **A card tapped is the braid the project is of**: the solid and the stand above become
-///   it. The colours stay with one of the same stand and thread count; another asks first,
-///   and brings its own.
+/// - **Only those that can be braided with nothing changed** (the author, 2026-12-18:
+///   「台も糸の本数も変更なしで組めるものを列挙するのが良い」). Until then every braid was
+///   here, one of another stand or thread count in its recipe's own colours, which say
+///   nothing of the project's.
+/// - **A card tapped is the braid the project is of**, at once, and the colours stay: the
+///   solid and the stand above become it.
 /// - The cards keep the order of the list of braids (Task 107) whichever is chosen, so the
 ///   braid left comes in where it stands in that list, and the scroll stays where it was.
 ///
-/// Choosing no braid is a card after them, as it was in the comparison it replaces.
+/// After them, choosing no braid, and the list of every braid, for one of another stand or
+/// thread count.
 struct OtherBraidsSection: View {
     @Bindable var store: ProjectEditorStore
     /// Beside the solid, in a column as narrow as an iPhone.
@@ -25,17 +27,23 @@ struct OtherBraidsSection: View {
                 Text(ProjectEditorStrings.otherBraidsSection)
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                Text(ProjectEditorStrings.otherBraidsNote)
-                    .font(.footnote)
+                if store.otherBraids.isEmpty {
+                    Text(ProjectEditorStrings.onlyBraid(
+                        facts: BraidChooserStrings.facts(
+                            threadCount: store.draft.threadCount, standKind: store.draft.standKind
+                        )
+                    ))
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
+                }
             }
             if store.simulationResultsState == .available {
                 BraidChoiceGrid(presets: store.otherBraids, inAColumn: inAColumn) { preset in
                     Button {
-                        store.requestBraid(preset)
+                        store.selectBraidPreset(preset.id)
                     } label: {
                         BraidChoiceCard(
-                            preset: preset, assignments: store.colouring(toDraw: preset),
+                            preset: preset, assignments: store.draft.threadAssignments,
                             isOnGroupedBackground: false
                         )
                     }
@@ -47,10 +55,10 @@ struct OtherBraidsSection: View {
                 SimulationUnavailableView(state: store.simulationResultsState)
             }
             NoBraidCard(isSelected: store.draft.hasNoBraid) { store.selectBraidPreset(nil) }
+            ChangeBraidButton(store: store)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.otherBraids)
-        .braidChangeConfirmation(store)
     }
 }

@@ -2,9 +2,9 @@ import SwiftUI
 
 /// The editor of a project that has its braid (Task 107): **the place to find colours
 /// and the pattern they braid into** (Task 116). The braid itself, solid; the stand its
-/// colours are set out on; and every other braid, in the same colours where it takes
-/// them. The stand and the thread count are the braid's, so they are said under its name
-/// and not asked.
+/// colours are set out on; and the other braids of that stand and thread count, in the
+/// same colours. The stand and the thread count are the braid's, so they are said under
+/// its name and not asked.
 ///
 /// - Where there is width, the stand and the other braids under it on the left, and the
 ///   solid, large, on the right.
