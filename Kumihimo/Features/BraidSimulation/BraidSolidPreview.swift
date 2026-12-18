@@ -64,16 +64,6 @@ struct BraidSolidPreview: View {
     }
 
     private static let shape = RoundedRectangle(cornerRadius: 18)
-
-    /// The canvas with no braid in it, in the same place and colour.
-    static var emptyCanvas: some View {
-        shape
-            .fill(Color(uiColor: .secondarySystemBackground))
-            .frame(minHeight: minimumCanvasHeight)
-            .padding(.horizontal)
-            .padding(.bottom)
-            .accessibilityHidden(true)
-    }
 }
 
 /// The empty space where a braid would be drawn if the app had its shape.

@@ -1,82 +1,80 @@
 import SwiftUI
 
-/// The editor of a project that has its braid (Task 107): **the braid itself, solid,
-/// and the stand its colours are set out on**. The stand and the thread count are the
-/// braid's, so they are said under its name and not asked.
+/// The editor of a project that has its braid (Task 107): **the place to find colours
+/// and the pattern they braid into** (Task 116). The braid itself, solid; the stand its
+/// colours are set out on; and the other braids of that stand and thread count, in the
+/// same colours. The stand and the thread count are the braid's, so they are said under
+/// its name and not asked.
 ///
-/// - Where there is width, the stand on the left and the solid, large, on the right.
-/// - In one column, **the solid stays at the top and the rest scrolls under it**, so
-///   that the braid is in sight while its colours are changed. Nothing scrolls over
-///   the solid, because dragging it turns the braid.
+/// - Where there is width, the stand and the other braids under it on the left, and the
+///   solid, large, on the right.
+/// - In one column, **the solid at the top scrolls away with the rest** (the author,
+///   2026-12-18: the solid need not be in sight all the time). Until then it stayed and
+///   only the rest scrolled. The solid turns to a drag across it only, so a drag up or
+///   down on it scrolls.
 ///
-/// **A thread tapped on the solid is picked out on it and on the stand**, with its
-/// place in words and the button to change its colour, as in the detail (Task 106),
-/// **on a band over the foot of the solid** (Task 115), away from the stand's balls.
-/// A ball tapped on the stand opens the colours at once, as it always has.
+/// **Its steps are the braiding mode's**, at 「組みはじめる」 (Task 116): the detail sheet
+/// with a solid and the steps went, the solid here and the stand there doing all it did.
+///
+/// **A thread tapped on the solid opens the same colours as its ball on the stand**
+/// (the author, 2026-12-18: 「丸台ビューで開く色選択に統一してよい。UIが違うと統一感が
+/// 薄れてしまう」): the editor's sheet, closed by the colour chosen. Until then the solid
+/// picked the thread out, said its place on a band, and opened colours of its own that
+/// stayed open (Task 106). **The band over the foot of the solid** (Task 115) only says
+/// that a thread may be tapped.
 struct BraidEditorContent: View {
     @Bindable var store: ProjectEditorStore
     let preset: BraidPreset
     let layout: ProjectEditorLayout
-    /// Whether the detail, with a solid of its own, is over this.
-    let detailIsUp: Bool
-    let showDetail: (BraidPreset) -> Void
 
-    /// The solid's own: the detail has another.
     @StateObject private var controller = BraidViewerController()
-    /// The place on the stand of the thread picked out on the solid.
-    @State private var selectedPlace: Int?
-    /// While its colours are open the braid is shown in all of its own.
-    @State private var showsColors = false
 
     /// The solid's share of the height in one column. **As much as leaves the whole
-    /// stand in sight under it, and the heading after the stand**, on an iPhone 16.
+    /// stand in sight under it, and the heading of the other braids after the stand**,
+    /// on an iPhone 16, before anything is scrolled.
     private static let solidShare: CGFloat = 0.28
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
     private static let restOfTheColumn: CGFloat = 600
     /// **The room the thread's row took between the name and the stand**, and its
     /// spacing, until it went over the solid (Task 115): the solid's now.
-    private static let rowGivenBack: CGFloat = SelectedThreadRow.minimumHeight + 12
+    private static let rowGivenBack: CGFloat = ThreadTapHint.minimumHeight + 12
     /// The stand is drawn inside a square with room to spare above and below it. This
     /// much of it is given back; a ball's 44-point target still fits inside.
     private static let standsSpareRoom: CGFloat = 20
 
-    var body: some View {
-        content
-            // Another braid may not have the place, and its threads run elsewhere.
-            .onChange(of: preset.id) { selectedPlace = nil }
-    }
-
     @ViewBuilder
-    private var content: some View {
+    var body: some View {
         switch layout {
         case .singleColumn:
             GeometryReader { geometry in
-                VStack(spacing: 0) {
-                    solid
-                        .padding(.top, 8)
-                        .frame(height: (max(
-                            geometry.size.height * Self.solidShare,
-                            geometry.size.height - Self.restOfTheColumn
-                        ) + Self.rowGivenBack).rounded())
-                    Divider()
-                    ScrollView {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        solid
+                            .padding(.top, 8)
+                            .frame(height: (max(
+                                geometry.size.height * Self.solidShare,
+                                geometry.size.height - Self.restOfTheColumn
+                            ) + Self.rowGivenBack).rounded())
+                        Divider()
                         VStack(alignment: .leading, spacing: 12) {
                             header
                             board
-                            ComparedBraidsSection(store: store, showDetail: showDetail)
+                            OtherBraidsSection(store: store)
                         }
                         .padding()
                     }
                 }
             }
         case .twoColumn:
+            // **The other braids under the stand, on the left** (Task 116): the solid
+            // stays where it is and nothing scrolls over it, as in one column.
             HStack(alignment: .top, spacing: 24) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         header
                         board
-                        ComparedBraidsSection(store: store, showDetail: showDetail)
+                        OtherBraidsSection(store: store, inAColumn: true)
                     }
                     .padding(.vertical)
                 }
@@ -93,27 +91,27 @@ struct BraidEditorContent: View {
         }
     }
 
-    /// The braid's name and notes, its threads and stand, and the ways to its steps and to
-    /// the stand itself (Task 108).
+    /// The braid's name and notes, its threads and stand, and the way to the stand itself
+    /// (Task 108) — **the one way to its steps** (Task 116).
     private var header: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) {
-                name
-                Spacer(minLength: 12)
-                stepsButton
-                braidButton
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                name
+        VStack(alignment: .leading, spacing: 4) {
+            ViewThatFits(in: .horizontal) {
                 HStack(spacing: 12) {
-                    stepsButton
+                    name
+                    Spacer(minLength: 12)
+                    braidButton
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    name
                     braidButton
                 }
             }
-            VStack(alignment: .leading, spacing: 8) {
-                name
-                stepsButton
-                braidButton
+            if !store.isExistingProject {
+                // Braided before it is saved, it is not kept (Task 116).
+                Text(ProjectEditorStrings.braidingNotKeptNote)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
     }
@@ -132,12 +130,6 @@ struct BraidEditorContent: View {
         }
     }
 
-    private var stepsButton: some View {
-        Button(ProjectEditorStrings.showSteps, systemImage: "play.circle") { showDetail(preset) }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.showSteps)
-    }
-
     private var braidButton: some View {
         Button(BraidingStrings.begin, action: store.requestBraiding)
             .buttonStyle(.borderedProminent)
@@ -146,52 +138,27 @@ struct BraidEditorContent: View {
 
     @ViewBuilder
     private var solid: some View {
-        if detailIsUp {
-            // **One solid at a time**: with two `ARView`s up, RealityKit draws the second
-            // once and never again, and the detail's could not be turned (Task 107).
-            BraidSolidPreview.emptyCanvas
-        } else if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
+        if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
-                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 },
-                foot: AnyView(threadRow)
+                select: { place in
+                    // Beside the braid, nothing.
+                    if let place { store.selectedThreadPosition = place }
+                },
+                foot: AnyView(ThreadTapHint())
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
     }
 
-    private var threadRow: some View {
-        SelectedThreadRow(
-            assignment: selectedPlace.flatMap { place in
-                store.draft.threadAssignments.first { $0.position == place }
-            },
-            setColor: store.setColor,
-            showsColors: $showsColors
-        )
-    }
-
     private var board: some View {
         KumihimoBoardView(
             assignments: store.draft.threadAssignments,
-            selected: selectedPlace,
-            fadesOthers: !showsColors,
-            selectPosition: openColors
+            selectPosition: { store.selectedThreadPosition = $0 }
         )
         .frame(maxWidth: 440)
         .padding(.vertical, -Self.standsSpareRoom)
         .frame(maxWidth: .infinity)
-    }
-
-    /// A ball of the stand tapped. **The thread picked out on the solid is let go of**,
-    /// so that the colour chosen is seen among all the others. With its colours
-    /// already open they go over to this thread.
-    private func openColors(at place: Int) {
-        if showsColors {
-            selectedPlace = place
-        } else {
-            selectedPlace = nil
-            store.selectedThreadPosition = place
-        }
     }
 }

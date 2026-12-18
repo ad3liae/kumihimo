@@ -224,21 +224,6 @@ struct BraidStandAndDetailTests {
         #expect(ProjectEditorStrings.noCompatiblePresetTitle == "この台と本数の組み方はまだありません")
     }
 
-    // MARK: the detail sheet
-
-    /// **The sheet is titled with the recipe's name**, 「丸四つ組」, not the
-    /// card's shorter one.
-    @Test(arguments: BraidPresetCatalog.presets)
-    func theDetailIsTitledWithTheRecipesName(preset: BraidPreset) throws {
-        let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
-        #expect(BraidDetailSheet.title(for: preset) == recipe.name)
-    }
-
-    @Test func theDetailTitlesByExample() {
-        #expect(BraidDetailSheet.title(for: BraidPresetCatalog.maruYotsu) == "丸四つ組")
-        #expect(BraidDetailSheet.title(for: BraidPresetCatalog.maruGenji) == "丸源氏組")
-    }
-
     // MARK: 追補1: choosing no braid is a card above the results
 
     /// **Of the no-braid card and the braids' cards, exactly one is chosen**,

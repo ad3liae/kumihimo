@@ -55,7 +55,7 @@ struct ProjectDraft: Equatable, Sendable {
     /// recipe is shown in.
     init(startingWith preset: BraidPreset) {
         self.init()
-        startAgain(with: preset)
+        start(with: preset)
     }
 
     init(project: KumihimoProject) {
@@ -103,16 +103,10 @@ struct ProjectDraft: Equatable, Sendable {
         unhandledBraid = nil
     }
 
-    /// Whether the braid is worked on the stand and with the threads there are now, so
-    /// that it can be chosen and the colours stay.
-    func takes(_ preset: BraidPreset) -> Bool {
-        preset.supports(threadCount: threadCount) && preset.supports(standKind: standKind)
-    }
-
     /// Takes the braid with all that is its own: **the stand, the thread count, and its
     /// recipe's colours in place of the ones there were**. Nothing for a braid without a
     /// recipe, which the app cannot braid.
-    mutating func startAgain(with preset: BraidPreset) {
+    private mutating func start(with preset: BraidPreset) {
         guard let recipe = BraidMethodCatalog.recipe(for: preset.id), let stand = preset.standKind else {
             return
         }

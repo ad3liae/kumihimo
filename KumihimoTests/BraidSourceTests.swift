@@ -37,17 +37,14 @@ struct BraidSourceTests {
         #expect(BraidBook.kumihimoOnTheDisk.title == "ディスクで組紐、はじめませんか")
     }
 
-    /// 「出典：『かわいい組ひもの教科書』p.94–95」 for a spread, 「p.52」 for a page;
-    /// in a narrow column, broken only between its parts.
+    /// 「出典：『かわいい組ひもの教科書』p.94–95」 for a spread, 「p.52」 for a page.
+    /// (The detail's narrow column broke it between its parts, and VoiceOver read it
+    /// there; both went with the detail, Task 116.)
     @Test func theLineUnderTheStepsNamesTheBookAndItsPages() {
         #expect(BraidStepsStrings.source(BraidSource(book: .textbook, pages: 94...95))
                 == "出典：『かわいい組ひもの教科書』p.94–95")
         #expect(BraidStepsStrings.source(BraidSource(book: .textbook, page: 52))
                 == "出典：『かわいい組ひもの教科書』p.52")
-        #expect(BraidStepsStrings.sourceInLines(BraidSource(book: .textbook, page: 37))
-                == "出典：\n『かわいい組ひもの教科書』\np.37")
-        #expect(BraidStepsStrings.sourceAccessibilityLabel(BraidSource(book: .textbook, pages: 94...95))
-                == "出典、かわいい組ひもの教科書、94から95ページ")
     }
 
     /// **No notice uses a name of this repository's for a book**, and 「教科書」

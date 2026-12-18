@@ -73,60 +73,6 @@ struct BraidChooserView: View {
     }
 }
 
-/// The same list over the editor, to change the project's braid. **A braid of another
-/// thread count or stand asks first**, here, over the list it was chosen from.
-struct BraidChangeSheet: View {
-    @Bindable var store: ProjectEditorStore
-
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                BraidChoiceGrid { preset in
-                    Button {
-                        store.requestBraid(preset)
-                        if store.pendingBraid == nil { dismiss() }
-                    } label: {
-                        BraidChoiceCard(
-                            preset: preset, isSelected: preset.id == store.draft.selectedBraidPresetID
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier(BraidChooserAccessibilityIdentifiers.braid(preset.id))
-                }
-                .padding()
-            }
-            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
-            .navigationTitle(BraidChooserStrings.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    SheetCloseButton { dismiss() }
-                }
-            }
-        }
-        .alert(
-            BraidChooserStrings.changeTitle(to: store.pendingBraid?.displayName ?? ""),
-            isPresented: $store.showsBraidChangeConfirmation,
-            presenting: store.pendingBraid
-        ) { _ in
-            Button(ProjectEditorStrings.cancel, role: .cancel, action: store.cancelBraidChange)
-            Button(BraidChooserStrings.change, role: .destructive) {
-                store.confirmBraidChange()
-                dismiss()
-            }
-        } message: { preset in
-            Text(BraidChooserStrings.changeMessage(
-                from: BraidChooserStrings.facts(
-                    threadCount: store.draft.threadCount, standKind: store.draft.standKind
-                ),
-                to: preset.facts
-            ))
-        }
-    }
-}
-
 enum BraidChooserAccessibilityIdentifiers {
     static let coloursOnly = "braid-chooser.colours-only"
 

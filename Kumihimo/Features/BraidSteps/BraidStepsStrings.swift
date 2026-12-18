@@ -1,33 +1,13 @@
 import Foundation
 
-/// The words of the step animation (Task 061). **「段」 is not one of them**: the
-/// textbook uses it for a cycle on one page and half a cycle on another
-/// (`docs/sources.md`), so the unit is 「手」.
+/// The words of the steps (Task 061), now the braiding mode's (Task 116). **「段」 is not
+/// one of them**: the textbook uses it for a cycle on one page and half a cycle on
+/// another (`docs/sources.md`), so the unit is 「手」. The braiding mode counts its dans
+/// in `BraidingStrings`.
 enum BraidStepsStrings {
-    static let play = "再生"
-    static let pause = "一時停止"
     static let stepBack = "1手戻る"
     static let stepForward = "1手進む"
     static let standAccessibilityLabel = "丸台を上から見た、玉を動かす手順"
-    /// **A thread by the place on the stand it began at, and its colour** (Task
-    /// 106): 「組みはじめ 場所7の糸（511 紫）」. Where it began is the place its
-    /// colour is set out at, and 「組みはじめ」 tells it from the hand's 「場所5の糸」,
-    /// the thread there now. Read by VoiceOver too.
-    static func thread(begunAt place: Int, color: ThreadColor?) -> String {
-        threadInLines(begunAt: place, color: color).joined()
-    }
-
-    /// The same in two, the colour apart, for a line too short for it all.
-    static func threadInLines(begunAt place: Int, color: ThreadColor?) -> [String] {
-        ["組みはじめ 場所\(place)の糸"] + (color.map { ["（\($0.code) \($0.name)）"] } ?? [])
-    }
-
-    static let ballAccessibilityHint = "この糸を選びます。選んだ糸の色は「色を変える」で変えられます"
-
-    /// A braid whose steps cannot be worked out. **Short**, because it stands
-    /// where the stand would be.
-    static let nothingToShow = "この組み方の手順はまだ描けません"
-
     /// **Setting every thread back in the starting form once a dan is done**
     /// (Task 068): not a hand, and 「段」 is not said.
     static let setting = "位置をそろえる"
@@ -36,12 +16,6 @@ enum BraidStepsStrings {
     /// 「出典：『かわいい組ひもの教科書』p.94–95」.
     static func source(_ source: BraidSource) -> String {
         "出典：\(citation(source))"
-    }
-
-    /// The same, **broken only between its parts** — 「出典：」, the title, the
-    /// pages — for a column too narrow for one line, so the title is not split.
-    static func sourceInLines(_ source: BraidSource) -> String {
-        "出典：\n『\(source.book.title)』\n\(pages(source))"
     }
 
     /// 「『かわいい組ひもの教科書』p.94–95」, the way the braid's notice cites it
@@ -53,13 +27,6 @@ enum BraidStepsStrings {
     private static func pages(_ source: BraidSource) -> String {
         let pages = source.pages
         return pages.count == 1 ? "p.\(pages.lowerBound)" : "p.\(pages.lowerBound)–\(pages.upperBound)"
-    }
-
-    /// What VoiceOver reads for the source: pages, not 「p.」.
-    static func sourceAccessibilityLabel(_ source: BraidSource) -> String {
-        let pages = source.pages
-        let numbers = pages.count == 1 ? "\(pages.lowerBound)" : "\(pages.lowerBound)から\(pages.upperBound)"
-        return "出典、\(source.book.title)、\(numbers)ページ"
     }
 
     /// 「3 / 4 手目」: the hand shown, counted from 1, of its dan (Task 068 追補1).

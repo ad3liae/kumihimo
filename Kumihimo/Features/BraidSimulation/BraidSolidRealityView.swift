@@ -40,6 +40,7 @@ struct BraidSolidRealityView: UIViewRepresentable {
             action: #selector(Coordinator.handlePan(_:))
         )
         pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
         view.addGestureRecognizer(pan)
 
         let pinch = UIPinchGestureRecognizer(
@@ -84,7 +85,7 @@ struct BraidSolidRealityView: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject {
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         private static let logger = Logger(
             subsystem: "com.example.Kumihimo",
             category: "BraidSolid"
@@ -146,6 +147,15 @@ struct BraidSolidRealityView: UIViewRepresentable {
 
         func cover(_ viewportSize: CGSize) {
             scene?.cover(viewportSize)
+        }
+
+        /// **A drag turns the braid only when it goes across** (Task 116): it turns about
+        /// its long axis, to the drag's horizontal part alone. A drag up or down is left to
+        /// a scroll view the solid is in, as on the editor in one column.
+        func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+            guard let pan = gesture as? UIPanGestureRecognizer else { return true }
+            let velocity = pan.velocity(in: pan.view)
+            return abs(velocity.x) >= abs(velocity.y)
         }
 
         @objc func handlePan(_ gesture: UIPanGestureRecognizer) {
