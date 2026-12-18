@@ -16,9 +16,13 @@ import SwiftUI
 /// **Its steps are the braiding mode's**, at 「組みはじめる」 (Task 116): the detail sheet
 /// with a solid and the steps went, the solid here and the stand there doing all it did.
 ///
-/// **A thread tapped on the solid is picked out on it and on the stand**, with its
-/// place in words and the button to change its colour (Task 106),
-/// **on a band over the foot of the solid** (Task 115), away from the stand's balls.
+/// **A thread tapped on the solid opens its colours at once** (the author, 2026-12-18:
+/// 「ビューの糸束をタップしたら直接色選択を開く」. Until then the tap only picked it out,
+/// and a button on the band opened them). The thread is picked out on the stand, and its
+/// place is said **on a band over the foot of the solid** (Task 115). **The colours are
+/// put where they leave the braid in sight**: under the solid in one column, beside it
+/// where there is width; on an iPhone they take the lower half. Closed, the thread stays
+/// picked out on the solid until a tap beside the braid lets it go.
 /// A ball tapped on the stand opens the colours at once, as it always has.
 struct BraidEditorContent: View {
     @Bindable var store: ProjectEditorStore
@@ -30,6 +34,13 @@ struct BraidEditorContent: View {
     @State private var selectedPlace: Int?
     /// While its colours are open the braid is shown in all of its own.
     @State private var showsColors = false
+
+    /// The thread picked out on the solid, its place and colour.
+    private var selectedAssignment: ThreadAssignment? {
+        selectedPlace.flatMap { place in
+            store.draft.threadAssignments.first { $0.position == place }
+        }
+    }
 
     /// The solid's share of the height in one column. **As much as leaves the whole
     /// stand in sight under it, and the heading of the other braids after the stand**,
@@ -49,6 +60,10 @@ struct BraidEditorContent: View {
         content
             // Another braid may not have the place, and its threads run elsewhere.
             .onChange(of: preset.id) { selectedPlace = nil }
+            // Let go of, its colours close, and stay closed for the next thread.
+            .onChange(of: selectedPlace == nil) { _, isNone in
+                if isNone { showsColors = false }
+            }
     }
 
     @ViewBuilder
@@ -149,22 +164,45 @@ struct BraidEditorContent: View {
         if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
-                selected: showsColors ? nil : selectedPlace, select: { selectedPlace = $0 },
+                selected: showsColors ? nil : selectedPlace, select: pick,
                 foot: AnyView(threadRow)
             )
+            // Under the solid, or to its left: not over the braid. **The edge is the
+            // popover's own, its arrow's side**: `.top` puts it under. On iOS 17 the
+            // system chooses.
+            .popover(isPresented: $showsColors, arrowEdge: layout == .twoColumn ? .trailing : .top) {
+                if let selectedAssignment { colors(for: selectedAssignment) }
+            }
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
     }
 
     private var threadRow: some View {
-        SelectedThreadRow(
-            assignment: selectedPlace.flatMap { place in
-                store.draft.threadAssignments.first { $0.position == place }
-            },
-            setColor: store.setColor,
-            showsColors: $showsColors
+        SelectedThreadRow(assignment: selectedAssignment)
+    }
+
+    /// A tap on the solid: **a thread opens its colours**, beside the braid lets it go.
+    /// With the colours open on an iPhone, another thread tapped takes them over.
+    private func pick(_ place: Int?) {
+        selectedPlace = place
+        showsColors = place != nil
+    }
+
+    /// **Choosing a colour does not close them**, so that several can be tried against
+    /// the braid. On an iPhone they take the lower half and leave the solid in sight,
+    /// undimmed and still to be tapped.
+    private func colors(for assignment: ThreadAssignment) -> some View {
+        ThreadColorSelectionView(
+            position: assignment.position,
+            selectedColorID: assignment.colorID,
+            selectColor: { store.setColor($0, at: assignment.position) },
+            close: { showsColors = false }
         )
+        .frame(idealWidth: 420, idealHeight: 420)
+        .presentationDetents([.medium, .large])
+        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+        .presentationCompactAdaptation(.sheet)
     }
 
     private var board: some View {

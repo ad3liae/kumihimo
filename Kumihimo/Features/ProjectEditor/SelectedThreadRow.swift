@@ -1,29 +1,18 @@
 import SwiftUI
 
-/// **The thread picked out on the solid or the stand, in words**, and the button
-/// that opens the colours for it (Task 106): 「組みはじめ 場所7の糸（511 紫）」「色を変える」.
-/// With none picked out it says how to pick one, in the same room, so that
-/// picking a thread moves nothing under it.
+/// **The thread picked out on the solid, in words** (Task 106): 「組みはじめ 場所7の糸
+/// （511 紫）」. With none picked out it says how to pick one, in the same room, so that
+/// picking a thread moves nothing under it. **Its colours open from the tap itself**
+/// (2026-12-18): the button 「色を変える」 that was here went.
 ///
 /// **A band over the foot of the solid** (Task 115, the author: 「この位置では組台上の糸を
 /// タップしてしまう」): the braid stands in the middle third of it, so the band hides
-/// none of it. A touch on the band is the band's — the button, or nothing —; anywhere
-/// else on the solid it is the solid's, to turn it, zoom it or pick a thread. Its text
-/// stops at the largest size short of the accessibility sizes, which would stand it over
-/// the braid.
-///
-/// **Choosing a colour does not close the colours**, so that several can be tried
-/// against the braid: on an iPhone they take the lower half and leave the solid in
-/// sight, undimmed and still to be tapped; where there is width they hang from the
-/// band.
+/// none of it. A touch on the band is the band's, and does nothing; anywhere else on the
+/// solid it is the solid's, to turn it, zoom it or pick a thread. Its text stops at the
+/// largest size short of the accessibility sizes, which would stand it over the braid.
 struct SelectedThreadRow: View {
     /// The place on the stand and the colour there, or `nil` for none.
     let assignment: ThreadAssignment?
-    /// Colours the thread at a place of the stand.
-    let setColor: (ThreadColorID, Int) -> Void
-
-    /// Whether the colours are open: the braid is shown in all its colours then.
-    @Binding var showsColors: Bool
 
     var body: some View {
         HStack(spacing: 10) {
@@ -46,11 +35,6 @@ struct SelectedThreadRow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.selectedThread)
                 }
-                Button(ProjectEditorStrings.changeThreadColor) { showsColors = true }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                    .fixedSize()
-                    .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.changeThreadColor)
             } else {
                 Text(ProjectEditorStrings.selectThreadHint)
                     .font(.subheadline)
@@ -66,28 +50,6 @@ struct SelectedThreadRow: View {
         .contentShape(.rect(cornerRadius: Self.cornerRadius))
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(Self.margin)
-        // From the band, outside the stop on the text size: the colours take any.
-        .popover(isPresented: $showsColors) {
-            if let assignment { colors(for: assignment) }
-        }
-        // Let go of with the colours open, they close, and stay closed when the
-        // next thread is picked out.
-        .onChange(of: assignment == nil) { _, isNone in
-            if isNone { showsColors = false }
-        }
-    }
-
-    private func colors(for assignment: ThreadAssignment) -> some View {
-        ThreadColorSelectionView(
-            position: assignment.position,
-            selectedColorID: assignment.colorID,
-            selectColor: { setColor($0, assignment.position) },
-            close: { showsColors = false }
-        )
-        .frame(idealWidth: 420, idealHeight: 420)
-        .presentationDetents([.medium, .large])
-        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-        .presentationCompactAdaptation(.sheet)
     }
 
     /// Two lines of the words.
