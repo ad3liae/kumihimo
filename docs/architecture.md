@@ -2016,6 +2016,9 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   縦スクロールを重ねない」として3Dを上に固定していた。**争いは、3Dの回転を横のドラッグだけにして解いた**: `BraidSolidRealityView` の1本指の `UIPanGestureRecognizer` は、
   動き出しの速さが横向き優位のときだけ始まる（`gestureRecognizerShouldBegin`）。回転はもともと横の動きしか使っていないので、回し方は変わらない。縦のドラッグはこの認識が始まらず、
   外側の `ScrollView` に渡る。ピンチ・ダブルタップ・タップは変えていない。2列の画面では3Dの列はスクロールしないので、今までどおりである。
+- **3Dの糸のタップで、色の一覧を直接開く**（作者 2026-12-18）。帯（`SelectedThreadRow`）は言葉だけにし、「色を変える」と吹き出しを持たなくなった。吹き出しは `BraidEditorContent` が3Dに付け、
+  **`arrowEdge` で紐の外に出す**: 1列は `.top`、2列は `.trailing`。**この辺は吹き出しの矢印の側で、付け先の側ではない**（`.bottom` にしたら3Dの上、バーの下に潰れて出た）。
+  iOS 18.1 より前の OS では SwiftUI がこの指定を使わず、向きは OS が決める（最低対応の iOS 17 では確かめていない）。台の玉のタップは今までどおり画面のシートで開く。
 - **一度も保存していない作品の組みながらモード**は、`BraidingSession(progress: .none, keep: { _ in })` で開く。進み具合は `ProjectEditorStore` にも保存にも入らない（`braidingProgress` は `.none` のまま）。
   保存してある作品で変更があるときは、今までどおり先に保存する（`showsSaveBeforeBraiding`）。
 - 計算中・失敗の状態（Preview と UI 試験だけが使う）は、ほかの組み方のカードの代わりに同じ表示を出す（`SimulationUnavailableView`）。
