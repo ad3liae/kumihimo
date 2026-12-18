@@ -14,30 +14,19 @@ import SwiftUI
 /// - The cards keep the order of the list of braids (Task 107) whichever is chosen, so the
 ///   braid left comes in where it stands in that list, and the scroll stays where it was.
 ///
-/// After them, choosing no braid, **in a project not saved yet only**: a saved one opened
-/// again has the cards and nothing under them. **Another stand or thread count is a new
-/// project's**, from the list one starts from, a step back (both the author, 2026-12-18).
+/// **Not shown at all where there is no other**, as for the one braid of four threads: the
+/// editor leaves it out. Another stand or thread count is a new project's, from the list
+/// one starts from, a step back (both the author, 2026-12-18).
 struct OtherBraidsSection: View {
-    @Bindable var store: ProjectEditorStore
+    let store: ProjectEditorStore
     /// Beside the solid, in a column as narrow as an iPhone.
     var inAColumn = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(ProjectEditorStrings.otherBraidsSection)
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                if store.otherBraids.isEmpty {
-                    Text(ProjectEditorStrings.onlyBraid(
-                        facts: BraidChooserStrings.facts(
-                            threadCount: store.draft.threadCount, standKind: store.draft.standKind
-                        )
-                    ))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                }
-            }
+            Text(ProjectEditorStrings.otherBraidsSection)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             if store.simulationResultsState == .available {
                 BraidChoiceGrid(presets: store.otherBraids, inAColumn: inAColumn) { preset in
                     Button {
@@ -54,9 +43,6 @@ struct OtherBraidsSection: View {
                 }
             } else {
                 SimulationUnavailableView(state: store.simulationResultsState)
-            }
-            if !store.isExistingProject {
-                NoBraidCard(isSelected: store.draft.hasNoBraid) { store.selectBraidPreset(nil) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

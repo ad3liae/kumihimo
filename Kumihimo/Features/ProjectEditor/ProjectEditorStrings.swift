@@ -21,8 +21,6 @@ enum ProjectEditorStrings {
     /// count, under the stand (Task 116; until then 「この配色でほかの組み方と比べる」, shut,
     /// Task 107).
     static let otherBraidsSection = "この配色のほかの組み方"
-    /// Under the heading where there is no card, as for the one braid of four threads.
-    static func onlyBraid(facts: String) -> String { "\(facts)の組み方は、いまのところこれだけです。" }
     static let otherBraidHint = "この組み方に切り替えます"
     /// Beside 「組みはじめる」 while the project has never been saved (Task 116).
     static let braidingNotKeptNote = "保存すると、どこまで組んだかが残ります"
