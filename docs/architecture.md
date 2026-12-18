@@ -2016,9 +2016,13 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   縦スクロールを重ねない」として3Dを上に固定していた。**争いは、3Dの回転を横のドラッグだけにして解いた**: `BraidSolidRealityView` の1本指の `UIPanGestureRecognizer` は、
   動き出しの速さが横向き優位のときだけ始まる（`gestureRecognizerShouldBegin`）。回転はもともと横の動きしか使っていないので、回し方は変わらない。縦のドラッグはこの認識が始まらず、
   外側の `ScrollView` に渡る。ピンチ・ダブルタップ・タップは変えていない。2列の画面では3Dの列はスクロールしないので、今までどおりである。
-- **3Dの糸のタップで、色の一覧を直接開く**（作者 2026-12-18）。帯（`SelectedThreadRow`）は言葉だけにし、「色を変える」と吹き出しを持たなくなった。吹き出しは `BraidEditorContent` が3Dに付け、
-  **`arrowEdge` で紐の外に出す**: 1列は `.top`、2列は `.trailing`。**この辺は吹き出しの矢印の側で、付け先の側ではない**（`.bottom` にしたら3Dの上、バーの下に潰れて出た）。
-  iOS 18.1 より前の OS では SwiftUI がこの指定を使わず、向きは OS が決める（最低対応の iOS 17 では確かめていない）。台の玉のタップは今までどおり画面のシートで開く。
+- **3Dの糸のタップは、台の玉のタップと同じ色の一覧を開く**（作者 2026-12-18「丸台ビューで開く色選択に統一してよい。UIが違うと統一感が薄れてしまう」）。どちらも `store.selectedThreadPosition` に
+  場所を入れるだけで、`ProjectEditorView` の1つのシート（`ThreadColorSelectionView`、選ぶと閉じる）が開く。3D専用の一覧（Task 106 の、選んでも閉じない吹き出し／下半分のシート）と、
+  3Dで糸を目立たせる状態（`selectedPlace`・`showsColors`）は `BraidEditorContent` から無くした。帯は案内の文だけの `ThreadTapHint` になった（`SelectedThreadRow` から名を変えた）。
+  **3Dの目立たせ方（`BraidSolidScene` の `selected`。試験は `BraidThreadPickerTests`）と台の輪（`KumihimoBoardView` の `selected`・`fadesOthers`。試験は無い）は、作りを残した。**
+  今は画面で使っていない。消すかは別に決める。
+  同じ日の途中で一度、3D専用の一覧をタップで直接開き、吹き出しを `arrowEdge` で紐の外へ出す形にした（**`arrowEdge` は吹き出しの矢印の側で、付け先の側ではない**。`.bottom` にしたら3Dの上に潰れて出た。
+  iOS 18.1 より前は SwiftUI がこの指定を使わない）。台と同じ一覧にそろえたので、その形は残っていない。
 - **一度も保存していない作品の組みながらモード**は、`BraidingSession(progress: .none, keep: { _ in })` で開く。進み具合は `ProjectEditorStore` にも保存にも入らない（`braidingProgress` は `.none` のまま）。
   保存してある作品で変更があるときは、今までどおり先に保存する（`showsSaveBeforeBraiding`）。
 - 計算中・失敗の状態（Preview と UI 試験だけが使う）は、ほかの組み方のカードの代わりに同じ表示を出す（`SimulationUnavailableView`）。
