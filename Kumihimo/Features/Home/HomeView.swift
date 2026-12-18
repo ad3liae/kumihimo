@@ -36,10 +36,14 @@ struct HomeView: View {
                                 ProjectRow(project: project)
                             }
                             .accessibilityIdentifier(HomeAccessibilityIdentifiers.project(project.id))
+                            // **No destructive role** (Task 117): with it the list takes the
+                            // row out at the tap, before the alert is answered, and the app
+                            // ends on fewer rows than there are projects.
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                Button(HomeStrings.delete, role: .destructive) {
+                                Button(HomeStrings.delete) {
                                     state.requestDeletion(of: project)
                                 }
+                                .tint(.red)
                             }
                         }
                     }
