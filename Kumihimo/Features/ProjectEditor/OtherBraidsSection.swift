@@ -14,8 +14,9 @@ import SwiftUI
 /// - The cards keep the order of the list of braids (Task 107) whichever is chosen, so the
 ///   braid left comes in where it stands in that list, and the scroll stays where it was.
 ///
-/// After them, choosing no braid, and the list of every braid, for one of another stand or
-/// thread count.
+/// After them, choosing no braid, **in a project not saved yet only**: a saved one opened
+/// again has the cards and nothing under them. Nor is the list of every braid here (both
+/// the author, 2026-12-18).
 struct OtherBraidsSection: View {
     @Bindable var store: ProjectEditorStore
     /// Beside the solid, in a column as narrow as an iPhone.
@@ -54,8 +55,9 @@ struct OtherBraidsSection: View {
             } else {
                 SimulationUnavailableView(state: store.simulationResultsState)
             }
-            NoBraidCard(isSelected: store.draft.hasNoBraid) { store.selectBraidPreset(nil) }
-            ChangeBraidButton(store: store)
+            if !store.isExistingProject {
+                NoBraidCard(isSelected: store.draft.hasNoBraid) { store.selectBraidPreset(nil) }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)

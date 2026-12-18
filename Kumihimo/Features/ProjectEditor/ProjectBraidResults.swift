@@ -20,7 +20,8 @@ struct ProjectBraidResults: View {
     }
 }
 
-/// Opens the list of every braid, those of other stands and thread counts too.
+/// Opens the list of every braid, those of other stands and thread counts too. **In the
+/// editor of a project with no braid only** (the author, 2026-12-18).
 struct ChangeBraidButton: View {
     let store: ProjectEditorStore
 
