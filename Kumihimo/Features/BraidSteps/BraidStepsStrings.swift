@@ -8,19 +8,6 @@ enum BraidStepsStrings {
     static let stepBack = "1手戻る"
     static let stepForward = "1手進む"
     static let standAccessibilityLabel = "丸台を上から見た、玉を動かす手順"
-    /// **A thread by the place on the stand it began at, and its colour** (Task
-    /// 106): 「組みはじめ 場所7の糸（511 紫）」. Where it began is the place its
-    /// colour is set out at, and 「組みはじめ」 tells it from the hand's 「場所5の糸」,
-    /// the thread there now. Read by VoiceOver too.
-    static func thread(begunAt place: Int, color: ThreadColor?) -> String {
-        threadInLines(begunAt: place, color: color).joined()
-    }
-
-    /// The same in two, the colour apart, for a line too short for it all.
-    static func threadInLines(begunAt place: Int, color: ThreadColor?) -> [String] {
-        ["組みはじめ 場所\(place)の糸"] + (color.map { ["（\($0.code) \($0.name)）"] } ?? [])
-    }
-
     /// **Setting every thread back in the starting form once a dan is done**
     /// (Task 068): not a hand, and 「段」 is not said.
     static let setting = "位置をそろえる"

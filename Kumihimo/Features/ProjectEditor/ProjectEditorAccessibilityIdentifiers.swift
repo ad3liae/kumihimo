@@ -5,7 +5,6 @@ enum ProjectEditorAccessibilityIdentifiers {
     static let otherBraids = "project-editor.other-braids"
     static let chooseFromAllBraids = "project-editor.choose-from-all-braids"
     static let unhandledBraid = "project-editor.unhandled-braid"
-    static let selectedThread = "braid-detail.selected-thread"
     static let braidNotes = "braid-detail.notes"
 
     static func presetButton(_ id: BraidPresetID) -> String {
