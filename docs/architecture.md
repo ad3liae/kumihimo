@@ -2007,9 +2007,10 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   デバッグの `--ui-testing-yatsu-kongo-detail`、詳細のための文言（「手順を見る」「〜を3Dで見る」「再生」「一時停止」、出典を折った形と読み上げ）と識別子、詳細の題の試験。
 - **残したもの**: 手順の中身（`BraidStepStage`・`BraidStepFrame`・`BraidStepPlayback`・`BraidStandDrawing`・`BraidStepsStrings`）。組みながらモードがこれを描く。
   **くり返す段の早送り（`fastForwards: true`、`BraidStepPlayback` の `passedGoingBack`）は、画面が無くなった。** 手順の中身には触れない指示なので、作り方と試験（`YatsuKongoGaeshiTests`・`BraidStepStageTests`）は残した。消すかは別に決める。
-- **ほかの組み方の並び**: `ProjectEditorStore.otherBraids` が `BraidPresetCatalog.fewestThreadsFirst`（組み方の一覧と同じ順）から今の組みを除き、`colouring(toDraw:)` が
-  塗る色を決める（`draft.takes` なら作品の配色、でなければ組みの見本の配色）。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。
-  本数か台の違う組みの確認は、一覧のシートと同じ `braidChangeConfirmation` を使う。
+- **ほかの組み方の並び**: `ProjectEditorStore.otherBraids` は、作品の台と本数で組める `availableBraidPresets` から今の組みを除いたもの（作者 2026-12-18「台も糸の本数も変更なしで組めるものを列挙するのが良い」）。
+  どれも作品の配色で塗る。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。タップは `selectBraidPreset` で、確認は要らない。
+  台か本数の違う組みへは、Task 107 の `ChangeBraidButton`（「すべての組み方から選ぶ…」）をこの画面にも戻し、確認（`braidChangeConfirmation`）はその一覧のシートだけが持つ。
+  同じ日の朝までは全部の組みを並べ、違う組みは見本の配色で塗っていた（`colouring(toDraw:)`。無くした）。
 - **iPad の2列では、ほかの組み方を左の台の下に置き、2つずつ並べる**（`BraidChoiceGrid(inAColumn: true)`）。幅いっぱいの下段に並べる案も組んで見たが、iPad (A16) 横で3Dが高さの
   2/3 に縮み、下段にはカードが1列も収まらなかった。左に置けば、3Dは今の高さのまま動かず、左だけがスクロールする。
 - **1列の画面では、3Dも同じスクロールに載せた**（作者 2026-12-18「別に3Dビューをずっとみたいわけじゃないので」）。それまでは「3Dの回転ドラッグとスクロールが争わないよう、3Dの上に
