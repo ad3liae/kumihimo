@@ -2890,23 +2890,6 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stand"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "台"
-          }
-        }
-      }
-    },
-    "editor.stand.section" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Braiding Stand"
           }
         },
@@ -2988,23 +2971,6 @@
       }
     },
     "editor.threadCount" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Threads"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本数"
-          }
-        }
-      }
-    },
-    "editor.threadCount.section" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
