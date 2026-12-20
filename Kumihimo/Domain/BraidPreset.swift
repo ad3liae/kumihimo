@@ -25,8 +25,12 @@ struct BraidPreset: Identifiable, Equatable, Sendable {
     /// it. A project saved in one language opens in the other. Never shown for a braid
     /// the app has — `displayName` is.
     let savedName: String
-    /// What the braid is called on the screen, in the app's language.
+    /// What the braid is called on the screen, in the app's language: its Japanese
+    /// name, in English written in Roman letters.
     let displayName: String
+    /// **What that name means, said small under it** (Task 118): "Round 4-strand" under
+    /// "Maru Yotsu". `nil` in Japanese, whose name says it.
+    var gloss: String?
     let supportedThreadCounts: Set<Int>
     let crossSectionProfile: BraidCrossSectionProfile
     let verificationLevel: BraidVerificationLevel
@@ -92,6 +96,9 @@ extension BraidPresetID {
 }
 
 enum BraidPresetCatalog {
+    /// A gloss, or `nil` where the catalogue's is empty: Japanese has none.
+    private static func gloss(_ words: String) -> String? { words.isEmpty ? nil : words }
+
     /// **Where the steps are from, and what the solid is**: a shape worked out, not
     /// a photograph's (Task 098). What it does not say is how tight the braider
     /// pulls.
@@ -113,6 +120,7 @@ enum BraidPresetCatalog {
         id: .maruGenji16,
         savedName: "丸源氏",
         displayName: String(localized: "braid.maru-genji-16.name"),
+        gloss: gloss(String(localized: "braid.maru-genji-16.gloss")),
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .physicalSamples,
@@ -123,6 +131,7 @@ enum BraidPresetCatalog {
         id: .hiraGenji16,
         savedName: "平源氏",
         displayName: String(localized: "braid.hira-genji-16.name"),
+        gloss: gloss(String(localized: "braid.hira-genji-16.gloss")),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 6),
         verificationLevel: .referenceSurface,
@@ -138,6 +147,7 @@ enum BraidPresetCatalog {
         id: .yatsuKongoS8,
         savedName: "八つ金剛S",
         displayName: String(localized: "braid.yatsu-kongo-s-8.name"),
+        gloss: gloss(String(localized: "braid.yatsu-kongo-s-8.gloss")),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
@@ -148,6 +158,7 @@ enum BraidPresetCatalog {
         id: .yatsuKongoZ8,
         savedName: "八つ金剛Z",
         displayName: String(localized: "braid.yatsu-kongo-z-8.name"),
+        gloss: gloss(String(localized: "braid.yatsu-kongo-z-8.gloss")),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
@@ -160,6 +171,7 @@ enum BraidPresetCatalog {
         id: .yatsuKongoGaeshi8,
         savedName: "八つ金剛返し",
         displayName: String(localized: "braid.yatsu-kongo-gaeshi-8.name"),
+        gloss: gloss(String(localized: "braid.yatsu-kongo-gaeshi-8.gloss")),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
@@ -174,6 +186,7 @@ enum BraidPresetCatalog {
         id: .maruYotsu4,
         savedName: "丸四つ",
         displayName: String(localized: "braid.maru-yotsu-4.name"),
+        gloss: gloss(String(localized: "braid.maru-yotsu-4.gloss")),
         supportedThreadCounts: [4],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
@@ -189,6 +202,7 @@ enum BraidPresetCatalog {
         id: .kakuYatsu8,
         savedName: "角八つ",
         displayName: String(localized: "braid.kaku-yatsu-8.name"),
+        gloss: gloss(String(localized: "braid.kaku-yatsu-8.gloss")),
         supportedThreadCounts: [8],
         crossSectionProfile: .square,
         verificationLevel: .movementRules,
@@ -213,6 +227,7 @@ enum BraidPresetCatalog {
         id: .jurokuKongoNejiriZ16,
         savedName: "十六金剛ねじりZ",
         displayName: String(localized: "braid.jyuroku-kongo-nejiri-16.name"),
+        gloss: gloss(String(localized: "braid.jyuroku-kongo-nejiri-16.gloss")),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
@@ -223,6 +238,7 @@ enum BraidPresetCatalog {
         id: .jurokuKongoNejiriS16,
         savedName: "十六金剛ねじりS",
         displayName: String(localized: "braid.jyuroku-kongo-nejiri-s-16.name"),
+        gloss: gloss(String(localized: "braid.jyuroku-kongo-nejiri-s-16.gloss")),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,

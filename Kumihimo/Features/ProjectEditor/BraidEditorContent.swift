@@ -137,6 +137,10 @@ struct BraidEditorContent: View {
                     .accessibilityAddTraits(.isHeader)
                 BraidNotesButton(preset: preset)
             }
+            if let gloss = preset.gloss {
+                Text(gloss)
+                    .font(.subheadline)
+            }
             Text(preset.facts)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

@@ -12,6 +12,11 @@ enum BraidChooserStrings {
         String(localized: "chooser.facts \(ProjectEditorStrings.threadCountValue(threadCount)) \(ProjectEditorStrings.standName(standKind))")
     }
 
+    /// "Maru Yotsu, Round 4-strand": a braid's name and what it means, read aloud.
+    static func name(_ name: String, gloss: String) -> String {
+        String(localized: "chooser.nameWithGloss \(name) \(gloss)")
+    }
+
     /// A braid's card read aloud: 「丸四つ、4本・丸台、丸い紐」.
     static func cardAccessibilityLabel(name: String, facts: String, shape: String) -> String {
         String(localized: "chooser.card.accessibilityLabel \(name) \(facts) \(shape)")

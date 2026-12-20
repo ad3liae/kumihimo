@@ -14,6 +14,10 @@ enum BraidingStrings {
     /// hand-over's (「持ち替え」), which the book counts in no dan (Task 113 追補1).
     static func heading(dan number: Int, handOver: String?) -> String { handOver ?? dan(number) }
 
+    /// **Between the dan and the hand of it, on one line**: in English "Round 12 · Move 3
+    /// of 4" (Task 118), and nothing in Japanese, where a space parts them.
+    static let separator = String(localized: "braiding.separator")
+
     static let pace = String(localized: "braiding.pace")
     static func paceName(_ pace: BraidingPace) -> String {
         pace == .byTaps ? String(localized: "braiding.pace.taps") : String(localized: "braiding.pace.auto \(pace.rawValue)")

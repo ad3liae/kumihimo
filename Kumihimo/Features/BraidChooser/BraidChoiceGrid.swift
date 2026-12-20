@@ -53,6 +53,10 @@ struct BraidChoiceCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(preset.displayName)
                     .font(.headline)
+                if let gloss = preset.gloss {
+                    Text(gloss)
+                        .font(.subheadline)
+                }
                 Text(facts)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -68,7 +72,7 @@ struct BraidChoiceCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             BraidChooserStrings.cardAccessibilityLabel(
-                name: preset.displayName, facts: facts, shape: BraidChooserStrings.cordShape(preset.cordShape)
+                name: preset.spokenName, facts: facts, shape: BraidChooserStrings.cordShape(preset.cordShape)
             )
         )
         .accessibilityAddTraits(.isButton)
@@ -78,6 +82,11 @@ struct BraidChoiceCard: View {
 }
 
 extension BraidPreset {
+    /// The name as VoiceOver reads it, with what it means after it where that is shown.
+    var spokenName: String {
+        gloss.map { BraidChooserStrings.name(displayName, gloss: $0) } ?? displayName
+    }
+
     /// 「8本・丸台」, off the recipe.
     var facts: String {
         guard let threadCount, let standKind else { return "" }
