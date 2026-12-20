@@ -10,6 +10,10 @@ struct BraidSolidPreview: View {
     /// The places on the stand of the threads picked out, if any are (Task 106; those
     /// of one colour since Task 119).
     var selected: Set<Int> = []
+    /// **Not while another screen's solid is up** (Task 120): only one `ARView` is drawn at a
+    /// time, and one left under the next screen would keep that one's empty. A picture of it
+    /// takes its place (the author, 2026-12-20), and the controller keeps how it was held.
+    var isDrawn = true
     /// Called with the thread tapped, or `nil` for a tap beside the braid.
     var select: ((Int?) -> Void)?
     /// **Laid over the foot of the canvas, inside it** (Task 115): the thread picked out,
@@ -37,6 +41,7 @@ struct BraidSolidPreview: View {
                     controller: controller,
                     viewportSize: geometry.size,
                     selected: selected,
+                    isDrawn: isDrawn,
                     select: select
                 )
                 if controller.didFailToRender {

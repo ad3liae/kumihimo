@@ -159,6 +159,7 @@ struct BraidEditorContent: View {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
                 selected: store.highlightedPlaces,
+                isDrawn: store.openedProject == nil,
                 select: { place in
                     if let place {
                         store.selectedThreadPosition = place

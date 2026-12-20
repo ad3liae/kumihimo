@@ -15,6 +15,9 @@ final class BraidViewerController: ObservableObject {
     @Published private(set) var didFailToRender = false
     @Published private(set) var didRender = false
 
+    /// The solid as it was when another screen came over it (Task 120); `nil` but then.
+    var still: UIImage?
+
     private struct Root {
         weak var entity: Entity?
     }

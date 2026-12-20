@@ -59,18 +59,34 @@ final class ProjectEditorStore {
     var showsKeepError = false
     private var failedToKeep = false
     var simulationResultsState: SimulationResultsState
+    /// **The new project opened from a card of another braid** (Task 120), on the screen
+    /// after this one; `nil` once that is gone back from. It is nothing of this project's.
+    var openedProject: ProjectEditorStore?
 
     private let persistence: ProjectEditorPersistenceService
     private var pendingSave: PendingSave?
 
-    init(
+    convenience init(
         persistence: ProjectEditorPersistenceService,
         projectID: UUID? = nil,
         startingWith presetID: BraidPresetID? = nil,
         simulationResultsState: SimulationResultsState = .available
     ) {
-        let initialDraft = presetID.flatMap(BraidPresetCatalog.preset(for:))
-            .map(ProjectDraft.init(startingWith:)) ?? ProjectDraft()
+        self.init(
+            persistence: persistence,
+            projectID: projectID,
+            initialDraft: presetID.flatMap(BraidPresetCatalog.preset(for:))
+                .map(ProjectDraft.init(startingWith:)) ?? ProjectDraft(),
+            simulationResultsState: simulationResultsState
+        )
+    }
+
+    private init(
+        persistence: ProjectEditorPersistenceService,
+        projectID: UUID?,
+        initialDraft: ProjectDraft,
+        simulationResultsState: SimulationResultsState
+    ) {
         self.persistence = persistence
         self.draft = initialDraft
         self.selectedThreadCount = initialDraft.threadCount
@@ -116,8 +132,7 @@ final class ProjectEditorStore {
 
     /// **The other braids of the project's stand and thread count** (Task 116): the cards
     /// under the stand, to find the colours and the pattern by. Each can be braided as the
-    /// project is, in its colours. The one chosen now is not among them; the one chosen
-    /// before it is, where the list of braids has it.
+    /// project is, in its colours. The project's own is not among them.
     var otherBraids: [BraidPreset] {
         availableBraidPresets.filter { $0.id != draft.selectedBraidPresetID }
     }
@@ -276,6 +291,19 @@ final class ProjectEditorStore {
         draft.chooseBraid(preset)
     }
 
+    /// Opens a new project of another braid, in this one's colours (Task 120). **This one
+    /// stays as it is**, saved or not: the new one is another project once it is saved.
+    func openNewProject(of preset: BraidPreset) {
+        // A second tap while the first is still bringing its screen in.
+        guard openedProject == nil else { return }
+        openedProject = ProjectEditorStore(
+            persistence: persistence,
+            projectID: nil,
+            initialDraft: ProjectDraft(startingWith: preset, inColorsOf: draft),
+            simulationResultsState: simulationResultsState
+        )
+    }
+
     // MARK: Braiding
 
     /// Braids the project. **One never saved is braided at once, its name not asked**
@@ -398,5 +426,17 @@ final class ProjectEditorStore {
         selectedThreadCount = savedDraft.threadCount
         baseline = savedDraft
         braidingProgress = project.braidingProgress
+    }
+}
+
+/// One editor is another only if it is the same one: what a navigation stack tells the
+/// project opened from a card by (Task 120).
+extension ProjectEditorStore: Hashable {
+    nonisolated static func == (lhs: ProjectEditorStore, rhs: ProjectEditorStore) -> Bool {
+        lhs === rhs
+    }
+
+    nonisolated func hash(into hasher: inout Hasher) {
+        hasher.combine(ObjectIdentifier(self))
     }
 }

@@ -12,6 +12,9 @@ struct BraidSolidRealityView: UIViewRepresentable {
     let viewportSize: CGSize
     /// The places on the stand of the threads picked out, if any are.
     var selected: Set<Int> = []
+    /// The solid itself, or a picture of it as it was when this went false
+    /// (`BraidSolidPreview.isDrawn`).
+    var isDrawn = true
     /// Called with the thread tapped, or `nil` where there is none. Without it a
     /// tap does nothing.
     var select: ((Int?) -> Void)?
@@ -23,6 +26,14 @@ struct BraidSolidRealityView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> BraidSolidHolder {
+        let holder = BraidSolidHolder()
+        holder.show(controller.still)
+        if isDrawn { stand(in: holder, context: context) }
+        return holder
+    }
+
+    /// Makes the solid, and takes the picture off it once it is drawn.
+    private func stand(in holder: BraidSolidHolder, context: Context) {
         let view = ARView(
             frame: .zero,
             cameraMode: .nonAR,
@@ -67,10 +78,24 @@ struct BraidSolidRealityView: UIViewRepresentable {
 
         context.coordinator.select = select
         context.coordinator.show(section, assignments: assignments, selected: selected, in: view)
-        return BraidSolidHolder(view)
+        holder.hold(view)
+        context.coordinator.takePictureOff(holder)
     }
 
     func updateUIView(_ holder: BraidSolidHolder, context: Context) {
+        guard isDrawn else {
+            if holder.solid != nil {
+                // One still there is of a solid that has not been seen since.
+                if holder.still == nil {
+                    controller.still = holder.picture()
+                    holder.show(controller.still)
+                }
+                holder.letGo()
+                context.coordinator.forget()
+            }
+            return
+        }
+        if holder.solid == nil { stand(in: holder, context: context) }
         guard let view = holder.solid else { return }
         updateBackground(of: view)
         context.coordinator.select = select
@@ -148,6 +173,32 @@ struct BraidSolidRealityView: UIViewRepresentable {
                 controller.reportFailure()
             }
             shown = showing
+        }
+
+        /// The solid has gone, and is built afresh when there is one again.
+        func forget() {
+            scene = nil
+            shown = nil
+        }
+
+        /// Takes the picture off a solid that has come back, **once the solid is seen under
+        /// it**: while the screen just left slides away, its solid still has the turn to draw.
+        /// `ARView.snapshot` is no sign of it. It answers for a frame that is not yet on the
+        /// screen, and left the place empty for a third of a second.
+        func takePictureOff(_ holder: BraidSolidHolder) {
+            guard holder.still != nil, let solid = holder.solid else { return }
+            Task { [weak holder, weak solid, controller] in
+                // Two seconds at the most: a picture cannot be turned.
+                for _ in 0..<120 {
+                    try? await Task.sleep(for: .milliseconds(16))
+                    // Gone, or under another screen again: the picture is still wanted.
+                    guard let holder, let solid, holder.solid === solid else { return }
+                    if holder.showsSolid { break }
+                }
+                guard let holder, let solid, holder.solid === solid else { return }
+                holder.show(nil)
+                controller.still = nil
+            }
         }
 
         func cover(_ viewportSize: CGSize) {
