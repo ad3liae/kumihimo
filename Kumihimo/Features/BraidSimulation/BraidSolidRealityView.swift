@@ -10,8 +10,8 @@ struct BraidSolidRealityView: UIViewRepresentable {
     let assignments: [ThreadAssignment]
     let controller: BraidViewerController
     let viewportSize: CGSize
-    /// The place on the stand of the thread picked out, if one is.
-    var selected: Int?
+    /// The places on the stand of the threads picked out, if any are.
+    var selected: Set<Int> = []
     /// Called with the thread tapped, or `nil` where there is none. Without it a
     /// tap does nothing.
     var select: ((Int?) -> Void)?
@@ -102,7 +102,7 @@ struct BraidSolidRealityView: UIViewRepresentable {
         private struct Shown: Equatable {
             let sectionID: String
             let assignments: [ThreadAssignment]
-            let selected: Int?
+            let selected: Set<Int>
         }
 
         init(controller: BraidViewerController) {
@@ -110,9 +110,9 @@ struct BraidSolidRealityView: UIViewRepresentable {
         }
 
         /// Builds the braid the first time, paints it when only the colours or the
-        /// thread picked out have changed, and does nothing when nothing has.
+        /// threads picked out have changed, and does nothing when nothing has.
         func show(
-            _ section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int?,
+            _ section: BraidSilkSection, assignments: [ThreadAssignment], selected: Set<Int>,
             in view: ARView
         ) {
             let showing = Shown(sectionID: section.id, assignments: assignments, selected: selected)

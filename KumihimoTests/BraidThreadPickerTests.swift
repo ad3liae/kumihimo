@@ -96,7 +96,7 @@ struct BraidThreadPickerTests {
         )
         store.requestThreadCount(8)
         let scene = try BraidSolidScene(
-            section: section, assignments: store.draft.threadAssignments, selected: 7
+            section: section, assignments: store.draft.threadAssignments, selected: [7]
         )
         scene.cover(Self.view)
         let before = Self.drawn(in: scene)
@@ -108,7 +108,7 @@ struct BraidThreadPickerTests {
         #expect(store.draft.threadAssignments.filter { $0.colorID == blue }.count == 1)
         #expect(store.hasUnsavedChanges)
 
-        try scene.paint(store.draft.threadAssignments, selected: 7)
+        try scene.paint(store.draft.threadAssignments, selected: [7])
         let after = Self.drawn(in: scene)
         #expect(before.count == after.count)
         for (old, new) in zip(before, after) {

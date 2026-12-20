@@ -2,8 +2,8 @@ import SwiftUI
 
 /// The editor of a project that has its braid (Task 107): **the place to find colours
 /// and the pattern they braid into** (Task 116). The braid itself, solid; the stand its
-/// colours are set out on; and the other braids of that stand and thread count, in the
-/// same colours. The stand and the thread count are the braid's, so they are said under
+/// colours are set out on, with how many threads of each (`StandAndColors`, Task 119); and
+/// the other braids of that stand and thread count, in the same colours. The stand and the thread count are the braid's, so they are said under
 /// its name and not asked.
 ///
 /// - Where there is width, the stand and the other braids under it on the left, and the
@@ -30,8 +30,9 @@ struct BraidEditorContent: View {
     @StateObject private var controller = BraidViewerController()
 
     /// The solid's share of the height in one column. **As much as leaves the whole
-    /// stand in sight under it, and the heading of the other braids after the stand**,
-    /// on an iPhone 16, before anything is scrolled.
+    /// stand in sight under it, and the heading of what comes after the stand** (the
+    /// colours used; until Task 119 the other braids), on an iPhone 16, before anything
+    /// is scrolled.
     private static let solidShare: CGFloat = 0.28
     /// What the name, the stand and that heading take at the standard text size,
     /// points. **Height beyond it goes to the solid**, as on an iPad held upright.
@@ -39,9 +40,6 @@ struct BraidEditorContent: View {
     /// **The room the thread's row took between the name and the stand**, and its
     /// spacing, until it went over the solid (Task 115): the solid's now.
     private static let rowGivenBack: CGFloat = ThreadTapHint.minimumHeight + 12
-    /// The stand is drawn inside a square with room to spare above and below it. This
-    /// much of it is given back; a ball's 44-point target still fits inside.
-    private static let standsSpareRoom: CGFloat = 20
 
     @ViewBuilder
     var body: some View {
@@ -59,10 +57,11 @@ struct BraidEditorContent: View {
                         Divider()
                         VStack(alignment: .leading, spacing: 12) {
                             header
-                            board
+                            StandAndColors(store: store)
                             otherChoices()
                         }
                         .padding()
+                        .clearsHighlight(of: store)
                     }
                 }
             }
@@ -73,12 +72,13 @@ struct BraidEditorContent: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         header
-                        board
+                        StandAndColors(store: store)
                         otherChoices(inAColumn: true)
                     }
                     .padding(.vertical)
+                    .clearsHighlight(of: store)
                 }
-                .frame(minWidth: 360, idealWidth: 420, maxWidth: 460)
+                .editorsLeftColumn()
 
                 Divider()
 
@@ -158,24 +158,18 @@ struct BraidEditorContent: View {
         if let recipe = BraidMethodCatalog.recipe(for: preset.id) {
             BraidSolidPreview(
                 recipe: recipe, assignments: store.draft.threadAssignments, controller: controller,
+                selected: store.highlightedPlaces,
                 select: { place in
-                    // Beside the braid, nothing.
-                    if let place { store.selectedThreadPosition = place }
+                    if let place {
+                        store.selectedThreadPosition = place
+                    } else {
+                        store.clearHighlight()
+                    }
                 },
                 foot: AnyView(ThreadTapHint())
             )
         } else {
             BraidNothingDrawsItView(text: ProjectEditorStrings.nothingDrawsThisBraid)
         }
-    }
-
-    private var board: some View {
-        KumihimoBoardView(
-            assignments: store.draft.threadAssignments,
-            selectPosition: { store.selectedThreadPosition = $0 }
-        )
-        .frame(maxWidth: 440)
-        .padding(.vertical, -Self.standsSpareRoom)
-        .frame(maxWidth: .infinity)
     }
 }
