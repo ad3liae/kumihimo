@@ -2025,12 +2025,25 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
   場所を入れるだけで、`ProjectEditorView` の1つのシート（`ThreadColorSelectionView`、選ぶと閉じる）が開く。3D専用の一覧（Task 106 の、選んでも閉じない吹き出し／下半分のシート）と、
   3Dで糸を目立たせる状態（`selectedPlace`・`showsColors`）は `BraidEditorContent` から無くした。帯は案内の文だけの `ThreadTapHint` になった（`SelectedThreadRow` から名を変えた）。
   **3Dの目立たせ方（`BraidSolidScene` の `selected`。試験は `BraidThreadPickerTests`）と台の輪（`KumihimoBoardView` の `selected`・`fadesOthers`。試験は無い）は、作りを残した。**
-  今は画面で使っていない。消すかは別に決める。
+  このときは画面で使わなくなり、**Task 119 の「使う色」の一覧がまた使っている**（下の節）。`fadesOthers` を false で使う所は今も無い。
   同じ日の途中で一度、3D専用の一覧をタップで直接開き、吹き出しを `arrowEdge` で紐の外へ出す形にした（**`arrowEdge` は吹き出しの矢印の側で、付け先の側ではない**。`.bottom` にしたら3Dの上に潰れて出た。
   iOS 18.1 より前は SwiftUI がこの指定を使わない）。台と同じ一覧にそろえたので、その形は残っていない。
 - **一度も保存していない作品の組みながらモード**は、`BraidingSession(progress: .none, keep: { _ in })` で開く。進み具合は `ProjectEditorStore` にも保存にも入らない（`braidingProgress` は `.none` のまま）。
   保存してある作品で変更があるときは、今までどおり先に保存する（`showsSaveBeforeBraiding`）。
 - 計算中・失敗の状態（Preview と UI 試験だけが使う）は、ほかの組み方のカードの代わりに同じ表示を出す（`SimulationUnavailableView`）。
+
+### 使う色の一覧を台の横に置く（2026-12-20、Task 119）
+
+- **色ごとのまとめは Domain にある**（`ThreadColorUse.uses(in:)`。本数・場所・続く番号）。画面は保存せず、`ProjectDraft` の配色から毎回作るので、色を変えればすぐ変わる。
+  古いIDの色は、今の色に読み替えてから数える（同じ色が2行に分かれない）。
+- **目立たせる色は、糸の選択（`selectedThreadPosition`）と別の状態にした**（`ProjectEditorStore.highlightedColorID`）。糸の選択は「色のシートを開いている糸」で、入れればシートが開く。
+  同じ状態に「色で選ぶ」を足すと、シートを開かない選択という例外が要る。別にすれば、描き手へ渡す場所が1つから集まり（`Set<Int>`）になるだけで済む。
+  外すのは画面ではなく store が行う: 作品（`draft`）が変わったとき、糸を選んだとき、組みはじめるとき。
+- **台と一覧の置き方は `StandAndColors` の `ViewThatFits` が測って決める。幅の閾値の数は持たない。** 一覧の幅は言語・文字の大きさ・使っている色で変わるので、1つの数ではどれかで折れる。
+  候補は順に、横並びで1行／横並びで場所だけ2行目／縦並びで1行／縦並びで名前の下に本数と場所。場所だけは幅の求めに数えない（何か所にでもなりうるので）。
+- **台は小さくしていない**（いちばん大きいとき 440pt 四方のまま）。四方には元から余りがあるので、上下 20pt・左右 32pt を切り詰めて一覧に回した。玉の 44pt のタップの域と輪は中に収まる。
+- **2列のときの左の列を 460 から 640pt まで広げた。** 460 では、縮めない台の右に一覧が入らない。**引き換えに、iPad (A16) 横の3Dの枠は幅が約 590pt（計算）から 411pt（実測）に狭まった。**
+  高さと紐の太さは同じで、見える長さだけが短くなる。左の列のほかの組み方は、広い列では3つずつ並ぶ（`BraidChoiceGrid` の最小の幅を 174 にした）。
 
 ### 扱わなくなった組み方で保存した作品
 

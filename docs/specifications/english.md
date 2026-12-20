@@ -41,6 +41,9 @@
 | 組みはじめる | Start Braiding | worker |
 | 最初から | Start Over | worker |
 | 台の種類と使用する糸の本数から選ぶ | Choose by Stand and Thread Count | 作者（2026-12-20）。はじめは最大の文字の iPhone で切れるので Start from a Stand と短くしていたが、本数の意味が抜けていた。カードの文字を頭打ちにしたので、最大の文字でも切れない |
+| 使う色 | Colors | worker（Task 119）。見出しなので短く。すぐ下に色の行が並ぶ |
+| 場所 3〜6・11〜14（使う色の行） | 3–6, 11–14 | 作者（Task 119、場所の語は書かない）。続く番号は en dash |
+| 台で示す（読み上げの操作の説明） | Shows them on the stand | worker（Task 119） |
 | タップで進む／自動 3秒 | Manual／Auto, 3 s | worker。右肩の札に入る短さで、対になる語 |
 | ハマナカ アメリーエフ《合太》 | Hamanaka Amerry F (sport weight) | worker。**合太 = sport weight は毛糸の太さの目安としての訳で、ハマナカの英語の表記は確かめていない** |
 
