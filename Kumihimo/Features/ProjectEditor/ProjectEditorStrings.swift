@@ -106,4 +106,35 @@ enum ProjectEditorStrings {
     /// foot of the sheet says so.
     static let threadColorNamesNote = String(localized: "color.namesNote")
     static let threadAccessibilityHint = String(localized: "editor.thread.hint")
+
+    // MARK: The colours used (Task 119)
+
+    static let colorsUsedSection = String(localized: "editor.colorsUsed.section")
+    static let colorUseHint = String(localized: "editor.colorsUsed.hint")
+    /// 「505 ローズ」: the same two in every language.
+    static func colorUseName(_ color: ThreadColor) -> String { "\(color.code) \(color.name)" }
+    /// 「場所 1・2・5〜8」; in English the numbers alone.
+    static func colorUsePlaces(_ use: ThreadColorUse) -> String {
+        let places = use.runs.map { run in
+            run.count == 1
+                ? "\(run.lowerBound)"
+                : String(localized: "editor.colorsUsed.run \(run.lowerBound) \(run.upperBound)")
+        }
+        return String(
+            localized: "editor.colorsUsed.places \(places.joined(separator: String(localized: "editor.colorsUsed.separator")))"
+        )
+    }
+    /// 「505 ローズ、4本、場所 1、2、5から8」: the row as one sentence, with no mark whose
+    /// reading is the voice's to guess.
+    static func colorUseAccessibilityLabel(_ use: ThreadColorUse) -> String {
+        let places = use.runs.map { run in
+            run.count == 1
+                ? "\(run.lowerBound)"
+                : String(localized: "editor.colorsUsed.spokenRun \(run.lowerBound) \(run.upperBound)")
+        }
+        .joined(separator: String(localized: "editor.colorsUsed.spokenSeparator"))
+        return String(
+            localized: "editor.colorsUsed.accessibilityLabel \(colorUseName(use.color)) \(threadCountValue(use.places.count)) \(places)"
+        )
+    }
 }

@@ -125,6 +125,7 @@ struct ProjectEditorView: View {
                 simulationSection
             }
             .padding()
+            .clearsHighlight(of: store)
         }
     }
 
@@ -137,8 +138,9 @@ struct ProjectEditorView: View {
                     colorPlacementSection
                 }
                 .padding(.vertical)
+                .clearsHighlight(of: store)
             }
-            .frame(minWidth: 360, idealWidth: 420, maxWidth: 460)
+            .editorsLeftColumn()
 
             Divider()
 
@@ -148,6 +150,7 @@ struct ProjectEditorView: View {
                     simulationSection
                 }
                 .padding(.vertical)
+                .clearsHighlight(of: store)
             }
             .frame(minWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -201,12 +204,7 @@ struct ProjectEditorView: View {
 
     private var colorPlacementSection: some View {
         section(ProjectEditorStrings.colorPlacementSection) {
-            KumihimoBoardView(
-                assignments: store.draft.threadAssignments,
-                selectPosition: { store.selectedThreadPosition = $0 }
-            )
-            .frame(maxWidth: 440)
-            .frame(maxWidth: .infinity)
+            StandAndColors(store: store)
         }
     }
 

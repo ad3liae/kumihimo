@@ -23,7 +23,9 @@ final class ProjectEditorStore {
         case duplicate(String)
     }
 
-    private(set) var draft: ProjectDraft
+    private(set) var draft: ProjectDraft {
+        didSet { clearHighlight() }
+    }
     private(set) var currentProjectID: UUID?
     private(set) var currentCreatedAt: Date?
     private(set) var isLoading = false
@@ -34,7 +36,14 @@ final class ProjectEditorStore {
 
     var nameSheetPurpose: NameSheetPurpose?
     var proposedName = ""
-    var selectedThreadPosition: Int?
+    /// The thread whose colour is being chosen: the sheet of colours is open while there is one.
+    var selectedThreadPosition: Int? {
+        didSet { if selectedThreadPosition != nil { clearHighlight() } }
+    }
+    /// The colour whose threads are shown on the stand and the solid, from its row in the
+    /// list of colours (Task 119). **Apart from `selectedThreadPosition`**, which opens the
+    /// colours: this is only looked at, and goes with whatever is done next.
+    private(set) var highlightedColorID: ThreadColorID?
     var pendingThreadCount: Int?
     var showsThreadCountReductionConfirmation = false
     var showsSaveError = false
@@ -218,6 +227,28 @@ final class ProjectEditorStore {
         clearBraidPresetIfUnavailable()
     }
 
+    // MARK: The colours used
+
+    /// The project's colours, how many threads of each and where (Task 119).
+    var colorUses: [ThreadColorUse] {
+        ThreadColorUse.uses(in: draft.threadAssignments)
+    }
+
+    /// The places of the colour highlighted; none when none is.
+    var highlightedPlaces: Set<Int> {
+        Set(colorUses.first { $0.id == highlightedColorID }?.places ?? [])
+    }
+
+    /// A row of the list tapped: its colour is shown, and tapped again no longer is.
+    func toggleHighlight(of colorID: ThreadColorID) {
+        highlightedColorID = highlightedColorID == colorID ? nil : colorID
+    }
+
+    func clearHighlight() {
+        // Nothing is written where nothing changes, so nothing is drawn again for it.
+        if highlightedColorID != nil { highlightedColorID = nil }
+    }
+
     func selectColor(_ colorID: ThreadColorID) {
         guard let selectedThreadPosition else { return }
         self.selectedThreadPosition = nil
@@ -252,6 +283,7 @@ final class ProjectEditorStore {
     /// that has changed since is saved first, so that its dans are kept with what is braided.
     func requestBraiding() {
         guard selectedBraidPreset != nil else { return }
+        clearHighlight()
         if isExistingProject && hasUnsavedChanges {
             showsSaveBeforeBraiding = true
         } else {

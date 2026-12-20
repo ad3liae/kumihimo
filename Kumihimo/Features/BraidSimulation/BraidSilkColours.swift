@@ -14,14 +14,15 @@ enum BraidSilkColours {
     /// sRGB, thread by thread in the order of `BraidSilkSection.threads`: once for
     /// each section until the numbers come home, after which it goes round again.
     ///
-    /// With a thread `selected`, by its place on the stand, the others are set back
-    /// from it (`setBack`) and it keeps its colour.
+    /// With threads `selected`, by their places on the stand, the others are set back
+    /// from them (`setBack`) and they keep their colour. **They are all of one colour**
+    /// (Task 119), so what the others are set back from is any one of them.
     static func bySection(
-        of section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int? = nil
+        of section: BraidSilkSection, assignments: [ThreadAssignment], selected: Set<Int> = []
     ) throws -> [[SIMD3<Float>]] {
         var colours = try colours(of: section, assignments: assignments)
-        if let selected, let its = colours[selected] {
-            for (place, colour) in colours where place != selected {
+        if let its = selected.min().flatMap({ colours[$0] }) {
+            for (place, colour) in colours where !selected.contains(place) {
                 colours[place] = setBack(colour, from: its)
             }
         }
@@ -48,9 +49,9 @@ enum BraidSilkColours {
         return colours
     }
 
-    // MARK: - One thread selected
+    // MARK: - Threads selected
 
-    /// How far the other threads go towards `dark` or `pale` when one is selected.
+    /// How far the other threads go towards `dark` or `pale` when some are selected.
     /// **Far enough to be told by lightness alone**: of the catalogue's 30 colours,
     /// no one of them set back comes within L* 16 of a selected one (Task 106).
     /// They keep enough of their own to say which colour they are.

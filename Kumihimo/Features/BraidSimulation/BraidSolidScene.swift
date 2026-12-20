@@ -52,8 +52,8 @@ final class BraidSolidScene {
         return openingShare * 2 * cameraDistance * tan(verticalFieldOfView / 2) / across
     }
 
-    /// `selected` is the place on the stand of the thread picked out, if one is.
-    init(section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int? = nil) throws {
+    /// `selected` is the places on the stand of the threads picked out, if any are.
+    init(section: BraidSilkSection, assignments: [ThreadAssignment], selected: Set<Int> = []) throws {
         self.section = section
         layout = BraidSolidLayout(section: section)
         mesh = try Self.mesh(for: section)
@@ -117,9 +117,9 @@ final class BraidSolidScene {
         picker.place(at: point, in: viewportSize, roll: roll, scale: scale)
     }
 
-    /// Colours the braid afresh, one thread picked out if one is `selected`.
+    /// Colours the braid afresh, the threads `selected` picked out if any are.
     /// **Nothing is built again.**
-    func paint(_ assignments: [ThreadAssignment], selected: Int? = nil) throws {
+    func paint(_ assignments: [ThreadAssignment], selected: Set<Int> = []) throws {
         materials = try Self.materials(for: section, assignments: assignments, selected: selected)
         for (index, entity) in entities {
             entity.model?.materials = [material(inSection: index)]
@@ -175,7 +175,7 @@ final class BraidSolidScene {
     // MARK: - The colours
 
     private static func materials(
-        for section: BraidSilkSection, assignments: [ThreadAssignment], selected: Int?
+        for section: BraidSilkSection, assignments: [ThreadAssignment], selected: Set<Int>
     ) throws -> [PhysicallyBasedMaterial] {
         let sampler = MTLSamplerDescriptor()
         sampler.minFilter = .linear

@@ -7,8 +7,9 @@ struct BraidSolidPreview: View {
     let recipe: BraidRecipe
     let assignments: [ThreadAssignment]
     @ObservedObject var controller: BraidViewerController
-    /// The place on the stand of the thread picked out, if one is (Task 106).
-    var selected: Int?
+    /// The places on the stand of the threads picked out, if any are (Task 106; those
+    /// of one colour since Task 119).
+    var selected: Set<Int> = []
     /// Called with the thread tapped, or `nil` for a tap beside the braid.
     var select: ((Int?) -> Void)?
     /// **Laid over the foot of the canvas, inside it** (Task 115): the thread picked out,

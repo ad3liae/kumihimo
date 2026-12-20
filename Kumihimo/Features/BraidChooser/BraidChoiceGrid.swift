@@ -6,8 +6,8 @@ import SwiftUI
 struct BraidChoiceGrid<Choice: View>: View {
     /// The braids, as `BraidPresetCatalog.fewestThreadsFirst` orders them.
     var presets = BraidPresetCatalog.fewestThreadsFirst
-    /// In a column beside something else, as narrow as an iPhone's screen: two across
-    /// there too.
+    /// In a column beside something else: two across where it is as narrow as an iPhone's
+    /// screen, and the editor's three on one line where it is wider (Task 119).
     var inAColumn = false
     @ViewBuilder let choice: (BraidPreset) -> Choice
 
@@ -26,7 +26,7 @@ struct BraidChoiceGrid<Choice: View>: View {
         let minimum: CGFloat = if dynamicTypeSize.isAccessibilitySize {
             300
         } else {
-            horizontalSizeClass == .regular && !inAColumn ? 240 : 150
+            inAColumn ? 174 : horizontalSizeClass == .regular ? 240 : 150
         }
         return [GridItem(.adaptive(minimum: minimum), spacing: 12, alignment: .top)]
     }

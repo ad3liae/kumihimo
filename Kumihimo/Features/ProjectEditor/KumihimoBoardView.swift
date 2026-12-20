@@ -2,9 +2,10 @@ import SwiftUI
 
 struct KumihimoBoardView: View {
     let assignments: [ThreadAssignment]
-    /// The thread picked out on the solid (Task 107): its ball has a ring, and the
-    /// others are drawn faint behind it unless they are not to be.
-    var selected: Int?
+    /// The threads of the colour pointed out in the list under the stand (Task 119; until
+    /// Task 116 the one picked out on the solid): their balls have a ring, and the others
+    /// are drawn faint behind them unless they are not to be.
+    var selected: Set<Int> = []
     var fadesOthers = true
     let selectPosition: (Int) -> Void
 
@@ -27,19 +28,20 @@ struct KumihimoBoardView: View {
                     .frame(width: boardRadius * 2, height: boardRadius * 2)
 
                 Canvas { context, _ in
-                    // The thread picked out over all the others.
-                    for assignment in assignments.filter({ $0.position != selected })
-                        + assignments.filter({ $0.position == selected }) {
+                    // The threads picked out over all the others.
+                    for assignment in assignments.filter({ !selected.contains($0.position) })
+                        + assignments.filter({ selected.contains($0.position) }) {
                         var context = context
                         context.opacity = opacity(of: assignment.position)
-                        let endpoint = point(
+                        // From the ball's edge, so that it does not show through a faint one.
+                        let edge = point(
                             position: assignment.position,
                             count: assignments.count,
-                            radius: threadRadius,
+                            radius: threadRadius - ThreadBall.diameter / 2,
                             center: center
                         )
                         var path = Path()
-                        path.move(to: endpoint)
+                        path.move(to: edge)
                         path.addLine(to: center)
                         context.stroke(path, with: .color(.primary.opacity(0.42)), lineWidth: 6)
                         context.stroke(
@@ -70,22 +72,13 @@ struct KumihimoBoardView: View {
                         selectPosition(assignment.position)
                     } label: {
                         ZStack {
-                            Circle()
-                                .fill(color(for: assignment.colorID).swiftUIColor)
-                                .frame(width: 24, height: 24)
-                                .overlay {
-                                    Circle().stroke(.primary.opacity(0.7), lineWidth: 1.5)
-                                }
+                            ThreadBall(color: color(for: assignment.colorID))
                             Text("\(assignment.position)")
                                 .font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(color(for: assignment.colorID).numberColor)
                         }
                         .opacity(opacity(of: assignment.position))
-                        .overlay {
-                            if assignment.position == selected {
-                                Circle().stroke(.primary, lineWidth: 3).padding(-5)
-                            }
-                        }
+                        .threadBallRing(selected.contains(assignment.position))
                         .frame(width: 44, height: 44)
                         .contentShape(.circle)
                     }
@@ -100,7 +93,7 @@ struct KumihimoBoardView: View {
                         )
                     )
                     .accessibilityHint(ProjectEditorStrings.threadAccessibilityHint)
-                    .accessibilityAddTraits(assignment.position == selected ? .isSelected : [])
+                    .accessibilityAddTraits(selected.contains(assignment.position) ? .isSelected : [])
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -111,7 +104,7 @@ struct KumihimoBoardView: View {
     }
 
     private func opacity(of position: Int) -> Double {
-        selected == nil || position == selected || !fadesOthers ? 1 : Self.faint
+        selected.isEmpty || selected.contains(position) || !fadesOthers ? 1 : Self.faint
     }
 
     private func point(
@@ -131,5 +124,33 @@ struct KumihimoBoardView: View {
 
     private func color(for id: ThreadColorID) -> ThreadColor {
         ThreadColorCatalog.color(for: id) ?? ThreadColorCatalog.defaultColor
+    }
+}
+
+/// A ball of the stand without its number: **the stand's and the list of colours' one
+/// drawing of it** (Task 119).
+struct ThreadBall: View {
+    let color: ThreadColor
+
+    static let diameter: CGFloat = 24
+
+    var body: some View {
+        Circle()
+            .fill(color.swiftUIColor)
+            .frame(width: Self.diameter, height: Self.diameter)
+            .overlay {
+                Circle().stroke(.primary.opacity(0.7), lineWidth: 1.5)
+            }
+    }
+}
+
+extension View {
+    /// The ring round a ball picked out.
+    func threadBallRing(_ isShown: Bool) -> some View {
+        overlay {
+            if isShown {
+                Circle().stroke(.primary, lineWidth: 3).padding(-5)
+            }
+        }
     }
 }
