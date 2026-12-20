@@ -52,7 +52,9 @@ struct ColorUseRow: View {
         /// The places on a second line, broken as often as they need: **they do not count
         /// towards the width the row asks for**.
         case placesUnder
-        /// The name alone on the first, for large text.
+        /// The name alone on the first, for large text, and the count and the places under
+        /// it **as one run of text**: beside the count the places had a narrow column, and
+        /// at the largest size broke at every other number.
         case countAndPlacesUnder
     }
 
@@ -60,10 +62,17 @@ struct ColorUseRow: View {
     let isHighlighted: Bool
     let shape: Shape
 
+    /// Half the height of a capital: from the middle of the name's line to its baseline.
+    @ScaledMetric private var halfACapital: CGFloat = 6
+    /// Above and below the row. **It grows with the text**, so that a row of many lines
+    /// still keeps clear of the next.
+    @ScaledMetric private var spare: CGFloat = 6
+
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: shape == .countAndPlacesUnder ? .firstTextBaseline : .center, spacing: 12) {
             ThreadBall(color: use.color)
                 .threadBallRing(isHighlighted)
+                .alignmentGuide(.firstTextBaseline) { [halfACapital] in $0.height / 2 + halfACapital }
             switch shape {
             case .onOneLine:
                 HStack(spacing: 12) {
@@ -85,29 +94,25 @@ struct ColorUseRow: View {
             case .countAndPlacesUnder:
                 VStack(alignment: .leading, spacing: 2) {
                     name
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        count
-                            .fixedSize()
-                        places
-                    }
+                    count + Text(verbatim: "  ") + places
                 }
             }
         }
         .multilineTextAlignment(.leading)
-        .padding(.vertical, 6)
+        .padding(.vertical, spare)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(.rect)
     }
 
-    private var name: some View {
+    private var name: Text {
         Text(ProjectEditorStrings.colorUseName(use.color))
     }
 
-    private var count: some View {
+    private var count: Text {
         Text(ProjectEditorStrings.threadCountValue(use.places.count))
     }
 
-    private var places: some View {
+    private var places: Text {
         Text(ProjectEditorStrings.colorUsePlaces(use))
             .foregroundStyle(.secondary)
     }
