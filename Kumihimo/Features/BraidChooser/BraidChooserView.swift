@@ -8,7 +8,9 @@ import SwiftUI
 /// **At the foot of the screen, always there, the way in by stand and thread count**,
 /// with no braid chosen (Task 115, the author: 「ビューポートの最下端のイメージだった。いつも
 /// 同じ場所になるので」). The list scrolls under it, and its last card can still be
-/// scrolled clear of it.
+/// scrolled clear of it. Its text stops at the largest size short of the accessibility
+/// sizes, as the band over the solid does (`ThreadTapHint`): at the largest of those it
+/// was ten lines, and stood over the whole list.
 struct BraidChooserView: View {
     let context: ModelContext
 
@@ -69,6 +71,7 @@ struct BraidChooserView: View {
         }
         .padding()
         .chooserCard()
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .combine)
     }
 }
