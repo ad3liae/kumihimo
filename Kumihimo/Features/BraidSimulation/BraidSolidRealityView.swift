@@ -22,7 +22,7 @@ struct BraidSolidRealityView: UIViewRepresentable {
         Coordinator(controller: controller)
     }
 
-    func makeUIView(context: Context) -> ARView {
+    func makeUIView(context: Context) -> BraidSolidHolder {
         let view = ARView(
             frame: .zero,
             cameraMode: .nonAR,
@@ -67,14 +67,19 @@ struct BraidSolidRealityView: UIViewRepresentable {
 
         context.coordinator.select = select
         context.coordinator.show(section, assignments: assignments, selected: selected, in: view)
-        return view
+        return BraidSolidHolder(view)
     }
 
-    func updateUIView(_ uiView: ARView, context: Context) {
-        updateBackground(of: uiView)
+    func updateUIView(_ holder: BraidSolidHolder, context: Context) {
+        guard let view = holder.solid else { return }
+        updateBackground(of: view)
         context.coordinator.select = select
-        context.coordinator.show(section, assignments: assignments, selected: selected, in: uiView)
+        context.coordinator.show(section, assignments: assignments, selected: selected, in: view)
         context.coordinator.cover(viewportSize)
+    }
+
+    static func dismantleUIView(_ holder: BraidSolidHolder, coordinator: Coordinator) {
+        holder.letGo()
     }
 
     private func updateBackground(of view: ARView) {
