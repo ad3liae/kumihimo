@@ -17,6 +17,7 @@
 ## 言葉の表
 
 「作者」は指示書（[118](../tasks/118-english.md)）で決まったもの、「worker」は訳すときに選んだもの。
+「worker」の行は、2026-12-20 に表と手順の文を読んでもらい、Start from a Stand を除いてそのままで良いと確認を受けた（書名の仮訳と色の英語名も）。
 
 | 日本語 | 英語 | 決めた人・理由 |
 |---|---|---|
@@ -39,7 +40,7 @@
 | Sの組み・Zの組み | S spiral・Z spiral | worker |
 | 組みはじめる | Start Braiding | worker |
 | 最初から | Start Over | worker |
-| 台の種類と使用する糸の本数から選ぶ | Start from a Stand | worker。最大の文字の iPhone で、全部を訳した文は途中で切れた |
+| 台の種類と使用する糸の本数から選ぶ | Start from a Stand | worker。最大の文字の iPhone で、全部を訳した文は途中で切れた。**仮の短い文で、本数の意味が抜けている。** カードが一覧を覆う件を直したら Choose by Stand and Thread Count にする（2026-12-20 の確認） |
 | タップで進む／自動 3秒 | Manual／Auto, 3 s | worker。右肩の札に入る短さで、対になる語 |
 | ハマナカ アメリーエフ《合太》 | Hamanaka Amerry F (sport weight) | worker。**合太 = sport weight は毛糸の太さの目安としての訳で、ハマナカの英語の表記は確かめていない** |
 
