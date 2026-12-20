@@ -17,7 +17,8 @@ final class HomeFlowUITests: XCTestCase {
         element(in: app, identifier: "braid-chooser.colours-only", scrollingIfNeeded: true).tap()
 
         XCTAssertTrue(app.navigationBars["新しい組ひも"].waitForExistence(timeout: 2))
-        XCTAssertTrue(element(in: app, identifier: "project-editor.thread-count-picker").exists)
+        XCTAssertTrue(pickerInTheBar("project-editor.stand-picker", of: app).exists)
+        XCTAssertTrue(pickerInTheBar("project-editor.thread-count-picker", of: app).exists)
     }
 
     func testNewProjectCanBeNamedAndSaved() {
@@ -47,6 +48,9 @@ final class HomeFlowUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["丸源氏・青と白"].waitForExistence(timeout: 2))
         XCTAssertTrue(app.navigationBars["丸源氏・青と白"].buttons["保存"].exists)
         XCTAssertTrue(element(in: app, identifier: "braiding.begin").exists)
+        // Task 121: its braid says its stand and its thread count.
+        XCTAssertFalse(pickerInTheBar("project-editor.stand-picker", of: app).exists)
+        XCTAssertFalse(pickerInTheBar("project-editor.thread-count-picker", of: app).exists)
     }
 
     func testThreadCountReductionDismissesConfirmation() {
@@ -67,7 +71,7 @@ final class HomeFlowUITests: XCTestCase {
         wait(for: [dismissed], timeout: 2)
         XCTAssertFalse(alert.waitForExistence(timeout: 1), "Reduction alert appeared again")
         XCTAssertEqual(
-            element(in: app, identifier: pickerIdentifier).value as? String,
+            pickerInTheBar(pickerIdentifier, of: app).value as? String,
             "4本"
         )
     }
@@ -90,7 +94,7 @@ final class HomeFlowUITests: XCTestCase {
         wait(for: [dismissed], timeout: 2)
         XCTAssertFalse(alert.waitForExistence(timeout: 1), "Reduction alert appeared again")
         XCTAssertEqual(
-            element(in: app, identifier: pickerIdentifier).value as? String,
+            pickerInTheBar(pickerIdentifier, of: app).value as? String,
             "8本"
         )
     }
@@ -434,12 +438,19 @@ final class HomeFlowUITests: XCTestCase {
     /// π/8, the step the buttons turned by, as a drag.
     private static let eighthOfAHalfTurn: CGFloat = (.pi / 8) / 0.008
 
+    /// The stand's or the thread count's menu, in the navigation bar (Task 121).
+    private func pickerInTheBar(_ identifier: String, of app: XCUIApplication) -> XCUIElement {
+        app.navigationBars.descendants(matching: .any)[identifier].firstMatch
+    }
+
     private func selectThreadCount(
         _ count: Int,
         in app: XCUIApplication,
         pickerIdentifier: String
     ) {
-        element(in: app, identifier: pickerIdentifier).tap()
+        let picker = pickerInTheBar(pickerIdentifier, of: app)
+        XCTAssertTrue(picker.waitForExistence(timeout: 3), "Missing element: \(pickerIdentifier)")
+        picker.tap()
         app.buttons["\(count)本"].tap()
     }
 }

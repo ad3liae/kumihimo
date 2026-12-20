@@ -25,7 +25,12 @@ struct ProjectEditorView: View {
         }
         .navigationTitle(store.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { saveToolbar }
+        .toolbar {
+            if store.choosesStandAndThreadCount {
+                StandAndThreadCountToolbar(store: store)
+            }
+            saveToolbar
+        }
         // **Here, not at the card** (Task 120): turning an iPad changes the columns and makes
         // the cards again, and what was opened from one stays open.
         .navigationDestination(item: $store.openedProject) { opened in
@@ -123,8 +128,6 @@ struct ProjectEditorView: View {
     private var singleColumnContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                standSection
-                threadCountSection
                 colorPlacementSection
                 noBraidCard
                 simulationSection
@@ -138,8 +141,6 @@ struct ProjectEditorView: View {
         HStack(alignment: .top, spacing: 24) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    standSection
-                    threadCountSection
                     colorPlacementSection
                 }
                 .padding(.vertical)
@@ -161,50 +162,6 @@ struct ProjectEditorView: View {
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: 1_220, maxHeight: .infinity)
-    }
-
-    /// Round or square (Task 058). **The board below stays round for either**;
-    /// the square stand's picture comes with its first braid.
-    private var standSection: some View {
-        section(ProjectEditorStrings.standSection) {
-            Picker(
-                ProjectEditorStrings.stand,
-                selection: Binding(
-                    get: { store.draft.standKind },
-                    set: store.selectStandKind
-                )
-            ) {
-                ForEach(BraidStandKind.allCases, id: \.self) { kind in
-                    Text(ProjectEditorStrings.standName(kind)).tag(kind)
-                }
-            }
-            .pickerStyle(.menu)
-            .accessibilityIdentifier(ProjectEditorAccessibilityIdentifiers.standPicker)
-            .accessibilityValue(ProjectEditorStrings.standName(store.draft.standKind))
-        }
-    }
-
-    private var threadCountSection: some View {
-        section(ProjectEditorStrings.threadCountSection) {
-            Picker(
-                ProjectEditorStrings.threadCount,
-                selection: Binding(
-                    get: { store.selectedThreadCount },
-                    set: store.requestThreadCount
-                )
-            ) {
-                ForEach(store.threadCountChoices, id: \.self) { count in
-                    Text(ProjectEditorStrings.threadCountValue(count)).tag(count)
-                }
-            }
-            .pickerStyle(.menu)
-            .accessibilityIdentifier(
-                ProjectEditorAccessibilityIdentifiers.threadCountPicker
-            )
-            .accessibilityValue(
-                ProjectEditorStrings.threadCountValue(store.selectedThreadCount)
-            )
-        }
     }
 
     private var colorPlacementSection: some View {
@@ -232,24 +189,34 @@ struct ProjectEditorView: View {
         }
     }
 
+    /// **「保存」 is always in sight** (the specification): from iOS 27 a bar with no room
+    /// for everything puts some of it into 「…」, and it took what is last.
     @ToolbarContentBuilder
     private var saveToolbar: some ToolbarContent {
         if store.showsSaveToolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                if store.isExistingProject {
-                    Menu {
-                        Button(ProjectEditorStrings.overwrite, action: store.overwrite)
-                            .disabled(!store.canOverwrite)
-                        Button(ProjectEditorStrings.saveAs, action: store.presentDuplicateSaveSheet)
-                            .disabled(!store.canSave)
-                    } label: {
-                        Text(ProjectEditorStrings.save)
-                    }
-                    .disabled(store.isSaving)
-                } else {
-                    Button(ProjectEditorStrings.save, action: store.presentNewSaveSheet)
+            if #available(iOS 27, *) {
+                saveItem.visibilityPriority(.high)
+            } else {
+                saveItem
+            }
+        }
+    }
+
+    private var saveItem: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            if store.isExistingProject {
+                Menu {
+                    Button(ProjectEditorStrings.overwrite, action: store.overwrite)
+                        .disabled(!store.canOverwrite)
+                    Button(ProjectEditorStrings.saveAs, action: store.presentDuplicateSaveSheet)
                         .disabled(!store.canSave)
+                } label: {
+                    Text(ProjectEditorStrings.save)
                 }
+                .disabled(store.isSaving)
+            } else {
+                Button(ProjectEditorStrings.save, action: store.presentNewSaveSheet)
+                    .disabled(!store.canSave)
             }
         }
     }

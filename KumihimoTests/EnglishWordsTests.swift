@@ -86,4 +86,11 @@ struct EnglishWordsTests {
         #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: moves.count)]
             == ["Round 12", "·", "Move 3 of 4"])
     }
+
+    /// Task 121: **a stand's name begins with a capital on its button, and nowhere else.**
+    @Test(.enabled(if: Bundle.main.preferredLocalizations.first == "en"))
+    func aStandIsCapitalOnItsButtonOnly() {
+        #expect(BraidStandKind.allCases.map(ProjectEditorStrings.standLabel) == ["Marudai", "Kakudai"])
+        #expect(BraidStandKind.allCases.map(ProjectEditorStrings.standName) == ["marudai", "kakudai"])
+    }
 }
