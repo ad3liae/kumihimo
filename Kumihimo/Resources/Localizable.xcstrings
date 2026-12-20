@@ -1,0 +1,2829 @@
+{
+  "sourceLanguage" : "ja",
+  "strings" : {
+    "book.citation %@ %@" : {
+      "comment" : "Book, pages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "『%1$@』%2$@"
+          }
+        }
+      }
+    },
+    "book.kumihimoOnTheDisk" : {
+      "comment" : "The Japanese title stays, with a working translation after it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクで組紐、はじめませんか"
+          }
+        }
+      }
+    },
+    "book.page %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.%lld"
+          }
+        }
+      }
+    },
+    "book.pages %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.%1$lld–%2$lld"
+          }
+        }
+      }
+    },
+    "book.recipeBook" : {
+      "comment" : "The Japanese title stays, with a working translation after it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "うつくしい組ひもと小物のレシピ"
+          }
+        }
+      }
+    },
+    "book.source %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出典：%@"
+          }
+        }
+      }
+    },
+    "book.textbook" : {
+      "comment" : "The Japanese title stays, with a working translation after it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "かわいい組ひもの教科書"
+          }
+        }
+      }
+    },
+    "braid.hira-genji-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平源氏組"
+          }
+        }
+      }
+    },
+    "braid.hira-genji-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平源氏"
+          }
+        }
+      }
+    },
+    "braid.hira-genji-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.96–97"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛ねじり組Z"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛ねじりZ"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.88"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-s-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛ねじり組S"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-s-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛ねじりS"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri-s-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.89"
+          }
+        }
+      }
+    },
+    "braid.jyuroku-kongo-nejiri.namePages" : {
+      "comment" : "Where the recipe book prints the name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.65"
+          }
+        }
+      }
+    },
+    "braid.kaku-yatsu-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角八つ組"
+          }
+        }
+      }
+    },
+    "braid.kaku-yatsu-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角八つ"
+          }
+        }
+      }
+    },
+    "braid.kaku-yatsu-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.58–59"
+          }
+        }
+      }
+    },
+    "braid.maru-genji-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸源氏組"
+          }
+        }
+      }
+    },
+    "braid.maru-genji-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸源氏"
+          }
+        }
+      }
+    },
+    "braid.maru-genji-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.94–95"
+          }
+        }
+      }
+    },
+    "braid.maru-yotsu-4.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸四つ組"
+          }
+        }
+      }
+    },
+    "braid.maru-yotsu-4.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸四つ"
+          }
+        }
+      }
+    },
+    "braid.maru-yotsu-4.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.52 "
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-gaeshi-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛返し組"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-gaeshi-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛返し"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-gaeshi-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.38–39（8S&Z-スパイラル）"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-s-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛組S"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-s-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛S"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-s-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.37（8S-スパイラル）"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-z-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛組Z"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-z-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ金剛Z"
+          }
+        }
+      }
+    },
+    "braid.yatsu-kongo-z-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.36（8Z-スパイラル）"
+          }
+        }
+      }
+    },
+    "braiding.accessibilityValue %@ %@" : {
+      "comment" : "The round, then the move.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@"
+          }
+        }
+      }
+    },
+    "braiding.begin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組みはじめる"
+          }
+        }
+      }
+    },
+    "braiding.dan %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 段目"
+          }
+        }
+      }
+    },
+    "braiding.keepError.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集画面を閉じると、この回に組んだ分の記録が消えます。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "braiding.keepError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どこまで組んだかを保存できませんでした"
+          }
+        }
+      }
+    },
+    "braiding.overwriteAndBegin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上書き保存して始める"
+          }
+        }
+      }
+    },
+    "braiding.pace" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進め方"
+          }
+        }
+      }
+    },
+    "braiding.pace.auto %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動 %lld秒"
+          }
+        }
+      }
+    },
+    "braiding.pace.taps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップで進む"
+          }
+        }
+      }
+    },
+    "braiding.paceChoice.auto %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動で進む（1手 %lld秒）"
+          }
+        }
+      }
+    },
+    "braiding.paceChoice.taps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップで1手ずつ"
+          }
+        }
+      }
+    },
+    "braiding.place %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@段目"
+          }
+        }
+      }
+    },
+    "braiding.place.handOver %@ %@" : {
+      "comment" : "The round, then the name of what follows it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@段目のあとの%2$@"
+          }
+        }
+      }
+    },
+    "braiding.saveFirst.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どこまで組んだかは、保存した作品に残します。"
+          }
+        }
+      }
+    },
+    "braiding.saveFirst.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どこまで組んだかを残せるように、先に作品を保存します。保存すると、組みはじめます。"
+          }
+        }
+      }
+    },
+    "braiding.saveFirst.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を保存してから組みはじめます"
+          }
+        }
+      }
+    },
+    "braiding.startAgain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初から"
+          }
+        }
+      }
+    },
+    "braiding.startAgain.confirm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初からにする"
+          }
+        }
+      }
+    },
+    "braiding.startAgain.message %@ %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$lld手目まで来た記録が消えます。"
+          }
+        }
+      }
+    },
+    "braiding.startAgain.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初からにしますか？"
+          }
+        }
+      }
+    },
+    "braiding.tapForward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面のどこをタップしても1手進みます"
+          }
+        }
+      }
+    },
+    "braiding.tapPause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップで一時停止"
+          }
+        }
+      }
+    },
+    "braiding.tapResume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップで動かす"
+          }
+        }
+      }
+    },
+    "chooser.card.accessibilityLabel %@ %@ %@" : {
+      "comment" : "Braid, thread count and stand, kind of cord.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@、%3$@"
+          }
+        }
+      }
+    },
+    "chooser.coloursOnly.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み方はあとで選べます"
+          }
+        }
+      }
+    },
+    "chooser.coloursOnly.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台の種類と使用する糸の本数から選ぶ"
+          }
+        }
+      }
+    },
+    "chooser.facts %@ %@" : {
+      "comment" : "Thread count, then stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "chooser.start.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見本の配色で始めます"
+          }
+        }
+      }
+    },
+    "chooser.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み方を選ぶ"
+          }
+        }
+      }
+    },
+    "color.501" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフホワイト"
+          }
+        }
+      }
+    },
+    "color.502" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レモン"
+          }
+        }
+      }
+    },
+    "color.503" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マスタード"
+          }
+        }
+      }
+    },
+    "color.504" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピーチ"
+          }
+        }
+      }
+    },
+    "color.505" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ローズ"
+          }
+        }
+      }
+    },
+    "color.506" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オレンジ"
+          }
+        }
+      }
+    },
+    "color.507" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "朱赤"
+          }
+        }
+      }
+    },
+    "color.508" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "赤"
+          }
+        }
+      }
+    },
+    "color.509" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワイン"
+          }
+        }
+      }
+    },
+    "color.510" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぶどう"
+          }
+        }
+      }
+    },
+    "color.511" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紫"
+          }
+        }
+      }
+    },
+    "color.512" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水色"
+          }
+        }
+      }
+    },
+    "color.513" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青"
+          }
+        }
+      }
+    },
+    "color.514" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紺"
+          }
+        }
+      }
+    },
+    "color.515" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "青緑"
+          }
+        }
+      }
+    },
+    "color.516" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黄緑"
+          }
+        }
+      }
+    },
+    "color.517" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薄緑"
+          }
+        }
+      }
+    },
+    "color.518" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "緑"
+          }
+        }
+      }
+    },
+    "color.519" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "焦げ茶"
+          }
+        }
+      }
+    },
+    "color.520" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャメル"
+          }
+        }
+      }
+    },
+    "color.521" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グレージュ"
+          }
+        }
+      }
+    },
+    "color.522" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライトグレー"
+          }
+        }
+      }
+    },
+    "color.523" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グレー"
+          }
+        }
+      }
+    },
+    "color.524" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "黒"
+          }
+        }
+      }
+    },
+    "color.525" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "赤紫"
+          }
+        }
+      }
+    },
+    "color.526" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャコール"
+          }
+        }
+      }
+    },
+    "color.527" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マリンブルー"
+          }
+        }
+      }
+    },
+    "color.528" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ターコイズ"
+          }
+        }
+      }
+    },
+    "color.529" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ベージュ"
+          }
+        }
+      }
+    },
+    "color.530" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薄黄緑"
+          }
+        }
+      }
+    },
+    "color.accessibilityLabel %@ %@" : {
+      "comment" : "The maker's number, then what the color is called here.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@"
+          }
+        }
+      }
+    },
+    "color.catalogueName" : {
+      "comment" : "The yarn the colors are of.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハマナカ アメリーエフ《合太》"
+          }
+        }
+      }
+    },
+    "color.namesNote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "番号はハマナカの色番号です。呼び名は目安で、公式の色名ではありません。"
+          }
+        }
+      }
+    },
+    "common.cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "common.close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        }
+      }
+    },
+    "common.loading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中"
+          }
+        }
+      }
+    },
+    "common.retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        }
+      }
+    },
+    "cordShape.flat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平たい紐"
+          }
+        }
+      }
+    },
+    "cordShape.round" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸い紐"
+          }
+        }
+      }
+    },
+    "cordShape.square" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "四角い紐"
+          }
+        }
+      }
+    },
+    "cordShape.twistedFlat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ねじれた平紐"
+          }
+        }
+      }
+    },
+    "editor.board.accessibilityLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組ひも台の糸配置"
+          }
+        }
+      }
+    },
+    "editor.braidNotes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組みについて"
+          }
+        }
+      }
+    },
+    "editor.braidingNotKept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存すると、どこまで組んだかが残ります"
+          }
+        }
+      }
+    },
+    "editor.chooseColor.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸の色"
+          }
+        }
+      }
+    },
+    "editor.colorPlacement.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色の配置"
+          }
+        }
+      }
+    },
+    "editor.copyName %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のコピー"
+          }
+        }
+      }
+    },
+    "editor.loadError.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作品が削除されたか、保存データを読み込めませんでした。"
+          }
+        }
+      }
+    },
+    "editor.loadError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作品を読み込めませんでした"
+          }
+        }
+      }
+    },
+    "editor.newProject.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい組ひも"
+          }
+        }
+      }
+    },
+    "editor.noBraid.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台と本数、色の組み合わせだけを保存します"
+          }
+        }
+      }
+    },
+    "editor.noBraid.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み方を選ばない"
+          }
+        }
+      }
+    },
+    "editor.noCompatible.round" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4本・8本・16本を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
+          }
+        }
+      }
+    },
+    "editor.noCompatible.square" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸台を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
+          }
+        }
+      }
+    },
+    "editor.noCompatible.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この台と本数の組み方はまだありません"
+          }
+        }
+      }
+    },
+    "editor.nothingDraws" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組み方の立体はまだ描けません"
+          }
+        }
+      }
+    },
+    "editor.otherBraids.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組み方に切り替えます"
+          }
+        }
+      }
+    },
+    "editor.otherBraids.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この配色のほかの組み方"
+          }
+        }
+      }
+    },
+    "editor.overwrite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上書き保存"
+          }
+        }
+      }
+    },
+    "editor.projectName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作品名"
+          }
+        }
+      }
+    },
+    "editor.reduceThreads.confirm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減らす"
+          }
+        }
+      }
+    },
+    "editor.reduceThreads.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減らした位置の色は失われます。"
+          }
+        }
+      }
+    },
+    "editor.reduceThreads.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸の本数を減らしますか？"
+          }
+        }
+      }
+    },
+    "editor.resetView" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正面に戻す"
+          }
+        }
+      }
+    },
+    "editor.rotateLeft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左へ回転"
+          }
+        }
+      }
+    },
+    "editor.rotateRight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右へ回転"
+          }
+        }
+      }
+    },
+    "editor.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        }
+      }
+    },
+    "editor.saveAs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前をつけて保存…"
+          }
+        }
+      }
+    },
+    "editor.saveAs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前をつけて保存"
+          }
+        }
+      }
+    },
+    "editor.saveError.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集内容は残っています。もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "editor.saveError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存できませんでした"
+          }
+        }
+      }
+    },
+    "editor.saveNew.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作品を保存"
+          }
+        }
+      }
+    },
+    "editor.selectThread.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紐の糸をタップすると、色を変えられます"
+          }
+        }
+      }
+    },
+    "editor.selection.notSelected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選択"
+          }
+        }
+      }
+    },
+    "editor.selection.selected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択中"
+          }
+        }
+      }
+    },
+    "editor.simulation.calculating" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成イメージを計算中"
+          }
+        }
+      }
+    },
+    "editor.simulation.failed.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "配色はこのまま保存できます。"
+          }
+        }
+      }
+    },
+    "editor.simulation.failed.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成イメージを生成できませんでした"
+          }
+        }
+      }
+    },
+    "editor.simulation.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み方別のシミュレーション結果"
+          }
+        }
+      }
+    },
+    "editor.solid.accessibilityHint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます。糸は台の玉から選べます"
+          }
+        }
+      }
+    },
+    "editor.solid.gestureHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸をタップで選択・1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
+          }
+        }
+      }
+    },
+    "editor.solid.renderComplete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示完了"
+          }
+        }
+      }
+    },
+    "editor.solid.renderPending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示準備中"
+          }
+        }
+      }
+    },
+    "editor.stand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台"
+          }
+        }
+      }
+    },
+    "editor.stand.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組ひも台"
+          }
+        }
+      }
+    },
+    "editor.surface.accessibilityLabel %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の立体完成イメージ"
+          }
+        }
+      }
+    },
+    "editor.thread.accessibilityLabel %lld %@" : {
+      "comment" : "The thread's place on the stand, then its color.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸%1$lld、%2$@"
+          }
+        }
+      }
+    },
+    "editor.thread.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダブルタップで色を変更"
+          }
+        }
+      }
+    },
+    "editor.threadColor.title %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸%lldの色"
+          }
+        }
+      }
+    },
+    "editor.threadCount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本数"
+          }
+        }
+      }
+    },
+    "editor.threadCount.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸の本数"
+          }
+        }
+      }
+    },
+    "editor.threadCount.value %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld本"
+          }
+        }
+      }
+    },
+    "editor.unhandledBraid.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組みは今は扱っていません。組み方・本数・台を変えるまで、保存した内容はそのまま残ります。"
+          }
+        }
+      }
+    },
+    "home.create.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "色や組み方を選んで作成"
+          }
+        }
+      }
+    },
+    "home.create.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しく編む"
+          }
+        }
+      }
+    },
+    "home.delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
+          }
+        }
+      }
+    },
+    "home.deleteConfirmation.title %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”を削除しますか？"
+          }
+        }
+      }
+    },
+    "home.deleteError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できませんでした"
+          }
+        }
+      }
+    },
+    "home.empty.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しく編むを選んで、最初の組紐を作ってみましょう。"
+          }
+        }
+      }
+    },
+    "home.empty.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した組紐はまだありません"
+          }
+        }
+      }
+    },
+    "home.loadError.message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間をおいて、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "home.loadError.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した組紐を読み込めませんでした"
+          }
+        }
+      }
+    },
+    "home.openProject.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編集画面を開きます"
+          }
+        }
+      }
+    },
+    "home.project.accessibilityLabel %@ %@ %@ %lld %@" : {
+      "comment" : "Project, braid, stand, thread count, date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@、%3$@、糸%4$lld本、最終更新 %5$@"
+          }
+        }
+      }
+    },
+    "home.project.summary %@ %@ %@" : {
+      "comment" : "Braid, stand, threads.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ・ %2$@ ・ %3$@"
+          }
+        }
+      }
+    },
+    "home.savedProjects" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存した組紐"
+          }
+        }
+      }
+    },
+    "home.threadCount %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸 %lld本"
+          }
+        }
+      }
+    },
+    "home.title" : {
+      "comment" : "The app's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組ひも"
+          }
+        }
+      }
+    },
+    "notice.joined %@ %@" : {
+      "comment" : "Two sentences one after the other.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
+    "notice.name %@ %@" : {
+      "comment" : "Book, page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前は『%1$@』%2$@から。"
+          }
+        }
+      }
+    },
+    "notice.solid.alike" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+          }
+        }
+      }
+    },
+    "notice.solid.crossingHalf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立体は、横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+          }
+        }
+      }
+    },
+    "notice.steps %@ %@" : {
+      "comment" : "Book, pages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手順は『%1$@』%2$@から。"
+          }
+        }
+      }
+    },
+    "pattern.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裏"
+          }
+        }
+      }
+    },
+    "pattern.figure.accessibilityLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み上がりの模様図"
+          }
+        }
+      }
+    },
+    "pattern.front" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表"
+          }
+        }
+      }
+    },
+    "pattern.noEstimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この図は手順表から導いた通り道・上下・位相だけで描いています。寸法の推定を含みません。"
+          }
+        }
+      }
+    },
+    "pattern.nothingToShow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組み方の模様図は描けません"
+          }
+        }
+      }
+    },
+    "pattern.tubeUnsettled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鏡像は一致とみなしています。列の並び順は未決です。"
+          }
+        }
+      }
+    },
+    "project.defaultName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称未設定"
+          }
+        }
+      }
+    },
+    "project.undecidedBraid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "組み方未選択"
+          }
+        }
+      }
+    },
+    "stand.round" : {
+      "comment" : "The round stand. Kept in Japanese in English, in lower case.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸台"
+          }
+        }
+      }
+    },
+    "stand.square" : {
+      "comment" : "The square stand. Kept in Japanese in English, in lower case.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "角台"
+          }
+        }
+      }
+    },
+    "steps.accessibilityValue %@ %@" : {
+      "comment" : "The count, then the move.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@。%2$@"
+          }
+        }
+      }
+    },
+    "steps.and %@ %@" : {
+      "comment" : "What one thread of a move does, then the other.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@"
+          }
+        }
+      }
+    },
+    "steps.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1手戻る"
+          }
+        }
+      }
+    },
+    "steps.count %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld 手目"
+          }
+        }
+      }
+    },
+    "steps.danName %@ %lld %lld" : {
+      "comment" : "A part of the braid, its moves, how many times they are worked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（この%2$lld手を%3$lld回くり返す）"
+          }
+        }
+      }
+    },
+    "steps.disk.atOnce %@" : {
+      "comment" : "A move of two threads: what each does, joined by steps.and.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "steps.disk.carry %@ %@ %@" : {
+      "comment" : "On the disk: the thread's place, the way it goes, the place it goes to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の糸を、%2$@%3$@へ"
+          }
+        }
+      }
+    },
+    "steps.disk.handOver %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の糸を、隣の糸を越えて%2$@へ"
+          }
+        }
+      }
+    },
+    "steps.disk.one %@ %@ %@" : {
+      "comment" : "One thread of a move of two. On the disk: the thread's place, the way it goes, the place it goes to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の糸を%2$@%3$@へ"
+          }
+        }
+      }
+    },
+    "steps.end.far" : {
+      "comment" : "Which end of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "奥"
+          }
+        }
+      }
+    },
+    "steps.end.left" : {
+      "comment" : "Which end of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左端"
+          }
+        }
+      }
+    },
+    "steps.end.near" : {
+      "comment" : "Which end of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手前"
+          }
+        }
+      }
+    },
+    "steps.end.right" : {
+      "comment" : "Which end of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右端"
+          }
+        }
+      }
+    },
+    "steps.face.1" : {
+      "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1面"
+          }
+        }
+      }
+    },
+    "steps.face.1.label" : {
+      "comment" : "The same side, as it is marked round the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1面"
+          }
+        }
+      }
+    },
+    "steps.face.2" : {
+      "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2面"
+          }
+        }
+      }
+    },
+    "steps.face.2.label" : {
+      "comment" : "The same side, as it is marked round the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2面"
+          }
+        }
+      }
+    },
+    "steps.face.3" : {
+      "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3面"
+          }
+        }
+      }
+    },
+    "steps.face.3.label" : {
+      "comment" : "The same side, as it is marked round the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3面"
+          }
+        }
+      }
+    },
+    "steps.face.4" : {
+      "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4面"
+          }
+        }
+      }
+    },
+    "steps.face.4.label" : {
+      "comment" : "The same side, as it is marked round the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4面"
+          }
+        }
+      }
+    },
+    "steps.face.other %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld面"
+          }
+        }
+      }
+    },
+    "steps.forward" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1手進む"
+          }
+        }
+      }
+    },
+    "steps.hand.left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左手"
+          }
+        }
+      }
+    },
+    "steps.hand.right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右手"
+          }
+        }
+      }
+    },
+    "steps.handOver" : {
+      "comment" : "Between the S and the Z spiral.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "持ち替え"
+          }
+        }
+      }
+    },
+    "steps.hands %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "steps.named %@ %@" : {
+      "comment" : "A part of the braid, then the move.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：%2$@"
+          }
+        }
+      }
+    },
+    "steps.ordinal.nth %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld番目"
+          }
+        }
+      }
+    },
+    "steps.ordinal.second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2番目"
+          }
+        }
+      }
+    },
+    "steps.ordinal.third" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3番目"
+          }
+        }
+      }
+    },
+    "steps.pick.far" : {
+      "comment" : "Which thread of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "奥"
+          }
+        }
+      }
+    },
+    "steps.pick.fromEnd %@ %@" : {
+      "comment" : "Which thread of a side, counted from an end: the end, the ordinal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@から%2$@"
+          }
+        }
+      }
+    },
+    "steps.pick.left" : {
+      "comment" : "Which thread of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左端"
+          }
+        }
+      }
+    },
+    "steps.pick.near" : {
+      "comment" : "Which thread of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手前"
+          }
+        }
+      }
+    },
+    "steps.pick.right" : {
+      "comment" : "Which thread of a side.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右端"
+          }
+        }
+      }
+    },
+    "steps.place %lld" : {
+      "comment" : "A numbered place round the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所%lld"
+          }
+        }
+      }
+    },
+    "steps.place.beside %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所%lldの隣"
+          }
+        }
+      }
+    },
+    "steps.repeated %@ %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（この%2$lld手を%3$lld回くり返した）"
+          }
+        }
+      }
+    },
+    "steps.repeating %@ %lld %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（この%2$lld手をくり返す %3$lld / %4$lld）"
+          }
+        }
+      }
+    },
+    "steps.round.anticlockwise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反時計回り、同時に"
+          }
+        }
+      }
+    },
+    "steps.round.clockwise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時計回り、同時に"
+          }
+        }
+      }
+    },
+    "steps.setting" : {
+      "comment" : "Setting the threads back in the starting form once a round is done.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置をそろえる"
+          }
+        }
+      }
+    },
+    "steps.side.far" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "奥"
+          }
+        }
+      }
+    },
+    "steps.side.left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左"
+          }
+        }
+      }
+    },
+    "steps.side.near" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手前"
+          }
+        }
+      }
+    },
+    "steps.side.right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右"
+          }
+        }
+      }
+    },
+    "steps.stand.accessibilityLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸台を上から見た、玉を動かす手順"
+          }
+        }
+      }
+    },
+    "steps.stand.each %@ %@" : {
+      "comment" : "On the marudai. What each thread does, joined by steps.and; then the hands or the way round.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@（%2$@）"
+          }
+        }
+      }
+    },
+    "steps.stand.one %@ %@" : {
+      "comment" : "On the marudai. One thread of a move: which, and where to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@を%2$@へ"
+          }
+        }
+      }
+    },
+    "steps.stand.toCentre %@ %@ %@ %@ %@" : {
+      "comment" : "On the marudai. Side taken from, the two threads, side laid on, hands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@と%3$@の糸を、%4$@の中央へ（%5$@）"
+          }
+        }
+      }
+    },
+    "steps.stand.toEnds %@ %@ %@ %@ %@ %@ %@" : {
+      "comment" : "On the marudai. Side taken from, the two threads, side laid on, its two ends, hands.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@と%3$@の糸を、%4$@の%5$@と%6$@へ（%7$@）"
+          }
+        }
+      }
+    },
+    "steps.table.s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sの組み"
+          }
+        }
+      }
+    },
+    "steps.table.z" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zの組み"
+          }
+        }
+      }
+    },
+    "steps.thread.middle %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の中央の糸"
+          }
+        }
+      }
+    },
+    "steps.thread.only %@" : {
+      "comment" : "A side's one thread.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の糸"
+          }
+        }
+      }
+    },
+    "steps.thread.picked %@ %@" : {
+      "comment" : "Side, then which thread of it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@の糸"
+          }
+        }
+      }
+    },
+    "steps.to.centre %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@の中央"
+          }
+        }
+      }
+    },
+    "steps.to.end %@ %@" : {
+      "comment" : "Side, then which end of it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@"
+          }
+        }
+      }
+    },
+    "steps.to.insideEnd %@ %@ %@" : {
+      "comment" : "Side, the thread at its end, the side of that thread.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の%2$@の糸の%3$@側"
+          }
+        }
+      }
+    },
+    "steps.way.across" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中央を横切って"
+          }
+        }
+      }
+    },
+    "steps.way.anticlockwise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左回りに"
+          }
+        }
+      }
+    },
+    "steps.way.clockwise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右回りに"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
