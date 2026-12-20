@@ -1,0 +1,89 @@
+import Foundation
+import Testing
+@testable import Kumihimo
+
+/// Task 118: the app in English.
+struct EnglishWordsTests {
+    // MARK: Whatever language the tests run in
+
+    /// **Nothing is left untranslated**: the two languages have the same words in the
+    /// app as built, where one with no English would be missing, and no Japanese is left
+    /// in the English but the books' own titles.
+    @Test func everyWordHasItsEnglish() throws {
+        let (japanese, english) = (try words("ja"), try words("en"))
+        #expect(japanese.count > 200)
+        #expect(Set(japanese.keys).symmetricDifference(english.keys) == [])
+        for (key, word) in english {
+            #expect(!word.isEmpty, "\(key)")
+            if !key.hasPrefix("book.") {
+                #expect(word.range(of: "[\\p{Han}\\p{Hiragana}\\p{Katakana}]", options: .regularExpression) == nil, "\(key): \(word)")
+            }
+        }
+        #expect(try words("ja", "InfoPlist")["CFBundleDisplayName"] == "組ひも")
+        #expect(try words("en", "InfoPlist")["CFBundleDisplayName"] == "Kumihimo")
+    }
+
+    /// **A device in neither language reads English**: the system falls back to the app's
+    /// development region, which the target sets apart from the catalogue's Japanese.
+    @Test func anotherLanguageFallsBackToEnglish() {
+        #expect(Bundle.main.developmentLocalization == "en")
+    }
+
+    /// **What a project is saved under is the Japanese name in every language**, as the
+    /// projects saved before there was an English have it, so that they open in both.
+    @Test func aProjectIsSavedUnderTheJapaneseName() throws {
+        let japanese = try words("ja")
+        for preset in BraidPresetCatalog.presets {
+            #expect(preset.savedName == japanese["braid.\(preset.id.rawValue).name"], "\(preset.id.rawValue)")
+        }
+        #expect(KumihimoProject.undecidedBraidName == japanese["project.undecidedBraid"])
+    }
+
+    /// A language's words as the app carries them, by their keys: the plain ones, and those
+    /// that change with a number by the form for many.
+    private func words(_ language: String, _ table: String = "Localizable") throws -> [String: String] {
+        let folder = try #require(Bundle.main.url(forResource: language, withExtension: "lproj"))
+        func read(_ name: String) throws -> [String: Any]? {
+            guard let data = try? Data(contentsOf: folder.appending(path: name)) else { return nil }
+            return try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+        }
+        var words = try #require(try read("\(table).strings") as? [String: String])
+        for (key, entry) in try read("\(table).stringsdict") ?? [:] {
+            let forms = try #require(entry as? [String: Any])
+            words[key] = forms.values
+                .compactMap { ($0 as? [String: String])?["other"] ?? $0 as? String }
+                .sorted().joined(separator: " ")
+        }
+        return words
+    }
+
+    // MARK: In English only
+
+    /// **Every move of a round, as it is read beside the stand.** Run with
+    /// `-testLanguage en -testRegion US`; skipped in Japanese, whose sentences
+    /// `BraidStepStageTests` has.
+    @Test(.enabled(if: Bundle.main.preferredLocalizations.first == "en"), arguments: [
+        ("yatsu-kongo-s-8", [
+            "Move the thread at 5 counterclockwise to the spot beside 2",
+            "Move the thread at 1 counterclockwise to the spot beside 6",
+            "Move the thread at 3 counterclockwise to the spot beside 8",
+            "Move the thread at 7 counterclockwise to the spot beside 4",
+        ]),
+        ("maru-genji-16", [
+            "Move the leftmost and rightmost South threads to the center of North (left hand, right hand)",
+            "Move the leftmost and rightmost North threads to the center of South (left hand, right hand)",
+            "Move the farthest and nearest East threads to the center of West (right hand, left hand)",
+            "Move the farthest and nearest West threads to the center of East (right hand, left hand)",
+        ]),
+    ])
+    func everyMoveReadsInEnglish(braid: String, moves: [String]) throws {
+        let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == braid })
+        let stand = try #require(BraidMethodCatalog.stand(for: recipe))
+        let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
+        let round = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
+        #expect(round.filter { !$0.isSetting }.map(\.sentence) == moves)
+        #expect(round.filter(\.isSetting).map(\.sentence) == ["Line up the threads"])
+        #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: moves.count)]
+            == ["Round 12", "·", "Move 3 of 4"])
+    }
+}

@@ -1,107 +1,109 @@
 import Foundation
 
 enum ProjectEditorStrings {
-    static let newProjectTitle = "新しい組ひも"
-    static let save = "保存"
-    static let overwrite = "上書き保存"
-    static let saveAs = "名前をつけて保存…"
-    static let saveNewTitle = "作品を保存"
-    static let saveAsTitle = "名前をつけて保存"
-    static let projectName = "作品名"
-    static let cancel = "キャンセル"
-    static let standSection = "組ひも台"
-    static let stand = "台"
-    static let threadCountSection = "糸の本数"
-    static let threadCount = "本数"
-    static let colorPlacementSection = "色の配置"
-    static let boardAccessibilityLabel = "組ひも台の糸配置"
-    static let chooseColorTitle = "糸の色"
-    static let simulationSection = "組み方別のシミュレーション結果"
+    static let newProjectTitle = String(localized: "editor.newProject.title")
+    static let save = String(localized: "editor.save")
+    static let overwrite = String(localized: "editor.overwrite")
+    static let saveAs = String(localized: "editor.saveAs")
+    static let saveNewTitle = String(localized: "editor.saveNew.title")
+    static let saveAsTitle = String(localized: "editor.saveAs.title")
+    static let projectName = String(localized: "editor.projectName")
+    static let cancel = String(localized: "common.cancel")
+    static let standSection = String(localized: "editor.stand.section")
+    static let stand = String(localized: "editor.stand")
+    static let threadCountSection = String(localized: "editor.threadCount.section")
+    static let threadCount = String(localized: "editor.threadCount")
+    static let colorPlacementSection = String(localized: "editor.colorPlacement.section")
+    static let boardAccessibilityLabel = String(localized: "editor.board.accessibilityLabel")
+    static let chooseColorTitle = String(localized: "editor.chooseColor.title")
+    static let simulationSection = String(localized: "editor.simulation.section")
     /// The editor of a project with its braid: the other braids of its stand and thread
     /// count, under the stand (Task 116; until then 「この配色でほかの組み方と比べる」, shut,
     /// Task 107).
-    static let otherBraidsSection = "この配色のほかの組み方"
-    static let otherBraidHint = "この組み方に切り替えます"
+    static let otherBraidsSection = String(localized: "editor.otherBraids.section")
+    static let otherBraidHint = String(localized: "editor.otherBraids.hint")
     /// Beside 「組みはじめる」 while the project has never been saved (Task 116).
-    static let braidingNotKeptNote = "保存すると、どこまで組んだかが残ります"
-    static let simulationCalculating = "完成イメージを計算中"
-    static let simulationFailedTitle = "完成イメージを生成できませんでした"
-    static let simulationFailedMessage = "配色はこのまま保存できます。"
-    static let noCompatiblePresetTitle = "この台と本数の組み方はまだありません"
+    static let braidingNotKeptNote = String(localized: "editor.braidingNotKept")
+    static let simulationCalculating = String(localized: "editor.simulation.calculating")
+    static let simulationFailedTitle = String(localized: "editor.simulation.failed.title")
+    static let simulationFailedMessage = String(localized: "editor.simulation.failed.message")
+    static let noCompatiblePresetTitle = String(localized: "editor.noCompatible.title")
     /// **What to try instead depends on the stand.** On a round stand another
     /// thread count has braids; a square stand has none yet at any count, so
     /// pointing it at sixteen would send the reader nowhere.
     static func noCompatiblePresetMessage(standKind: BraidStandKind) -> String {
         switch standKind {
         case .round:
-            "4本・8本・16本を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
+            String(localized: "editor.noCompatible.round")
         case .square:
-            "丸台を選ぶと、完成イメージを表示できます。配色はこのまま保存できます。"
+            String(localized: "editor.noCompatible.square")
         }
     }
     /// The card for choosing no braid (Task 058 追補1). What a project saved this
-    /// way is called on the home screen is `KumihimoProject.undecidedBraidName`.
-    static let noBraidTitle = "組み方を選ばない"
-    static let noBraidMessage = "台と本数、色の組み合わせだけを保存します"
+    /// way is called on the home screen is `KumihimoProject.undecidedBraidDisplayName`.
+    static let noBraidTitle = String(localized: "editor.noBraid.title")
+    static let noBraidMessage = String(localized: "editor.noBraid.message")
     /// A braid a project was saved with and the app has since let go of (Task 098).
-    static let unhandledBraidMessage = "この組みは今は扱っていません。組み方・本数・台を変えるまで、保存した内容はそのまま残ります。"
-    static let selectionSelected = "選択中"
-    static let selectionNotSelected = "未選択"
+    static let unhandledBraidMessage = String(localized: "editor.unhandledBraid.message")
+    static let selectionSelected = String(localized: "editor.selection.selected")
+    static let selectionNotSelected = String(localized: "editor.selection.notSelected")
     /// A braid the app cannot draw in three dimensions yet. **Short**, because it
     /// sits in the space where the braid would be.
-    static let nothingDrawsThisBraid = "この組み方の立体はまだ描けません"
+    static let nothingDrawsThisBraid = String(localized: "editor.nothingDraws")
 
-    static let solidGestureHelp = "糸をタップで選択・1本指で左右に回転・ピンチで拡大縮小・ダブルタップで正面に戻ります"
-    static let solidAccessibilityHint = "横ドラッグで回転、ピンチで拡大縮小、ダブルタップで正面に戻ります。操作のメニューからも回転できます。糸は台の玉から選べます"
+    static let solidGestureHelp = String(localized: "editor.solid.gestureHelp")
+    static let solidAccessibilityHint = String(localized: "editor.solid.accessibilityHint")
     /// The ⓘ beside the braid's name: how far the braid has been checked, and how
     /// to turn the solid (Task 106).
-    static let braidNotes = "この組みについて"
-    static let selectThreadHint = "紐の糸をタップすると、色を変えられます"
-    static let solidRenderComplete = "表示完了"
-    static let solidRenderPending = "表示準備中"
+    static let braidNotes = String(localized: "editor.braidNotes")
+    static let selectThreadHint = String(localized: "editor.selectThread.hint")
+    static let solidRenderComplete = String(localized: "editor.solid.renderComplete")
+    static let solidRenderPending = String(localized: "editor.solid.renderPending")
     /// Built from the name the recipe carries, so a new braid needs no new wording.
-    static func surfaceAccessibilityLabel(_ name: String) -> String { "\(name)の立体完成イメージ" }
+    static func surfaceAccessibilityLabel(_ name: String) -> String {
+        String(localized: "editor.surface.accessibilityLabel \(name)")
+    }
 
     /// The canvas's custom actions for VoiceOver (Task 060). There are no
     /// buttons with these names any more.
-    static let rotateLeft = "左へ回転"
-    static let rotateRight = "右へ回転"
-    static let resetView = "正面に戻す"
-    static let reduceThreadCountTitle = "糸の本数を減らしますか？"
-    static let reduceThreadCountMessage = "減らした位置の色は失われます。"
-    static let reduce = "減らす"
-    static let saveErrorTitle = "保存できませんでした"
-    static let saveErrorMessage = "編集内容は残っています。もう一度お試しください。"
-    static let retry = "再試行"
-    static let dismiss = "閉じる"
-    static let loadErrorTitle = "作品を読み込めませんでした"
-    static let loadErrorMessage = "作品が削除されたか、保存データを読み込めませんでした。"
-    static let loading = "読み込み中"
+    static let rotateLeft = String(localized: "editor.rotateLeft")
+    static let rotateRight = String(localized: "editor.rotateRight")
+    static let resetView = String(localized: "editor.resetView")
+    static let reduceThreadCountTitle = String(localized: "editor.reduceThreads.title")
+    static let reduceThreadCountMessage = String(localized: "editor.reduceThreads.message")
+    static let reduce = String(localized: "editor.reduceThreads.confirm")
+    static let saveErrorTitle = String(localized: "editor.saveError.title")
+    static let saveErrorMessage = String(localized: "editor.saveError.message")
+    static let retry = String(localized: "common.retry")
+    static let dismiss = String(localized: "common.close")
+    static let loadErrorTitle = String(localized: "editor.loadError.title")
+    static let loadErrorMessage = String(localized: "editor.loadError.message")
+    static let loading = String(localized: "common.loading")
 
     /// **The one place a stand's name is written.** The home screen's rows read it
     /// from here too.
     static func standName(_ kind: BraidStandKind) -> String {
         switch kind {
-        case .round: "丸台"
-        case .square: "角台"
+        case .round: String(localized: "stand.round")
+        case .square: String(localized: "stand.square")
         }
     }
 
-    static func threadCountValue(_ count: Int) -> String { "\(count)本" }
-    static func copyName(from name: String) -> String { "\(name)のコピー" }
+    static func threadCountValue(_ count: Int) -> String { String(localized: "editor.threadCount.value \(count)") }
+    static func copyName(from name: String) -> String { String(localized: "editor.copyName \(name)") }
     /// 「糸3、501、オフホワイト」: the colour read as the sheet reads it.
     static func threadAccessibilityLabel(position: Int, colorName: String) -> String {
-        "糸\(position)、\(colorName)"
+        String(localized: "editor.thread.accessibilityLabel \(position) \(colorName)")
     }
-    static func threadColorTitle(position: Int) -> String { "糸\(position)の色" }
+    static func threadColorTitle(position: Int) -> String { String(localized: "editor.threadColor.title \(position)") }
     /// 「501、オフホワイト」: the maker's number, then what it is called here.
     static func threadColorAccessibilityLabel(_ color: ThreadColor) -> String {
-        "\(color.code)、\(color.name)"
+        String(localized: "color.accessibilityLabel \(color.code) \(color.name)")
     }
     /// The colours' maker and yarn, at the head of the sheet (Task 065).
-    static let threadColorCatalogueName = "ハマナカ アメリーエフ《合太》"
+    static let threadColorCatalogueName = String(localized: "color.catalogueName")
     /// **The names are ours, not the maker's**, which gives numbers only; the
     /// foot of the sheet says so.
-    static let threadColorNamesNote = "番号はハマナカの色番号です。呼び名は目安で、公式の色名ではありません。"
-    static let threadAccessibilityHint = "ダブルタップで色を変更"
+    static let threadColorNamesNote = String(localized: "color.namesNote")
+    static let threadAccessibilityHint = String(localized: "editor.thread.hint")
 }

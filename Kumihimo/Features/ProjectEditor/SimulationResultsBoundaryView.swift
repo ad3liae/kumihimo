@@ -61,6 +61,7 @@ struct SimulationResultsBoundaryView: View {
                             } label: {
                                 BraidSelectionRow(
                                     title: preset.displayName,
+                                    gloss: preset.gloss,
                                     subtitle: ProjectEditorStrings.threadCountValue(threadCount),
                                     isSelected: Self.isSelected(preset, selectedPresetID: selectedPresetID)
                                 )
@@ -118,6 +119,8 @@ struct SimulationUnavailableView: View {
 /// as well as the border**, so being chosen is not told by colour alone.
 struct BraidSelectionRow: View {
     let title: String
+    /// What a braid's name means, where the language shows it (`BraidPreset.gloss`).
+    var gloss: String?
     var subtitle: String?
     let isSelected: Bool
 
@@ -127,6 +130,10 @@ struct BraidSelectionRow: View {
                 Text(title)
                     .font(.headline)
                     .foregroundStyle(.primary)
+                if let gloss {
+                    Text(gloss)
+                        .font(.subheadline)
+                }
                 if let subtitle {
                     Text(subtitle)
                         .font(.subheadline)

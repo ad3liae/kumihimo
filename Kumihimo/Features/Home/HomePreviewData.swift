@@ -16,7 +16,7 @@ enum HomePreviewData {
             KumihimoProject(
                 id: firstProjectID,
                 name: "丸源氏・青と白",
-                braidTypeName: BraidPresetCatalog.maruGenji.displayName,
+                braidTypeName: BraidPresetCatalog.maruGenji.savedName,
                 selectedBraidRecipeID: BraidPresetID.maruGenji16.rawValue,
                 threadCount: 16,
                 updatedAt: now

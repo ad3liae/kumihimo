@@ -244,7 +244,9 @@ struct BraidingView: View {
         // A hand-over's sentence says its name; it begins no dan.
         let begins = stations.hand == 0 && !stations.isSetting && stations.handOver == nil
         AccessibilityNotification.Announcement(
-            (begins ? "\(BraidingStrings.dan(session.dan(ofStep: step)))。" : "") + stations.sentence
+            BraidStepsStrings.accessibilityValue(
+                count: begins ? BraidingStrings.dan(session.dan(ofStep: step)) : nil, sentence: stations.sentence
+            )
         ).post()
     }
 }

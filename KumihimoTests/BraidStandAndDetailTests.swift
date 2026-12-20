@@ -42,7 +42,7 @@ struct BraidStandAndDetailTests {
 
     @Test func aPresetWithNoRecipeHasNoStandAndIsNotOffered() {
         let orphan = BraidPreset(
-            id: BraidPresetID(rawValue: "not-a-braid"), displayName: "架空",
+            id: BraidPresetID(rawValue: "not-a-braid"), savedName: "架空", displayName: "架空",
             supportedThreadCounts: [16], crossSectionProfile: .round,
             verificationLevel: .movementRules, prototypeNotice: "架空"
         )

@@ -273,7 +273,7 @@ struct BraidStepStage {
         case .disk:
             labels = homeTurns.sorted { $0.key < $1.key }.map { Label(text: "\($0.key)", turn: $0.value) }
         case .stand(let hands):
-            labels = hands.faces.map { Label(text: BraidStepsStrings.face($0.number), turn: $0.turn) }
+            labels = hands.faces.map { Label(text: BraidStepsStrings.faceLabel($0.number), turn: $0.turn) }
         }
         self.working = working
         self.steps = steps

@@ -6,7 +6,7 @@ import SwiftUI
 /// they take the system's close and confirm roles; before it, they are the same buttons
 /// with the same symbols, drawn as the bar draws any.
 enum SheetButtonStrings {
-    static let close = "閉じる"
+    static let close = String(localized: "common.close")
 }
 
 /// × at a sheet's top left (`.cancellationAction`). VoiceOver reads 「閉じる」.

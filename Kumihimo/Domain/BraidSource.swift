@@ -13,11 +13,13 @@ enum BraidBook: Equatable, Sendable, CaseIterable {
     /// the DISK」.
     case kumihimoOnTheDisk
 
+    /// The published title. **In English it stays in Japanese**, with a working
+    /// translation after it (Task 118).
     var title: String {
         switch self {
-        case .textbook: "かわいい組ひもの教科書"
-        case .recipeBook: "うつくしい組ひもと小物のレシピ"
-        case .kumihimoOnTheDisk: "ディスクで組紐、はじめませんか"
+        case .textbook: String(localized: "book.textbook")
+        case .recipeBook: String(localized: "book.recipeBook")
+        case .kumihimoOnTheDisk: String(localized: "book.kumihimoOnTheDisk")
         }
     }
 }

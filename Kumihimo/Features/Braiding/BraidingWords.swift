@@ -17,9 +17,15 @@ struct BraidingWords: View {
 
     var body: some View {
         VStack(spacing: size * Self.gap) {
-            HStack(alignment: .firstTextBaseline, spacing: size * 0.6) {
+            let separator = BraidingStrings.separator
+            HStack(alignment: .firstTextBaseline, spacing: size * (separator.isEmpty ? 0.6 : 0.25)) {
                 Text(heading)
                     .font(.system(size: size, weight: .bold).monospacedDigit())
+                if !separator.isEmpty {
+                    Text(separator)
+                        .font(.system(size: size, weight: .bold))
+                        .foregroundStyle(.secondary)
+                }
                 Text(count)
                     .font(.system(size: size * Self.countShare, weight: .medium).monospacedDigit())
                     .foregroundStyle(.secondary)
@@ -48,8 +54,18 @@ struct BraidingWords: View {
 
     /// **The sentence broken where it is said**: after each 「、」, and before its
     /// 「（左手・右手）」. Large letters leave few to a line, and broken anywhere they split
-    /// 「左回り」 in two.
+    /// 「左回り」 in two. **English keeps its words whole by itself** (Task 118), so it is
+    /// broken only after the part of the braid it names, "S spiral (work these 4 moves 6
+    /// times):", and before the "(left hand, right hand)" it ends with.
     static func lines(of sentence: String) -> [String] {
+        guard !breaksAtSpaces(sentence) else {
+            var lines = sentence.replacingOccurrences(of: ": ", with: ":\n").components(separatedBy: "\n")
+            if let last = lines.last, last.hasSuffix(")"), let aside = last.range(of: " (", options: .backwards) {
+                lines[lines.count - 1] = String(last[..<aside.lowerBound])
+                lines.append("(" + last[aside.upperBound...])
+            }
+            return lines
+        }
         var lines = [""]
         var isAside = false
         for character in sentence {
@@ -62,6 +78,39 @@ struct BraidingWords: View {
             if character == "、", !isAside { lines.append("") }
         }
         return lines.filter { !$0.isEmpty }
+    }
+
+    /// Whether a line is broken only at its spaces, as English is: not if it has a letter
+    /// of Japanese, which breaks anywhere.
+    private static func breaksAtSpaces(_ text: String) -> Bool {
+        !text.unicodeScalars.contains { $0.value >= 0x3000 }
+    }
+
+    /// **How many rows a line takes, and how wide the last of them is**, at a size and in a
+    /// width. Japanese breaks between any two letters, and a row gives up as much as one at
+    /// its end to keep 「、」 off the next. **English breaks only at its spaces** (Task 118):
+    /// its words are laid in one after another, and `nil` says one of them is wider than
+    /// the room.
+    private static func rows(of line: String, font: UIFont, in room: CGFloat) -> (count: CGFloat, last: CGFloat)? {
+        func width(_ text: String) -> CGFloat { (text as NSString).size(withAttributes: [.font: font]).width }
+        guard breaksAtSpaces(line) else {
+            let whole = width(line)
+            let count = whole <= room ? 1 : ceil(whole / max(1, room - font.pointSize))
+            return (count, whole - (count - 1) * room)
+        }
+        var count: CGFloat = 1
+        var row = ""
+        for word in line.split(separator: " ") {
+            guard width(String(word)) <= room else { return nil }
+            let longer = row.isEmpty ? String(word) : row + " " + word
+            if width(longer) <= room {
+                row = longer
+            } else {
+                count += 1
+                row = String(word)
+            }
+        }
+        return (count, width(row))
     }
 
     /// **The largest text size at which every sentence, with the rest, stays inside the
@@ -77,19 +126,21 @@ struct BraidingWords: View {
             let source = ceil(UIFont.systemFont(ofSize: sourceSize).lineHeight)
             var lineCount: CGFloat = 0
             var leavesALetter = false
+            var splitsNoWord = true
             for sentence in sentences {
                 var count: CGFloat = 0
                 for text in sentence {
-                    let width = (text as NSString).size(withAttributes: [.font: font]).width
-                    // A line gives up as much as a letter at its end to keep 「、」 off the next.
-                    let rows = width <= room.width ? 1 : ceil(width / max(1, room.width - size))
-                    leavesALetter = leavesALetter || (rows > 1 && width - (rows - 1) * room.width < 2.5 * size)
-                    count += rows
+                    guard let rows = Self.rows(of: text, font: font, in: room.width) else {
+                        splitsNoWord = false
+                        break
+                    }
+                    leavesALetter = leavesALetter || (rows.count > 1 && rows.last < 2.5 * size)
+                    count += rows.count
                 }
                 lineCount = max(lineCount, count)
             }
             // The dan and the count on one line: 「100 段目　4 / 4 手目」.
-            guard size * 7.5 <= room.width,
+            guard splitsNoWord, size * 7.5 <= room.width,
                   (lineCount + 1) * line + 2 * size * gap + source <= room.height else { continue }
             if !leavesALetter { return size }
             fits = fits ?? size

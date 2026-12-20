@@ -92,14 +92,14 @@ struct ProjectDraft: Equatable, Sendable {
         }
         return preset.supports(threadCount: threadCount)
             && preset.supports(standKind: standKind)
-            && braidTypeName == preset.displayName
+            && braidTypeName == preset.savedName
     }
 
     /// Chooses a braid, or none. Either way a braid the app does not handle is let
     /// go of.
     mutating func chooseBraid(_ preset: BraidPreset?) {
         selectedBraidPresetID = preset?.id
-        braidTypeName = preset?.displayName ?? KumihimoProject.undecidedBraidName
+        braidTypeName = preset?.savedName ?? KumihimoProject.undecidedBraidName
         unhandledBraid = nil
     }
 

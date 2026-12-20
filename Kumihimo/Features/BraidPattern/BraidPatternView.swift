@@ -72,20 +72,20 @@ struct BraidPatternView: View {
 }
 
 enum BraidPatternStrings {
-    static let figureAccessibilityLabel = "組み上がりの模様図"
-    static let frontFace = "表"
-    static let backFace = "裏"
+    static let figureAccessibilityLabel = String(localized: "pattern.figure.accessibilityLabel")
+    static let frontFace = String(localized: "pattern.front")
+    static let backFace = String(localized: "pattern.back")
     /// Shown with the figure. It is the whole reason the figure can be trusted for
     /// a braid nobody has made yet.
-    static let noEstimateNotice = "この図は手順表から導いた通り道・上下・位相だけで描いています。寸法の推定を含みません。"
+    static let noEstimateNotice = String(localized: "pattern.noEstimate")
     /// A braid whose figure cannot be worked out. **Short**, because it stands
     /// where the figure would be.
-    static let nothingToShow = "この組み方の模様図は描けません"
+    static let nothingToShow = String(localized: "pattern.nothingToShow")
     /// Shown under a tube's figure when the figure says something about itself is
     /// unsettled. **The figure's own notes are developer-facing English** — and
     /// `BraidCrossSection.unsettled` says in as many words that it is not display
     /// text — so the screen says the same thing in its own words, short.
-    static let tubeUnsettled = "鏡像は一致とみなしています。列の並び順は未決です。"
+    static let tubeUnsettled = String(localized: "pattern.tubeUnsettled")
 }
 
 #Preview {
