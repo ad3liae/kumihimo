@@ -5,6 +5,12 @@
       "comment" : "Book, pages.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17,6 +23,12 @@
       "comment" : "The Japanese title stays, with a working translation after it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクで組紐、はじめませんか (Why Not Start Kumihimo on a Disk?)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -28,6 +40,12 @@
     "book.page %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. %lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -39,6 +57,12 @@
     "book.pages %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. %1$lld–%2$lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +75,12 @@
       "comment" : "The Japanese title stays, with a working translation after it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "うつくしい組ひもと小物のレシピ (Beautiful Kumihimo and Accessory Recipes)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -62,6 +92,12 @@
     "book.source %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -74,6 +110,12 @@
       "comment" : "The Japanese title stays, with a working translation after it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "かわいい組ひもの教科書 (Cute Kumihimo Textbook)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -86,6 +128,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hira Genji"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -94,9 +142,33 @@
         }
       }
     },
+    "braid.hira-genji-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat Genji 16-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.hira-genji-16.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hira Genji"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -109,6 +181,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 96–97"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -121,6 +199,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Nejiri Z"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,9 +213,33 @@
         }
       }
     },
+    "braid.jyuroku-kongo-nejiri-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16-strand flat spiral Z"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.jyuroku-kongo-nejiri-16.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Nejiri Z"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -144,6 +252,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 88"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -156,6 +270,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Nejiri S"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -164,9 +284,33 @@
         }
       }
     },
+    "braid.jyuroku-kongo-nejiri-s-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16-strand flat spiral S"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.jyuroku-kongo-nejiri-s-16.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Nejiri S"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -179,6 +323,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 89"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -191,6 +341,12 @@
       "comment" : "Where the recipe book prints the name.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 65"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -203,6 +359,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaku Yatsu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -211,9 +373,33 @@
         }
       }
     },
+    "braid.kaku-yatsu-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Square 8-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.kaku-yatsu-8.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaku Yatsu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -226,6 +412,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 58–59"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -238,6 +430,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maru Genji"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -246,9 +444,33 @@
         }
       }
     },
+    "braid.maru-genji-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round Genji 16-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.maru-genji-16.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maru Genji"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -261,6 +483,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 94–95"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +501,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maru Yotsu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -281,9 +515,33 @@
         }
       }
     },
+    "braid.maru-yotsu-4.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round 4-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.maru-yotsu-4.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maru Yotsu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -296,6 +554,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 52"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -308,6 +572,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō Gaeshi"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -316,9 +586,33 @@
         }
       }
     },
+    "braid.yatsu-kongo-gaeshi-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8-strand reversing spiral"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.yatsu-kongo-gaeshi-8.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō Gaeshi"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -331,6 +625,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 38–39 (8S&Z spiral)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -343,6 +643,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō S"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,9 +657,33 @@
         }
       }
     },
+    "braid.yatsu-kongo-s-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8-strand spiral S"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.yatsu-kongo-s-8.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō S"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -366,6 +696,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 37 (8S spiral)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -378,6 +714,12 @@
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō Z"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -386,9 +728,33 @@
         }
       }
     },
+    "braid.yatsu-kongo-z-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8-strand spiral Z"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braid.yatsu-kongo-z-8.name" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Kongō Z"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -401,6 +767,12 @@
       "comment" : "Where the textbook prints the steps.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 36 (8Z spiral)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +785,12 @@
       "comment" : "The round, then the move.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -424,6 +802,12 @@
     "braiding.begin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Braiding"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -435,6 +819,12 @@
     "braiding.dan %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -446,6 +836,12 @@
     "braiding.keepError.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you close the editor, your place from this session will be lost. Please try again."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -457,6 +853,12 @@
     "braiding.keepError.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save your place"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -468,6 +870,12 @@
     "braiding.overwriteAndBegin" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Changes and Start"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -479,6 +887,12 @@
     "braiding.pace" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pace"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -490,6 +904,12 @@
     "braiding.pace.auto %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto, %lld s"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -501,6 +921,12 @@
     "braiding.pace.taps" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manual"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -512,6 +938,24 @@
     "braiding.paceChoice.auto %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Automatic (%lld second a move)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Automatic (%lld seconds a move)"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -523,6 +967,12 @@
     "braiding.paceChoice.taps" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One move at each tap"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -534,6 +984,12 @@
     "braiding.place %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -546,6 +1002,12 @@
       "comment" : "The round, then the name of what follows it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ after Round %1$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -557,6 +1019,12 @@
     "braiding.saveFirst.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your place is kept in the saved project."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -568,6 +1036,12 @@
     "braiding.saveFirst.note" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project is saved first, so that your place can be kept. Braiding starts once it is saved."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -579,6 +1053,12 @@
     "braiding.saveFirst.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your changes before braiding"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -587,9 +1067,33 @@
         }
       }
     },
+    "braiding.separator" : {
+      "comment" : "Between the round and the count beside it: Round 12 · Move 3 of 4. Empty in Japanese, which has a space.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
     "braiding.startAgain" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -601,6 +1105,12 @@
     "braiding.startAgain.confirm" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -612,6 +1122,12 @@
     "braiding.startAgain.message %@ %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your place (%1$@, move %2$lld) will be lost."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -623,6 +1139,12 @@
     "braiding.startAgain.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start over?"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -634,6 +1156,12 @@
     "braiding.tapForward" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap anywhere for the next move"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -645,6 +1173,12 @@
     "braiding.tapPause" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to pause"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -656,6 +1190,12 @@
     "braiding.tapResume" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to go on"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -668,6 +1208,12 @@
       "comment" : "Braid, thread count and stand, kind of cord.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -679,6 +1225,12 @@
     "chooser.coloursOnly.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the braid later"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -690,6 +1242,12 @@
     "chooser.coloursOnly.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start from a Stand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -702,6 +1260,12 @@
       "comment" : "Thread count, then stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -710,9 +1274,33 @@
         }
       }
     },
+    "chooser.nameWithGloss %@ %@" : {
+      "comment" : "A braid's name and its gloss, read aloud. Japanese has no gloss.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@"
+          }
+        }
+      }
+    },
     "chooser.start.hint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts in the sample colors"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -724,6 +1312,12 @@
     "chooser.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a Braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -735,6 +1329,12 @@
     "color.501" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off-White"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -746,6 +1346,12 @@
     "color.502" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lemon"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -757,6 +1363,12 @@
     "color.503" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mustard"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -768,6 +1380,12 @@
     "color.504" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peach"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -779,6 +1397,12 @@
     "color.505" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rose"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -790,6 +1414,12 @@
     "color.506" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -801,6 +1431,12 @@
     "color.507" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermilion"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -812,6 +1448,12 @@
     "color.508" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -823,6 +1465,12 @@
     "color.509" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -834,6 +1482,12 @@
     "color.510" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grape"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +1499,12 @@
     "color.511" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purple"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -856,6 +1516,12 @@
     "color.512" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Blue"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -867,6 +1533,12 @@
     "color.513" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -878,6 +1550,12 @@
     "color.514" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navy"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -889,6 +1567,12 @@
     "color.515" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teal"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -900,6 +1584,12 @@
     "color.516" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lime Green"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -911,6 +1601,12 @@
     "color.517" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pale Green"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -922,6 +1618,12 @@
     "color.518" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -933,6 +1635,12 @@
     "color.519" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark Brown"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -944,6 +1652,12 @@
     "color.520" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camel"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -955,6 +1669,12 @@
     "color.521" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greige"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -966,6 +1686,12 @@
     "color.522" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Gray"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -977,6 +1703,12 @@
     "color.523" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gray"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -988,6 +1720,12 @@
     "color.524" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -999,6 +1737,12 @@
     "color.525" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red-Purple"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1010,6 +1754,12 @@
     "color.526" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charcoal"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1021,6 +1771,12 @@
     "color.527" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marine Blue"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1032,6 +1788,12 @@
     "color.528" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turquoise"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1043,6 +1805,12 @@
     "color.529" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beige"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1054,6 +1822,12 @@
     "color.530" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pale Lime"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1066,6 +1840,12 @@
       "comment" : "The maker's number, then what the color is called here.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1078,6 +1858,12 @@
       "comment" : "The yarn the colors are of.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hamanaka Amerry F (sport weight)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1089,6 +1875,12 @@
     "color.namesNote" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The numbers are Hamanaka’s own color numbers. The names are this app’s, as a guide; they are not official color names."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1100,6 +1892,12 @@
     "common.cancel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1111,6 +1909,12 @@
     "common.close" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1122,6 +1926,12 @@
     "common.loading" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1943,12 @@
     "common.retry" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1144,6 +1960,12 @@
     "cordShape.flat" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat cord"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1155,6 +1977,12 @@
     "cordShape.round" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round cord"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1166,6 +1994,12 @@
     "cordShape.square" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Square cord"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1177,6 +2011,12 @@
     "cordShape.twistedFlat" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twisted flat cord"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1188,6 +2028,12 @@
     "editor.board.accessibilityLabel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Threads on the braiding stand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1199,6 +2045,12 @@
     "editor.braidNotes" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About This Braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1210,6 +2062,12 @@
     "editor.braidingNotKept" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the project to keep your place"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1221,6 +2079,12 @@
     "editor.chooseColor.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thread Color"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1232,6 +2096,12 @@
     "editor.colorPlacement.section" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color Placement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1243,6 +2113,12 @@
     "editor.copyName %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Copy"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1254,6 +2130,12 @@
     "editor.loadError.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project was deleted, or its saved data couldn’t be read."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1265,6 +2147,12 @@
     "editor.loadError.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load the project"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1276,6 +2164,12 @@
     "editor.newProject.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Project"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1287,6 +2181,12 @@
     "editor.noBraid.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves only the stand, the threads and their colors"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1298,6 +2198,12 @@
     "editor.noBraid.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1309,6 +2215,12 @@
     "editor.noCompatible.round" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose 4, 8 or 16 threads to see the finished braid. You can also save your colors as they are."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1320,6 +2232,12 @@
     "editor.noCompatible.square" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the marudai to see the finished braid. You can also save your colors as they are."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1331,6 +2249,12 @@
     "editor.noCompatible.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No braids yet for this stand and number of threads"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1342,6 +2266,12 @@
     "editor.nothingDraws" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This braid can’t be shown in 3D yet"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1353,6 +2283,12 @@
     "editor.otherBraids.hint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switches to this braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1364,6 +2300,12 @@
     "editor.otherBraids.section" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Braids in These Colors"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1375,6 +2317,12 @@
     "editor.overwrite" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Changes"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1386,6 +2334,12 @@
     "editor.projectName" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project Name"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1397,6 +2351,12 @@
     "editor.reduceThreads.confirm" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Fewer"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1408,6 +2368,12 @@
     "editor.reduceThreads.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The colors of the threads taken away will be lost."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1419,6 +2385,12 @@
     "editor.reduceThreads.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use fewer threads?"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1430,6 +2402,12 @@
     "editor.resetView" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to the front"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1441,6 +2419,12 @@
     "editor.rotateLeft" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn left"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1452,6 +2436,12 @@
     "editor.rotateRight" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn right"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1463,6 +2453,12 @@
     "editor.save" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1474,6 +2470,12 @@
     "editor.saveAs" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save As…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1485,6 +2487,12 @@
     "editor.saveAs.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save As"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1496,6 +2504,12 @@
     "editor.saveError.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your changes are still here. Please try again."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1507,6 +2521,12 @@
     "editor.saveError.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1518,6 +2538,12 @@
     "editor.saveNew.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Project"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1529,6 +2555,12 @@
     "editor.selectThread.hint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a thread on the braid to change its color"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1540,6 +2572,12 @@
     "editor.selection.notSelected" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not selected"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1551,6 +2589,12 @@
     "editor.selection.selected" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1562,6 +2606,12 @@
     "editor.simulation.calculating" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Working out the finished braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1573,6 +2623,12 @@
     "editor.simulation.failed.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can still save your colors."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1584,6 +2640,12 @@
     "editor.simulation.failed.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t draw the finished braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1595,6 +2657,12 @@
     "editor.simulation.section" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Colors in Each Braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1606,6 +2674,12 @@
     "editor.solid.accessibilityHint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag sideways to turn the braid, pinch to zoom, and double-tap to return to the front. You can also turn it with the Actions rotor. To select a thread, use its tama on the stand."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1617,6 +2691,12 @@
     "editor.solid.gestureHelp" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a thread to select it. Drag left or right with one finger to turn the braid, pinch to zoom, and double-tap to return to the front."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1628,6 +2708,12 @@
     "editor.solid.renderComplete" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shown"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1639,6 +2725,12 @@
     "editor.solid.renderPending" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting ready"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1650,6 +2742,12 @@
     "editor.stand" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1661,6 +2759,12 @@
     "editor.stand.section" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braiding Stand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1672,6 +2776,12 @@
     "editor.surface.accessibilityLabel %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D view of the finished %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1684,6 +2794,12 @@
       "comment" : "The thread's place on the stand, then its color.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thread %1$lld, %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1695,6 +2811,12 @@
     "editor.thread.hint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to change the color"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1706,6 +2828,12 @@
     "editor.threadColor.title %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color of Thread %lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1717,6 +2845,12 @@
     "editor.threadCount" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Threads"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1728,6 +2862,12 @@
     "editor.threadCount.section" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Number of Threads"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1739,6 +2879,24 @@
     "editor.threadCount.value %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld thread"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld threads"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1750,6 +2908,12 @@
     "editor.unhandledBraid.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app doesn’t have this braid at the moment. What you saved stays as it is until you change the braid, the number of threads or the stand."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1761,6 +2925,12 @@
     "home.create.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a braid and its colors"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1772,6 +2942,12 @@
     "home.create.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Project"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1783,6 +2959,12 @@
     "home.delete" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1794,6 +2976,12 @@
     "home.deleteConfirmation.title %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1805,6 +2993,12 @@
     "home.deleteError.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t delete the project"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1816,6 +3010,12 @@
     "home.empty.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap New Project to design your first braid."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1827,6 +3027,12 @@
     "home.empty.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved projects yet"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1838,6 +3044,12 @@
     "home.loadError.message" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please try again in a little while."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1849,6 +3061,12 @@
     "home.loadError.title" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load your saved projects"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1860,6 +3078,12 @@
     "home.openProject.hint" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the editor"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1872,6 +3096,34 @@
       "comment" : "Project, braid, stand, thread count, date.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@, %#@threads@, last changed %5$@"
+          },
+          "substitutions" : {
+            "threads" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg thread"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg threads"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1881,9 +3133,15 @@
       }
     },
     "home.project.summary %@ %@ %@" : {
-      "comment" : "Braid, stand, threads.",
+      "comment" : "Braid, stand, threads. With commas, which read well at the end of a line.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@, %3$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1895,6 +3153,12 @@
     "home.savedProjects" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved Projects"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1906,6 +3170,24 @@
     "home.threadCount %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld thread"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld threads"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1918,6 +3200,12 @@
       "comment" : "The app's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumihimo"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1930,6 +3218,12 @@
       "comment" : "Two sentences one after the other.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1942,6 +3236,12 @@
       "comment" : "Book, page.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name is from %1$@, %2$@."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1953,6 +3253,12 @@
     "notice.solid.alike" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 3D shape is calculated: it is the one that takes the least length of silk. A real braid may be tighter or looser."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1964,6 +3270,12 @@
     "notice.solid.crossingHalf" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 3D shape is calculated: it is the one that takes the least length of silk when the crossing threads are pulled half as hard as the others. A real braid may be tighter or looser."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1976,6 +3288,12 @@
       "comment" : "Book, pages.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The steps are from %1$@, %2$@."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1987,6 +3305,12 @@
     "pattern.back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1998,6 +3322,12 @@
     "pattern.figure.accessibilityLabel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pattern of the finished braid"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2009,6 +3339,12 @@
     "pattern.front" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Front"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2020,6 +3356,12 @@
     "pattern.noEstimate" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This figure is drawn only from the paths, the crossings and the phase worked out from the table of moves. It estimates no sizes."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2031,6 +3373,12 @@
     "pattern.nothingToShow" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pattern of this braid can’t be drawn"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2042,6 +3390,12 @@
     "pattern.tubeUnsettled" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mirror image counts as a match. The order of the columns is not settled."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2053,6 +3407,12 @@
     "project.defaultName" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2064,6 +3424,12 @@
     "project.undecidedBraid" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No braid chosen"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2076,6 +3442,12 @@
       "comment" : "The round stand. Kept in Japanese in English, in lower case.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "marudai"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2088,6 +3460,12 @@
       "comment" : "The square stand. Kept in Japanese in English, in lower case.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kakudai"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2100,6 +3478,12 @@
       "comment" : "The count, then the move.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2112,6 +3496,12 @@
       "comment" : "What one thread of a move does, then the other.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, and %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2123,6 +3513,12 @@
     "steps.back" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back One Move"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2134,6 +3530,12 @@
     "steps.count %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move %1$lld of %2$lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2146,6 +3548,54 @@
       "comment" : "A part of the braid, its moves, how many times they are worked.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (work %#@moves@ %#@times@)"
+          },
+          "substitutions" : {
+            "moves" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "this %arg move"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "these %arg moves"
+                    }
+                  }
+                }
+              }
+            },
+            "times" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2158,6 +3608,12 @@
       "comment" : "A move of two threads: what each does, joined by steps.and.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2170,6 +3626,12 @@
       "comment" : "On the disk: the thread's place, the way it goes, the place it goes to.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the thread at %1$@ %2$@ to %3$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2181,6 +3643,12 @@
     "steps.disk.handOver %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the thread at %1$@ over its neighbor to %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2193,6 +3661,12 @@
       "comment" : "One thread of a move of two. On the disk: the thread's place, the way it goes, the place it goes to.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the thread at %1$@ %2$@ to %3$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2205,6 +3679,12 @@
       "comment" : "Which end of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "far"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2217,6 +3697,12 @@
       "comment" : "Which end of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2229,6 +3715,12 @@
       "comment" : "Which end of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "near"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2241,6 +3733,12 @@
       "comment" : "Which end of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2253,6 +3751,12 @@
       "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "North"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2265,6 +3769,12 @@
       "comment" : "The same side, as it is marked round the stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2277,6 +3787,12 @@
       "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "West"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2289,6 +3805,12 @@
       "comment" : "The same side, as it is marked round the stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2301,6 +3823,12 @@
       "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "South"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2313,6 +3841,12 @@
       "comment" : "The same side, as it is marked round the stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2325,6 +3859,12 @@
       "comment" : "A side of the marudai, in a sentence. The braider sits at South.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "East"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2337,6 +3877,12 @@
       "comment" : "The same side, as it is marked round the stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2348,6 +3894,12 @@
     "steps.face.other %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side %lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2359,6 +3911,12 @@
     "steps.forward" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward One Move"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2370,6 +3928,12 @@
     "steps.hand.left" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left hand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2381,6 +3945,12 @@
     "steps.hand.right" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right hand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2393,6 +3963,12 @@
       "comment" : "Between the S and the Z spiral.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changeover"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2404,6 +3980,12 @@
     "steps.hands %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2416,6 +3998,12 @@
       "comment" : "A part of the braid, then the move.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2427,6 +4015,12 @@
     "steps.ordinal.nth %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldth"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2438,6 +4032,12 @@
     "steps.ordinal.second" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "second"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2449,6 +4049,12 @@
     "steps.ordinal.third" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "third"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2461,6 +4067,12 @@
       "comment" : "Which thread of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "farthest"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2473,6 +4085,12 @@
       "comment" : "Which thread of a side, counted from an end: the end, the ordinal.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@-from-%1$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2485,6 +4103,12 @@
       "comment" : "Which thread of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leftmost"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2497,6 +4121,12 @@
       "comment" : "Which thread of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nearest"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2509,6 +4139,12 @@
       "comment" : "Which thread of a side.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rightmost"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2521,6 +4157,12 @@
       "comment" : "A numbered place round the stand.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2532,6 +4174,12 @@
     "steps.place.beside %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the spot beside %lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2543,6 +4191,54 @@
     "steps.repeated %@ %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (worked %#@moves@ %#@times@)"
+          },
+          "substitutions" : {
+            "moves" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "this %arg move"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "these %arg moves"
+                    }
+                  }
+                }
+              }
+            },
+            "times" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2554,6 +4250,34 @@
     "steps.repeating %@ %lld %lld %lld" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (repeating %#@moves@, %3$lld / %4$lld)"
+          },
+          "substitutions" : {
+            "moves" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "this %arg move"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "these %arg moves"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2565,6 +4289,12 @@
     "steps.round.anticlockwise" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "counterclockwise, at the same time"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2576,6 +4306,12 @@
     "steps.round.clockwise" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clockwise, at the same time"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2588,6 +4324,12 @@
       "comment" : "Setting the threads back in the starting form once a round is done.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line up the threads"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2599,6 +4341,12 @@
     "steps.side.far" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "far"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2610,6 +4358,12 @@
     "steps.side.left" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2621,6 +4375,12 @@
     "steps.side.near" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "near"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2632,6 +4392,12 @@
     "steps.side.right" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2643,6 +4409,12 @@
     "steps.stand.accessibilityLabel" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The marudai from above, with the tama to move"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2655,6 +4427,12 @@
       "comment" : "On the marudai. What each thread does, joined by steps.and; then the hands or the way round.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move %1$@ (%2$@)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2667,6 +4445,12 @@
       "comment" : "On the marudai. One thread of a move: which, and where to.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ to %2$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2679,6 +4463,12 @@
       "comment" : "On the marudai. Side taken from, the two threads, side laid on, hands.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the %2$@ and %3$@ %1$@ threads to the center of %4$@ (%5$@)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2691,6 +4481,12 @@
       "comment" : "On the marudai. Side taken from, the two threads, side laid on, its two ends, hands.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the %2$@ and %3$@ %1$@ threads to the %5$@ and %6$@ ends of %4$@ (%7$@)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2702,6 +4498,12 @@
     "steps.table.s" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S spiral"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2713,6 +4515,12 @@
     "steps.table.z" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z spiral"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2724,6 +4532,12 @@
     "steps.thread.middle %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the middle %@ thread"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2736,6 +4550,12 @@
       "comment" : "A side's one thread.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the %@ thread"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2748,6 +4568,12 @@
       "comment" : "Side, then which thread of it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the %2$@ %1$@ thread"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,6 +4585,12 @@
     "steps.to.centre %@" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the center of %@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2771,6 +4603,12 @@
       "comment" : "Side, then which end of it.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the %2$@ end of %1$@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2783,6 +4621,12 @@
       "comment" : "Side, the thread at its end, the side of that thread.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the %3$@ of the %2$@ %1$@ thread"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2794,6 +4638,12 @@
     "steps.way.across" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "across the center"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2805,6 +4655,12 @@
     "steps.way.anticlockwise" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "counterclockwise"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2816,6 +4672,12 @@
     "steps.way.clockwise" : {
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clockwise"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",

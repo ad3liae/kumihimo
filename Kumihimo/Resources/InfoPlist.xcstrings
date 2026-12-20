@@ -5,6 +5,12 @@
       "comment" : "The name under the app's icon.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumihimo"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
