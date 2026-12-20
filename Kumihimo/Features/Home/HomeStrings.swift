@@ -1,27 +1,29 @@
 import Foundation
 
+/// **The words themselves are in `Resources/Localizable.xcstrings`**, in Japanese and in
+/// English (Task 118), here and in every other `*Strings`.
 enum HomeStrings {
-    static let title = "組ひも"
-    static let createTitle = "新しく編む"
-    static let createSubtitle = "色や組み方を選んで作成"
-    static let savedProjectsHeader = "保存した組紐"
-    static let emptyTitle = "保存した組紐はまだありません"
-    static let emptyMessage = "新しく編むを選んで、最初の組紐を作ってみましょう。"
-    static let delete = "削除"
-    static let cancel = "キャンセル"
-    static let deleteErrorTitle = "削除できませんでした"
-    static let loadErrorTitle = "保存した組紐を読み込めませんでした"
-    static let loadErrorMessage = "時間をおいて、もう一度お試しください。"
-    static let retry = "再試行"
-    static let loading = "読み込み中"
-    static let dismiss = "閉じる"
+    static let title = String(localized: "home.title")
+    static let createTitle = String(localized: "home.create.title")
+    static let createSubtitle = String(localized: "home.create.subtitle")
+    static let savedProjectsHeader = String(localized: "home.savedProjects")
+    static let emptyTitle = String(localized: "home.empty.title")
+    static let emptyMessage = String(localized: "home.empty.message")
+    static let delete = String(localized: "home.delete")
+    static let cancel = String(localized: "common.cancel")
+    static let deleteErrorTitle = String(localized: "home.deleteError.title")
+    static let loadErrorTitle = String(localized: "home.loadError.title")
+    static let loadErrorMessage = String(localized: "home.loadError.message")
+    static let retry = String(localized: "common.retry")
+    static let loading = String(localized: "common.loading")
+    static let dismiss = String(localized: "common.close")
 
     static func threadCount(_ count: Int) -> String {
-        "糸 \(count)本"
+        String(localized: "home.threadCount \(count)")
     }
 
     static func deleteConfirmationTitle(projectName: String) -> String {
-        "“\(projectName)”を削除しますか？"
+        String(localized: "home.deleteConfirmation.title \(projectName)")
     }
 
     /// The line under a project's name: braid, stand, threads.
@@ -30,7 +32,7 @@ enum HomeStrings {
         standName: String,
         threadCount: Int
     ) -> String {
-        "\(braidTypeName) ・ \(standName) ・ \(Self.threadCount(threadCount))"
+        String(localized: "home.project.summary \(braidTypeName) \(standName) \(Self.threadCount(threadCount))")
     }
 
     static func projectAccessibilityLabel(
@@ -40,8 +42,10 @@ enum HomeStrings {
         threadCount: Int,
         updatedAt: String
     ) -> String {
-        "\(name)、\(braidTypeName)、\(standName)、糸\(threadCount)本、最終更新 \(updatedAt)"
+        String(
+            localized: "home.project.accessibilityLabel \(name) \(braidTypeName) \(standName) \(threadCount) \(updatedAt)"
+        )
     }
 
-    static let openProjectHint = "編集画面を開きます"
+    static let openProjectHint = String(localized: "home.openProject.hint")
 }

@@ -20,6 +20,12 @@ enum BraidVerificationLevel: Int, Comparable, Sendable {
 
 struct BraidPreset: Identifiable, Equatable, Sendable {
     let id: BraidPresetID
+    /// **What a saved project writes beside the braid's key, the same in every
+    /// language** (Task 118): the Japanese name, as every project saved until now has
+    /// it. A project saved in one language opens in the other. Never shown for a braid
+    /// the app has — `displayName` is.
+    let savedName: String
+    /// What the braid is called on the screen, in the app's language.
     let displayName: String
     let supportedThreadCounts: Set<Int>
     let crossSectionProfile: BraidCrossSectionProfile
@@ -91,33 +97,36 @@ enum BraidPresetCatalog {
     /// pulls.
     ///
     /// `nameFrom` is the book and page a braid's name is from, when the textbook
-    /// prints the braid under another (Task 104). `solved` is what was solved for,
-    /// where the silks were not all pulled alike (Task 110).
+    /// prints the braid under another (Task 104). `solid` says what was solved
+    /// for, where the silks were not all pulled alike (Task 110).
     private static func notice(
         textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
-        solved shape: String = "絹糸の長さの和が最小になる形"
+        solid: String = String(localized: "notice.solid.alike")
     ) -> String {
-        "手順は『\(BraidBook.textbook.title)』\(pages)から。"
-            + (name.map { "名前は『\($0.book.title)』\($0.page)から。" } ?? "")
-            + "立体は、\(shape)を計算で解いたものです。締め具合は実物と違うことがあります。"
+        let steps = String(localized: "notice.steps \(BraidBook.textbook.title) \(pages)")
+        let named = name.map { String(localized: "notice.name \($0.book.title) \($0.page)") }
+        return [named, solid].compactMap { $0 }
+            .reduce(steps) { String(localized: "notice.joined \($0) \($1)") }
     }
 
     static let maruGenji = BraidPreset(
         id: .maruGenji16,
-        displayName: "丸源氏",
+        savedName: "丸源氏",
+        displayName: String(localized: "braid.maru-genji-16.name"),
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .physicalSamples,
-        prototypeNotice: notice(textbookPages: "p.94–95")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.maru-genji-16.pages"))
     )
 
     static let hiraGenji = BraidPreset(
         id: .hiraGenji16,
-        displayName: "平源氏",
+        savedName: "平源氏",
+        displayName: String(localized: "braid.hira-genji-16.name"),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 6),
         verificationLevel: .referenceSurface,
-        prototypeNotice: notice(textbookPages: "p.96–97")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.hira-genji-16.pages"))
     )
 
     /// The eight-bobbin braids, S and Z.
@@ -127,31 +136,34 @@ enum BraidPresetCatalog {
     /// which the notice does not say.
     static let yatsuKongoS = BraidPreset(
         id: .yatsuKongoS8,
-        displayName: "八つ金剛S",
+        savedName: "八つ金剛S",
+        displayName: String(localized: "braid.yatsu-kongo-s-8.name"),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.37（8S-スパイラル）")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-s-8.pages"))
     )
 
     static let yatsuKongoZ = BraidPreset(
         id: .yatsuKongoZ8,
-        displayName: "八つ金剛Z",
+        savedName: "八つ金剛Z",
+        displayName: String(localized: "braid.yatsu-kongo-z-8.name"),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.36（8Z-スパイラル）")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-z-8.pages"))
     )
 
     /// 八つ金剛返し組 (Task 113): S and Z by turns, six dan each. Taken out with the
     /// braids not yet solved (Task 098) and back with its shape (Task 112).
     static let yatsuKongoGaeshi = BraidPreset(
         id: .yatsuKongoGaeshi8,
-        displayName: "八つ金剛返し",
+        savedName: "八つ金剛返し",
+        displayName: String(localized: "braid.yatsu-kongo-gaeshi-8.name"),
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.38–39（8S&Z-スパイラル）")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-gaeshi-8.pages"))
     )
 
     /// 丸四つ組 (Task 054), the first braid of four threads. **Read off book A
@@ -160,11 +172,12 @@ enum BraidPresetCatalog {
     /// the textbook's p.52 alone** (Task 070), which moves the two 「同時に」.
     static let maruYotsu = BraidPreset(
         id: .maruYotsu4,
-        displayName: "丸四つ",
+        savedName: "丸四つ",
+        displayName: String(localized: "braid.maru-yotsu-4.name"),
         supportedThreadCounts: [4],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.52 ")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.maru-yotsu-4.pages"))
     )
 
     /// 角八つ組 (Task 102), the first braid with corners. **`.movementRules`**,
@@ -174,11 +187,12 @@ enum BraidPresetCatalog {
     /// hand.
     static let kakuYatsu = BraidPreset(
         id: .kakuYatsu8,
-        displayName: "角八つ",
+        savedName: "角八つ",
+        displayName: String(localized: "braid.kaku-yatsu-8.name"),
         supportedThreadCounts: [8],
         crossSectionProfile: .square,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.58–59")
+        prototypeNotice: notice(textbookPages: String(localized: "braid.kaku-yatsu-8.pages"))
     )
 
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
@@ -197,23 +211,28 @@ enum BraidPresetCatalog {
     /// says so in its place (`crossingThreadsPulledHalf`).
     static let jurokuKongoNejiriZ = BraidPreset(
         id: .jurokuKongoNejiriZ16,
-        displayName: "十六金剛ねじりZ",
+        savedName: "十六金剛ねじりZ",
+        displayName: String(localized: "braid.jyuroku-kongo-nejiri-16.name"),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.88", nameFrom: (.recipeBook, "p.65"), solved: crossingThreadsPulledHalf)
+        prototypeNotice: notice(textbookPages: String(localized: "braid.jyuroku-kongo-nejiri-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
     )
 
     static let jurokuKongoNejiriS = BraidPreset(
         id: .jurokuKongoNejiriS16,
-        displayName: "十六金剛ねじりS",
+        savedName: "十六金剛ねじりS",
+        displayName: String(localized: "braid.jyuroku-kongo-nejiri-s-16.name"),
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: "p.89", nameFrom: (.recipeBook, "p.65"), solved: crossingThreadsPulledHalf)
+        prototypeNotice: notice(textbookPages: String(localized: "braid.jyuroku-kongo-nejiri-s-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
     )
 
-    private static let crossingThreadsPulledHalf = "横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形"
+    private static let crossingThreadsPulledHalf = String(localized: "notice.solid.crossingHalf")
+    private static let nejirisName = (
+        book: BraidBook.recipeBook, page: String(localized: "braid.jyuroku-kongo-nejiri.namePages")
+    )
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu,

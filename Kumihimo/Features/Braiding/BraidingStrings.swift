@@ -1,57 +1,66 @@
+import Foundation
+
 /// The words of the braiding mode (Task 108). The hand's own are `BraidStepsStrings`'.
 ///
 /// **「段」 is counted here and nowhere else in the steps**: the brief asks for 「12 段目」.
 /// It is the dan whose hands 「3 / 4 手目」 counts, whatever a page of the textbook calls
 /// one.
 enum BraidingStrings {
-    static let begin = "組みはじめる"
+    static let begin = String(localized: "braiding.begin")
 
-    static func dan(_ number: Int) -> String { "\(number) 段目" }
+    static func dan(_ number: Int) -> String { String(localized: "braiding.dan \(plain(number))") }
 
     /// **Where the hands are**: the dan, or the hand-over's name where they are a
     /// hand-over's (「持ち替え」), which the book counts in no dan (Task 113 追補1).
     static func heading(dan number: Int, handOver: String?) -> String { handOver ?? dan(number) }
 
-    static let pace = "進め方"
+    static let pace = String(localized: "braiding.pace")
     static func paceName(_ pace: BraidingPace) -> String {
-        pace == .byTaps ? "タップで進む" : "自動 \(pace.rawValue)秒"
+        pace == .byTaps ? String(localized: "braiding.pace.taps") : String(localized: "braiding.pace.auto \(pace.rawValue)")
     }
     static func paceChoice(_ pace: BraidingPace) -> String {
-        pace == .byTaps ? "タップで1手ずつ" : "自動で進む（1手 \(pace.rawValue)秒）"
+        pace == .byTaps
+            ? String(localized: "braiding.paceChoice.taps")
+            : String(localized: "braiding.paceChoice.auto \(pace.rawValue)")
     }
 
     /// **What a tap does, said in a line at the foot** (Task 115): there is no button
     /// for it.
-    static let tapForward = "画面のどこをタップしても1手進みます"
-    static let tapPause = "タップで一時停止"
-    static let tapResume = "タップで動かす"
+    static let tapForward = String(localized: "braiding.tapForward")
+    static let tapPause = String(localized: "braiding.tapPause")
+    static let tapResume = String(localized: "braiding.tapResume")
 
     /// The button at the top right, which asks first.
-    static let startAgain = "最初から"
-    static let startAgainTitle = "最初からにしますか？"
+    static let startAgain = String(localized: "braiding.startAgain")
+    static let startAgainTitle = String(localized: "braiding.startAgain.title")
     static func startAgainMessage(dan: Int, hand: Int, handOver: String? = nil) -> String {
-        "\(place(dan: dan, handOver: handOver))の\(hand)手目まで来た記録が消えます。"
+        String(localized: "braiding.startAgain.message \(place(dan: dan, handOver: handOver)) \(hand)")
     }
-    static let startAgainConfirm = "最初からにする"
-    static let cancel = "キャンセル"
+    static let startAgainConfirm = String(localized: "braiding.startAgain.confirm")
+    static let cancel = String(localized: "common.cancel")
 
     /// VoiceOver: the dan, then what the steps read for the stand.
     static func accessibilityValue(dan: Int, handOver: String? = nil, count: String, sentence: String) -> String {
-        "\(place(dan: dan, handOver: handOver))、\(BraidStepsStrings.accessibilityValue(count: count, sentence: sentence))"
+        let hand = BraidStepsStrings.accessibilityValue(count: count, sentence: sentence)
+        return String(localized: "braiding.accessibilityValue \(place(dan: dan, handOver: handOver)) \(hand)")
     }
 
     /// 「6段目」, or 「6段目のあとの持ち替え」.
     private static func place(dan: Int, handOver: String?) -> String {
-        handOver.map { "\(dan)段目のあとの\($0)" } ?? "\(dan)段目"
+        guard let handOver else { return String(localized: "braiding.place \(plain(dan))") }
+        return String(localized: "braiding.place.handOver \(plain(dan)) \(handOver)")
     }
 
-    /// Saving first, so that there is a project to keep the dans in.
-    static let saveFirstNote = "どこまで組んだかを残せるように、先に作品を保存します。保存すると、組みはじめます。"
-    static let saveFirstTitle = "変更を保存してから組みはじめます"
-    static let saveFirstMessage = "どこまで組んだかは、保存した作品に残します。"
-    static let overwriteAndBegin = "上書き保存して始める"
-    static let saveAsAndBegin = "名前をつけて保存…"
+    /// A dan's number with its digits together: 「1000 段目」, not 「1,000」.
+    private static func plain(_ number: Int) -> String { String(number) }
 
-    static let keepErrorTitle = "どこまで組んだかを保存できませんでした"
-    static let keepErrorMessage = "編集画面を閉じると、この回に組んだ分の記録が消えます。もう一度お試しください。"
+    /// Saving first, so that there is a project to keep the dans in.
+    static let saveFirstNote = String(localized: "braiding.saveFirst.note")
+    static let saveFirstTitle = String(localized: "braiding.saveFirst.title")
+    static let saveFirstMessage = String(localized: "braiding.saveFirst.message")
+    static let overwriteAndBegin = String(localized: "braiding.overwriteAndBegin")
+    static let saveAsAndBegin = String(localized: "editor.saveAs")
+
+    static let keepErrorTitle = String(localized: "braiding.keepError.title")
+    static let keepErrorMessage = String(localized: "braiding.keepError.message")
 }

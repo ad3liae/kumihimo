@@ -3,8 +3,11 @@ import SwiftData
 
 @Model
 final class KumihimoProject {
-    static let defaultName = "名称未設定"
+    static let defaultName = String(localized: "project.defaultName")
+    /// **What is written where a braid's name would be, the same in every language**
+    /// (Task 118, `BraidPreset.savedName`); the screens say `undecidedBraidDisplayName`.
     static let undecidedBraidName = "組み方未選択"
+    static let undecidedBraidDisplayName = String(localized: "project.undecidedBraid")
 
     @Attribute(.unique) var id: UUID
     var name: String
@@ -119,8 +122,11 @@ final class KumihimoProject {
         selectedBraidRecipeID.flatMap(BraidSavedBraid.preset(fromSaved:))
     }
 
+    /// What the braid is called on the screen: its own name in the app's language, and
+    /// for one this build does not have, the name it was saved with.
     var braidDisplayName: String {
-        selectedBraidRecipeID == nil ? Self.undecidedBraidName : braidTypeName
+        guard selectedBraidRecipeID != nil else { return Self.undecidedBraidDisplayName }
+        return braidPresetID.flatMap(BraidPresetCatalog.preset(for:))?.displayName ?? braidTypeName
     }
 
     private static func validName(_ name: String) -> String {

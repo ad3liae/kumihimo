@@ -509,7 +509,7 @@ enum BraidMethodCatalog {
 
     static let maruGenji16Recipe = BraidRecipe(
         id: "maru-genji-16",
-        name: "丸源氏組",
+        name: String(localized: "braid.maru-genji-16.fullName"),
         // The textbook's 十六丸源氏組, whose hands the step animation works; book
         // C's table leaves the same places (`aDanOnTheRoundStandIsACycleOfBookC`).
         source: BraidSource(book: .textbook, pages: 94...95),
@@ -527,7 +527,7 @@ enum BraidMethodCatalog {
 
     static let hiraGenji16Recipe = BraidRecipe(
         id: "hira-genji-16",
-        name: "平源氏組",
+        name: String(localized: "braid.hira-genji-16.fullName"),
         // The textbook's 十六平源氏組, as for 丸源氏.
         source: BraidSource(book: .textbook, pages: 96...97),
         notation: hiraGenjiDisk,
@@ -603,7 +603,7 @@ enum BraidMethodCatalog {
     /// Nothing here is set by eye and called measured.
     static let yatsuKongoS8Recipe = BraidRecipe(
         id: "yatsu-kongo-s-8",
-        name: "八つ金剛組S",
+        name: String(localized: "braid.yatsu-kongo-s-8.fullName"),
         source: BraidSource(book: .textbook, page: 37),
         notation: yatsuKongoSDisk,
         colouring: yatsuKongoS8Colouring,
@@ -618,7 +618,7 @@ enum BraidMethodCatalog {
 
     static let yatsuKongoZ8Recipe = BraidRecipe(
         id: "yatsu-kongo-z-8",
-        name: "八つ金剛組Z",
+        name: String(localized: "braid.yatsu-kongo-z-8.fullName"),
         source: BraidSource(book: .textbook, page: 36),
         notation: yatsuKongoZDisk,
         colouring: yatsuKongoZ8Colouring,
@@ -668,8 +668,10 @@ enum BraidMethodCatalog {
             ],
             // The book's own words, short: [8S-スパイラル] and [8Z-スパイラル]
             // worked, and [4]・[8] 「隣り合う糸の…側を動かします」 (Task 062).
-            names: ["Sの組み", "Sの組み", "Sの組み", "Zの組み", "Zの組み", "Zの組み"],
-            handOverName: "持ち替え"
+            // 「Sの組み」「Zの組み」「持ち替え」.
+            names: Array(repeating: String(localized: "steps.table.s"), count: 3)
+                + Array(repeating: String(localized: "steps.table.z"), count: 3),
+            handOverName: String(localized: "steps.handOver")
         ) else {
             preconditionFailure("the textbook's 返し組 does not run on the eight-place stand")
         }
@@ -698,7 +700,7 @@ enum BraidMethodCatalog {
 
     static let yatsuKongoGaeshi8Recipe = BraidRecipe(
         id: "yatsu-kongo-gaeshi-8",
-        name: "八つ金剛返し組",
+        name: String(localized: "braid.yatsu-kongo-gaeshi-8.fullName"),
         // The steps on p.38; the rule of six dan each way and the finished round
         // on p.39 (Task 070 追補1).
         source: BraidSource(book: .textbook, pages: 38...39),
@@ -805,7 +807,7 @@ enum BraidMethodCatalog {
     /// recipe**, and the solid, the solved shape, asks for none (Task 098).
     static let maruYotsu4Recipe = BraidRecipe(
         id: "maru-yotsu-4",
-        name: "丸四つ組",
+        name: String(localized: "braid.maru-yotsu-4.fullName"),
         // The textbook's hands (Task 068); the table, read off the recipe book's
         // p.56, leaves the same order (`aPassLeavesTheOrderTheTablesDo`).
         source: BraidSource(book: .textbook, page: 52),
@@ -930,7 +932,7 @@ enum BraidMethodCatalog {
     /// own — a tube with corners is a tube.
     static let kakuYatsu8Recipe = BraidRecipe(
         id: "kaku-yatsu-8",
-        name: "角八つ組",
+        name: String(localized: "braid.kaku-yatsu-8.fullName"),
         source: BraidSource(book: .textbook, pages: 58...59),
         notation: kakuYatsuDisk,
         colouring: kakuYatsu8Colouring,
@@ -1035,7 +1037,7 @@ enum BraidMethodCatalog {
     /// braid is the stand's own: no thread runs along it.
     static let jurokuKongoNejiriZ16Recipe = BraidRecipe(
         id: "jyuroku-kongo-nejiri-16",
-        name: "十六金剛ねじり組Z",
+        name: String(localized: "braid.jyuroku-kongo-nejiri-16.fullName"),
         source: BraidSource(book: .textbook, page: 88),
         notation: jurokuKongoNejiriZDisk,
         colouring: jurokuKongoNejiri16Colouring,
@@ -1047,7 +1049,7 @@ enum BraidMethodCatalog {
 
     static let jurokuKongoNejiriS16Recipe = BraidRecipe(
         id: "jyuroku-kongo-nejiri-s-16",
-        name: "十六金剛ねじり組S",
+        name: String(localized: "braid.jyuroku-kongo-nejiri-s-16.fullName"),
         source: BraidSource(book: .textbook, page: 89),
         notation: jurokuKongoNejiriSDisk,
         colouring: jurokuKongoNejiri16Colouring,

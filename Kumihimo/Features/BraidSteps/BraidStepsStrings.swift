@@ -5,67 +5,80 @@ import Foundation
 /// another (`docs/sources.md`), so the unit is 「手」. The braiding mode counts its dans
 /// in `BraidingStrings`.
 enum BraidStepsStrings {
-    static let stepBack = "1手戻る"
-    static let stepForward = "1手進む"
-    static let standAccessibilityLabel = "丸台を上から見た、玉を動かす手順"
+    static let stepBack = String(localized: "steps.back")
+    static let stepForward = String(localized: "steps.forward")
+    static let standAccessibilityLabel = String(localized: "steps.stand.accessibilityLabel")
     /// **Setting every thread back in the starting form once a dan is done**
     /// (Task 068): not a hand, and 「段」 is not said.
-    static let setting = "位置をそろえる"
+    static let setting = String(localized: "steps.setting")
 
     /// **The book the steps come from, by its title** (Task 070):
     /// 「出典：『かわいい組ひもの教科書』p.94–95」.
     static func source(_ source: BraidSource) -> String {
-        "出典：\(citation(source))"
+        String(localized: "book.source \(citation(source))")
     }
 
     /// 「『かわいい組ひもの教科書』p.94–95」, the way the braid's notice cites it
     /// too; 「p.52」 for one page.
     static func citation(_ source: BraidSource) -> String {
-        "『\(source.book.title)』\(pages(source))"
+        String(localized: "book.citation \(source.book.title) \(pages(source))")
     }
 
     private static func pages(_ source: BraidSource) -> String {
-        let pages = source.pages
-        return pages.count == 1 ? "p.\(pages.lowerBound)" : "p.\(pages.lowerBound)–\(pages.upperBound)"
+        let (first, last) = (source.pages.lowerBound, source.pages.upperBound)
+        return first == last
+            ? String(localized: "book.page \(first)") : String(localized: "book.pages \(first) \(last)")
     }
 
     /// 「3 / 4 手目」: the hand shown, counted from 1, of its dan (Task 068 追補1).
-    static func count(_ hand: Int, of total: Int) -> String { "\(hand) / \(total) 手目" }
+    static func count(_ hand: Int, of total: Int) -> String { String(localized: "steps.count \(hand) \(total)") }
 
     /// **A dan the book works several times running, said once** (Task 068
     /// 追補1): 「Sの組み（この4手を6回くり返す）」. The name alone otherwise.
     static func danName(_ name: String?, hands: Int, repeats: Int) -> String? {
         guard repeats > 1 else { return name }
-        return "\(name ?? "")（この\(hands)手を\(repeats)回くり返す）"
+        return String(localized: "steps.danName \(name ?? "") \(hands) \(repeats)")
     }
 
     /// **A dan worked again, fast-forwarded** (Task 069): 「Sの組み（この4手を
     /// くり返す 2 / 6）」, the time going on as it plays.
     static func repeating(_ name: String?, hands: Int, time: Int, of times: Int) -> String {
-        "\(name ?? "")（この\(hands)手をくり返す \(time) / \(times)）"
+        String(localized: "steps.repeating \(name ?? "") \(hands) \(time) \(times)")
     }
 
     /// **The fast-forward not played out**, with 「視差効果を減らす」 (Task
     /// 069): 「Sの組み（この4手を6回くり返した）」.
     static func repeated(_ name: String?, hands: Int, times: Int) -> String {
-        "\(name ?? "")（この\(hands)手を\(times)回くり返した）"
+        String(localized: "steps.repeated \(name ?? "") \(hands) \(times)")
     }
 
     /// 「Sの組み：…」, or the sentence alone.
     static func named(_ name: String?, _ sentence: String) -> String {
         guard let name else { return sentence }
-        return "\(name)：\(sentence)"
+        return String(localized: "steps.named \(name) \(sentence)")
     }
 
-    /// A face of the round stand, as the stand is labelled: 「1面」, so that it
-    /// is not read as the colouring screen's place 1 (Task 068 追補1).
-    static func face(_ number: Int) -> String { "\(number)面" }
+    /// A face of the round stand, in a sentence: 「1面」, so that it is not read as
+    /// the colouring screen's place 1 (Task 068 追補1). **In English the side it is**
+    /// (Task 118): 1面 is at the top of the drawing, North, and 2面 on its left, West.
+    static func face(_ number: Int) -> String {
+        switch number {
+        case 1: String(localized: "steps.face.1")
+        case 2: String(localized: "steps.face.2")
+        case 3: String(localized: "steps.face.3")
+        case 4: String(localized: "steps.face.4")
+        default: String(localized: "steps.face.other \(number)")
+        }
+    }
 
-    static func way(_ way: BraidStepWay) -> String {
-        switch way {
-        case .clockwise: "右回り"
-        case .anticlockwise: "左回り"
-        case .across: "中央を横切って"
+    /// The same face as it is marked round the stand: 「1面」, 「N」 in English.
+    static func faceLabel(_ number: Int) -> String {
+        switch number {
+        case 1: String(localized: "steps.face.1.label")
+        case 2: String(localized: "steps.face.2.label")
+        case 3: String(localized: "steps.face.3.label")
+        case 4: String(localized: "steps.face.4.label")
+        default: face(number)
         }
     }
 
@@ -75,7 +88,9 @@ enum BraidStepsStrings {
         let place: Int
         let isBeside: Bool
 
-        var words: String { isBeside ? "場所\(place)の隣" : "場所\(place)" }
+        var words: String {
+            isBeside ? String(localized: "steps.place.beside \(place)") : String(localized: "steps.place \(place)")
+        }
     }
 
     /// **A hand on the disk as one sentence, as the picture shows it** (Task
@@ -86,20 +101,39 @@ enum BraidStepsStrings {
     /// **A braid of several tables says which, in the book's words** (Task
     /// 062): 「Sの組み：…」, and 「持ち替え：…」 for a hand-over — the names the
     /// tables carry; `name` is `nil` where none is said.
+    ///
+    /// **The order of the words is the language's** (Task 118): each kind of hand has a
+    /// sentence of its own in the catalogue, and only its parts — the thread, the way,
+    /// where it goes — are put in here. The same for `standSentence`.
     static func diskSentence(
         carries: [(from: Spot, to: Spot, way: BraidStepWay)], isHandOver: Bool, name: String?
     ) -> String {
         let said: String
-        if isHandOver, carries.count == 1, let carry = carries.first {
-            said = "\(carry.from.words)の糸を、隣の糸を越えて\(carry.to.words)へ"
-        } else if carries.count == 1, let carry = carries.first {
-            said = "\(carry.from.words)の糸を、\(way(carry.way))\(particle(carry.way))\(carry.to.words)へ"
+        if carries.count == 1, let carry = carries.first {
+            said = isHandOver
+                ? String(localized: "steps.disk.handOver \(carry.from.words) \(carry.to.words)")
+                : String(localized: "steps.disk.carry \(carry.from.words) \(way(carry.way)) \(carry.to.words)")
         } else {
-            said = carries
-                .map { "\($0.from.words)の糸を\(way($0.way))\(particle($0.way))\($0.to.words)へ" }
-                .joined(separator: "、")
+            let each = carries.map {
+                String(localized: "steps.disk.one \($0.from.words) \(way($0.way)) \($0.to.words)")
+            }
+            said = String(localized: "steps.disk.atOnce \(together(each))")
         }
         return named(name, said)
+    }
+
+    /// 「右回りに」, or 「中央を横切って」.
+    private static func way(_ way: BraidStepWay) -> String {
+        switch way {
+        case .clockwise: String(localized: "steps.way.clockwise")
+        case .anticlockwise: String(localized: "steps.way.anticlockwise")
+        case .across: String(localized: "steps.way.across")
+        }
+    }
+
+    /// What each thread of a hand does, one after another: 「…、…」.
+    private static func together(_ each: [String]) -> String {
+        each.dropFirst().reduce(each.first ?? "") { String(localized: "steps.and \($0) \($1)") }
     }
 
     /// **A hand on a round stand's faces, in the book's own words** (Task 067):
@@ -108,87 +142,106 @@ enum BraidStepsStrings {
     /// Carried round the rim, the way and 「同時に」 instead of the hands (Task
     /// 068, 丸四つ組 p.52): 「1面の糸を3面へ、3面の糸を1面へ（時計回り、同時に）」.
     static func standSentence(_ hand: BraidStandHands.StandHand) -> String {
-        let carries = hand.carries
-        guard let first = carries.first else { return "" }
-        let aside = hand.way == .across
-            ? carries.map { $0.hand == .left ? "左手" : "右手" }.joined(separator: "・")
-            : "\(roundWay(hand.way))、同時に"
-        let fromOneFace = carries.allSatisfy { $0.face == first.face }
-        let toOneFace = carries.allSatisfy { $0.toFace == first.toFace }
-        let picks = carries.map { pick($0.end, $0.fromTheEnd) }.joined(separator: "と")
-        if fromOneFace, toOneFace, carries.allSatisfy({ if case .centre = $0.spot { true } else { false } }) {
-            return "\(first.face)面の\(picks)の糸を、\(first.toFace)面の中央へ（\(aside)）"
+        let aside = aside(of: hand)
+        // Both from one face to one face: the two threads said together.
+        if hand.carries.count == 2, let first = hand.carries.first, let second = hand.carries.last,
+           first.face == second.face, first.toFace == second.toFace,
+           let one = first.end.map({ pick($0, first.fromTheEnd) }),
+           let other = second.end.map({ pick($0, second.fromTheEnd) }) {
+            let (from, to) = (face(first.face), face(first.toFace))
+            if case .centre = first.spot, case .centre = second.spot {
+                return String(localized: "steps.stand.toCentre \(from) \(one) \(other) \(to) \(aside)")
+            }
+            if case .end(let left) = first.spot, case .end(let right) = second.spot {
+                return String(
+                    localized: "steps.stand.toEnds \(from) \(one) \(other) \(to) \(endName(left)) \(endName(right)) \(aside)"
+                )
+            }
         }
-        let ends = carries.compactMap { carry -> String? in
-            if case .end(let end) = carry.spot { return pick(end, 0) }
-            return nil
+        let each = hand.carries.map { String(localized: "steps.stand.one \(taken($0)) \(laid($0))") }
+        return each.isEmpty ? "" : String(localized: "steps.stand.each \(together(each)) \(aside)")
+    }
+
+    /// 「左手・右手」, or 「時計回り、同時に」 for a hand carried round the rim.
+    private static func aside(of hand: BraidStandHands.StandHand) -> String {
+        switch hand.way {
+        case .clockwise: return String(localized: "steps.round.clockwise")
+        case .anticlockwise: return String(localized: "steps.round.anticlockwise")
+        case .across:
+            let hands = hand.carries.map {
+                $0.hand == .left ? String(localized: "steps.hand.left") : String(localized: "steps.hand.right")
+            }
+            return hands.dropFirst().reduce(hands.first ?? "") { String(localized: "steps.hands \($0) \($1)") }
         }
-        if fromOneFace, toOneFace, ends.count == carries.count {
-            return "\(first.face)面の\(picks)の糸を、\(first.toFace)面の\(ends.joined(separator: "と"))へ（\(aside)）"
-        }
-        return carries
-            .map { "\(taken($0))を\(laid($0))へ" }
-            .joined(separator: "、") + "（\(aside)）"
     }
 
     /// 「3面の左端の糸」, 「2面の中央の糸」, or 「1面の糸」 for a face's one thread.
     private static func taken(_ carry: BraidStandHands.Carry) -> String {
-        if carry.isTheMiddle { return "\(carry.face)面の中央の糸" }
-        guard let end = carry.end else { return "\(carry.face)面の糸" }
-        return "\(carry.face)面の\(pick(end, carry.fromTheEnd))の糸"
+        let face = face(carry.face)
+        if carry.isTheMiddle { return String(localized: "steps.thread.middle \(face)") }
+        guard let end = carry.end else { return String(localized: "steps.thread.only \(face)") }
+        return String(localized: "steps.thread.picked \(face) \(pick(end, carry.fromTheEnd))")
     }
 
-    /// 「1面の中央」, or 「3面」 for a face its thread has just left.
+    /// 「1面の中央」「1面の左端の糸の右側」「1面の左端」, or 「3面」 for a face its thread
+    /// has just left.
     private static func laid(_ carry: BraidStandHands.Carry) -> String {
-        if carry.spot == .face { return "\(carry.toFace)面" }
-        return "\(carry.toFace)面の\(spot(carry.spot))"
-    }
-
-    /// 「時計回り」「反時計回り」, the textbook's words for a round stand.
-    private static func roundWay(_ way: BraidStepWay) -> String {
-        switch way {
-        case .clockwise: "時計回り"
-        case .anticlockwise: "反時計回り"
-        case .across: "中央を横切って"
+        let face = face(carry.toFace)
+        return switch carry.spot {
+        case .face: face
+        case .centre: String(localized: "steps.to.centre \(face)")
+        case .insideEnd(let end):
+            String(localized: "steps.to.insideEnd \(face) \(pick(end, 0)) \(sideName(end.opposite))")
+        case .end(let end): String(localized: "steps.to.end \(face) \(endName(end))")
         }
     }
 
-    /// 「左端」「左から2番目」「奥」「奥から2番目」.
-    private static func pick(_ end: BraidStandHands.End?, _ fromTheEnd: Int) -> String {
-        guard let end else { return "" }
-        let name = endName(end)
-        guard fromTheEnd > 0 else { return end == .left || end == .right ? "\(name)端" : name }
-        return "\(name)から\(fromTheEnd + 1)番目"
+    /// Which thread of a face: 「左端」「左から2番目」「奥」「奥から2番目」.
+    private static func pick(_ end: BraidStandHands.End, _ fromTheEnd: Int) -> String {
+        guard fromTheEnd > 0 else {
+            return switch end {
+            case .left: String(localized: "steps.pick.left")
+            case .right: String(localized: "steps.pick.right")
+            case .far: String(localized: "steps.pick.far")
+            case .near: String(localized: "steps.pick.near")
+            }
+        }
+        return String(localized: "steps.pick.fromEnd \(sideName(end)) \(ordinal(fromTheEnd + 1))")
     }
 
+    /// 「2番目」.
+    private static func ordinal(_ number: Int) -> String {
+        switch number {
+        case 2: String(localized: "steps.ordinal.second")
+        case 3: String(localized: "steps.ordinal.third")
+        default: String(localized: "steps.ordinal.nth \(number)")
+        }
+    }
+
+    /// A face's end to lay a thread at: 「左端」「奥」.
     private static func endName(_ end: BraidStandHands.End) -> String {
         switch end {
-        case .left: "左"
-        case .right: "右"
-        case .far: "奥"
-        case .near: "手前"
+        case .left: String(localized: "steps.end.left")
+        case .right: String(localized: "steps.end.right")
+        case .far: String(localized: "steps.end.far")
+        case .near: String(localized: "steps.end.near")
         }
     }
 
-    /// 「中央」「左端の糸の右側」「左端」.
-    private static func spot(_ spot: BraidStandHands.Spot) -> String {
-        switch spot {
-        case .face: ""
-        case .centre: "中央"
-        case .insideEnd(let end): "\(pick(end, 0))の糸の\(endName(end.opposite))側"
-        case .end(let end): pick(end, 0)
+    /// The way an end is from here: 「左」「奥」.
+    private static func sideName(_ end: BraidStandHands.End) -> String {
+        switch end {
+        case .left: String(localized: "steps.side.left")
+        case .right: String(localized: "steps.side.right")
+        case .far: String(localized: "steps.side.far")
+        case .near: String(localized: "steps.side.near")
         }
-    }
-
-    /// 「右回りに」, but 「中央を横切って」 with nothing after it.
-    private static func particle(_ way: BraidStepWay) -> String {
-        way == .across ? "" : "に"
     }
 
     /// What VoiceOver reads for the stand: the count, then the hand — the hand
     /// alone while fast-forwarding.
     static func accessibilityValue(count: String?, sentence: String) -> String {
         guard let count else { return sentence }
-        return "\(count)。\(sentence)"
+        return String(localized: "steps.accessibilityValue \(count) \(sentence)")
     }
 }

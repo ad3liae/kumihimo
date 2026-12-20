@@ -67,7 +67,9 @@ struct BraidChoiceCard: View {
         .chooserCard(isOnGroupedBackground: isOnGroupedBackground)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            [preset.displayName, facts, BraidChooserStrings.cordShape(preset.cordShape)].joined(separator: "、")
+            BraidChooserStrings.cardAccessibilityLabel(
+                name: preset.displayName, facts: facts, shape: BraidChooserStrings.cordShape(preset.cordShape)
+            )
         )
         .accessibilityAddTraits(.isButton)
     }

@@ -105,7 +105,7 @@ struct ProjectEditorPersistenceService {
                 let preset = BraidPresetCatalog.preset(for: presetID),
                 preset.supports(threadCount: project.threadCount),
                 preset.supports(standKind: project.standKind),
-                project.braidTypeName == preset.displayName
+                project.braidTypeName == preset.savedName
             else {
                 throw ProjectEditorPersistenceError.invalidProjectData
             }
