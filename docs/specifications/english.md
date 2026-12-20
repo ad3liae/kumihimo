@@ -9,6 +9,8 @@
 - 元の言語は日本語（String Catalog の `sourceLanguage` とプロジェクトの `developmentRegion` は `ja`）。**ほかの言語の端末の落ち先だけを英語にするため、
   アプリのターゲットに `DEVELOPMENT_LANGUAGE = en` を置いた**（できた Info.plist の `CFBundleDevelopmentRegion` が `en` になる。理由は `architecture.md`）。
 - 英語は米国の綴り（color、center、counterclockwise）。
+- **台の名は、ラベルや見出しの頭では大文字（Marudai・Kakudai）、文の中では小文字（marudai・kakudai）で書く**（作者 2026-12-21）。
+  「16 threads, marudai」のように途中に並ぶときも小文字。カタログには小文字で持ち、頭に出すときは `ProjectEditorStrings.standLabel` を使う。
 - 画面の文は今までどおり `*Strings` に置き、キーは意味の分かる英字（`home.title`）にする。日本語の文をキーにしない。
 - **保存する組みの名前は訳さない。** 作品には、どの言語でも日本語の名（`BraidPreset.savedName`）を書く。画面に出す名は `displayName`。日本語で保存した作品は英語でも開け、逆も同じ。
 - 作品の名前は、使う人が付けたとおりに出す。扱わなくなった組み（十二金剛 S など）の作品は、英語でも保存したときの日本語の名で出る。
@@ -22,7 +24,7 @@
 | 日本語 | 英語 | 決めた人・理由 |
 |---|---|---|
 | 組ひも（アプリ名） | Kumihimo | 作者 |
-| 丸台・角台 | marudai・kakudai | 作者。文の途中と同じく小文字。**ボタンに1語だけで出るとき（編集画面の右肩。Task 121）は Marudai・Kakudai**（指示書の例） |
+| 丸台・角台 | marudai・kakudai | 作者。ラベルや見出しの頭では Marudai・Kakudai（上の「決まり」。今は編集画面の右肩だけ、Task 121） |
 | 玉 | tama | 作者。VoiceOver の文にだけ出る |
 | 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"） | 作者 |
 | 1面・2面・3面・4面 | North・West・South・East（台の縁では N・W・S・E） | 作者。対応は次の節 |
