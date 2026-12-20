@@ -88,3 +88,12 @@
 ### 確かめていないこと
 - 実機。iOS 17〜26。iPad の Split View。iPad の最大の文字とダーク。
 - VoiceOver は、読み上げる文を試験と画面の情報で見ただけで、耳では聞いていない。
+
+## 追補 UI 試験の直し（2026-12-20）
+- **マージしたあとに、この Task で UI 試験が2件落ちるようになっていたと分かった**: `testSixteenThreadProjectSelectsHiraGenjiAndShowsItsSolid`（iPhone）と `testWideIPadEditorKeepsTheBraidThroughRotation`（iPad 横）。
+  Task 119 の前（7a23349）では2件とも通る。UI 試験はコンパイルしか確かめていなかったので、見落とした。
+- **アプリの不具合ではない。** 12色の一覧でカードが画面の外へ下がった。カードは画面に近づくまで作られないのに、試験は送る前に探していた。送れば届く。`HomeFlowUITests` の探し方を、見つかるまで送る形に直した。
+- 同じ探し方を使う6件（iPhone 4・iPad 2）を走らせ、最後の形で全部通った。その前に `testIPadPortraitUsesSingleColumnAndChangesBraidFromItsCard` が1回、**60 秒の上限で打ち切られた**。
+  試験の中身は終わっていて、後片づけで止まっていた。Mac の負荷が高いとき（平均 130 前後）で、続けて5回走らせると5回とも通った（29〜55 秒）。
+- **前から落ちている UI 試験が2件ある**（直していない。原因は調べていない）: `testFailedSimulationStillAllowsClearingSelectedPreset`・`testCalculatingSimulationStillAllowsClearingSelectedPreset`。
+  どちらも「組み方を選ばない」のカードが見つからない。7a23349 でも同じ所で落ちる。

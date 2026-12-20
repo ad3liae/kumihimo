@@ -220,7 +220,9 @@ final class HomeFlowUITests: XCTestCase {
 
         assertSurfaceRendered(in: app)
         XCTAssertTrue(app.staticTexts["16本・丸台"].waitForExistence(timeout: 3))
-        XCTAssertTrue(element(in: app, identifier: "project-editor.other-braid-hira-genji-16").exists)
+        XCTAssertTrue(element(
+            in: app, identifier: "project-editor.other-braid-hira-genji-16", scrollingIfNeeded: true
+        ).exists)
         XCTAssertFalse(
             app.descendants(matching: .any)["project-editor.other-braid-maru-genji-16"].firstMatch.exists
         )
@@ -350,12 +352,17 @@ final class HomeFlowUITests: XCTestCase {
         identifier: String,
         scrollingIfNeeded: Bool
     ) -> XCUIElement {
-        let element = self.element(in: app, identifier: identifier)
+        // A card far below the screen is not made yet, so it is scrolled to before it is
+        // asked for.
+        let element = app.descendants(matching: .any)[identifier].firstMatch
+        _ = element.waitForExistence(timeout: 3)
         if scrollingIfNeeded {
-            for _ in 0..<8 where !element.isHittable {
+            for _ in 0..<8 {
+                if element.exists, element.isHittable { break }
                 app.swipeUp()
             }
         }
+        XCTAssertTrue(element.waitForExistence(timeout: 3), "Missing element: \(identifier)")
         XCTAssertTrue(element.isHittable, "Element is not hittable: \(identifier)")
         return element
     }
