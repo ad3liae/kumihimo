@@ -9,10 +9,11 @@ import SwiftUI
 ///   「台も糸の本数も変更なしで組めるものを列挙するのが良い」). Until then every braid was
 ///   here, one of another stand or thread count in its recipe's own colours, which say
 ///   nothing of the project's.
-/// - **A card tapped is the braid the project is of**, at once, and the colours stay: the
-///   solid and the stand above become it.
-/// - The cards keep the order of the list of braids (Task 107) whichever is chosen, so the
-///   braid left comes in where it stands in that list, and the scroll stays where it was.
+/// - **A card tapped opens a new project of that braid, in these colours, on a screen of
+///   its own** (Task 120, the author, 2026-12-20): going back finds this one as it was.
+///   Until then the project itself became that braid, a saved one too, though it was only
+///   to have a look.
+/// - The cards are in the order of the list of braids (Task 107).
 ///
 /// **Not shown at all where there is no other**, as for the one braid of four threads: the
 /// editor leaves it out. Another stand or thread count is a new project's, from the list
@@ -30,7 +31,7 @@ struct OtherBraidsSection: View {
             if store.simulationResultsState == .available {
                 BraidChoiceGrid(presets: store.otherBraids, inAColumn: inAColumn) { preset in
                     Button {
-                        store.selectBraidPreset(preset.id)
+                        store.openNewProject(of: preset)
                     } label: {
                         BraidChoiceCard(
                             preset: preset, assignments: store.draft.threadAssignments,

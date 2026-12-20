@@ -58,6 +58,16 @@ struct ProjectDraft: Equatable, Sendable {
         start(with: preset)
     }
 
+    /// A new project of another braid than `draft`'s (Task 120), **in `draft`'s colours
+    /// where the braid is of its stand and as many threads**, and in its recipe's own where
+    /// it is not.
+    init(startingWith preset: BraidPreset, inColorsOf draft: ProjectDraft) {
+        self.init(startingWith: preset)
+        if standKind == draft.standKind, threadCount == draft.threadCount {
+            threadAssignments = draft.threadAssignments
+        }
+    }
+
     init(project: KumihimoProject) {
         self.init(
             name: project.name,

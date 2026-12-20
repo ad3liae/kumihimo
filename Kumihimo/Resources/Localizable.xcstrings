@@ -2431,13 +2431,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Switches to this braid"
+            "value" : "Opens a new project of this braid"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この組み方に切り替えます"
+            "value" : "この組み方の新しい組ひもを開きます"
           }
         }
       }

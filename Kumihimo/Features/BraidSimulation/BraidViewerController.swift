@@ -15,7 +15,17 @@ final class BraidViewerController: ObservableObject {
     @Published private(set) var didFailToRender = false
     @Published private(set) var didRender = false
 
-    private weak var modelRoot: Entity?
+    /// The solid as it was when another screen came over it (Task 120); `nil` but then.
+    var still: UIImage?
+
+    private struct Root {
+        weak var entity: Entity?
+    }
+
+    /// **Every solid connected that is still there**, not the last one alone (Task 120): as
+    /// the editor opens on an iPad held sideways, it is laid out for a moment in one column
+    /// too, and the solid of that came last and went at once. A drag then turned nothing.
+    private var modelRoots = [Root]()
     private(set) var roll: Float = 0
     private(set) var scale: Float = 1
     /// What the braid is first shown at and goes back to (`BraidSolidScene`).
@@ -24,7 +34,8 @@ final class BraidViewerController: ObservableObject {
     /// A braid in place of another keeps the turn, and how much closer or further
     /// than its opening the other was held.
     func connect(modelRoot: Entity, openingScale: Float = 1) {
-        self.modelRoot = modelRoot
+        modelRoots.removeAll { $0.entity == nil || $0.entity === modelRoot }
+        modelRoots.append(Root(entity: modelRoot))
         let zoomed = scale / self.openingScale
         self.openingScale = openingScale
         scale = within(zoomed * openingScale)
@@ -33,7 +44,7 @@ final class BraidViewerController: ObservableObject {
     }
 
     func reportFailure() {
-        modelRoot = nil
+        modelRoots = []
         publishRenderState(didRender: false, didFail: true)
     }
 
@@ -58,9 +69,10 @@ final class BraidViewerController: ObservableObject {
     }
 
     private func applyTransform() {
-        guard let modelRoot else { return }
-        modelRoot.orientation = simd_quatf(angle: roll, axis: SIMD3<Float>(1, 0, 0))
-        modelRoot.scale = SIMD3<Float>(repeating: scale)
+        for case let modelRoot? in modelRoots.map(\.entity) {
+            modelRoot.orientation = simd_quatf(angle: roll, axis: SIMD3<Float>(1, 0, 0))
+            modelRoot.scale = SIMD3<Float>(repeating: scale)
+        }
     }
 
     private func publishRenderState(didRender: Bool, didFail: Bool) {

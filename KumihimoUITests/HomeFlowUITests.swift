@@ -235,8 +235,9 @@ final class HomeFlowUITests: XCTestCase {
     }
 
     /// Task 116: the cards under the stand are the other braids of its stand and thread
-    /// count, and one tapped is the braid at once.
-    func testIPadPortraitUsesSingleColumnAndChangesBraidFromItsCard() throws {
+    /// count. **One tapped opens a new project of it on the next screen**, and going back
+    /// finds this one of its own braid (Task 120).
+    func testIPadPortraitUsesSingleColumnAndOpensABraidFromItsCard() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = launch(arguments: ["--ui-testing-colorful-editor"])
         guard app.frame.width > 700, app.frame.width < 900 else {
@@ -253,10 +254,16 @@ final class HomeFlowUITests: XCTestCase {
         )
         hira.tap()
         XCTAssertFalse(app.alerts.firstMatch.exists)
-        XCTAssertTrue(element(
+        _ = element(
             in: app, identifier: "project-editor.other-braid-maru-genji-16", scrollingIfNeeded: true
-        ).waitForExistence(timeout: 3))
-        addScreenshot(named: "ipad-portrait-after-changing-braid")
+        )
+        addScreenshot(named: "ipad-portrait-opened-from-a-card")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        _ = element(
+            in: app, identifier: "project-editor.other-braid-hira-genji-16", scrollingIfNeeded: true
+        )
+        addScreenshot(named: "ipad-portrait-back-from-the-card")
     }
 
     func testVerifiedSurfaceNoticeRemainsVisibleInDarkAccessibilityText() {

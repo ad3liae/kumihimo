@@ -1923,6 +1923,7 @@ Kumihimo/Resources/BraidSections/        アプリの資源（写し。直接書
   大きい方の限りは初めの 1.8 倍、小さい方の限りは組みによらず 0.65（区間の数はこれで決まる）。**3Dを見る画面だけの倍率**で、カードの絵は `BraidSolidLayout` の大きさのまま。
 - **`ARView` は同時に1つだけ出す**（Task 107 追補1）。2つあると、2つ目は1度描かれたきり描き直されない（iOS 27.2 のシミュレータで確認）。編集画面の3Dは、詳細シートが出ている間は外していた。
   **Task 116 で詳細シートが無くなり、3Dは編集画面の1つだけになった**（外している間の空の枠 `emptyCanvas` も消した）。
+  **Task 120 で、編集画面の上に編集画面が重なるようになった。** 下になる画面は `ARView` を放し、その時の絵を出す（下の「ほかの組み方のカードは、次の編集画面を開く」）。
   **3Dを置く画面を足すときは、ほかの3Dの上に重ならないかを見ること。** ユニット試験では捕まらない。
 - **SwiftUI へは `ARView` そのものではなく、空の入れ物（`BraidSolidHolder`）を渡し、画面から外れるときに `ARView` を手放す**（Task 122）。
   読み上げ用の木が一度読まれると、iOS は SwiftUI に渡したビューを画面から外れてもつかみ続ける。`ARView` を渡していると、見えない1つが残って上の「同時に1つ」が破れ、
@@ -2012,7 +2013,7 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - **残したもの**: 手順の中身（`BraidStepStage`・`BraidStepFrame`・`BraidStepPlayback`・`BraidStandDrawing`・`BraidStepsStrings`）。組みながらモードがこれを描く。
   **くり返す段の早送り（`fastForwards: true`、`BraidStepPlayback` の `passedGoingBack`）は、画面が無くなった。** 手順の中身には触れない指示なので、作り方と試験（`YatsuKongoGaeshiTests`・`BraidStepStageTests`）は残した。消すかは別に決める。
 - **ほかの組み方の並び**: `ProjectEditorStore.otherBraids` は、作品の台と本数で組める `availableBraidPresets` から今の組みを除いたもの（作者 2026-12-18「台も糸の本数も変更なしで組めるものを列挙するのが良い」）。
-  どれも作品の配色で塗る。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。タップは `selectBraidPreset` で、確認は要らない。
+  どれも作品の配色で塗る。カードは一覧と同じ `BraidChoiceCard` で、Task 107 の同梱の絵を塗るだけ。タップは `selectBraidPreset` だったが、Task 120 で次の編集画面を開くように変えた（下の節）。
   同じ日の朝までは全部の組みを並べ、違う組みは見本の配色で塗っていた（`colouring(toDraw:)`。無くした）。
   「組み方を選ばない」（`NoBraidCard`）は、組み方のある保存した作品（`isExistingProject`）では出さない（作者 2026-12-18）。
   `otherBraids` が空なら `OtherBraidsSection` を出さない。どちらを出すかは `BraidEditorContent.otherChoices` が決める。
@@ -2048,6 +2049,19 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - **台は小さくしていない**（いちばん大きいとき 440pt 四方のまま）。四方には元から余りがあるので、上下 20pt・左右 32pt を切り詰めて一覧に回した。玉の 44pt のタップの域と輪は中に収まる。
 - **2列のときの左の列を 460 から 640pt まで広げた。** 460 では、縮めない台の右に一覧が入らない。**引き換えに、iPad (A16) 横の3Dの枠は幅が約 590pt（計算）から 411pt（実測）に狭まった。**
   高さと紐の太さは同じで、見える長さだけが短くなる。左の列のほかの組み方は、広い列では3つずつ並ぶ（`BraidChoiceGrid` の最小の幅を 174 にした）。
+
+### ほかの組み方のカードは、次の編集画面を開く（2026-12-20、Task 120）
+
+- **開いた下書きは、元の store が持つ**（`ProjectEditorStore.openedProject`。それ自体も `ProjectEditorStore`）。カードのタップは `openNewProject(of:)` で、元の `draft` には触れない。
+  画面を積むのは `ProjectEditorView` の `navigationDestination(item:)` で、戻ると SwiftUI が `nil` に戻す。**カードの所には付けない**: iPad を回すと列が変わってカードが作り直され、開いた画面ごと閉じる。
+- **配色を写すかは `ProjectDraft(startingWith:inColorsOf:)` が決める**（台と本数が同じなら写し、違えば見本の配色）。今のカードは同じ台・本数の組みだけなので、違う方は画面からは通らない。試験が見る。
+- **描ける `ARView` は同時に1つなので、下になる画面の3Dは絵に差し替える**（作者 2026-12-20）。`BraidSolidPreview.isDrawn` が false になったとき、`BraidSolidHolder` が画面に出ている3Dを絵に撮り、上に重ねてから `ARView` を放す。
+  絵は `BraidViewerController.still` が持つので、途中で iPad を回してビューが作り直されても残る。回した向きと大きさも controller が持っている。
+- **戻るときに絵を外すのは、下の `ARView` が本当に描かれてから**（`BraidSolidHolder.showsSolid`）。滑って出ていく画面の `ARView` がまだ描く番を持っているので、作り直した方はすぐには描かれない。
+  `ARView.snapshot` の完了を合図にすると、まだ画面に出ていないコマで返り、枠が約 0.35 秒空になった（iPad (A16)、iOS 27.2）。いまは 16 ミリ秒ごとに3Dを 16×16 に写し、1色でなくなったら外す。2秒待っても出なければ外す。
+- **途中で iPad を回すと、絵は前の向きの枠の形のままで、滑る間だけ拡大されて見える**（`scaleAspectFill`）。戻りきって3Dに替わると元の太さになる。
+- **controller は、つないだ3Dのうち生きているもの全部に回転と拡大を届ける**（`modelRoots`）。iPad 横で編集画面を開くと、途中で一度1列でも組まれ、その3Dが最後につながってすぐ消える。
+  最後の1つだけを弱参照で持っていたときは、ドラッグが画面の3Dに届かず、回した量だけが溜まった（Task 120 より前からの不具合）。
 
 ### 扱わなくなった組み方で保存した作品
 

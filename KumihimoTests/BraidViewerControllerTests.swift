@@ -17,6 +17,22 @@ struct BraidViewerControllerTests {
         #expect(abs(root.orientation.imag.z) < 0.000_001)
     }
 
+    /// **A solid that came after and has gone leaves the one there held** (Task 120), as
+    /// when the editor is laid out twice while it opens.
+    @Test func aSolidThatCameAndWentLeavesTheOneThereTurning() {
+        let controller = BraidViewerController()
+        let root = Entity()
+        controller.connect(modelRoot: root)
+        do {
+            let passing = Entity()
+            controller.connect(modelRoot: passing)
+        }
+
+        controller.rotate(horizontal: .pi / 4)
+
+        #expect(root.orientation == simd_quatf(angle: .pi / 4, axis: SIMD3<Float>(1, 0, 0)))
+    }
+
     @Test func zoomIsClampedAndResetRestoresRotationAndScale() {
         let controller = BraidViewerController()
         let root = Entity()

@@ -26,6 +26,11 @@ struct ProjectEditorView: View {
         .navigationTitle(store.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { saveToolbar }
+        // **Here, not at the card** (Task 120): turning an iPad changes the columns and makes
+        // the cards again, and what was opened from one stays open.
+        .navigationDestination(item: $store.openedProject) { opened in
+            ProjectEditorView(store: opened)
+        }
         .sheet(item: $store.nameSheetPurpose, onDismiss: store.nameSheetHasGone) { purpose in
             ProjectNameSheet(
                 title: purpose == .newProject
