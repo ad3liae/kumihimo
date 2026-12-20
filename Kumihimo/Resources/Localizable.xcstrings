@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "ja",
   "strings" : {
+    "%lld" : {
+
+    },
     "book.citation %@ %@" : {
       "comment" : "Book, pages.",
       "extractionState" : "manual",
@@ -2042,23 +2045,6 @@
         }
       }
     },
-    "editor.braidNotes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About This Braid"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この組みについて"
-          }
-        }
-      }
-    },
     "editor.braidingNotKept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2072,6 +2058,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存すると、どこまで組んだかが残ります"
+          }
+        }
+      }
+    },
+    "editor.braidNotes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About This Braid"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この組みについて"
           }
         }
       }
@@ -2694,23 +2697,6 @@
         }
       }
     },
-    "editor.selectThread.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap a thread on the braid to change its color"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "紐の糸をタップすると、色を変えられます"
-          }
-        }
-      }
-    },
     "editor.selection.notSelected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2741,6 +2727,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選択中"
+          }
+        }
+      }
+    },
+    "editor.selectThread.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a thread on the braid to change its color"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紐の糸をタップすると、色を変えられます"
           }
         }
       }
