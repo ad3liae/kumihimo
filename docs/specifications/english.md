@@ -22,7 +22,7 @@
 | 日本語 | 英語 | 決めた人・理由 |
 |---|---|---|
 | 組ひも（アプリ名） | Kumihimo | 作者 |
-| 丸台・角台 | marudai・kakudai | 作者。文の途中と同じく小文字 |
+| 丸台・角台 | marudai・kakudai | 作者。文の途中と同じく小文字。**ボタンに1語だけで出るとき（編集画面の右肩。Task 121）は Marudai・Kakudai**（指示書の例） |
 | 玉 | tama | 作者。VoiceOver の文にだけ出る |
 | 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"） | 作者 |
 | 1面・2面・3面・4面 | North・West・South・East（台の縁では N・W・S・E） | 作者。対応は次の節 |
