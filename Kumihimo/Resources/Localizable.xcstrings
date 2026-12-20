@@ -2110,6 +2110,148 @@
         }
       }
     },
+    "editor.colorsUsed.accessibilityLabel %@ %@ %@" : {
+      "comment" : "Color, thread count, places on the stand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@ at %3$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@、場所 %3$@"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows them on the stand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "台で示す"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.places %@" : {
+      "comment" : "The places on the stand of a color’s threads. English has the numbers alone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所 %@"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.run %lld %lld" : {
+      "comment" : "Places that follow one another: 5 to 8.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld〜%2$lld"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colors"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使う色"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.separator" : {
+      "comment" : "Between places: 1, 4, 13.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "・"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.spokenRun %lld %lld" : {
+      "comment" : "Places that follow one another, read aloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld to %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lldから%2$lld"
+          }
+        }
+      }
+    },
+    "editor.colorsUsed.spokenSeparator" : {
+      "comment" : "Between places, read aloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "、"
+          }
+        }
+      }
+    },
     "editor.copyName %@" : {
       "extractionState" : "manual",
       "localizations" : {
