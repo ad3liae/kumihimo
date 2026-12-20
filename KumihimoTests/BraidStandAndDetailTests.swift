@@ -51,6 +51,29 @@ struct BraidStandAndDetailTests {
         #expect(!orphan.supports(standKind: .square))
     }
 
+    // MARK: choosing the stand and the thread count
+
+    /// Task 121: **they are in the bar while there is no braid to say them**, and only then:
+    /// none chosen, one let go of, or one unchosen again; and not over a project that could
+    /// not be read.
+    @Test func theStandAndTheThreadCountAreChosenOnlyWithNoBraid() throws {
+        let store = try makeStore()
+        #expect(store.choosesStandAndThreadCount)
+        store.selectBraidPreset(.maruYotsu4)
+        #expect(!store.choosesStandAndThreadCount)
+        store.selectBraidPreset(nil)
+        #expect(store.choosesStandAndThreadCount)
+
+        let container = try makeContainer()
+        let service = ProjectEditorPersistenceService(context: container.mainContext)
+        let letGo = KumihimoProject(
+            name: "もう無い組み", braidTypeName: "十二金剛S", selectedBraidRecipeID: "juni-kongo-s-12", threadCount: 12
+        )
+        container.mainContext.insert(letGo)
+        #expect(ProjectEditorStore(persistence: service, projectID: letGo.id).choosesStandAndThreadCount)
+        #expect(!ProjectEditorStore(persistence: service, projectID: UUID()).choosesStandAndThreadCount)
+    }
+
     // MARK: changing the stand in the editor
 
     /// **A braid the new stand does not offer is unselected, and the colours
@@ -221,6 +244,7 @@ struct BraidStandAndDetailTests {
     @Test func eachStandHasItsName() {
         #expect(ProjectEditorStrings.standName(.round) == "丸台")
         #expect(ProjectEditorStrings.standName(.square) == "角台")
+        #expect(BraidStandKind.allCases.map(ProjectEditorStrings.standLabel) == ["丸台", "角台"])
         #expect(ProjectEditorStrings.noCompatiblePresetTitle == "この台と本数の組み方はまだありません")
     }
 

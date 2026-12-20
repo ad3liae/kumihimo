@@ -9,9 +9,7 @@ enum ProjectEditorStrings {
     static let saveAsTitle = String(localized: "editor.saveAs.title")
     static let projectName = String(localized: "editor.projectName")
     static let cancel = String(localized: "common.cancel")
-    static let standSection = String(localized: "editor.stand.section")
     static let stand = String(localized: "editor.stand")
-    static let threadCountSection = String(localized: "editor.threadCount.section")
     static let threadCount = String(localized: "editor.threadCount")
     static let colorPlacementSection = String(localized: "editor.colorPlacement.section")
     static let boardAccessibilityLabel = String(localized: "editor.board.accessibilityLabel")
@@ -88,6 +86,10 @@ enum ProjectEditorStrings {
         case .square: String(localized: "stand.square")
         }
     }
+
+    /// The same name **standing alone on a button**, where English begins it with a capital
+    /// ("Marudai"); inside a sentence it does not.
+    static func standLabel(_ kind: BraidStandKind) -> String { standName(kind).localizedCapitalized }
 
     static func threadCountValue(_ count: Int) -> String { String(localized: "editor.threadCount.value \(count)") }
     static func copyName(from name: String) -> String { String(localized: "editor.copyName \(name)") }

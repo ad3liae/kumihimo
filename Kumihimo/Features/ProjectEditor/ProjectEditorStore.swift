@@ -111,6 +111,12 @@ final class ProjectEditorStore {
         !isLoading && !hasLoadError
     }
 
+    /// Whether the stand and the thread count are the user's to choose (Task 121): a braid
+    /// says its own. None is one the app does not handle too.
+    var choosesStandAndThreadCount: Bool {
+        showsSaveToolbar && selectedBraidPreset == nil
+    }
+
     var hasUnsavedChanges: Bool {
         guard let baseline else { return true }
         return draft != baseline

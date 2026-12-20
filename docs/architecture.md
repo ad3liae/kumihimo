@@ -2063,6 +2063,18 @@ Kumihimo/Resources/BraidPictures/<id>-<高さ>.picture   各点に見える糸�
 - **controller は、つないだ3Dのうち生きているもの全部に回転と拡大を届ける**（`modelRoots`）。iPad 横で編集画面を開くと、途中で一度1列でも組まれ、その3Dが最後につながってすぐ消える。
   最後の1つだけを弱参照で持っていたときは、ドラッグが画面の3Dに届かず、回した量だけが溜まった（Task 120 より前からの不具合）。
 
+### 台と本数は、組み方が無い間だけナビの右肩に置く（2026-12-20、Task 121）
+
+- `StandAndThreadCountToolbar`（`ToolbarContent`）が、`Picker` を入れた `Menu` を2つ、1つの `ToolbarItemGroup` で置く。出すかは `ProjectEditorStore.choosesStandAndThreadCount`（組み方が無く、読み込めている）。
+- **`Picker` をそのままバーに置くと「⌄」が出ない**（iOS 27.2）。組みながらモードの進め方と同じく `Menu` の中に入れ、ラベルに今の値と `chevron.down` を書いた。
+- **「保存」は `visibilityPriority(.high)`（iOS 27 以降）で残す。** iOS 27 のバーは、入りきらないものを最後の方から「…」に入れる。何もしないと、英語の iPhone 16 縦で「Save」が「…」に入った。
+- **2つのメニューの間を左右 8pt ずつ詰めた**（標準の文字以下のとき）。詰めないと、戻るボタンのある iPhone 16 縦で "Marudai"・"16 threads"・"Save" が並ばず、本数が「…」に入る。
+  それより大きい文字の英語は詰めても入らないので、標準の間隔のままにする。
+- 試して採らなかったもの（どれも iOS 27.2 のシミュレータで見た）:
+  - `ControlGroup` に2つを入れる: iPhone でカプセルの中が空になる。
+  - `HStack` で1つの項目にする: 間は詰まるが、「…」に入ったときに**1つめのメニュー（台）しか出ず、本数を選べなくなる**。
+  - 「保存」を `.topBarPinnedTrailing` に置く: 台と本数と同じカプセルにくっつく。間に `ToolbarSpacer` を同じ置き場で入れると、幅のある iPad でも「保存」が消える。
+
 ### 扱わなくなった組み方で保存した作品
 
 `ProjectDraft.unhandledBraid` が、保存してあった組み方の識別子と名前を持つ。**別の組み方を選ぶか、本数・台を変えるまで、上書き保存しても
