@@ -32,6 +32,9 @@ struct BraidStepStage {
         /// **Setting the threads back once a dan is done**: not a hand, and
         /// nothing lit.
         let isSetting: Bool
+        /// **A dan's last hand that leaves every thread where the dan began**, so
+        /// that no setting follows it (Task 123 追補1: 江戸八つ組's tenth hand).
+        let endsInTheStartingForm: Bool
         /// **Worked again, fast-forwarded** (Task 069): nothing lit, no arrow.
         let isFastForward: Bool
         /// **The name of the hand-over it is a hand or the setting of**
@@ -56,7 +59,8 @@ struct BraidStepStage {
         /// The same, fast-forwarded and said otherwise.
         func fastForwarded(saying sentence: String) -> Stations {
             Stations(
-                hand: hand, handsInDan: handsInDan, isSetting: isSetting, isFastForward: true,
+                hand: hand, handsInDan: handsInDan, isSetting: isSetting,
+                endsInTheStartingForm: endsInTheStartingForm, isFastForward: true,
                 handOver: handOver, carried: carried,
                 before: before, afterCarrying: afterCarrying, after: after, settled: settled, ways: ways,
                 arrows: [], sentence: sentence
@@ -201,7 +205,8 @@ struct BraidStepStage {
                     )
                 }
                 once.append(Stations(
-                    hand: index, handsInDan: dan.hands.count, isSetting: false, isFastForward: false,
+                    hand: index, handsInDan: dan.hands.count, isSetting: false,
+                    endsInTheStartingForm: hand.endsADan && hand.setting == nil, isFastForward: false,
                     handOver: handOver,
                     carried: Set(hand.carries.map(\.thread)),
                     before: before, afterCarrying: afterCarrying, after: after,
@@ -210,7 +215,8 @@ struct BraidStepStage {
                 ))
                 if let setting = hand.setting.map(polars) {
                     once.append(Stations(
-                        hand: index, handsInDan: dan.hands.count, isSetting: true, isFastForward: false,
+                        hand: index, handsInDan: dan.hands.count, isSetting: true,
+                        endsInTheStartingForm: false, isFastForward: false,
                         handOver: handOver,
                         carried: Set(setting.keys.filter { setting[$0] != after[$0] }),
                         before: after, afterCarrying: setting, after: setting,
@@ -334,16 +340,20 @@ struct BraidStepStage {
     /// beside 「2」. A place left empty has no number. **As the threads are set back the
     /// number turns into the place the ball is set back at**, so that the next dan
     /// begins with every number on its place, as the words of that dan call them.
-    /// A round stand's faces stay where they are.
+    /// **A dan that ends with every thread where it began has no setting, and its
+    /// last hand turns the numbers instead, as its carries go** (Task 123 追補1:
+    /// 江戸八つ組's tenth hand, whose words are left as they are). Within any other
+    /// hand a number stays what it is. A round stand's faces stay where they are.
     private func shownLabels(on frame: BraidStepFrame, at moment: Moment, reduceMotion: Bool) -> [ShownLabel] {
         guard numbersGoRound else { return labels.map { ShownLabel(text: $0.text, turn: $0.turn) } }
         let stations = moment.stations
-        let setBack = stations.isSetting
+        let turns = stations.isSetting || stations.endsInTheStartingForm
+        let setBack = turns
             ? BraidStepFrame.carried(at: moment.time, timing: moment.timing, reduceMotion: reduceMotion) : 0
         return frame.balls.sorted { $0.thread < $1.thread }.flatMap { ball -> [ShownLabel] in
             let turn = BraidStepFrame.turn(of: ball.point)
             let now = ShownLabel(text: "\(ball.thread)", turn: turn, opacity: 1 - setBack)
-            guard stations.isSetting, let seat = stations.after[ball.thread],
+            guard turns, let seat = stations.after[ball.thread],
                   let place = working.homes.first(where: {
                       abs(BraidBookWorking.between($0.value.turn, seat.turn)) < 1e-9
                   })?.key, place != ball.thread
