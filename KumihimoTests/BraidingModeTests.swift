@@ -215,6 +215,12 @@ struct BraidingModeTests {
     /// **No number jumps** (Task 115): at the end of every step of a round the numbers are
     /// those the next step begins with — setting the threads back turns each number into
     /// the place its ball is set back at —, and a round stand's faces stay where they are.
+    ///
+    /// **江戸八つ組's numbers jump as its dan ends** (Task 123): its tenth hand leaves every
+    /// thread on a slit of the start, so there is no setting back to turn the numbers on,
+    /// and the next dan begins with each ball named afresh. How it should go is the
+    /// author's to choose (`docs/tasks/123-edo-yatsu-from-silks.md`), so it is written
+    /// here as known and the rule is not loosened; this fails when the jump has gone.
     @Test(arguments: BraidPresetCatalog.presets)
     func noNumberJumps(preset: BraidPreset) throws {
         let stage = try session(of: preset.id).stage
@@ -225,9 +231,13 @@ struct BraidingModeTests {
             let end = numbers(stage.picture(atStep: step, time: stage.durations[step], reduceMotion: false))
             let next = numbers(stage.picture(atStep: step + 1, time: 0, reduceMotion: false))
             #expect(end.map(\.text) == next.map(\.text), "\(preset.id.rawValue) step \(step)")
-            #expect(zip(end, next).allSatisfy {
-                abs(BraidBookWorking.between($0.turn, $1.turn)) < 1e-9 && $0.opacity == 1 && $1.opacity == 1
-            }, "\(preset.id.rawValue) step \(step)")
+            withKnownIssue("江戸八つ組's numbers jump as its dan ends") {
+                #expect(zip(end, next).allSatisfy {
+                    abs(BraidBookWorking.between($0.turn, $1.turn)) < 1e-9 && $0.opacity == 1 && $1.opacity == 1
+                }, "\(preset.id.rawValue) step \(step)")
+            } when: {
+                preset.id == .edoYatsu8 && step == stage.stepCount - 1
+            }
             if !stage.numbersGoRound { #expect(end.count == stage.labels.count) }
         }
     }

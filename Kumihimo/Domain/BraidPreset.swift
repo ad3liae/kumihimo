@@ -91,6 +91,7 @@ extension BraidPresetID {
     static let yatsuKongoGaeshi8 = BraidPresetID(rawValue: "yatsu-kongo-gaeshi-8")
     static let maruYotsu4 = BraidPresetID(rawValue: "maru-yotsu-4")
     static let kakuYatsu8 = BraidPresetID(rawValue: "kaku-yatsu-8")
+    static let edoYatsu8 = BraidPresetID(rawValue: "edo-yatsu-8")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -209,6 +210,21 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.kaku-yatsu-8.pages"))
     )
 
+    /// 江戸八つ組 (Task 123). Taken out with the braids not yet solved (Task 098)
+    /// and back with its shape. **`.round`**: a cut across the solved shape is a
+    /// little oval (3.35 D by 3.69 D at its widest, Task 123), round enough to be
+    /// called round, as the books' photographs of it are.
+    static let edoYatsu = BraidPreset(
+        id: .edoYatsu8,
+        savedName: "江戸八つ",
+        displayName: String(localized: "braid.edo-yatsu-8.name"),
+        gloss: gloss(String(localized: "braid.edo-yatsu-8.gloss")),
+        supportedThreadCounts: [8],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.edo-yatsu-8.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -251,7 +267,7 @@ enum BraidPresetCatalog {
     )
 
     static let presets = [
-        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu,
+        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 

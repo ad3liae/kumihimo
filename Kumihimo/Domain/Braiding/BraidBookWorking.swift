@@ -54,7 +54,8 @@ struct BraidBookGeometry: Equatable, Sendable {
 ///   moving threads notch to notch. **A step whose thread goes over another —
 ///   a thread on a notch it passes the short way — is a hand; a step that goes
 ///   over none is an adjustment**, made as the hand before it settles, and not
-///   counted.
+///   counted — **unless the book counts it a hand** (`BraidBookStep.isAHand`,
+///   Task 123).
 /// - **On a round stand's faces** (`BraidRecipe.standHands`): each hand two
 ///   threads taken from faces and laid on others at once, straight over the
 ///   mirror or round the rim.
@@ -298,7 +299,7 @@ struct BraidBookWorking: Equatable, Sendable {
                 let moves = step.moves
                 // Whether it goes over a thread is read before it moves.
                 guard let moved = disk.moves(moves) else { return nil }
-                if moved.contains(where: { !$0.over.isEmpty }) {
+                if step.isAHand || moved.contains(where: { !$0.over.isEmpty }) {
                     close()
                     let before = disk.seats()
                     guard disk.apply(moves) else { return nil }

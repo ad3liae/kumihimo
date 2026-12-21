@@ -85,7 +85,7 @@ struct BraidOrientationTests {
     /// and have no order round it.
     @Test(arguments: [
         "maru-yotsu-4", "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "maru-genji-16", "kaku-yatsu-8",
-        "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+        "edo-yatsu-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
     ])
     func theSolidHasTheThreadsRoundItTheWayTheStandDoes(id: String) throws {
         let section = try SharedMeshes.section(id)

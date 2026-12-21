@@ -7,7 +7,8 @@ import Testing
 struct BraidSilkSectionTests {
     /// What the research's own tables say: of the five, FORMAT.md (Task 097), of
     /// 角八つ組, Task 101, of 十六金剛ねじり組, Task 105 (written out with its
-    /// mirror, the S, by Task 110), and of 八つ金剛返し組, Task 112.
+    /// mirror, the S, by Task 110), of 八つ金剛返し組, Task 112, and of 江戸八つ組,
+    /// Task 123.
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -31,6 +32,7 @@ struct BraidSilkSectionTests {
         ),
         Expected(id: "maru-genji-16", silksByThread: even(16, 10), points: 5_085, homeAfter: 4),
         Expected(id: "kaku-yatsu-8", silksByThread: even(8, 10), points: 1_852, homeAfter: 4),
+        Expected(id: "edo-yatsu-8", silksByThread: even(8, 10), points: 2_546, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
     ]
@@ -44,7 +46,7 @@ struct BraidSilkSectionTests {
     /// Where the research writes them: `copy_sections.sh`'s own list.
     private static let sources = [
         "Scripts/task097/export", "Scripts/task101/export", "Scripts/task110/export",
-        "Scripts/task112/export",
+        "Scripts/task112/export", "Scripts/task123/export",
     ]
 
     // MARK: The files
