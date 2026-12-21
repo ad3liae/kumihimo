@@ -14,6 +14,8 @@
 | `look.py` | 2 冊の写真と、解を写真と同じ配色・斜めの光で描いた絵を、同じ読み方で読む。並べた絵 |
 | `out.py` | Task 097 の形式で `export/` に書く（git に入れる）。097 の検査 |
 | `choose_colouring.py` | 段階2。教科書 p.64 の組みはじめの図の糸の色を測り、30 色から選ぶ |
+| `film_frames.swift` | 追補1。画面の録画から、決まった時刻ごとのコマを書き出す |
+| `sheet.py` | 追補1。取り出したコマを、時刻を添えて1枚に並べる |
 
 ## 作り直す順
 
@@ -39,5 +41,15 @@
 | `$P Scripts/task123/choose_colouring.py` | 見本配色 | 数秒 |
 
 段階2 の重さ・画素の比べは Task 113 の道具のまま（`Scripts/task113/weigh.sh <UDID> 3 s edo`、`Scripts/task104/frames.sh <UDID> 2 s edo`、`Scripts/task113/every_braid.sh` を前と後のビルドで2回と `differ.py`）。
+
+**追補1（段の変わり目の番号）の見た目**は、組む画面で 1段目 10 / 10 まで進め、`xcrun simctl io <UDID> recordVideo --codec=h264 --force <録画.mov>` を
+走らせてから1手進め、数秒後に録画を `kill -INT` で止めて、次で絵にする（絵は `.build/task123/a1/`）。iPad (A16) の横の録画は、手が 5.3〜7.7 秒にあった。
+
+| コマンド | すること |
+| --- | --- |
+| `swift Scripts/task123/film_frames.swift <録画> <場所> 5.3 7.7 0.15` | 0.15 秒ごとのコマ |
+| `$P Scripts/task123/sheet.py <場所> 5.3 0.15 ipad-hand10.png --turn -90 --crop 0 0.098 1 0.94` | iPad の横（録画は倒れているので立てる）。台と文 |
+| `$P Scripts/task123/sheet.py <場所> 6.15 0.075 ipad-fade.png --turn -90 --crop 0 0.098 0.578 0.94 --width 380` | 番号が溶ける所の拡大（台だけ） |
+| `$P Scripts/task123/sheet.py <場所> 6.0 0.15 iphone-hand10.png --crop 0 0.12 1 0.95 --width 236 --across 6` | iPhone 16 の縦 |
 
 **採った解は `silks_least_zero_lam2.6`**（ねじらない敷き方、ねじ 0、λ 2.6 D）。`out.py` は、同じ λ のねじる敷き方より短いことを確かめてから書く。
