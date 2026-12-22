@@ -36,6 +36,7 @@
 | 奥・手前の糸 | farthest・nearest | worker。far だと "far East threads" が「極東」に読める |
 | 左から2番目 | second-from-left | worker |
 | 場所5、場所2の隣 | 5、the spot beside 2 | worker |
+| 1つ寄せる | Slide … by one spot | worker（Task 124 追補1）。ほかの糸の上を通らない手だけ |
 | 右回り・左回り（ディスク）、時計回り・反時計回り（丸台） | clockwise・counterclockwise | worker。英語では同じ語になる |
 | 位置をそろえる | Line up the threads | worker |
 | 持ち替え | Changeover | worker |
@@ -208,12 +209,12 @@ Task 123 で足した。10手が1段で、手の後に「位置をそろえる�
 | Move the thread at 7 clockwise to 1 | 場所7の糸を、右回りに場所1へ |
 | Move the thread at 5 clockwise to 7 | 場所5の糸を、右回りに場所7へ |
 | Move the thread at 3 clockwise to 5 | 場所3の糸を、右回りに場所5へ |
-| Move the thread at the spot beside 3 clockwise to 3 | 場所3の隣の糸を、右回りに場所3へ |
+| Slide the thread at the spot beside 3 clockwise by one spot | 場所3の隣の糸を、右回りに1つ寄せる |
 | Move the thread at 2 counterclockwise to the spot beside 8 | 場所2の糸を、左回りに場所8の隣へ |
 | Move the thread at 4 counterclockwise to 2 | 場所4の糸を、左回りに場所2へ |
 | Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
 | Move the thread at 8 counterclockwise to 6 | 場所8の糸を、左回りに場所6へ |
-| Move the thread at the spot beside 8 counterclockwise to 8 | 場所8の隣の糸を、左回りに場所8へ |
+| Slide the thread at the spot beside 8 counterclockwise by one spot | 場所8の隣の糸を、左回りに1つ寄せる |
 
 #### Yatsuse（八つ瀬）
 
@@ -221,12 +222,12 @@ Task 124 で足した。10手が1段で、手の後に「位置をそろえる�
 
 | 英語 | 日本語 |
 |---|---|
-| Move the thread at 3 counterclockwise to the spot beside 3, and the thread at 7 counterclockwise to the spot beside 7 | 場所3の糸を左回りに場所3の隣へ、場所7の糸を左回りに場所7の隣へ |
+| Slide the threads at 3 and 7 counterclockwise by one spot | 場所3と場所7の糸を、左回りに1つ寄せる |
 | Move the thread at 1 clockwise to 3 | 場所1の糸を、右回りに場所3へ |
 | Move the thread at 5 clockwise to 7 | 場所5の糸を、右回りに場所7へ |
 | Move the thread at the spot beside 3 clockwise to 5 | 場所3の隣の糸を、右回りに場所5へ |
 | Move the thread at the spot beside 7 clockwise to 1 | 場所7の隣の糸を、右回りに場所1へ |
-| Move the thread at 4 clockwise to the spot beside 4, and the thread at 8 clockwise to the spot beside 8 | 場所4の糸を右回りに場所4の隣へ、場所8の糸を右回りに場所8の隣へ |
+| Slide the threads at 4 and 8 clockwise by one spot | 場所4と場所8の糸を、右回りに1つ寄せる |
 | Move the thread at 2 counterclockwise to 8 | 場所2の糸を、左回りに場所8へ |
 | Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
 | Move the thread at the spot beside 4 counterclockwise to 2 | 場所4の隣の糸を、左回りに場所2へ |
