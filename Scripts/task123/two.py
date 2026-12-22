@@ -32,6 +32,7 @@ LIMIT, ALL = 2700.0, 3 * 3600.0
 STARTS = os.path.join(one.BUILD, "starts")
 bu.RUNS095 = STARTS                     # `bundles.cores` reads its solves from here
 YARNS = np.repeat(np.arange(8), N)
+BRAID = "edo"                           # begins the names of the starts (Task 124 puts its own)
 
 
 def path_of(tag: str, lam: float) -> str:
@@ -66,7 +67,7 @@ def start(turn: str = "zero") -> str:
     s = fr.from_chains(chains, src, sh.psi, sh.L * unit)
     gap = max(float(np.linalg.norm(c[-1] - e)) for c, e in zip(chains, s.ends()))
     os.makedirs(STARTS, exist_ok=True)
-    nm = f"edo_{turn}_lam{TOP:g}"
+    nm = f"{BRAID}_{turn}_lam{TOP:g}"
     fr.save(os.path.join(STARTS, nm + ".npz"), s, name=nm, lam=TOP, unit=unit, yarn_of=YARNS, source=name)
     print(f"start: {s.silks} silks facing out round {name}, their ends {gap:.1e} d_f from where the next dan has them")
     return nm
@@ -207,7 +208,7 @@ def table() -> None:
     print(f"\n時間の和 {spent() / 60.0:.0f} 分")
 
 
-if __name__ == "__main__":
+def main() -> None:
     np.seterr(all="ignore")
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=("laid", "ladder", "rung", "back", "respace", "table"))
@@ -235,3 +236,7 @@ if __name__ == "__main__":
         respaced(a.frm, a.step, a.limit, a.threads)
     else:
         table()
+
+
+if __name__ == "__main__":
+    main()

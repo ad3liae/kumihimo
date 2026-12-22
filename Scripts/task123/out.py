@@ -30,6 +30,14 @@ PHOTO = {"サーモン": look.SALMON, "淡い桃": look.PALE}
 TASK = ex.Task("edo", ID, TITLE, [ex._book(ex.TEXTBOOK, 64), ex._book(ex.RECIPES, 48)], 1, list(range(1, 9)),
                ex._colouring(ex._book(ex.RECIPES, 4), "写真の 3 の配色（p.48 の配色の図: 131 が各組の時計回りに先、129 が後。色の値は Task 123 が写真から読んだもの）", PHOTO,
                              {n: "サーモン" if n % 2 else "淡い桃" for n in range(1, 9)}))
+RULE = "。区間は 1 段（10 手）、ねじの角は 0 に固定（Task 099・123）"
+NUMBERING = {"rule": "区間の始まりで糸が居るスリット。教科書 p.64「組みはじめ」の図の番号。上から見て時計回り。アプリの場所 1〜8 と同じ順",
+             "slits": {str(n): s for n, s in enumerate(hd.BEGIN, 1)},
+             "helices": "奇数（1・3・5・7）は 1 段に 2 場所ずつ時計回り（【1】〜【4】）、偶数は反時計回り（【6】〜【9】）"}
+SOLVED = 123
+# the numbers spoilt on purpose, and the exports its weight is put beside (Task 124 puts its own for these, and for all above)
+SPOILT = (("1 と 2 を入れかえる", {1: 2, 2: 1}), ("1 つずつ送る", {n: n % 8 + 1 for n in range(1, 9)}), ("2 つずつ送る（台を 90° 回す。同じ手順になるはず）", {n: (n + 1) % 8 + 1 for n in range(1, 9)}))
+BESIDE = (("yatsu-kongo-s-8", ex.rv.ss.by_path("check097", "task097", "check.py").rd.EXPORT), ("kaku-yatsu-8", os.path.join(fa._SCRIPTS, "task101", "export")))
 
 
 def write() -> None:
@@ -45,11 +53,9 @@ def write() -> None:
     sh, g = fr.load(path)
     ex.rv.BRAIDS[TASK.name] = ex.rv.Braid(str(g["began"]), LAM, two.N)            # only its start's name is read
     head, raw = ex.header(TASK, sh, g, path, WAY, ways, TASK.number, False)
-    head["making"]["rule"] += "。区間は 1 段（10 手）、ねじの角は 0 に固定（Task 099・123）"
-    head["making"]["solve"]["task"] = 123
-    head["numbering"] = {"rule": "区間の始まりで糸が居るスリット。教科書 p.64「組みはじめ」の図の番号。上から見て時計回り。アプリの場所 1〜8 と同じ順",
-                         "slits": {str(n): s for n, s in enumerate(hd.BEGIN, 1)},
-                         "helices": "奇数（1・3・5・7）は 1 段に 2 場所ずつ時計回り（【1】〜【4】）、偶数は反時計回り（【6】〜【9】）"}
+    head["making"]["rule"] += RULE
+    head["making"]["solve"]["task"] = SOLVED
+    head["numbering"] = NUMBERING
     os.makedirs(EXPORT, exist_ok=True)
     with open(os.path.join(EXPORT, ID + ".json"), "w", encoding="utf-8") as f:
         f.write(ex.written(head) + "\n")
@@ -101,12 +107,12 @@ def check() -> None:
         ls, _ = rd.cord(t, 3)
         lo, un, _ = ck.nearest(ls, thick, t.length)
         print(f"- {what}: 継ぎ目の離れ {rd.seams(t).max():.2e} D、絹糸どうしの最短 {lo:.4f}（0.999 より近い組 {un}）")
-    for what, swap in (("1 と 2 を入れかえる", {1: 2, 2: 1}), ("1 つずつ送る", {n: n % 8 + 1 for n in range(1, 9)}), ("2 つずつ送る（台を 90° 回す。同じ手順になるはず）", {n: (n + 1) % 8 + 1 for n in range(1, 9)})):
+    for what, swap in SPOILT:
         f = lambda q: swap.get(q, q)  # noqa: E731,B023
         print(f"- 番号を{what}: " + named(replace(s, yarn=np.array([f(int(q)) for q in s.yarn]), head=dict(s.head, yarns=[dict(y, number=f(y["number"]), next=f(y["next"])) for y in s.head["yarns"]]))))
 
     print("\n重さ（8 角の管）:\n\n| 組み | 区間 | 点 | 点のファイル | 三角形 1 区間 | 1 D あたり | 幅の 10 倍の長さで |\n|---|---|---|---|---|---|---|")
-    for nm, folder in ((ID, EXPORT), ("yatsu-kongo-s-8", rd.EXPORT), ("kaku-yatsu-8", os.path.join(fa._SCRIPTS, "task101", "export"))):
+    for nm, folder in ((ID, EXPORT), *BESIDE):
         t = rd.load(nm, folder)
         pts, tri = sum(len(p) for p in t.lines), 16 * sum(len(p) - 1 for p in t.lines)
         print(f"| {t.head['name']} | {t.length:.2f} D | {pts:,} | {os.path.getsize(os.path.join(folder, nm + '.f32')) / 1000:.0f} kB | {tri:,} | {tri / t.length:,.0f} | {10 * t.head['outline']['widest'] * tri / t.length:,.0f} |")
