@@ -44,6 +44,6 @@
 | `$P Scripts/task124/read_photos.py app` | 写真とアプリのカード・3D を並べた絵 | 10 秒 |
 | `$P Scripts/task124/choose_colouring.py` | 見本配色 | 数秒 |
 
-段階2 の重さ・画素の比べは Task 113 の道具のまま（`Scripts/task113/weigh.sh <UDID> 3 s yatsuse`、`Scripts/task104/frames.sh <UDID> 2 s yatsuse`、`Scripts/task113/every_braid.sh` を前と後のビルドで2回と `differ.py`）。
+段階2 の重さ・画素の比べは Task 113 の道具のまま（`Scripts/task113/weigh.sh <UDID> 3 s yatsuse`。生成りの糸が地と見分けられず「紐が出ていない」と出るので、録画を `.build/task113/weight/opened <録画> 0.7` で読み直す。`opened` は古ければ作り直す。`Scripts/task104/frames.sh <UDID> 2 s yatsuse`、`Scripts/task113/every_braid.sh` を前と後のビルドで2回と `differ.py`）。
 
 **採った解は `silks_least_zero_lam3`**（ねじらない敷き方、ねじ 0、λ 3 D）。`out.py` は、同じ λ のねじる敷き方より短いことを確かめてから書く。
