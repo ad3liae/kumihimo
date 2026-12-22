@@ -201,6 +201,7 @@ struct BraidStepStage {
                              way: carry.way)
                         },
                         isHandOver: hand.isHandOver,
+                        isSlide: hand.carries.allSatisfy { $0.over.isEmpty },
                         name: name
                     )
                 }

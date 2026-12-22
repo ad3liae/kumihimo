@@ -110,17 +110,17 @@ struct YatsuseTests {
 
     // MARK: The words
 
-    /// 【1】, 【4】 and 【10】: two threads slid beside their own places, and a thread
-    /// carried on from there.
+    /// 【1】 and 【6】: two threads slid a slit, said by how far (追補1); 【4】, 【5】, 【9】 and
+    /// 【10】: a thread carried on from beside its place.
     @Test func theHandsAreSaidByTheirPlaces() throws {
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
         #expect((0..<10).map { stage.stations(ofHand: $0).sentence } == [
-            "場所3の糸を左回りに場所3の隣へ、場所7の糸を左回りに場所7の隣へ",
+            "場所3と場所7の糸を、左回りに1つ寄せる",
             "場所1の糸を、右回りに場所3へ",
             "場所5の糸を、右回りに場所7へ",
             "場所3の隣の糸を、右回りに場所5へ",
             "場所7の隣の糸を、右回りに場所1へ",
-            "場所4の糸を右回りに場所4の隣へ、場所8の糸を右回りに場所8の隣へ",
+            "場所4と場所8の糸を、右回りに1つ寄せる",
             "場所2の糸を、左回りに場所8へ",
             "場所6の糸を、左回りに場所4へ",
             "場所4の隣の糸を、左回りに場所2へ",
