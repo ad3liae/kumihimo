@@ -101,7 +101,8 @@ enum BraidStepsStrings {
     /// **A hand that goes over no thread slides**, and is said by how far and not by
     /// where to (Task 124 追補1): 「場所3と場所7の糸を、左回りに1つ寄せる」 — 八つ瀬組's
     /// 【1】【6】 and 江戸八つ組's 【5】【10】, a slit each. By where to it would name the same
-    /// place twice, 「場所3の糸を左回りに場所3の隣へ」.
+    /// place twice, 「場所3の糸を左回りに場所3の隣へ」. Its `from` is the number the ball has
+    /// on the stand (Task 125).
     ///
     /// **A braid of several tables says which, in the book's words** (Task
     /// 062): 「Sの組み：…」, and 「持ち替え：…」 for a hand-over — the names the
@@ -129,7 +130,7 @@ enum BraidStepsStrings {
         return named(name, said)
     }
 
-    /// 「場所3の隣の糸を、右回りに1つ寄せる」, or two threads slid the same way said together.
+    /// 「場所1の糸を、右回りに1つ寄せる」, or two threads slid the same way said together.
     /// `nil` for any other, which has no sentence for it.
     private static func slideSentence(_ slides: [(from: Spot, way: BraidStepWay)]) -> String? {
         guard let first = slides.first, let last = slides.last, first.way == last.way else { return nil }
