@@ -1102,6 +1102,79 @@ enum BraidMethodCatalog {
         handsADan: 10
     )
 
+    // MARK: - Kara-yatsu (Task 125)
+
+    /// **唐八つ組, the textbook's p.60–61**: on the disk, seven figures, from 江戸八つ組's
+    /// starting slits, which hold the threads again after them.
+    ///
+    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+    /// | --- | --- | --- | --- | --- | --- | --- | --- |
+    /// | slit | 4→14 | 5→27 | 20→30 | 21→11 | 12→20, 29→21 | 13→5, 28→4 | 11→12, 14→13, 30→29, 27→28 |
+    ///
+    /// The north pair and then the south pair cross and lie down outside the east and the
+    /// west ones (【1】〜【4】), whose threads take the places they left (【5】, 【6】): the
+    /// round stand's four hands (the recipe book's p.50), a thread at a time.
+    ///
+    /// **【3】 before 【4】 matters**, though the book allows either (p.61): the second of a
+    /// crossing goes over the first. The other way about every thread still goes to the
+    /// same place, but the south pair crosses the other way, and the cord is another one
+    /// (`docs/tasks/125-kara-yatsu-from-silks.md`).
+    ///
+    /// **Every figure is a hand** (Task 123's `isAHand`), 【7】 of four threads slid a slit
+    /// back to the starting slits: the book numbers and draws it.
+    static let karaYatsuDisk: BraidDiskNotation = {
+        let figures: [[(Int, Int)]] = [
+            [(4, 14)], [(5, 27)], [(20, 30)], [(21, 11)],
+            [(12, 20), (29, 21)], [(13, 5), (28, 4)], [(11, 12), (14, 13), (30, 29), (27, 28)],
+        ]
+        // The book's slit -> the stand's notch.
+        let notches = [4: 1, 5: 5, 11: 8, 12: 9, 13: 13, 14: 14, 20: 17, 21: 21, 27: 24, 28: 25, 29: 29, 30: 30]
+        let moves = figures.joined().compactMap { move in
+            notches[move.0].flatMap { from in notches[move.1].map { BraidMove(from: from, to: $0) } }
+        }
+        return BraidDiskNotation(
+            source: "the textbook p.60-61 (唐八つ組), its seven printed figures",
+            notchCount: BookDiskKongo.standNotchCount(places: 8),
+            standPositionByRestingNotch: diskRestingNotchesForEight,
+            moves: moves,
+            threadsPerStep: 1,
+            bookSteps: figures.map { figure in
+                BraidBookStep(moves: figure.map { BraidMove(from: $0.0, to: $0.1) }, isAHand: true)
+            }
+        )
+    }()
+
+    /// p.60's starting slits, places 1 to 8: 江戸八つ組's and 八つ瀬組's.
+    static let karaYatsuStartingSlits = edoYatsuStartingSlits
+
+    /// **The colours of the textbook's starting figure** (p.60 「組みはじめ」), measured
+    /// (`Scripts/task125/choose_colouring.py`): the north and the south pairs salmon
+    /// (0.97, 0.71, 0.64), 504 ピーチ (ΔE 8.1), the east and the west ones violet (0.59,
+    /// 0.44, 0.66), 511 紫 (13.0). The photograph above the figure is braided in these
+    /// places: each 「く」 has one colour, and the two take turns a dan.
+    static let karaYatsu8Colouring = byPlace(stand8, [
+        "amerry-f-504", "amerry-f-504",  // 4・5
+        "amerry-f-511", "amerry-f-511",  // 12・13
+        "amerry-f-504", "amerry-f-504",  // 20・21
+        "amerry-f-511", "amerry-f-511",  // 28・29
+    ])
+
+    /// **The measured values are empty**, as 江戸八つ組's are: the solid is the solved
+    /// shape (`Scripts/task125/export/`), whose thread numbers are these places.
+    static let karaYatsu8Recipe = BraidRecipe(
+        id: "kara-yatsu-8",
+        name: String(localized: "braid.kara-yatsu-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 60...61),
+        notation: karaYatsuDisk,
+        colouring: karaYatsu8Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: BraidStartingSlits(
+            notchCount: BookDiskKongo.notchCount, placeOneOnward: karaYatsuStartingSlits
+        ),
+        // p.61 「1段目終了」 after seven figures.
+        handsADan: 7
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1223,7 +1296,7 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        karaYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.

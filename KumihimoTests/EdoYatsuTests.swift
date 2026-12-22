@@ -103,12 +103,12 @@ struct EdoYatsuTests {
                 #expect(abs(move.to - move.from) == 1, "\(recipe.id) \(move)")
             }
         }
-        #expect(slides == ["edo-yatsu-8": [5, 10], "yatsuse-8": [1, 6]])
+        #expect(slides == ["edo-yatsu-8": [5, 10], "yatsuse-8": [1, 6], "kara-yatsu-8": [7]])
     }
 
     /// **A slide calls its threads by the numbers beside their balls on the stand** (Task
     /// 125): read off the picture as the hand begins, one number at each ball it moves.
-    @Test(arguments: [("edo-yatsu-8", [5, 10]), ("yatsuse-8", [1, 6])])
+    @Test(arguments: [("edo-yatsu-8", [5, 10]), ("yatsuse-8", [1, 6]), ("kara-yatsu-8", [7])])
     func aSlideSaysTheNumbersOnTheStand(braid: String, hands: [Int]) throws {
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == braid })
         let stand = try #require(BraidMethodCatalog.stand(for: recipe))
@@ -125,7 +125,7 @@ struct EdoYatsuTests {
                 return try #require(beside.first).text
             }
             let said = stations.sentence.components(separatedBy: "場所").dropFirst().map { String($0.prefix { $0.isNumber }) }
-            #expect(said == onTheStand.sorted(), "\(braid) step \(step): \(stations.sentence)")
+            #expect(said.sorted() == onTheStand.sorted(), "\(braid) step \(step): \(stations.sentence)")
             #expect(!stations.sentence.contains("隣"))
         }
     }

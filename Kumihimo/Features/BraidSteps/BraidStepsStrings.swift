@@ -130,13 +130,23 @@ enum BraidStepsStrings {
         return named(name, said)
     }
 
-    /// 「場所1の糸を、右回りに1つ寄せる」, or two threads slid the same way said together.
-    /// `nil` for any other, which has no sentence for it.
+    /// 「場所1の糸を、右回りに1つ寄せる」, two threads slid the same way said together, or
+    /// two pairs slid each its way (唐八つ組's 【7】, Task 125): 「場所2と場所6の糸を右回りに、
+    /// 場所1と場所5の糸を左回りに1つ寄せる」. `nil` for any other, which has no sentence for
+    /// it.
     private static func slideSentence(_ slides: [(from: Spot, way: BraidStepWay)]) -> String? {
-        guard let first = slides.first, let last = slides.last, first.way == last.way else { return nil }
-        return switch slides.count {
-        case 1: String(localized: "steps.disk.slide \(first.from.words) \(way(first.way))")
-        case 2: String(localized: "steps.disk.slideBoth \(first.from.words) \(last.from.words) \(way(first.way))")
+        func words(_ way: BraidStepWay) -> [String] {
+            slides.filter { $0.way == way }.sorted { $0.from.place < $1.from.place }.map(\.from.words)
+        }
+        let (right, left) = (words(.clockwise), words(.anticlockwise))
+        let (toTheRight, toTheLeft) = (way(.clockwise), way(.anticlockwise))
+        guard right.count + left.count == slides.count else { return nil }
+        let all = right + left, oneWay = left.isEmpty ? toTheRight : toTheLeft
+        return switch (right.count, left.count) {
+        case (1, 0), (0, 1): String(localized: "steps.disk.slide \(all[0]) \(oneWay)")
+        case (2, 0), (0, 2): String(localized: "steps.disk.slideBoth \(all[0]) \(all[1]) \(oneWay)")
+        case (2, 2):
+            String(localized: "steps.disk.slidePairs \(all[0]) \(all[1]) \(toTheRight) \(all[2]) \(all[3]) \(toTheLeft)")
         default: nil
         }
     }

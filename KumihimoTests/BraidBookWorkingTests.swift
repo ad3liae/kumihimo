@@ -68,12 +68,13 @@ struct BraidBookWorkingTests {
     /// **As many hands and adjustments a pass as the books have**: 八つ金剛 8 and
     /// none, 返し組 56 and none (six dan of four each way and two hand-overs of
     /// four, p.38–39), 十六金剛ねじり組 4 and none (p.88–89), 江戸八つ組 and 八つ瀬組 10
-    /// and none (p.64, p.66, a figure a hand, Task 123, Task 124), and on the round stand 丸四つ組 2 (p.52),
+    /// and none (p.64, p.66, a figure a hand, Task 123, Task 124), 唐八つ組 7 and none (p.60–61, likewise,
+    /// Task 125), and on the round stand 丸四つ組 2 (p.52),
     /// 丸源氏 4, 平源氏 6 and 角八つ組 4 (p.58–59).
     @Test(arguments: [
         ("yatsu-kongo-s-8", 8, 0), ("yatsu-kongo-z-8", 8, 0), ("yatsu-kongo-gaeshi-8", 56, 0), ("maru-yotsu-4", 2, 0),
         ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0), ("kaku-yatsu-8", 4, 0), ("edo-yatsu-8", 10, 0),
-        ("yatsuse-8", 10, 0),
+        ("yatsuse-8", 10, 0), ("kara-yatsu-8", 7, 0),
         ("jyuroku-kongo-nejiri-16", 4, 0), ("jyuroku-kongo-nejiri-s-16", 4, 0),
     ])
     func handsAndAdjustmentsAPass(recipeID: String, hands: Int, adjustments: Int) throws {
@@ -85,10 +86,12 @@ struct BraidBookWorkingTests {
     /// **A dan as the books print it** (Task 068 1.2.1): 八つ金剛 S・Z 4 hands
     /// (p.36–37), 返し組 4, its hand-overs too (p.38), 丸四つ組 2 (p.52), 丸源氏 4
     /// (p.95), 平源氏 6 (p.96–97), 角八つ組 4 (p.58–59), 江戸八つ組 10 (p.64), 八つ瀬組 10 (p.66–67),
+    /// 唐八つ組 7 (p.60–61),
     /// 十六金剛ねじり組 Z・S 4 (p.88–89).
     @Test(arguments: [
         ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("yatsu-kongo-gaeshi-8", 4), ("maru-yotsu-4", 2),
         ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4), ("edo-yatsu-8", 10), ("yatsuse-8", 10),
+        ("kara-yatsu-8", 7),
         ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
@@ -315,10 +318,11 @@ struct BraidBookWorkingTests {
     /// **A round is the hands until they come round again on the stand**
     /// (Task 068 追補1): the same dan running is shown once. 八つ金剛 S・Z 4
     /// hands (the book's 「【1】〜【4】をくり返す」), 丸四つ組 2, 丸源氏 4, 平源氏 6,
-    /// 角八つ組 4, 江戸八つ組 and 八つ瀬組 10, 十六金剛ねじり組 Z・S 4.
+    /// 角八つ組 4, 江戸八つ組 and 八つ瀬組 10, 唐八つ組 7, 十六金剛ねじり組 Z・S 4.
     @Test(arguments: [
         ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("maru-yotsu-4", 2),
         ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4), ("edo-yatsu-8", 10), ("yatsuse-8", 10),
+        ("kara-yatsu-8", 7),
         ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4),
     ])
     func aRoundIsOneDan(recipeID: String, hands: Int) throws {

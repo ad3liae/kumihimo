@@ -93,6 +93,7 @@ extension BraidPresetID {
     static let kakuYatsu8 = BraidPresetID(rawValue: "kaku-yatsu-8")
     static let edoYatsu8 = BraidPresetID(rawValue: "edo-yatsu-8")
     static let yatsuse8 = BraidPresetID(rawValue: "yatsuse-8")
+    static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -241,6 +242,20 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.yatsuse-8.pages"))
     )
 
+    /// 唐八つ組 (Task 125). **`.flat`**: a cut across the solved shape is 5.05 D by 2.92 D
+    /// (the textbook's 「断面が長方形の厚い平組」), thicker than 八つ瀬組's 5.41 by 2.48. Its
+    /// silks are all pulled alike: the hands alone make it flat.
+    static let karaYatsu = BraidPreset(
+        id: .karaYatsu8,
+        savedName: "唐八つ",
+        displayName: String(localized: "braid.kara-yatsu-8.name"),
+        gloss: gloss(String(localized: "braid.kara-yatsu-8.gloss")),
+        supportedThreadCounts: [8],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.73),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.kara-yatsu-8.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -284,7 +299,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        yatsuse, karaYatsu, jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:
