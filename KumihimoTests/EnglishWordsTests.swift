@@ -75,6 +75,30 @@ struct EnglishWordsTests {
             "Move the farthest and nearest East threads to the center of West (right hand, left hand)",
             "Move the farthest and nearest West threads to the center of East (right hand, left hand)",
         ]),
+        ("edo-yatsu-8", [
+            "Move the thread at 1 clockwise to the spot beside 3",
+            "Move the thread at 7 clockwise to 1",
+            "Move the thread at 5 clockwise to 7",
+            "Move the thread at 3 clockwise to 5",
+            "Slide the thread at the spot beside 3 clockwise by one spot",
+            "Move the thread at 2 counterclockwise to the spot beside 8",
+            "Move the thread at 4 counterclockwise to 2",
+            "Move the thread at 6 counterclockwise to 4",
+            "Move the thread at 8 counterclockwise to 6",
+            "Slide the thread at the spot beside 8 counterclockwise by one spot",
+        ]),
+        ("yatsuse-8", [
+            "Slide the threads at 3 and 7 counterclockwise by one spot",
+            "Move the thread at 1 clockwise to 3",
+            "Move the thread at 5 clockwise to 7",
+            "Move the thread at the spot beside 3 clockwise to 5",
+            "Move the thread at the spot beside 7 clockwise to 1",
+            "Slide the threads at 4 and 8 clockwise by one spot",
+            "Move the thread at 2 counterclockwise to 8",
+            "Move the thread at 6 counterclockwise to 4",
+            "Move the thread at the spot beside 4 counterclockwise to 2",
+            "Move the thread at the spot beside 8 counterclockwise to 6",
+        ]),
     ])
     func everyMoveReadsInEnglish(braid: String, moves: [String]) throws {
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == braid })
@@ -82,8 +106,10 @@ struct EnglishWordsTests {
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
         let round = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
         #expect(round.filter { !$0.isSetting }.map(\.sentence) == moves)
-        #expect(round.filter(\.isSetting).map(\.sentence) == ["Line up the threads"])
-        #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: moves.count)]
+        // A dan that ends in the starting form has nothing to line up.
+        let linesUp = !round.contains(where: \.endsInTheStartingForm)
+        #expect(round.filter(\.isSetting).map(\.sentence) == (linesUp ? ["Line up the threads"] : []))
+        #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: 4)]
             == ["Round 12", "·", "Move 3 of 4"])
     }
 

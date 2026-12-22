@@ -159,7 +159,7 @@ struct JurokuKongoNejiriTests {
         #expect(BraidPresetCatalog.jurokuKongoNejiriS.prototypeNotice
                 == "手順は『かわいい組ひもの教科書』p.89から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
         let others = BraidPresetCatalog.presets.filter { ![Self.z.id, Self.s.id].contains($0.id.rawValue) }
-        #expect(others.count == 8)
+        #expect(others.count == 9)
         for preset in others {
             #expect(preset.prototypeNotice.hasSuffix("から。" + alike), "\(preset.displayName)")
         }

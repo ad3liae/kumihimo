@@ -1,11 +1,13 @@
 // Task 104: 画面の録画から「アプリの画面が出てから、紐の絵が出るまで」を読む（weigh.sh が使う）。
-//   opened <録画.mov>
+//   opened <録画.mov> [色のある割合の線、既定 0.9]
+// 生成りのような淡い糸は地と見分けられない。そういう配色では線を下げ、比べる組みも同じ線で読み直す（Task 124: 0.7）。
 // 紐は地と違う画素が横いっぱいに続く行の帯。画面の幅の 9 割以上に色のある行が、紐の高さ（画面の幅の 5% 以上）だけ続いたら「出た」。
 // 録画は変わったコマだけを持つので、時刻はコマの時刻のまま使う。アプリの画面が出た時は、最後に起動画面へ切り替わり始めたコマ。
 import AVFoundation
 import Foundation
 
 let asset = AVURLAsset(url: URL(fileURLWithPath: CommandLine.arguments[1]))
+let share = CommandLine.arguments.count > 2 ? Double(CommandLine.arguments[2]) ?? 0.9 : 0.9
 let done = DispatchSemaphore(value: 0)
 
 struct Frame { let time: Double; let braid: Bool; let picture: [UInt8] }
@@ -28,7 +30,7 @@ func read(_ buffer: CVPixelBuffer, at time: Double) -> Frame {
             if max(r, g, b) - min(r, g, b) > 18 || max(r, g, b) < 215 { inked += 1 }
             if y % 40 == 0, x % 36 < 6 { picture.append(p[1]) }
         }
-        run = Double(inked) > 0.9 * Double(counted) ? run + 2 : 0
+        run = Double(inked) > share * Double(counted) ? run + 2 : 0
         longest = max(longest, run)
     }
     return Frame(time: time, braid: Double(longest) > 0.05 * Double(width), picture: picture)

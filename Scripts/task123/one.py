@@ -167,7 +167,7 @@ def table() -> None:
               f"{float(g.get('margin', math.nan)):.2f} | {g['done']}、{len(r)} 回・{float(g.get('seconds', math.nan)):.0f} 秒 |", flush=True)
 
 
-if __name__ == "__main__":
+def main() -> None:
     np.seterr(all="ignore")
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=("solve", "ladder", "table"))
@@ -185,3 +185,7 @@ if __name__ == "__main__":
         ladder(a.dans, a.lams, a.turn, a.turned, a.limit, a.threads)
     else:
         table()
+
+
+if __name__ == "__main__":
+    main()

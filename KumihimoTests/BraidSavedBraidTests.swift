@@ -23,7 +23,7 @@ struct BraidSavedBraidTests {
 
     @Test(arguments: [
         "maru-genji-16", "hira-genji-16", "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8",
-        "kaku-yatsu-8", "edo-yatsu-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+        "kaku-yatsu-8", "edo-yatsu-8", "yatsuse-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
     ])
     func aSavedKeyNamesARecipeAndAPreset(key: String) throws {
         let recipe = try #require(BraidSavedBraid.recipe(fromSaved: key))

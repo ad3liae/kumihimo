@@ -70,6 +70,42 @@ struct EdoYatsuTests {
         #expect(BraidBookWorking.between(0, one) < 0)
     }
 
+    /// **【5】 and 【10】 are slides, said by how far** (Task 124 追補1), and the rest by where
+    /// to.
+    @Test func theHandsAreSaidByTheirPlaces() throws {
+        let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
+        #expect((0..<10).map { stage.stations(ofHand: $0).sentence } == [
+            "場所1の糸を、右回りに場所3の隣へ",
+            "場所7の糸を、右回りに場所1へ",
+            "場所5の糸を、右回りに場所7へ",
+            "場所3の糸を、右回りに場所5へ",
+            "場所3の隣の糸を、右回りに1つ寄せる",
+            "場所2の糸を、左回りに場所8の隣へ",
+            "場所4の糸を、左回りに場所2へ",
+            "場所6の糸を、左回りに場所4へ",
+            "場所8の糸を、左回りに場所6へ",
+            "場所8の隣の糸を、左回りに1つ寄せる",
+        ])
+    }
+
+    /// **No other braid has a slide, and every slide is one slit of the book's disk**, as
+    /// its sentence says (Task 124 追補1).
+    @Test func onlyTheHandsOverNoneSlideAndByOneSlit() throws {
+        var slides = [String: [Int]]()
+        for recipe in BraidMethodCatalog.recipes {
+            let stand = try #require(BraidMethodCatalog.stand(for: recipe))
+            let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
+            let slid = (0..<stage.handCount).filter { stage.stations(ofHand: $0).sentence.contains("1つ寄せる") }
+            guard !slid.isEmpty else { continue }
+            slides[recipe.id] = slid.map { $0 + 1 }
+            #expect(stage.handCount == recipe.notation.bookSteps.count)
+            for move in slid.flatMap({ recipe.notation.bookSteps[$0].moves }) {
+                #expect(abs(move.to - move.from) == 1, "\(recipe.id) \(move)")
+            }
+        }
+        #expect(slides == ["edo-yatsu-8": [5, 10], "yatsuse-8": [1, 6]])
+    }
+
     // MARK: The numbers
 
     /// **Every thread is home after four dan and none before**, by the book's hands
