@@ -215,8 +215,8 @@ struct BraidingModeTests {
     /// **No number jumps** (Task 115): at the end of every step of a round the numbers are
     /// those the next step begins with — setting the threads back turns each number into
     /// the place its ball is set back at —, and a round stand's faces stay where they are.
-    /// **江戸八つ組's dan ends with no setting**, every thread where the dan began, and its
-    /// tenth hand turns the numbers instead (Task 123 追補1).
+    /// **江戸八つ組's dan and 八つ瀬組's end with no setting**, every thread where the dan
+    /// began, and their tenth hand turns the numbers instead (Task 123 追補1, Task 124).
     @Test(arguments: BraidPresetCatalog.presets)
     func noNumberJumps(preset: BraidPreset) throws {
         let stage = try session(of: preset.id).stage
@@ -238,9 +238,10 @@ struct BraidingModeTests {
     }
 
     /// **Within a hand every number stays on its ball, but in a dan's last hand that
-    /// leaves every thread where the dan began** (Task 123 追補1): there 江戸八つ組's
-    /// tenth hand turns them, as its carries go, into the places the balls end at — the
-    /// next dan's names —, as a setting does; its step and its words are as they were.
+    /// leaves every thread where the dan began** (Task 123 追補1): there the tenth hand of
+    /// 江戸八つ組 and of 八つ瀬組 turns them, as its carries go, into the places the balls
+    /// end at — the next dan's names —, as a setting does; its step and its words are as
+    /// they were.
     /// **No other braid has a hand whose numbers turn**, so every other stand is drawn
     /// as before: in each hand, at every moment, each ball has its own number and no other.
     @Test(arguments: BraidPresetCatalog.presets)
@@ -248,6 +249,7 @@ struct BraidingModeTests {
         let stage = try session(of: preset.id).stage
         guard stage.numbersGoRound else { return }
         let ends = try #require(stage.working.round.first).ends
+        let endsInTheStartingForm = [BraidPresetID.edoYatsu8, .yatsuse8].contains(preset.id)
         func isOn(_ label: BraidStepStage.ShownLabel, _ ball: BraidStepFrame.Ball) -> Bool {
             abs(BraidBookWorking.between(label.turn, BraidStepFrame.turn(of: ball.point))) < 1e-9
         }
@@ -266,15 +268,15 @@ struct BraidingModeTests {
                     let said = "\(preset.id.rawValue) step \(step) at \(share) \(reduceMotion)"
                     if named(picture, { $0 }) { continue }
                     turned.append(step)
-                    #expect(preset.id == .edoYatsu8 && step == stage.stepCount - 1, "\(said)")
+                    #expect(endsInTheStartingForm && step == stage.stepCount - 1, "\(said)")
                     #expect(share > 0 && picture.moment.stations.endsInTheStartingForm, "\(said)")
                 }
-                if preset.id == .edoYatsu8, step == stage.stepCount - 1 {
+                if endsInTheStartingForm, step == stage.stepCount - 1 {
                     #expect(named(stage.picture(atStep: step, time: duration, reduceMotion: reduceMotion)) { ends[$0] })
                 }
             }
         }
-        #expect(turned.isEmpty == (preset.id != .edoYatsu8))
+        #expect(turned.isEmpty != endsInTheStartingForm)
     }
 
     // MARK: Kept with the project

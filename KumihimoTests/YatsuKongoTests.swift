@@ -196,7 +196,8 @@ struct YatsuKongoTests {
         }
         #expect(BraidPresetCatalog.availablePresets(threadCount: 8)
                 == [BraidPresetCatalog.yatsuKongoS, BraidPresetCatalog.yatsuKongoZ,
-                    BraidPresetCatalog.yatsuKongoGaeshi, BraidPresetCatalog.kakuYatsu, BraidPresetCatalog.edoYatsu])
+                    BraidPresetCatalog.yatsuKongoGaeshi, BraidPresetCatalog.kakuYatsu, BraidPresetCatalog.edoYatsu,
+                    BraidPresetCatalog.yatsuse])
     }
 
     /// **A figure is built from the move table and a colouring and from nothing

@@ -1021,6 +1021,87 @@ enum BraidMethodCatalog {
         handsADan: 10
     )
 
+    // MARK: - Yatsuse (Task 124)
+
+    /// **八つ瀬組, the textbook's p.66–67**: on the disk, ten figures, from 江戸八つ組's
+    /// starting slits, and the same slits hold the threads again after them (「1段目
+    /// 終了」).
+    ///
+    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+    /// | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    /// | slit | 12→11, 28→27 | 4→12 | 20→28 | 11→20 | 27→4 | 13→14, 29→30 | 5→29 | 21→13 | 14→5 | 30→21 |
+    ///
+    /// **A dan takes every thread where 江戸八つ組's does; what differs is what it goes
+    /// over**: two threads, one of each way round (the book's 「二目飛び」), where
+    /// 江戸八つ組's goes over one. That is the whole difference between the flat braid
+    /// and the round one (`YatsuseTests`). 【1】 and 【6】 slide two threads a slit
+    /// aside, so that the hands after them pass over both threads of a pair.
+    ///
+    /// **Every figure is a hand** (Task 123's `isAHand`), 【1】 and 【6】 of two threads
+    /// at once: they go over none, but the book numbers and draws them.
+    ///
+    /// **The table is the book's own moves**, on the stand's notches: a slit beside a
+    /// resting one is the notch beside its place's. `BookDiskKongo.rounds` is not used:
+    /// it writes a carry as far as just short of the place it takes, which for a thread
+    /// laid past both of a pair's is no longer the book's.
+    static let yatsuseDisk: BraidDiskNotation = {
+        let figures: [[(Int, Int)]] = [
+            [(12, 11), (28, 27)], [(4, 12)], [(20, 28)], [(11, 20)], [(27, 4)],     // 【1】〜【5】: clockwise
+            [(13, 14), (29, 30)], [(5, 29)], [(21, 13)], [(14, 5)], [(30, 21)],     // 【6】〜【10】: anticlockwise
+        ]
+        // The book's slit -> the stand's notch.
+        let notches = [4: 1, 5: 5, 11: 8, 12: 9, 13: 13, 14: 14, 20: 17, 21: 21, 27: 24, 28: 25, 29: 29, 30: 30]
+        let moves = figures.joined().compactMap { move in
+            notches[move.0].flatMap { from in notches[move.1].map { BraidMove(from: from, to: $0) } }
+        }
+        return BraidDiskNotation(
+            source: "the textbook p.66-67 (八つ瀬組), its ten printed figures",
+            notchCount: BookDiskKongo.standNotchCount(places: 8),
+            standPositionByRestingNotch: diskRestingNotchesForEight,
+            moves: moves,
+            threadsPerStep: 1,
+            bookSteps: figures.map { figure in
+                BraidBookStep(moves: figure.map { BraidMove(from: $0.0, to: $0.1) }, isAHand: true)
+            }
+        )
+    }()
+
+    /// p.66's starting slits, places 1 to 8: 江戸八つ組's and 八つ金剛's.
+    static let yatsuseStartingSlits = edoYatsuStartingSlits
+
+    /// **The colours of the textbook's starting figure** (p.66 「組みはじめ」): the four of
+    /// 江戸八つ組's p.64 on the same slits, measured again and the same on the 30
+    /// (`Scripts/task124/choose_colouring.py`): 4・20 magenta (0.89, 0.32, 0.56), 505
+    /// ローズ (ΔE 12.1); 12・28 cyan (0.08, 0.64, 0.73), 528 ターコイズ (8.7); 13・29
+    /// yellow-green (0.74, 0.77, 0.47), 530 薄黄緑 (10.4). **The 生成り of 5・21 is 501
+    /// オフホワイト**, as 江戸八つ組's, where the figure prints a grey line (nearest 522
+    /// ライトグレー, 4.2).
+    ///
+    /// **The photograph above the figure is braided in these places** (Task 124), as
+    /// 江戸八つ組's is not.
+    static let yatsuse8Colouring = byPlace(stand8, [
+        "amerry-f-505", "amerry-f-501",  // 4・5
+        "amerry-f-528", "amerry-f-530",  // 12・13
+        "amerry-f-505", "amerry-f-501",  // 20・21
+        "amerry-f-528", "amerry-f-530",  // 28・29
+    ])
+
+    /// **The measured values are empty**, as 江戸八つ組's are: the solid is the solved
+    /// shape (`Scripts/task124/export/`), whose thread numbers are these places.
+    static let yatsuse8Recipe = BraidRecipe(
+        id: "yatsuse-8",
+        name: String(localized: "braid.yatsuse-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 66...67),
+        notation: yatsuseDisk,
+        colouring: yatsuse8Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: BraidStartingSlits(
+            notchCount: BookDiskKongo.notchCount, placeOneOnward: yatsuseStartingSlits
+        ),
+        // p.67 「1段目終了」 after ten figures.
+        handsADan: 10
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1141,8 +1222,8 @@ enum BraidMethodCatalog {
 
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, jurokuKongoNejiriZ16Recipe,
-        jurokuKongoNejiriS16Recipe,
+        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
+        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.
