@@ -40,7 +40,7 @@ struct StartFromBraidTests {
         #expect(shapes == [
             "maru-yotsu-4": .round, "yatsu-kongo-s-8": .round, "yatsu-kongo-z-8": .round,
             "yatsu-kongo-gaeshi-8": .round,
-            "kaku-yatsu-8": .square, "maru-genji-16": .round, "hira-genji-16": .flat,
+            "kaku-yatsu-8": .square, "edo-yatsu-8": .round, "maru-genji-16": .round, "hira-genji-16": .flat,
             "jyuroku-kongo-nejiri-16": .twistedFlat, "jyuroku-kongo-nejiri-s-16": .twistedFlat,
         ])
     }
@@ -105,12 +105,12 @@ struct StartFromBraidTests {
         #expect(plain != coloured)
 
         let unhandled = KumihimoProject(
-            name: "昔の組み方", braidTypeName: "江戸八つ組", selectedBraidRecipeID: "edo-yatsu-8",
+            name: "後の版の組み方", braidTypeName: "後の版の組み", selectedBraidRecipeID: "a-braid-from-a-later-build",
             threadCount: 8, threadAssignments: draft.threadAssignments
         )
-        let saved = try service.create(from: ProjectDraft(project: unhandled), name: "昔の組み方")
+        let saved = try service.create(from: ProjectDraft(project: unhandled), name: "後の版の組み方")
         #expect(saved.thumbnailData == coloured)
-        #expect(saved.selectedBraidRecipeID == "edo-yatsu-8")
+        #expect(saved.selectedBraidRecipeID == "a-braid-from-a-later-build")
     }
 
     /// **Projects saved before Task 107 have no picture**, and some no braid. They

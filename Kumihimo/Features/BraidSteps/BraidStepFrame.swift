@@ -115,7 +115,8 @@ struct BraidStepFrame: Equatable {
 
     /// **How far the carries of a hand have gone at a time into it**, from 0 to 1, as
     /// its balls slide: a setting's numbers turn over as its threads are set back
-    /// (Task 115).
+    /// (Task 115), and so do those of a dan's last hand that needs no setting (Task 123
+    /// 追補1).
     static func carried(at time: Double, timing: BraidStepTiming, reduceMotion: Bool) -> Double {
         if reduceMotion { return time < timing.lead + timing.carry / 2 ? 0 : 1 }
         return eased((time - timing.lead) / timing.carry)

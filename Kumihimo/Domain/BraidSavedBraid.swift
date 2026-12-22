@@ -23,9 +23,9 @@ enum BraidSavedBraid {
     /// The recipe a saved key names, or `nil` when this app has no such recipe.
     ///
     /// **`nil` is an answer, not a failure.** A project saved naming a braid this
-    /// build does not carry still opens — 江戸八つ組, 十二金剛組 and 十六金剛組 since
-    /// Task 098 — and the screen says the braid is not handled now
-    /// (`ProjectDraft.UnhandledBraid`).
+    /// build does not carry still opens — 十二金剛組 and 十六金剛組 since Task 098;
+    /// 江戸八つ組 was one too until Task 123 brought it back — and the screen says
+    /// the braid is not handled now (`ProjectDraft.UnhandledBraid`).
     static func recipe(fromSaved key: String) -> BraidRecipe? {
         let id = recipeID(fromSaved: key)
         return BraidMethodCatalog.recipes.first { $0.id == id }

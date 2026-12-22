@@ -175,6 +175,7 @@ struct ThreadColorCatalogTests {
             "yatsu-kongo-s-8": eightYellowOrange,
             "yatsu-kongo-z-8": eightYellowOrange,
             "yatsu-kongo-gaeshi-8": ["orange", "orange", "pink", "pink", "orange", "orange", "pink", "pink"],
+            "edo-yatsu-8": ["light-blue", "yellow", "pink", "natural", "light-blue", "yellow", "pink", "natural"],
             "maru-yotsu-4": byGroup(BraidMethodCatalog.stand4, [
                 "north": ["white"], "east": ["purple"], "south": ["white"], "west": ["purple"],
             ]),

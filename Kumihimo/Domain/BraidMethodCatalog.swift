@@ -940,6 +940,87 @@ enum BraidMethodCatalog {
         standHands: kakuYatsu8StandHands
     )
 
+    // MARK: - Edo-yatsu (Task 009, Task 057, Task 123)
+
+    /// **江戸八つ組, the textbook's p.64–65**: on the disk, one move a figure,
+    /// ten figures, from 八つ金剛's starting slits 4・5, 12・13, 20・21, 28・29.
+    ///
+    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+    /// | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    /// | slit | 4→11 | 28→4 | 20→28 | 12→20 | 11→12 | 5→30 | 13→5 | 21→13 | 29→21 | 30→29 |
+    ///
+    /// and 「1段目終了。スリット番号は【組みはじめ】と同じです」: **the slits do
+    /// not drift**, and one dan braids every thread once. 【1】〜【4】 lift the
+    /// anticlockwise thread of each pair and 【6】〜【9】 the clockwise one;
+    /// **【5】 lifts the thread 【1】 laid, and 【10】 the one 【6】 laid**, each into
+    /// the slit the figure before has just emptied (Task 057). Places 1, 3, 5, 7
+    /// go two places on a dan and 2, 4, 6, 8 two back: two spirals turning
+    /// opposite ways, home after four dan (`EdoYatsuTests`).
+    ///
+    /// **The step animation counts ten hands a dan, a figure a hand** (Task 123):
+    /// 【5】 and 【10】 go over no thread, which would make them the hands before
+    /// them settling (Task 068, eight hands a dan until Task 098), but the book
+    /// draws and numbers each as a figure of its own.
+    ///
+    /// **The places are the solved section's thread numbers**
+    /// (`Scripts/task123/export/`, `numbering`), and the ones the braid had until
+    /// Task 098, so a project saved with it then has its colours where they were.
+    static let edoYatsuDisk: BraidDiskNotation = {
+        guard let disk = BookDiskKongo.rounds(
+            source: "the textbook p.64-65 (江戸八つ組), its ten printed moves",
+            placeOneOnward: edoYatsuStartingSlits,
+            rounds: [[
+                [(4, 11), (28, 4), (20, 28), (12, 20), (11, 12)],   // 【1】〜【5】: clockwise
+                [(5, 30), (13, 5), (21, 13), (29, 21), (30, 29)],   // 【6】〜【10】: anticlockwise
+            ]],
+            everyNumberAHand: true
+        )?.first else {
+            preconditionFailure("the textbook's 江戸八つ組 does not run as a cycle of the eight-place stand")
+        }
+        return disk
+    }()
+
+    /// p.64's starting slits, places 1 to 8: 4・5, 12・13, 20・21, 28・29 — 八つ金剛's
+    /// own, 4・5 the pair at the top of the figure.
+    static let edoYatsuStartingSlits = BookDiskKongo.pairsAtPlaces([4, 5, 12, 13, 20, 21, 28, 29])
+
+    /// **The colours of the textbook's starting figure** (p.64 「組みはじめ」): 4・20
+    /// magenta, 5・21 生成り, 12・28 cyan, 13・29 yellow-green, each set on the 30
+    /// (`Scripts/task123/choose_colouring.py`, CIEDE2000). The magenta (0.89, 0.31,
+    /// 0.54) is 505 ローズ (ΔE 12.0), the cyan (0.06, 0.62, 0.73) 528 ターコイズ
+    /// (9.8) and the yellow-green (0.74, 0.76, 0.48) 530 薄黄緑 (10.3, 517 薄緑 11.5
+    /// next). **The 生成り is 501 オフホワイト**, where the figure prints a grey line
+    /// (0.69, 0.70, 0.65, nearest 522 ライトグレー 4.6): a white thread drawn on white
+    /// paper, and the photograph's thread is a cream (0.95, 0.92, 0.90, nearest 501).
+    /// Until Task 098 this was 505, 501, 528 and 517 (Task 065).
+    ///
+    /// **The photograph above the figure is braided in other places**: 5・21 cyan,
+    /// 12・28 yellow-green, 13・29 cream (Task 123), so its rows of stitches pair the
+    /// colours otherwise.
+    static let edoYatsu8Colouring = byPlace(stand8, [
+        "amerry-f-505", "amerry-f-501",  // 4・5
+        "amerry-f-528", "amerry-f-530",  // 12・13
+        "amerry-f-505", "amerry-f-501",  // 20・21
+        "amerry-f-528", "amerry-f-530",  // 28・29
+    ])
+
+    /// **The measured values are empty**, as 角八つ組's are: the solid is the
+    /// solved shape (`Scripts/task123/export/`). The order round the braid is the
+    /// stand's own.
+    static let edoYatsu8Recipe = BraidRecipe(
+        id: "edo-yatsu-8",
+        name: String(localized: "braid.edo-yatsu-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 64...65),
+        notation: edoYatsuDisk,
+        colouring: edoYatsu8Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: BraidStartingSlits(
+            notchCount: BookDiskKongo.notchCount, placeOneOnward: edoYatsuStartingSlits
+        ),
+        // p.64 「1段目終了」 after ten figures.
+        handsADan: 10
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1060,7 +1141,8 @@ enum BraidMethodCatalog {
 
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
-        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, jurokuKongoNejiriZ16Recipe,
+        jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.
@@ -1198,13 +1280,19 @@ enum BookDiskKongo {
     /// book A's pairs (2026-09-11, `BraidDiskNotation.StepReading
     /// .oneStepAnInstant`). A number of one move is one thread an instant, as
     /// before.
+    ///
+    /// **`everyNumberAHand`: the book counts each number a hand**, even one that
+    /// goes over no thread (江戸八つ組, Task 123: p.64's 【5】 and 【10】 move a
+    /// thread one slit on, and the dan is ten). Without it such a number is the
+    /// hand before it settling (Task 068).
     static func rounds(
         source: String,
         placeOneOnward: [Int],
         rounds: [[[(Int, Int)]]],
         names: [String]? = nil,
         handOverName: String? = nil,
-        movesAPrintedStep: Int = 1
+        movesAPrintedStep: Int = 1,
+        everyNumberAHand: Bool = false
     ) -> [BraidDiskNotation]? {
         let places = placeOneOnward.count
         guard places >= 2, Set(placeOneOnward).count == places, movesAPrintedStep > 0 else { return nil }
@@ -1239,7 +1327,9 @@ enum BookDiskKongo {
                     printed.append(BraidMove(from: from, to: to))
                     printedHandsOver = printedHandsOver || braided.contains(thread)
                     if printed.count == movesAPrintedStep {
-                        bookSteps.append(BraidBookStep(moves: printed, isHandOver: printedHandsOver))
+                        bookSteps.append(BraidBookStep(
+                            moves: printed, isHandOver: printedHandsOver, isAHand: everyNumberAHand
+                        ))
                         printed = []
                         printedHandsOver = false
                     }

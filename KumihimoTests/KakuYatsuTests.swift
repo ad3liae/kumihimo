@@ -88,7 +88,7 @@ struct KakuYatsuTests {
 
     @Test func eightThreadsOfferItBesideTheKongo() throws {
         #expect(BraidPresetCatalog.availablePresets(threadCount: 8).map(\.displayName)
-                == ["八つ金剛S", "八つ金剛Z", "八つ金剛返し", "角八つ"])
+                == ["八つ金剛S", "八つ金剛Z", "八つ金剛返し", "角八つ", "江戸八つ"])
         #expect(BraidPresetCatalog.kakuYatsu.crossSectionProfile == .square)
         #expect(BraidMethodCatalog.recipe(for: .kakuYatsu8) == recipe)
     }

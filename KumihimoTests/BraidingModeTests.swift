@@ -215,21 +215,66 @@ struct BraidingModeTests {
     /// **No number jumps** (Task 115): at the end of every step of a round the numbers are
     /// those the next step begins with — setting the threads back turns each number into
     /// the place its ball is set back at —, and a round stand's faces stay where they are.
+    /// **江戸八つ組's dan ends with no setting**, every thread where the dan began, and its
+    /// tenth hand turns the numbers instead (Task 123 追補1).
     @Test(arguments: BraidPresetCatalog.presets)
     func noNumberJumps(preset: BraidPreset) throws {
         let stage = try session(of: preset.id).stage
         func numbers(_ picture: BraidStepStage.Picture) -> [BraidStepStage.ShownLabel] {
             picture.labels.sorted { ($0.text, $0.turn) < ($1.text, $1.turn) }
         }
-        for step in 0..<stage.stepCount {
-            let end = numbers(stage.picture(atStep: step, time: stage.durations[step], reduceMotion: false))
-            let next = numbers(stage.picture(atStep: step + 1, time: 0, reduceMotion: false))
-            #expect(end.map(\.text) == next.map(\.text), "\(preset.id.rawValue) step \(step)")
-            #expect(zip(end, next).allSatisfy {
-                abs(BraidBookWorking.between($0.turn, $1.turn)) < 1e-9 && $0.opacity == 1 && $1.opacity == 1
-            }, "\(preset.id.rawValue) step \(step)")
-            if !stage.numbersGoRound { #expect(end.count == stage.labels.count) }
+        for reduceMotion in [false, true] {
+            for step in 0..<stage.stepCount {
+                let end = numbers(stage.picture(atStep: step, time: stage.durations[step], reduceMotion: reduceMotion))
+                let next = numbers(stage.picture(atStep: step + 1, time: 0, reduceMotion: reduceMotion))
+                let said = "\(preset.id.rawValue) step \(step) \(reduceMotion)"
+                #expect(end.map(\.text) == next.map(\.text), "\(said)")
+                #expect(zip(end, next).allSatisfy {
+                    abs(BraidBookWorking.between($0.turn, $1.turn)) < 1e-9 && $0.opacity == 1 && $1.opacity == 1
+                }, "\(said)")
+                if !stage.numbersGoRound { #expect(end.count == stage.labels.count) }
+            }
         }
+    }
+
+    /// **Within a hand every number stays on its ball, but in a dan's last hand that
+    /// leaves every thread where the dan began** (Task 123 追補1): there 江戸八つ組's
+    /// tenth hand turns them, as its carries go, into the places the balls end at — the
+    /// next dan's names —, as a setting does; its step and its words are as they were.
+    /// **No other braid has a hand whose numbers turn**, so every other stand is drawn
+    /// as before: in each hand, at every moment, each ball has its own number and no other.
+    @Test(arguments: BraidPresetCatalog.presets)
+    func numbersTurnWithinAHandOnlyWhereTheDanEndsInTheStartingForm(preset: BraidPreset) throws {
+        let stage = try session(of: preset.id).stage
+        guard stage.numbersGoRound else { return }
+        let ends = try #require(stage.working.round.first).ends
+        func isOn(_ label: BraidStepStage.ShownLabel, _ ball: BraidStepFrame.Ball) -> Bool {
+            abs(BraidBookWorking.between(label.turn, BraidStepFrame.turn(of: ball.point))) < 1e-9
+        }
+        func named(_ picture: BraidStepStage.Picture, _ name: (Int) -> Int?) -> Bool {
+            picture.labels.count == picture.frame.balls.count && picture.frame.balls.allSatisfy { ball in
+                picture.labels.contains { $0.text == name(ball.thread).map { "\($0)" } && isOn($0, ball) && $0.opacity == 1 }
+            }
+        }
+        var turned = [Int]()
+        for reduceMotion in [false, true] {
+            for step in 0..<stage.stepCount {
+                let duration = stage.durations[step]
+                for share in stride(from: 0.0, through: 1.0, by: 0.05) {
+                    let picture = stage.picture(atStep: step, time: duration * share, reduceMotion: reduceMotion)
+                    guard !picture.moment.stations.isSetting else { continue }
+                    let said = "\(preset.id.rawValue) step \(step) at \(share) \(reduceMotion)"
+                    if named(picture, { $0 }) { continue }
+                    turned.append(step)
+                    #expect(preset.id == .edoYatsu8 && step == stage.stepCount - 1, "\(said)")
+                    #expect(share > 0 && picture.moment.stations.endsInTheStartingForm, "\(said)")
+                }
+                if preset.id == .edoYatsu8, step == stage.stepCount - 1 {
+                    #expect(named(stage.picture(atStep: step, time: duration, reduceMotion: reduceMotion)) { ends[$0] })
+                }
+            }
+        }
+        #expect(turned.isEmpty == (preset.id != .edoYatsu8))
     }
 
     // MARK: Kept with the project

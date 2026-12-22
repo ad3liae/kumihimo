@@ -29,10 +29,16 @@ enum BraidStepWay: Equatable, Sendable {
 struct BraidBookStep: Equatable, Sendable {
     let moves: [BraidMove]
     let isHandOver: Bool
+    /// **The book counts it a hand of its own even where it goes over no thread**
+    /// (Task 123): a figure of its own, with its own number, in a dan the book
+    /// counts figure by figure. Otherwise a step over none is an adjustment of
+    /// the hand before it (`BraidBookWorking`, Task 068).
+    let isAHand: Bool
 
-    init(moves: [BraidMove], isHandOver: Bool = false) {
+    init(moves: [BraidMove], isHandOver: Bool = false, isAHand: Bool = false) {
         self.moves = moves
         self.isHandOver = isHandOver
+        self.isAHand = isAHand
     }
 }
 
