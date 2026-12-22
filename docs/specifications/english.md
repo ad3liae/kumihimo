@@ -75,6 +75,7 @@
 | 八つ金剛返し | Yatsu Kongō Gaeshi | 8-strand reversing spiral |
 | 角八つ | Kaku Yatsu | Square 8-strand |
 | 江戸八つ | Edo Yatsu | Edo 8-strand |
+| 八つ瀬 | Yatsuse | Flat 8-strand |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
@@ -213,6 +214,23 @@ Task 123 で足した。10手が1段で、手の後に「位置をそろえる�
 | Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
 | Move the thread at 8 counterclockwise to 6 | 場所8の糸を、左回りに場所6へ |
 | Move the thread at the spot beside 8 counterclockwise to 8 | 場所8の隣の糸を、左回りに場所8へ |
+
+#### Yatsuse（八つ瀬）
+
+Task 124 で足した。10手が1段で、手の後に「位置をそろえる」は無い。1手目と6手目は、2本を同時に隣へ寄せる。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the thread at 3 counterclockwise to the spot beside 3, and the thread at 7 counterclockwise to the spot beside 7 | 場所3の糸を左回りに場所3の隣へ、場所7の糸を左回りに場所7の隣へ |
+| Move the thread at 1 clockwise to 3 | 場所1の糸を、右回りに場所3へ |
+| Move the thread at 5 clockwise to 7 | 場所5の糸を、右回りに場所7へ |
+| Move the thread at the spot beside 3 clockwise to 5 | 場所3の隣の糸を、右回りに場所5へ |
+| Move the thread at the spot beside 7 clockwise to 1 | 場所7の隣の糸を、右回りに場所1へ |
+| Move the thread at 4 clockwise to the spot beside 4, and the thread at 8 clockwise to the spot beside 8 | 場所4の糸を右回りに場所4の隣へ、場所8の糸を右回りに場所8の隣へ |
+| Move the thread at 2 counterclockwise to 8 | 場所2の糸を、左回りに場所8へ |
+| Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
+| Move the thread at the spot beside 4 counterclockwise to 2 | 場所4の隣の糸を、左回りに場所2へ |
+| Move the thread at the spot beside 8 counterclockwise to 6 | 場所8の隣の糸を、左回りに場所6へ |
 
 #### Maru Genji（丸源氏）
 
