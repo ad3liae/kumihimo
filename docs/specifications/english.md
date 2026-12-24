@@ -78,6 +78,7 @@
 | 江戸八つ | Edo Yatsu | Edo 8-strand |
 | 八つ瀬 | Yatsuse | Flat 8-strand |
 | 唐八つ | Kara Yatsu | Thick flat 8-strand |
+| 江戸源氏 | Edo Genji | Thick flat 12-strand |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
@@ -247,6 +248,25 @@ Task 125 で足した。7手が1段で、手の後に「位置をそろえる」
 | Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6 | 場所3の糸を右回りに場所5へ、場所8の糸を左回りに場所6へ |
 | Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1 | 場所4の糸を左回りに場所2へ、場所7の糸を右回りに場所1へ |
 | Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot | 場所2と場所6の糸を右回りに、場所1と場所5の糸を左回りに1つ寄せる |
+
+#### Edo Genji（江戸源氏）
+
+Task 126 で足した。丸台の面の手で、1手に2本。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the leftmost and rightmost South threads to the center of North (left hand, right hand) | 3面の左端と右端の糸を、1面の中央へ（左手・右手） |
+| Move the leftmost and rightmost North threads to the leftmost and rightmost ends of South (left hand, right hand) | 1面の左端と右端の糸を、3面の左端と右端へ（左手・右手） |
+| Move the farthest and nearest East threads to the center of West (right hand, left hand) | 4面の奥と手前の糸を、2面の中央へ（右手・左手） |
+| Move the farthest and nearest West threads to the center of East (right hand, left hand) | 2面の奥と手前の糸を、4面の中央へ（右手・左手） |
+| Line up the threads | 位置をそろえる |
+
+注記には、糸とおもりの出所と、何を解いた形かを足す:
+
+| 英語 | 日本語 |
+|---|---|
+| The threads and the weights are from … (Beautiful Kumihimo and Accessory Recipes), p. 59. | 糸とおもりは『うつくしい組ひもと小物のレシピ』p.59から。 |
+| The 3D shape is calculated: it is the one that takes the least length of silk when the North and South threads are 4.5 times as thick as the East and West threads and are pulled by 240 g weights, the others by 100 g. A real braid may be tighter or looser. | 立体は、1面と3面の糸を2面と4面の糸の4.5倍の太さにし、240gと100gのおもりで引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。 |
 
 #### Maru Genji（丸源氏）
 

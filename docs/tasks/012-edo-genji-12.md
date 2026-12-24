@@ -1,6 +1,7 @@
 # Task 012: 江戸源氏組12玉の完成シミュレーション
 
 - 状態: Ready（移動規則の独立資料照合が必要）
+- **Task 126 で置き換えた**（2026-12-24。絹糸から解いた形で載せた: [126](126-edo-genji-from-silks.md)）
 - 優先度: 高
 - 前提: Task 011が完了していること
 - 仕様: `docs/specifications/braid-preset-expansion.md`
