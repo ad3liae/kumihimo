@@ -44,6 +44,9 @@ struct BraidStepStage {
         /// The threads the step moves as it carries: a hand's carries, lit from
         /// its start until it settles; every thread a setting moves.
         let carried: Set<Int>
+        /// **Its threads one after another, each over the one before** (Task 127): a hand whose
+        /// threads cross. Empty for one that carries its threads at once.
+        let inTurn: [Int]
         let before: [Int: BraidStepFrame.Polar]
         let afterCarrying: [Int: BraidStepFrame.Polar]
         let after: [Int: BraidStepFrame.Polar]
@@ -61,7 +64,7 @@ struct BraidStepStage {
             Stations(
                 hand: hand, handsInDan: handsInDan, isSetting: isSetting,
                 endsInTheStartingForm: endsInTheStartingForm, isFastForward: true,
-                handOver: handOver, carried: carried,
+                handOver: handOver, carried: carried, inTurn: inTurn,
                 before: before, afterCarrying: afterCarrying, after: after, settled: settled, ways: ways,
                 arrows: [], sentence: sentence
             )
@@ -168,6 +171,8 @@ struct BraidStepStage {
             )
         }
 
+        func timing(_ stations: Stations) -> BraidStepTiming { .normal.inTurn(stations.inTurn.count) }
+
         var steps = [[Part]]()
         var doneSaying = [Int: String]()
         var handSteps = [Int]()
@@ -183,10 +188,14 @@ struct BraidStepStage {
                 let after = polars(hand.after)
                 var ways = [Int: BraidStepWay]()
                 for move in hand.carries + hand.adjustments { ways[move.thread] = move.way }
+                let inTurn = hand.standHand?.crosses == true ? hand.carries.map(\.thread) : []
                 let arrows = hand.carries.compactMap { carry in
                     before[carry.thread].flatMap { from in
                         afterCarrying[carry.thread].map {
-                            BraidStepFrame.Arrow(from: from.turn, to: $0.turn, way: carry.way)
+                            BraidStepFrame.Arrow(
+                                from: from.turn, to: $0.turn, way: carry.way,
+                                isOver: (inTurn.firstIndex(of: carry.thread) ?? 0) > 0
+                            )
                         }
                     }
                 }
@@ -214,7 +223,7 @@ struct BraidStepStage {
                     hand: index, handsInDan: dan.hands.count, isSetting: false,
                     endsInTheStartingForm: hand.endsADan && hand.setting == nil, isFastForward: false,
                     handOver: handOver,
-                    carried: Set(hand.carries.map(\.thread)),
+                    carried: Set(hand.carries.map(\.thread)), inTurn: inTurn,
                     before: before, afterCarrying: afterCarrying, after: after,
                     settled: Set(hand.adjustments.map(\.thread)), ways: ways, arrows: arrows,
                     sentence: sentence
@@ -224,7 +233,7 @@ struct BraidStepStage {
                         hand: index, handsInDan: dan.hands.count, isSetting: true,
                         endsInTheStartingForm: false, isFastForward: false,
                         handOver: handOver,
-                        carried: Set(setting.keys.filter { setting[$0] != after[$0] }),
+                        carried: Set(setting.keys.filter { setting[$0] != after[$0] }), inTurn: [],
                         before: after, afterCarrying: setting, after: setting,
                         settled: [], ways: [:], arrows: [], sentence: BraidStepsStrings.setting
                     ))
@@ -232,13 +241,13 @@ struct BraidStepStage {
             }
             for stations in once {
                 if !stations.isSetting { handSteps.append(steps.count) }
-                steps.append([Part(stations: stations, timing: .normal, dan: worked)])
+                steps.append([Part(stations: stations, timing: timing(stations), dan: worked)])
             }
             worked += 1
             // The second time to the last, every hand as it was the first time.
             if !fastForwards {
                 for _ in 1..<max(dan.repeats, 1) {
-                    steps += once.map { [Part(stations: $0, timing: .normal, dan: worked)] }
+                    steps += once.map { [Part(stations: $0, timing: timing($0), dan: worked)] }
                     worked += 1
                 }
             }

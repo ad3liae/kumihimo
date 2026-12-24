@@ -28,7 +28,7 @@ struct BraidStandAndDetailTests {
         #expect(ids(4) == [.maruYotsu4])
         #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8, .kakuYatsu8, .edoYatsu8, .yatsuse8,
                            .karaYatsu8])
-        #expect(ids(12) == [.edoGenji12])
+        #expect(ids(12) == [.edoGenji12, .juniHirakara12])
         #expect(ids(16) == [.maruGenji16, .hiraGenji16, .jurokuKongoNejiriZ16, .jurokuKongoNejiriS16])
     }
 

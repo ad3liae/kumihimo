@@ -134,10 +134,15 @@ struct BraidStandHands: Equatable, Sendable {
     struct StandHand: Equatable, Sendable {
         let carries: [Carry]
         let way: BraidStepWay
+        /// **The threads cross on the way** (Task 127, 十二平唐組's 【1】 and 【2】): they are
+        /// carried one after another, in the order of `carries`, each over the one before.
+        /// The last is the one on top.
+        let crosses: Bool
 
-        init(_ carries: [Carry], way: BraidStepWay = .across) {
+        init(_ carries: [Carry], way: BraidStepWay = .across, crosses: Bool = false) {
             self.carries = carries
             self.way = way
+            self.crosses = crosses
         }
     }
 

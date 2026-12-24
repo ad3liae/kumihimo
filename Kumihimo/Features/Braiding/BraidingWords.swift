@@ -51,6 +51,8 @@ struct BraidingWords: View {
     private static let countShare: CGFloat = 0.75
     private static let sourceSize: CGFloat = 12
     private static let smallest = 15
+    /// What the words are not made smaller than for the look of their rows (Task 108's 22).
+    private static let readable: CGFloat = 22
 
     /// **The sentence broken where it is said**: after each 「、」, and before its
     /// 「（左手・右手）」. Large letters leave few to a line, and broken anywhere they split
@@ -114,13 +116,16 @@ struct BraidingWords: View {
     }
 
     /// **The largest text size at which every sentence, with the rest, stays inside the
-    /// room**, and at which no line runs over by only a letter or two, if there is one.
+    /// room**, and at which no line runs over by only a letter or two, if there is one that
+    /// is still large enough to read: 十二平唐組's lines, longer than the others', would
+    /// be made 20 on an iPhone for the sake of it (Task 127).
     /// `largest` is where to stop however much room there is.
     static func size(of sentences: [String], in room: CGSize, largest: CGFloat) -> CGFloat {
         let sizes = stride(from: Int(largest), through: smallest, by: -1).map { CGFloat($0) }
         let sentences = sentences.map(lines)
         var fits: CGFloat?
         for size in sizes {
+            if size < readable, let fits { return fits }
             let font = UIFont.systemFont(ofSize: size, weight: .semibold)
             let line = ceil(font.lineHeight)
             let source = ceil(UIFont.systemFont(ofSize: sourceSize).lineHeight)

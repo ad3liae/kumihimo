@@ -1270,6 +1270,97 @@ enum BraidMethodCatalog {
         standHands: edoGenji12StandHands
     )
 
+    // MARK: - Juni-hirakara (Task 127)
+
+    /// Twelve of book C's sixteen resting notches: its east and its west groups' outer ones
+    /// are left empty, where 江戸源氏組's stand leaves its north's and its south's. Place 1 is
+    /// 1面's left thread, and the places run clockwise: 1–4 on 1面, 5・6 on 4面, 7–10 on 3面,
+    /// 11・12 on 2面.
+    static let juniHirakaraRestingNotches: [Int: Int] = [
+        1: 1, 2: 2, 5: 3, 6: 4, 10: 5, 13: 6, 17: 7, 18: 8, 21: 9, 22: 10, 26: 11, 29: 12,
+    ]
+
+    /// **十二平唐組, the textbook's p.72–73, set down in book C's disk notation**: four hands a
+    /// dan, two threads each.
+    ///
+    /// **The two threads of 【1】 cross, and those of 【2】**, and which goes over the other
+    /// makes the braid: the other way about it is this one's mirror
+    /// (`docs/tasks/127-juni-hirakara-from-silks.md`). The text does not say; the figures draw
+    /// the lower thread's arrow broken where they meet. It is set down first here, so a hand is
+    /// two instants (`.oneThreadAnInstant`). The threads of 【3】 and 【4】 never meet, and either
+    /// first is the same braid.
+    static let juniHirakaraDisk = BraidDiskNotation(
+        source: "the textbook p.72-73, its four figures set down in book C's disk notation",
+        notchCount: 32,
+        standPositionByRestingNotch: juniHirakaraRestingNotches,
+        moves: [
+            (2, 14), (5, 25),      // 1: 1面の左から2番目 → 4面の手前、その上を、右から2番目 → 2面の手前
+            (18, 30), (21, 9),     // 2: 3面の右から2番目 → 2面の奥、その上を、左から2番目 → 4面の奥
+            (26, 32), (13, 7),     // 3: 2面の手前から2番目 → 1面の左端、4面の手前から2番目 → 1面の右端
+            (29, 23), (10, 16),    // 4: 2面の中央 → 3面の左端、4面の中央 → 3面の右端
+            (1, 2), (32, 1), (6, 5), (7, 6),
+            (9, 10), (14, 13),
+            (17, 18), (16, 17), (22, 21), (23, 22),
+            (25, 26), (30, 29),
+        ].map(BraidMove.init(from:to:)),
+        threadsPerStep: 2
+    )
+
+    /// **The hands as the textbook's figures draw them** (p.72–73), for the step animation:
+    /// its 「平唐手取り」, the hands crossed to take the threads (【1】, 【2】). 「1段目終了」 after
+    /// four; 「糸の色は3段ごとに戻ります」.
+    ///
+    /// **The thread that goes under is carried first**, and the other over it
+    /// (`StandHand.crosses`), as 唐八つ組's crossings are shown.
+    static let juniHirakara12StandHands = BraidStandHands(
+        faces: [
+            BraidStandHands.Face(number: 1, turn: 0, places: [1, 2, 3, 4], clockwiseFirst: .left),
+            BraidStandHands.Face(number: 4, turn: 0.25, places: [5, 6], clockwiseFirst: .far),
+            BraidStandHands.Face(number: 3, turn: 0.5, places: [7, 8, 9, 10], clockwiseFirst: .right),
+            BraidStandHands.Face(number: 2, turn: 0.75, places: [11, 12], clockwiseFirst: .near),
+        ],
+        hands: [
+            // 1: 1面の左から2番目の糸を右手で4面の手前へ、右から2番目の糸を左手で2面の手前へ。
+            .init([.init(hand: .right, face: 1, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.near)),
+                   .init(hand: .left, face: 1, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.near))], crosses: true),
+            // 2: 3面の右から2番目の糸を左手で2面の奥へ、左から2番目の糸を右手で4面の奥へ。
+            .init([.init(hand: .left, face: 3, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.far)),
+                   .init(hand: .right, face: 3, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.far))], crosses: true),
+            // 3: 2面の手前から2番目の糸を左手で1面の左端へ、4面の手前から2番目の糸を右手で1面の右端へ。
+            .init([.init(hand: .left, face: 2, end: .near, fromTheEnd: 1, toFace: 1, spot: .end(.left)),
+                   .init(hand: .right, face: 4, end: .near, fromTheEnd: 1, toFace: 1, spot: .end(.right))]),
+            // 4: 2面の中央の糸を左手で3面の左端へ、4面の中央の糸を右手で3面の右端へ。
+            .init([.init(hand: .left, middleOf: 2, toFace: 3, spot: .end(.left)),
+                   .init(hand: .right, middleOf: 4, toFace: 3, spot: .end(.right))]),
+        ]
+    )
+
+    /// **The colours of the textbook's starting figure** (p.72 「組みはじめ」), measured on its
+    /// bobbins (`Scripts/task127/choose_colouring.py`), each its nearest of the 30: the yellow
+    /// (0.93, 0.74, 0.39) of 1面, 2面 and 4面 is 503 マスタード (ΔE 8.0), the teal of 3面's two
+    /// ends (0.01, 0.59, 0.70) 528 ターコイズ (10.4), and the violet between them (0.45, 0.28,
+    /// 0.57) 511 紫 (4.9): 江戸源氏組's three. The photograph above the figure is braided in
+    /// these places: on one side teal and violet stand between the yellow, and the other is
+    /// yellow, its two edges showing the teal and the violet.
+    static let juniHirakara12Colouring = byPlace(stand12, [
+        "amerry-f-503", "amerry-f-503", "amerry-f-503", "amerry-f-503",    // 1面 左から右
+        "amerry-f-503", "amerry-f-503",                                    // 4面 奥・手前
+        "amerry-f-528", "amerry-f-511", "amerry-f-511", "amerry-f-528",    // 3面 右から左
+        "amerry-f-503", "amerry-f-503",                                    // 2面 手前・奥
+    ])
+
+    /// **The measured values are empty**, as 江戸源氏組's are: the solid is the solved shape
+    /// (`Scripts/task127/export/`), whose thread numbers are these places.
+    static let juniHirakara12Recipe = BraidRecipe(
+        id: "juni-hirakara-12",
+        name: String(localized: "braid.juni-hirakara-12.fullName"),
+        source: BraidSource(book: .textbook, pages: 72...73),
+        notation: juniHirakaraDisk,
+        colouring: juniHirakara12Colouring,
+        shape: BraidShapeValues(),
+        standHands: juniHirakara12StandHands
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1391,7 +1482,8 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        karaYatsu8Recipe, edoGenji12Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, jurokuKongoNejiriZ16Recipe,
+        jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.

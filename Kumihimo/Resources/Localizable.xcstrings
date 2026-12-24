@@ -358,6 +358,77 @@
         }
       }
     },
+    "braid.juni-hirakara-12.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūni Hirakara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十二平唐組"
+          }
+        }
+      }
+    },
+    "braid.juni-hirakara-12.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat Kara 12-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.juni-hirakara-12.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūni Hirakara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十二平唐"
+          }
+        }
+      }
+    },
+    "braid.juni-hirakara-12.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 72–73"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.72–73"
+          }
+        }
+      }
+    },
     "braid.jyuroku-kongo-nejiri-16.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -4493,6 +4564,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@・%2$@"
+          }
+        }
+      }
+    },
+    "steps.hands.crossing %@ %@" : {
+      "comment" : "Two threads that cross: the hands in the order they carry (steps.hands), and the hand whose thread is on top.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; %2$@ on top"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、%2$@が上"
           }
         }
       }

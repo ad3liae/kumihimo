@@ -114,6 +114,12 @@ struct EnglishWordsTests {
             "Move the farthest and nearest East threads to the center of West (right hand, left hand)",
             "Move the farthest and nearest West threads to the center of East (right hand, left hand)",
         ]),
+        ("juni-hirakara-12", [
+            "Move the second-from-left North thread to the near end of East, and the second-from-right North thread to the near end of West (right hand, left hand; left hand on top)",
+            "Move the second-from-right South thread to the far end of West, and the second-from-left South thread to the far end of East (left hand, right hand; right hand on top)",
+            "Move the second-from-near West thread to the left end of North, and the second-from-near East thread to the right end of North (left hand, right hand)",
+            "Move the middle West thread to the left end of South, and the middle East thread to the right end of South (left hand, right hand)",
+        ]),
     ])
     func everyMoveReadsInEnglish(braid: String, moves: [String]) throws {
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == braid })

@@ -161,7 +161,7 @@ struct JurokuKongoNejiriTests {
                 == "手順は『かわいい組ひもの教科書』p.89から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
         let pulledApart = [Self.z.id, Self.s.id, BraidPresetID.edoGenji12.rawValue]
         let others = BraidPresetCatalog.presets.filter { !pulledApart.contains($0.id.rawValue) }
-        #expect(others.count == 10)
+        #expect(others.count == 11)
         for preset in others {
             #expect(preset.prototypeNotice.hasSuffix("から。" + alike), "\(preset.displayName)")
         }

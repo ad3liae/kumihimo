@@ -95,6 +95,7 @@ extension BraidPresetID {
     static let yatsuse8 = BraidPresetID(rawValue: "yatsuse-8")
     static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
+    static let juniHirakara12 = BraidPresetID(rawValue: "juni-hirakara-12")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -282,6 +283,19 @@ enum BraidPresetCatalog {
         )
     )
 
+    /// 十二平唐組 (Task 127). **`.flat`**: a cut across the solved shape is 5.88 D by 3.37 D.
+    /// Its threads are all alike and pulled alike, so the notice is the common one.
+    static let juniHirakara = BraidPreset(
+        id: .juniHirakara12,
+        savedName: "十二平唐",
+        displayName: String(localized: "braid.juni-hirakara-12.name"),
+        gloss: gloss(String(localized: "braid.juni-hirakara-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.75),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-hirakara-12.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -325,7 +339,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, edoGenji, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        yatsuse, karaYatsu, edoGenji, juniHirakara, jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:
