@@ -32,14 +32,14 @@ struct OtherBraidsTests {
         })
     }
 
-    /// How many there are beside a braid: five of eight threads, three of sixteen, and
+    /// How many there are beside a braid: six of eight threads, three of sixteen, and
     /// **none of four**, where the editor leaves the section out.
     @Test func theOneBraidOfFourThreadsHasNoOthers() {
         func others(of id: BraidPresetID) -> Int {
             ProjectEditorStore(persistence: service, startingWith: id).otherBraids.count
         }
         #expect(others(of: .maruYotsu4) == 0)
-        #expect(others(of: .yatsuKongoS8) == 5)
+        #expect(others(of: .yatsuKongoS8) == 6)
         #expect(others(of: .maruGenji16) == 3)
     }
 

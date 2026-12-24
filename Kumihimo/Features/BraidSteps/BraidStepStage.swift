@@ -194,14 +194,19 @@ struct BraidStepStage {
                 if let standHand = hand.standHand {
                     sentence = BraidStepsStrings.named(name, BraidStepsStrings.standSentence(standHand))
                 } else {
+                    // **A thread that slides is called by the number its ball has on the
+                    // stand** (Task 125): 江戸八つ組's tenth hand slides 「2」, which stands
+                    // beside place 8 with 「8」 gone from there.
+                    let isSlide = hand.carries.allSatisfy { $0.over.isEmpty }
                     sentence = BraidStepsStrings.diskSentence(
                         carries: hand.carries.map { carry in
-                            (from: spot(at: before[carry.thread]?.turn ?? 0, taking: nil),
+                            (from: isSlide ? BraidStepsStrings.Spot(place: carry.thread, isBeside: false)
+                                : spot(at: before[carry.thread]?.turn ?? 0, taking: nil),
                              to: spot(at: afterCarrying[carry.thread]?.turn ?? 0, taking: dan.ends[carry.thread]),
                              way: carry.way)
                         },
                         isHandOver: hand.isHandOver,
-                        isSlide: hand.carries.allSatisfy { $0.over.isEmpty },
+                        isSlide: isSlide,
                         name: name
                     )
                 }

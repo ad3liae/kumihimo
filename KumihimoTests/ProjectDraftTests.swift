@@ -141,6 +141,7 @@ struct ProjectEditorPresentationStateTests {
             BraidPresetCatalog.kakuYatsu,
             BraidPresetCatalog.edoYatsu,
             BraidPresetCatalog.yatsuse,
+            BraidPresetCatalog.karaYatsu,
         ])
     }
 

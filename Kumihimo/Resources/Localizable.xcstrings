@@ -500,6 +500,77 @@
         }
       }
     },
+    "braid.kara-yatsu-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kara Yatsu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唐八つ組"
+          }
+        }
+      }
+    },
+    "braid.kara-yatsu-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thick flat 8-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.kara-yatsu-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kara Yatsu"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唐八つ"
+          }
+        }
+      }
+    },
+    "braid.kara-yatsu-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 60–61"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.60–61"
+          }
+        }
+      }
+    },
     "braid.maru-genji-16.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -3929,7 +4000,7 @@
       }
     },
     "steps.disk.slide %@ %@" : {
-      "comment" : "A thread slid to the slit next to it, over no other: the thread's place, the way it goes.",
+      "comment" : "A thread slid to the slit next to it, over no other: the thread's place, the way it goes. A word joiner (U+2060) keeps 1つ on one line in Japanese.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3941,13 +4012,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@の糸を、%2$@1つ寄せる"
+            "value" : "%1$@の糸を、%2$@1\u2060つ寄せる"
           }
         }
       }
     },
     "steps.disk.slideBoth %@ %@ %@" : {
-      "comment" : "Two threads slid at once, the same way: their places, the way they go.",
+      "comment" : "Two threads slid at once, the same way: their places, the way they go. A word joiner (U+2060) keeps 1つ on one line in Japanese.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3959,7 +4030,25 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@と%2$@の糸を、%3$@1つ寄せる"
+            "value" : "%1$@と%2$@の糸を、%3$@1\u2060つ寄せる"
+          }
+        }
+      }
+    },
+    "steps.disk.slidePairs %@ %@ %@ %@ %@ %@" : {
+      "comment" : "Four threads slid at once, two each way: the places of two and the way they go, then of the other two. A word joiner (U+2060) keeps 1つ on one line in Japanese.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide the threads at %1$@ and %2$@ %3$@ and the threads at %4$@ and %5$@ %6$@ by one spot"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@と%2$@の糸を%3$@、%4$@と%5$@の糸を%6$@1\u2060つ寄せる"
           }
         }
       }
