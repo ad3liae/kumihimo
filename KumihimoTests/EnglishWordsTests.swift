@@ -108,6 +108,12 @@ struct EnglishWordsTests {
             "Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1",
             "Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot",
         ]),
+        ("edo-genji-12", [
+            "Move the leftmost and rightmost South threads to the center of North (left hand, right hand)",
+            "Move the leftmost and rightmost North threads to the left and right ends of South (left hand, right hand)",
+            "Move the farthest and nearest East threads to the center of West (right hand, left hand)",
+            "Move the farthest and nearest West threads to the center of East (right hand, left hand)",
+        ]),
     ])
     func everyMoveReadsInEnglish(braid: String, moves: [String]) throws {
         let recipe = try #require(BraidMethodCatalog.recipes.first { $0.id == braid })

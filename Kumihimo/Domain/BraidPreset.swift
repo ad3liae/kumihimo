@@ -94,6 +94,7 @@ extension BraidPresetID {
     static let edoYatsu8 = BraidPresetID(rawValue: "edo-yatsu-8")
     static let yatsuse8 = BraidPresetID(rawValue: "yatsuse-8")
     static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
+    static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -108,14 +109,17 @@ enum BraidPresetCatalog {
     ///
     /// `nameFrom` is the book and page a braid's name is from, when the textbook
     /// prints the braid under another (Task 104). `solid` says what was solved
-    /// for, where the silks were not all pulled alike (Task 110).
+    /// for, where the silks were not all pulled alike (Task 110). `threadsFrom` is the
+    /// book and page whose threads and weights those are (Task 126).
     private static func notice(
         textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
+        threadsFrom threads: (book: BraidBook, page: String)? = nil,
         solid: String = String(localized: "notice.solid.alike")
     ) -> String {
         let steps = String(localized: "notice.steps \(BraidBook.textbook.title) \(pages)")
         let named = name.map { String(localized: "notice.name \($0.book.title) \($0.page)") }
-        return [named, solid].compactMap { $0 }
+        let hung = threads.map { String(localized: "notice.threads \($0.book.title) \($0.page)") }
+        return [named, hung, solid].compactMap { $0 }
             .reduce(steps) { String(localized: "notice.joined \($0) \($1)") }
     }
 
@@ -256,6 +260,28 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.kara-yatsu-8.pages"))
     )
 
+    /// 江戸源氏組 (Task 126), the first braid of twelve threads since Task 098. **`.flat`**: a cut
+    /// across the solved shape is 4.53 D by 2.68 D, the textbook's 「厚い平組」. Its four threads of
+    /// 1面 and 3面 are four and a half times as thick as the others, and hang from 240 g where
+    /// they hang from 100 g: the recipe book's materials (p.59), a little over half as much
+    /// to a silk. **With every silk pulled alike the cord comes out flatter than the
+    /// textbook's photograph of its edge** (Task 126), and the notice says what it was
+    /// solved for.
+    static let edoGenji = BraidPreset(
+        id: .edoGenji12,
+        savedName: "江戸源氏",
+        displayName: String(localized: "braid.edo-genji-12.name"),
+        gloss: gloss(String(localized: "braid.edo-genji-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(
+            textbookPages: String(localized: "braid.edo-genji-12.pages"),
+            threadsFrom: (book: .recipeBook, page: String(localized: "braid.edo-genji-12.threadPages")),
+            solid: String(localized: "notice.solid.edoGenji")
+        )
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -299,7 +325,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        yatsuse, karaYatsu, edoGenji, jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:

@@ -10,11 +10,12 @@ import Foundation
 /// move names places and the state says which thread is at them.
 enum BraidMethodCatalog {
     static let stand16 = BraidStands.round16
+    static let stand12 = BraidStands.round12
     static let stand8 = BraidStands.round8
     static let stand4 = BraidStands.round4
 
     /// The stands this app ships.
-    static let stands: [BraidStand] = [stand16, stand8, stand4]
+    static let stands: [BraidStand] = [stand16, stand12, stand8, stand4]
 
     /// The stand a recipe is worked on.
     ///
@@ -1175,6 +1176,100 @@ enum BraidMethodCatalog {
         handsADan: 7
     )
 
+    // MARK: - Edo-genji (Task 126)
+
+    /// Twelve of book C's sixteen resting notches (`diskRestingNotches`): its north and its
+    /// south pairs' outer notches are left empty. Place 1 is 1面's left thread, and the
+    /// places run clockwise: 1・2 on 1面, 3–6 on 4面, 7・8 on 3面, 9–12 on 2面.
+    static let edoGenjiRestingNotches: [Int: Int] = [
+        2: 1, 5: 2, 9: 3, 10: 4, 13: 5, 14: 6, 18: 7, 21: 8, 25: 9, 26: 10, 29: 11, 30: 12,
+    ]
+
+    /// **江戸源氏組, the textbook's p.74–75, set down in book C's disk notation**: four hands
+    /// a dan, two threads each.
+    ///
+    /// The book works it on the round stand. **Every hand is one of 十六平源氏組's**, so the
+    /// moves are Fig.20's own (`hiraGenjiDisk`): 1 and 2 are the carries of its inner
+    /// threads of 3面 and 1面, 3 and 4 those of 4面's and 2面's outer ones, and the tidies are
+    /// the same. What 江戸源氏組 has not is the outer threads of 1面 and 3面.
+    ///
+    /// **A hand is one instant**, as 角八つ組's: the book draws its two threads in one
+    /// figure and does not say which goes first. They pass on either side of the middle.
+    ///
+    /// The recipe book's p.59 prints the same four; its fifth figure only sets the threads
+    /// back in their places.
+    static let edoGenjiDisk = BraidDiskNotation(
+        source: "the textbook p.74-75, its four figures set down in book C's disk notation",
+        notchCount: 32,
+        standPositionByRestingNotch: edoGenjiRestingNotches,
+        moves: [
+            (21, 3), (18, 4),      // 1: 3面の左・右 → 1面の中央
+            (2, 21), (5, 18),      // 2: 1面の左・右 → 3面の左・右
+            (9, 28), (14, 27),     // 3: 4面の奥・手前 → 2面の中央
+            (30, 11), (25, 12),    // 4: 2面の奥・手前 → 4面の中央
+            (3, 2), (4, 5),
+            (29, 30), (28, 29), (26, 25), (27, 26),
+            (10, 9), (11, 10), (13, 14), (12, 13),
+        ].map(BraidMove.init(from:to:)),
+        threadsPerStep: 2,
+        stepReading: .oneStepAnInstant
+    )
+
+    /// **The hands as the textbook's figures draw them** (p.74–75), for the step animation:
+    /// 丸源氏組's 「丸源氏手取り」 throughout, on faces of two and of four. 「1段目終了」
+    /// after four; 「3本取りの糸束の色は2段ごとに戻ります」.
+    ///
+    /// **The faces are the braid's own** (組みはじめ): two threads on 1面 and on 3面, the
+    /// thick ones, and four on 4面 and on 2面. **The stand draws a thick thread as it does a
+    /// thin one**, as 十六平源氏組's two sizes are.
+    static let edoGenji12StandHands = BraidStandHands(
+        faces: [
+            BraidStandHands.Face(number: 1, turn: 0, places: [1, 2], clockwiseFirst: .left),
+            BraidStandHands.Face(number: 4, turn: 0.25, places: [3, 4, 5, 6], clockwiseFirst: .far),
+            BraidStandHands.Face(number: 3, turn: 0.5, places: [7, 8], clockwiseFirst: .right),
+            BraidStandHands.Face(number: 2, turn: 0.75, places: [9, 10, 11, 12], clockwiseFirst: .near),
+        ],
+        hands: [
+            // 1: 3面の左側の糸を左手で、右側の糸を右手で取り、1面の中央へ。
+            .init([.init(hand: .left, face: 3, end: .left, toFace: 1, spot: .centre(.left)),
+                   .init(hand: .right, face: 3, end: .right, toFace: 1, spot: .centre(.right))]),
+            // 2: 1面の左端の糸を左手で取り3面の左側へ、右端の糸を右手で取り3面の右側に。
+            .init([.init(hand: .left, face: 1, end: .left, toFace: 3, spot: .end(.left)),
+                   .init(hand: .right, face: 1, end: .right, toFace: 3, spot: .end(.right))]),
+            // 3: 4面の奥の糸を右手で、手前の糸を左手で取り、2面の中央へ。
+            .init([.init(hand: .right, face: 4, end: .far, toFace: 2, spot: .centre(.far)),
+                   .init(hand: .left, face: 4, end: .near, toFace: 2, spot: .centre(.near))]),
+            // 4: 2面の奥の糸を右手で、手前の糸を左手で取り、4面の中央へ。
+            .init([.init(hand: .right, face: 2, end: .far, toFace: 4, spot: .centre(.far)),
+                   .init(hand: .left, face: 2, end: .near, toFace: 4, spot: .centre(.near))]),
+        ]
+    )
+
+    /// **The colours of the textbook's starting figure** (p.74 「組みはじめ」), measured on its
+    /// bobbins (`Scripts/task126/choose_colouring.py`), each its nearest of the 30: 1面's yellow
+    /// (0.93, 0.73, 0.32) is 503 マスタード (ΔE 6.2), 3面's violet (0.45, 0.28, 0.56) 511 紫
+    /// (4.9), and the teal of 4面 and 2面 (0.02, 0.59, 0.68) 528 ターコイズ (9.6). The
+    /// photograph above the figure is braided in these places: the 「ハート」 down the middle
+    /// are yellow and violet by turns, the two edges teal.
+    static let edoGenji12Colouring = byPlace(stand12, [
+        "amerry-f-503", "amerry-f-503",                                    // 1面 左・右
+        "amerry-f-528", "amerry-f-528", "amerry-f-528", "amerry-f-528",    // 4面 奥から手前
+        "amerry-f-511", "amerry-f-511",                                    // 3面 右・左
+        "amerry-f-528", "amerry-f-528", "amerry-f-528", "amerry-f-528",    // 2面 手前から奥
+    ])
+
+    /// **The measured values are empty**, as 角八つ組's are: the solid is the solved shape
+    /// (`Scripts/task126/export/`), whose thread numbers are these places.
+    static let edoGenji12Recipe = BraidRecipe(
+        id: "edo-genji-12",
+        name: String(localized: "braid.edo-genji-12.fullName"),
+        source: BraidSource(book: .textbook, pages: 74...75),
+        notation: edoGenjiDisk,
+        colouring: edoGenji12Colouring,
+        shape: BraidShapeValues(),
+        standHands: edoGenji12StandHands
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1296,7 +1391,7 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        karaYatsu8Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        karaYatsu8Recipe, edoGenji12Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.

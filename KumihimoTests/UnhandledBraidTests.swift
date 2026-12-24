@@ -128,9 +128,10 @@ struct UnhandledBraidTests {
 
     // MARK: Twelve threads
 
-    /// **4, 8 and 16 are offered** — the counts there are braids for.
+    /// **4, 8, 12 and 16 are offered** — the counts there are braids for, twelve again since
+    /// 江戸源氏組 (Task 126) — and no other can be asked for.
     @Test func theCountsOfferedAreTheOnesWithBraids() throws {
-        #expect(ProjectDraft.supportedThreadCounts == [4, 8, 16])
+        #expect(ProjectDraft.supportedThreadCounts == [4, 8, 12, 16])
         for count in ProjectDraft.supportedThreadCounts {
             #expect(!BraidPresetCatalog.availablePresets(threadCount: count).isEmpty)
         }
@@ -141,22 +142,24 @@ struct UnhandledBraidTests {
         let store = ProjectEditorStore(
             persistence: ProjectEditorPersistenceService(context: container.mainContext)
         )
-        #expect(store.threadCountChoices == [4, 8, 16])
-        store.requestThreadCount(12)
+        #expect(store.threadCountChoices == [4, 8, 12, 16])
+        store.requestThreadCount(10)
         #expect(store.draft.threadCount == 4 && store.selectedThreadCount == 4)
+        store.requestThreadCount(12)
+        #expect(store.draft.threadCount == 12 && store.selectedThreadCount == 12)
     }
 
-    /// **A project of twelve shows its own count**, until it is changed to another;
-    /// then twelve is not offered again.
-    @Test func aProjectOfTwelveListsTwelveUntilItIsChanged() throws {
+    /// **A project of twelve saved with a braid let go of is offered 江戸源氏組 and has not
+    /// chosen it** (Task 126); changed to another count, it is saved with that.
+    @Test func aProjectOfTwelveIsOfferedTheBraidOfTwelveAndHasNotChosenIt() throws {
         let opened = try open(Self.letGo[0])
         let store = opened.editor
         #expect(store.threadCountChoices == [4, 8, 12, 16])
         #expect(store.selectedThreadCount == 12)
-        #expect(store.availableBraidPresets.isEmpty)
+        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12])
+        #expect(store.draft.selectedBraidPresetID == nil && store.draft.unhandledBraid?.key == Self.letGo[0].key)
         store.requestThreadCount(16)
         #expect(store.draft.threadCount == 16)
-        #expect(store.threadCountChoices == [4, 8, 16])
         store.overwrite()
         #expect(try opened.saved().threadCount == 16)
     }

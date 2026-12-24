@@ -19,13 +19,23 @@ struct BraidBookGeometry: Equatable, Sendable {
 
     init(placeCount: Int) {
         self.placeCount = placeCount
-        ballRadius = min(0.15, 0.4 * sin(.pi / Double(max(placeCount, 1))))
+        let radius = min(0.15, 0.4 * sin(.pi / Double(max(placeCount, 1))))
+        ballRadius = Self.least(radius) <= Self.fan ? min(radius, Self.largestOnAFan) : radius
     }
+
+    /// **The largest bobbin of a fan** (Task 126), its radius a quarter of the way to its
+    /// neighbour: one laid in towards the middle between two others goes back out to the rim
+    /// at the end of a dan, and touches neither on the way. Two neighbours are
+    /// 2 sin(π · `fan`) apart. It is about sixteen threads' own size, which this leaves as it
+    /// was; twelve threads' would be larger.
+    private static let largestOnAFan: Double = 0.25 * 2 * sin(.pi * fan)
 
     /// Two neighbours on the rim drawn this far apart at the least, in turns:
     /// apart, with a little room between. Two bobbins on the rim a turn share
     /// `t` apart are 2 sin(πt) apart.
-    var least: Double { asin(min(1, ballRadius + Self.clearance / 2)) / .pi }
+    var least: Double { Self.least(ballRadius) }
+
+    private static func least(_ radius: Double) -> Double { asin(min(1, radius + clearance / 2)) / .pi }
 
     /// **How far apart two neighbouring notches of a disk are drawn**: a notch,
     /// spread just far enough to part two bobbins when a notch would put them
@@ -567,13 +577,15 @@ struct BraidBookWorking: Equatable, Sendable {
                 seats[thread] = nil
             }
             // Then lay them, those laid at one spot together, each drawn
-            // between the threads it is laid between; no other moves.
+            // between the threads it is laid between; no other moves. **On a face
+            // emptied before them its two ends are one spot** (Task 126, 江戸源氏組's
+            // second hand): there is no thread between them to be drawn past.
             var laid = Set<Int>()
             for (carry, thread) in taken where !laid.contains(thread) {
                 guard let face = byNumber[carry.toFace], var threads = faces[carry.toFace] else { return nil }
                 let together = taken.filter {
                     !laid.contains($0.thread) && $0.carry.toFace == carry.toFace
-                        && Self.together($0.carry.spot, carry.spot)
+                        && (threads.isEmpty || Self.together($0.carry.spot, carry.spot))
                 }
                 let ordered = (together.filter { Self.side(of: $0.carry.spot) == face.clockwiseFirst }
                     + together.filter { Self.side(of: $0.carry.spot) != face.clockwiseFirst }).map(\.thread)
@@ -620,8 +632,8 @@ struct BraidBookWorking: Equatable, Sendable {
     }
 
     /// **Where threads laid together on a face are drawn**: evenly between the
-    /// two they are laid between — or a step past the one there is, or at the
-    /// face's middle on an empty face —, on the rim if they touch none there,
+    /// two they are laid between — or a step past the one there is, or about the
+    /// face's middle, a step apart, on an empty face —, on the rim if they touch none there,
     /// else as little in towards the middle as parts them.
     private static func lay(
         _ count: Int, between left: Double?, and right: Double?, onFaceAt middleOfFace: Double,
@@ -632,7 +644,9 @@ struct BraidBookWorking: Equatable, Sendable {
         case let (l?, r?): from = l; to = l + unit(r - l)
         case let (l?, nil): from = l; to = l + 2 * step
         case let (nil, r?): from = r - 2 * step; to = r
-        case (nil, nil): from = middleOfFace - step; to = middleOfFace + step
+        case (nil, nil):
+            let half = Double(count + 1) / 2 * step
+            from = middleOfFace - half; to = middleOfFace + half
         }
         let middle = (from + to) / 2
         for inward in 0...50 {
