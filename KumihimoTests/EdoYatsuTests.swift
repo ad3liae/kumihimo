@@ -79,12 +79,12 @@ struct EdoYatsuTests {
             "場所7の糸を、右回りに場所1へ",
             "場所5の糸を、右回りに場所7へ",
             "場所3の糸を、右回りに場所5へ",
-            "場所1の糸を、右回りに1つ寄せる",
+            "場所1の糸を、右回りに1\u{2060}つ寄せる",
             "場所2の糸を、左回りに場所8の隣へ",
             "場所4の糸を、左回りに場所2へ",
             "場所6の糸を、左回りに場所4へ",
             "場所8の糸を、左回りに場所6へ",
-            "場所2の糸を、左回りに1つ寄せる",
+            "場所2の糸を、左回りに1\u{2060}つ寄せる",
         ])
     }
 
@@ -95,7 +95,7 @@ struct EdoYatsuTests {
         for recipe in BraidMethodCatalog.recipes {
             let stand = try #require(BraidMethodCatalog.stand(for: recipe))
             let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-            let slid = (0..<stage.handCount).filter { stage.stations(ofHand: $0).sentence.contains("1つ寄せる") }
+            let slid = (0..<stage.handCount).filter { stage.stations(ofHand: $0).sentence.contains("1\u{2060}つ寄せる") }
             guard !slid.isEmpty else { continue }
             slides[recipe.id] = slid.map { $0 + 1 }
             #expect(stage.handCount == recipe.notation.bookSteps.count)

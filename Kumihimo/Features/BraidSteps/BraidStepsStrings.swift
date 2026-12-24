@@ -134,6 +134,9 @@ enum BraidStepsStrings {
     /// two pairs slid each its way (唐八つ組's 【7】, Task 125): 「場所2と場所6の糸を右回りに、
     /// 場所1と場所5の糸を左回りに1つ寄せる」. `nil` for any other, which has no sentence for
     /// it.
+    ///
+    /// **「1つ」 is never broken in two** (Task 125 追補1): Japanese breaks between any two
+    /// letters, and the catalogue has `wordJoiner` between these.
     private static func slideSentence(_ slides: [(from: Spot, way: BraidStepWay)]) -> String? {
         func words(_ way: BraidStepWay) -> [String] {
             slides.filter { $0.way == way }.sorted { $0.from.place < $1.from.place }.map(\.from.words)
@@ -267,9 +270,14 @@ enum BraidStepsStrings {
         }
     }
 
+    /// U+2060, which is not seen and keeps a line from breaking where it stands.
+    static let wordJoiner = "\u{2060}"
+
     /// What VoiceOver reads for the stand: the count, then the hand — the hand
-    /// alone while fast-forwarding.
+    /// alone while fast-forwarding. **Without the mark for the lines**, which would come
+    /// between the letters of 「1つ」 as it is read (Task 125 追補1).
     static func accessibilityValue(count: String?, sentence: String) -> String {
+        let sentence = sentence.replacingOccurrences(of: wordJoiner, with: "")
         guard let count else { return sentence }
         return String(localized: "steps.accessibilityValue \(count) \(sentence)")
     }

@@ -408,6 +408,57 @@ struct BraidingModeTests {
         }
     }
 
+    /// **「1つ」 stays on one line** (Task 125 追補1), in every hand that slides a thread, at
+    /// the size the braid's words are given; the mark that keeps it there takes no width,
+    /// no line is added past the room, and VoiceOver is not given it.
+    @Test(arguments: [
+        CGSize(width: 369, height: 653), CGSize(width: 710, height: 237),
+        CGSize(width: 796, height: 1_020), CGSize(width: 1_156, height: 660),
+    ])
+    func aSlidesCountIsNotBrokenInTwo(room: CGSize) throws {
+        let mark = BraidStepsStrings.wordJoiner
+        for (largeText, largest) in [(false, 54.0), (true, 95.0)] {
+            let words = BraidingLayout(room: room, largeText: largeText).words
+            for braid in [BraidPresetID.edoYatsu8, .yatsuse8, .karaYatsu8] {
+                let sentences = try session(of: braid).sentences
+                let font = UIFont.systemFont(
+                    ofSize: BraidingWords.size(of: sentences, in: words, largest: largest), weight: .semibold
+                )
+                let slides = sentences.filter { $0.contains("つ寄せる") }
+                #expect(slides.count == (braid == .karaYatsu8 ? 1 : 2))
+                for slide in slides {
+                    let plain = slide.replacingOccurrences(of: mark, with: "")
+                    #expect(slide.contains("1\(mark)つ寄せる") && plain.count == slide.count - 1)
+                    #expect(BraidStepsStrings.accessibilityValue(count: nil, sentence: slide) == plain)
+                    #expect(abs(width(of: slide, font) - width(of: plain, font)) < 0.01)
+                    let rows = BraidingWords.lines(of: slide).flatMap { self.rows(of: $0, font, in: words.width) }
+                    #expect(rows.filter { $0.contains("1\(mark)つ") }.count == 1, "\(braid.rawValue) \(rows)")
+                    // The dan above them and the book below, as `size` reckons them.
+                    let taken = CGFloat(rows.count + 1) * ceil(font.lineHeight) + 0.7 * font.pointSize
+                        + ceil(UIFont.systemFont(ofSize: 12).lineHeight)
+                    #expect(taken <= words.height, "\(braid.rawValue) \(rows)")
+                }
+            }
+        }
+    }
+
+    private func width(of text: String, _ font: UIFont) -> CGFloat {
+        (text as NSString).size(withAttributes: [.font: font]).width
+    }
+
+    /// A line as it is broken in a width.
+    private func rows(of line: String, _ font: UIFont, in width: CGFloat) -> [String] {
+        let text = NSAttributedString(string: line, attributes: [.font: font])
+        let typesetter = CTTypesetterCreateWithAttributedString(text)
+        var (rows, start) = ([String](), 0)
+        while start < text.length {
+            let length = CTTypesetterSuggestLineBreak(typesetter, start, Double(width))
+            rows.append(text.attributedSubstring(from: NSRange(location: start, length: length)).string)
+            start += length
+        }
+        return rows
+    }
+
     // MARK: -
 
     private var service: ProjectEditorPersistenceService {
