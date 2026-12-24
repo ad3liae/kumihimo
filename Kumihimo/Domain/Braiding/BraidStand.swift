@@ -140,6 +140,13 @@ enum BraidStands {
         ]
     )
 
+    /// The twelve-position round stand (Task 126).
+    ///
+    /// **It names no groups**: twelve threads are not set on four faces alike. 江戸源氏組's
+    /// stand two, four, two and four to a face, and another braid's may stand otherwise, so
+    /// how they stand is each braid's own (`BraidStandHands.Face`).
+    static let round12 = round(id: "round-12", positionCount: 12)
+
     /// The four-position round stand, one thread to a group (Task 054).
     ///
     /// **Counted the way `round16` and `round8` are**: north at the mark, then

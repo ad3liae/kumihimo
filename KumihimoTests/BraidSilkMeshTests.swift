@@ -177,7 +177,7 @@ struct BraidSilkMeshTests {
             #expect(part.vertices.count <= mesh.positions.count / count + longestTube)
             #expect(mesh.indices[part.indices].allSatisfy { part.vertices.contains(Int($0)) })
         }
-        let expected = ["yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2]
+        let expected = ["yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2]
         #expect(parts.count == expected[id, default: 1])
     }
 
@@ -185,8 +185,9 @@ struct BraidSilkMeshTests {
 
     /// **A flat braid has its flat side to the camera, and any other its widest**, unless
     /// its header chooses (返し組, Task 113 追補1: 20° on from its widest, where the card
-    /// cannot be seen through as it turns back); every braid is as thick as the others,
-    /// by the area across.
+    /// cannot be seen through as it turns back; 江戸源氏組, Task 126: its broad face
+    /// square, for the like reason); every braid is as thick as the others, by the area
+    /// across.
     @Test(arguments: ids)
     func aBraidStandsWithItsFrontToTheCamera(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -196,17 +197,21 @@ struct BraidSilkMeshTests {
                     - BraidSolidLayout.radius) < 1e-6)
         // The direction turned to the camera, which looks along the angles' z.
         let towards = Double.pi / 2 - Double(layout.frontTurn)
-        let flat = ["hira-genji-16", "yatsuse-8", "kara-yatsu-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16"]
+        let flat = [
+            "hira-genji-16", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+        ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
-        let expected = id == "yatsu-kongo-gaeshi-8" ? outline.widestAngle + 20 * .pi / 180 : rule
+        let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2]
+        let expected = chosen[id] ?? rule
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
-        #expect((section.front != nil) == (id == "yatsu-kongo-gaeshi-8"))
+        #expect((section.front != nil) == (chosen[id] != nil))
     }
 
     /// **The card's picture runs off both its ends and cannot be seen through**: down
     /// every column there is braid from its top edge to its bottom edge. 返し組 could,
     /// looking down its widest, where it turns back (a gap 0.01 D across); its front is
-    /// turned from there (Task 113 追補1).
+    /// turned from there (Task 113 追補1). 江戸源氏組 could, 4° off its broad face, between
+    /// an edge and the hearts (Task 126).
     @Test(arguments: ids)
     func theCardsPictureHasNoEndAndCannotBeSeenThrough(id: String) throws {
         let section = try SharedMeshes.section(id)

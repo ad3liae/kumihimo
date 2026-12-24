@@ -127,6 +127,95 @@
         }
       }
     },
+    "braid.edo-genji-12.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edo Genji"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "江戸源氏組"
+          }
+        }
+      }
+    },
+    "braid.edo-genji-12.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thick flat 12-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.edo-genji-12.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edo Genji"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "江戸源氏"
+          }
+        }
+      }
+    },
+    "braid.edo-genji-12.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 74–75"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.74–75"
+          }
+        }
+      }
+    },
+    "braid.edo-genji-12.threadPages" : {
+      "comment" : "Where the recipe book prints the threads and the weights.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 59"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.59"
+          }
+        }
+      }
+    },
     "braid.edo-yatsu-8.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -3608,6 +3697,24 @@
         }
       }
     },
+    "notice.solid.edoGenji" : {
+      "comment" : "The stand's faces as the steps call them: the first and the third, the second and the fourth.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 3D shape is calculated: it is the one that takes the least length of silk when the North and South threads are 4.5 times as thick as the East and West threads and are pulled by 240 g weights, the others by 100 g. A real braid may be tighter or looser."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立体は、1面と3面の糸を2面と4面の糸の4.5倍の太さにし、240gと100gのおもりで引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+          }
+        }
+      }
+    },
     "notice.steps %@ %@" : {
       "comment" : "Book, pages.",
       "extractionState" : "manual",
@@ -3622,6 +3729,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手順は『%1$@』%2$@から。"
+          }
+        }
+      }
+    },
+    "notice.threads %@ %@" : {
+      "comment" : "Book, page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The threads and the weights are from %1$@, %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "糸とおもりは『%1$@』%2$@から。"
           }
         }
       }

@@ -2,9 +2,10 @@ import Foundation
 
 struct ProjectDraft: Equatable, Sendable {
     /// What the editor offers: the counts a braid of the app is made with.
-    static let supportedThreadCounts = [4, 8, 16]
-    /// What a project may have. **Twelve was offered until Task 098**; a project
-    /// saved with it opens and can be saved again.
+    static let supportedThreadCounts = [4, 8, 12, 16]
+    /// What a project may have. **Twelve was not offered from Task 098 to Task 126**; a
+    /// project saved with it before, of a braid the app does not handle now, opens and can
+    /// be saved again.
     static let savableThreadCounts = [4, 8, 12, 16]
 
     /// A braid the project was saved with and this app does not handle now.

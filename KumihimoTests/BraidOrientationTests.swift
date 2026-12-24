@@ -84,10 +84,12 @@ struct BraidOrientationTests {
     /// 平源氏組 is not asked: its edge threads stand one behind another — 3 and 4 —
     /// and have no order round it. Of 唐八つ組 six are asked: 1 and 2, about to cross over
     /// the hole, stand in the middle of the cord, less than a thread from its axis (Task
-    /// 125), and the six go once round without them.
+    /// 125), and the six go once round without them. All of 江戸源氏組's twelve are asked,
+    /// though 12 and 1 are only a tenth of a degree apart, the thick one within the thin
+    /// (Task 126).
     @Test(arguments: [
         "maru-yotsu-4", "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "maru-genji-16", "kaku-yatsu-8",
-        "edo-yatsu-8", "yatsuse-8", "kara-yatsu-8", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+        "edo-yatsu-8", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
     ])
     func theSolidHasTheThreadsRoundItTheWayTheStandDoes(id: String) throws {
         let section = try SharedMeshes.section(id)
