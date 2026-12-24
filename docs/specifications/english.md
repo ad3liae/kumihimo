@@ -79,6 +79,7 @@
 | 八つ瀬 | Yatsuse | Flat 8-strand |
 | 唐八つ | Kara Yatsu | Thick flat 8-strand |
 | 江戸源氏 | Edo Genji | Thick flat 12-strand |
+| 十二平唐 | Jūni Hirakara | Flat Kara 12-strand |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
@@ -267,6 +268,18 @@ Task 126 で足した。丸台の面の手で、1手に2本。
 |---|---|
 | The threads and the weights are from … (Beautiful Kumihimo and Accessory Recipes), p. 59. | 糸とおもりは『うつくしい組ひもと小物のレシピ』p.59から。 |
 | The 3D shape is calculated: it is the one that takes the least length of silk when the North and South threads are 4.5 times as thick as the East and West threads and are pulled by 240 g weights, the others by 100 g. A real braid may be tighter or looser. | 立体は、1面と3面の糸を2面と4面の糸の4.5倍の太さにし、240gと100gのおもりで引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。 |
+
+#### Jūni Hirakara（十二平唐）
+
+Task 127 で足した。丸台の面の手で、1手に2本。1手目と2手目は2本が交差するので、どちらの手の糸が上かを言う。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the second-from-left North thread to the near end of East, and the second-from-right North thread to the near end of West (right hand, left hand; left hand on top) | 1面の左から2番目の糸を4面の手前へ、1面の右から2番目の糸を2面の手前へ（右手・左手、左手が上） |
+| Move the second-from-right South thread to the far end of West, and the second-from-left South thread to the far end of East (left hand, right hand; right hand on top) | 3面の右から2番目の糸を2面の奥へ、3面の左から2番目の糸を4面の奥へ（左手・右手、右手が上） |
+| Move the second-from-near West thread to the left end of North, and the second-from-near East thread to the right end of North (left hand, right hand) | 2面の手前から2番目の糸を1面の左端へ、4面の手前から2番目の糸を1面の右端へ（左手・右手） |
+| Move the middle West thread to the left end of South, and the middle East thread to the right end of South (left hand, right hand) | 2面の中央の糸を3面の左端へ、4面の中央の糸を3面の右端へ（左手・右手） |
+| Line up the threads | 位置をそろえる |
 
 #### Maru Genji（丸源氏）
 
