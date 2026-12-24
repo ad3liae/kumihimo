@@ -17,6 +17,13 @@ struct BraidStepTiming: Equatable {
     var hand: Double { lead + carry + settle + rest }
 
     static let normal = BraidStepTiming(lead: 0.35, carry: 0.8, settle: 0.3, rest: 0.4)
+
+    /// **Threads carried one after another in one hand** (Task 127): each has the time of a
+    /// carry to itself.
+    func inTurn(_ threads: Int) -> BraidStepTiming {
+        BraidStepTiming(lead: lead, carry: carry * Double(max(threads, 1)), settle: settle, rest: rest)
+    }
+
     /// **A hand fast-forwarded** (Task 069): about a quarter of a second, no
     /// time before it moves.
     static let fastForward = BraidStepTiming(lead: 0, carry: 0.17, settle: 0.05, rest: 0.03)
@@ -46,10 +53,14 @@ struct BraidStepFrame: Equatable {
         let from: Double
         let to: Double
         let way: BraidStepWay
+        /// **It crosses over the arrows before it** (Task 127), which are broken where they
+        /// meet, as the books draw a crossing.
+        var isOver = false
     }
 
     /// **In drawing order**: the threads that stay first, the carried ones last,
-    /// so a carried thread and its line lie over the ones it passes.
+    /// so a carried thread and its line lie over the ones it passes. Of threads carried in
+    /// turn, each over the one before (Task 127).
     let balls: [Ball]
     /// Shown from the start of the hand until its carry lands.
     let arrows: [Arrow]
@@ -67,7 +78,7 @@ struct BraidStepFrame: Equatable {
     /// waits for the threads**: it points the other way from the way they are going, and
     /// shows the hand to be worked once they are back.
     static func at(
-        _ time: Double, of stations: BraidStepStage.Stations, carried: Set<Int>, reduceMotion: Bool,
+        _ time: Double, of stations: BraidStepStage.Stations, carried carriedThreads: Set<Int>, reduceMotion: Bool,
         timing: BraidStepTiming = .normal, goingBack: Bool = false
     ) -> BraidStepFrame {
         let settled = stations.settled
@@ -76,20 +87,27 @@ struct BraidStepFrame: Equatable {
         let settleStart = carryStart + timing.carry
         let settleEnd = settleStart + timing.settle
         let lights = !stations.isSetting && !stations.isFastForward
+        /// How much of its own carry a thread has done, before it is eased: of those carried in
+        /// turn each begins as the one before lands.
+        func carried(_ thread: Int) -> Double {
+            let share = (time - carryStart) / timing.carry
+            guard let turn = stations.inTurn.firstIndex(of: thread) else { return share }
+            return share * Double(stations.inTurn.count) - Double(turn)
+        }
 
         var balls = [Ball]()
         for thread in stations.before.keys.sorted() {
             guard let before = stations.before[thread], let after = stations.after[thread] else { continue }
-            let middle = carried.contains(thread) ? stations.afterCarrying[thread] ?? after : before
+            let isCarried = carriedThreads.contains(thread)
+            let middle = isCarried ? stations.afterCarrying[thread] ?? after : before
             let point: Polar
             if reduceMotion {
                 // Switched, not slid (the reviewer's 2.2 6): the arrow still shows.
-                point = time < carryStart + timing.carry / 2 ? before
-                    : time < settleEnd ? middle : after
+                point = carried(thread) < 0.5 ? before : time < settleEnd ? middle : after
             } else if time < carryStart {
                 point = before
             } else if time < settleStart {
-                let share = carried.contains(thread) ? eased((time - carryStart) / timing.carry) : 0
+                let share = isCarried ? eased(carried(thread)) : 0
                 point = slide(
                     from: before, to: middle, way: ways[thread], share: share,
                     lift: stations.isSetting ? 0 : Self.lift
@@ -105,10 +123,12 @@ struct BraidStepFrame: Equatable {
             }
             balls.append(Ball(
                 thread: thread, point: point.cartesian,
-                isCarried: (carried.contains(thread) || settled.contains(thread)) && time < settleEnd && lights
+                isCarried: (isCarried || settled.contains(thread)) && time < settleEnd && lights
             ))
         }
-        balls = balls.filter { !$0.isCarried } + balls.filter(\.isCarried)
+        let turn = { (ball: Ball) in stations.inTurn.firstIndex(of: ball.thread) ?? 0 }
+        balls = balls.filter { !$0.isCarried }
+            + balls.filter(\.isCarried).sorted { (turn($0), $0.thread) < (turn($1), $1.thread) }
         let pointsTheWay = goingBack ? time <= carryStart : time < settleStart
         return BraidStepFrame(balls: balls, arrows: pointsTheWay && lights ? stations.arrows : [])
     }

@@ -194,7 +194,8 @@ enum BraidStepsStrings {
         return each.isEmpty ? "" : String(localized: "steps.stand.each \(together(each)) \(aside)")
     }
 
-    /// 「左手・右手」, or 「時計回り、同時に」 for a hand carried round the rim.
+    /// 「左手・右手」, 「右手・左手、左手が上」 for two that cross (Task 127), or
+    /// 「時計回り、同時に」 for a hand carried round the rim.
     private static func aside(of hand: BraidStandHands.StandHand) -> String {
         switch hand.way {
         case .clockwise: return String(localized: "steps.round.clockwise")
@@ -203,7 +204,9 @@ enum BraidStepsStrings {
             let hands = hand.carries.map {
                 $0.hand == .left ? String(localized: "steps.hand.left") : String(localized: "steps.hand.right")
             }
-            return hands.dropFirst().reduce(hands.first ?? "") { String(localized: "steps.hands \($0) \($1)") }
+            let named = hands.dropFirst().reduce(hands.first ?? "") { String(localized: "steps.hands \($0) \($1)") }
+            guard hand.crosses, let onTop = hands.last else { return named }
+            return String(localized: "steps.hands.crossing \(named) \(onTop)")
         }
     }
 

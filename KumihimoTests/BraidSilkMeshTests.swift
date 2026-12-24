@@ -198,7 +198,8 @@ struct BraidSilkMeshTests {
         // The direction turned to the camera, which looks along the angles' z.
         let towards = Double.pi / 2 - Double(layout.frontTurn)
         let flat = [
-            "hira-genji-16", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+            "hira-genji-16", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "juni-hirakara-12",
+            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
         let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2]

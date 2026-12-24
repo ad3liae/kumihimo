@@ -167,14 +167,20 @@ struct BraidStandDrawing: View {
     private func drawArrows(
         marks: Marks, in context: inout GraphicsContext, onCanvas: (CGPoint) -> CGPoint
     ) {
-        for arrow in frame.arrows {
-            drawArrow(arrow, marks: marks, in: &context, onCanvas: onCanvas)
+        guard frame.arrows.contains(where: \.isOver) else {
+            for arrow in frame.arrows { drawArrow(arrow, marks: marks, in: &context, onCanvas: onCanvas) }
+            return
+        }
+        // On their own, so that one arrow can break another without breaking the stand.
+        context.drawLayer { layer in
+            for arrow in frame.arrows { drawArrow(arrow, marks: marks, in: &layer, onCanvas: onCanvas) }
         }
     }
 
     /// An arc just outside the rim from the place left to the place reached,
     /// the way the thread goes, with its head at the end; straight over the
-    /// middle for a thread carried across.
+    /// middle for a thread carried across. **One that crosses over the arrows before it breaks
+    /// them where they meet** (Task 127), as the textbook's figures do.
     private func drawArrow(
         _ arrow: BraidStepFrame.Arrow, marks: Marks, in context: inout GraphicsContext,
         onCanvas: (CGPoint) -> CGPoint
@@ -212,6 +218,11 @@ struct BraidStandDrawing: View {
         }
         var path = Path()
         path.addLines(line)
+        if arrow.isOver {
+            var breaking = context
+            breaking.blendMode = .destinationOut
+            breaking.stroke(path, with: .color(.black), style: StrokeStyle(lineWidth: marks.arrowWidth * 4, lineCap: .butt))
+        }
         context.stroke(path, with: .color(.accentColor), style: StrokeStyle(lineWidth: marks.arrowWidth, lineCap: .round))
 
         let length = marks.arrowHead, spread: CGFloat = .pi / 7

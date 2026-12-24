@@ -141,8 +141,8 @@ struct EdoGenjiTests {
                 == ["amerry-f-503", "amerry-f-503"] + teal + ["amerry-f-511", "amerry-f-511"] + teal)
     }
 
-    @Test func twelveThreadsOfferItAlone() {
-        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName) == ["江戸源氏"])
+    @Test func twelveThreadsOfferIt() {
+        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName).first == "江戸源氏")
         #expect(ProjectDraft.supportedThreadCounts == [4, 8, 12, 16])
         #expect(BraidMethodCatalog.recipe(for: .edoGenji12) == recipe)
     }

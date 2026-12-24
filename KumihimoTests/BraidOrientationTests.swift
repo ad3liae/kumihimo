@@ -81,8 +81,9 @@ struct BraidOrientationTests {
     /// thread is named by the place it stands at; `x` grows towards 天, so seen from
     /// there `y` is to the right and `z` is up.
     ///
-    /// 平源氏組 is not asked: its edge threads stand one behind another — 3 and 4 —
-    /// and have no order round it. Of 唐八つ組 six are asked: 1 and 2, about to cross over
+    /// 平源氏組 and 十二平唐組 are not asked: their threads stand one behind another — 3 and 4
+    /// of the one, 2 and 3 and four more pairs of the other (Task 127) — and have no order
+    /// round it; `theSolidStandsAsTheStandDoesAndNotItsMirror` asks them. Of 唐八つ組 six are asked: 1 and 2, about to cross over
     /// the hole, stand in the middle of the cord, less than a thread from its axis (Task
     /// 125), and the six go once round without them. All of 江戸源氏組's twelve are asked,
     /// though 12 and 1 are only a tenth of a degree apart, the thick one within the thin
@@ -108,6 +109,30 @@ struct BraidOrientationTests {
             once += step
         }
         #expect(abs(once + 2 * .pi) < 1e-9, "\(id): once round and no more")
+    }
+
+    /// **Taken all together, every solved shape's threads stand as the stand's places do, and
+    /// not as their mirror** (Task 127): how well where they stand agrees with places set
+    /// clockwise, turned to suit, against the same places set the other way. It needs no order
+    /// from one thread to the next, and so is asked of the flat braids too.
+    @Test(arguments: BraidPresetCatalog.presets.map(\.id.rawValue))
+    func theSolidStandsAsTheStandDoesAndNotItsMirror(id: String) throws {
+        let section = try SharedMeshes.section(id)
+        var clockwise = SIMD2<Double>.zero, mirrored = SIMD2<Double>.zero
+        var size = 0.0
+        for thread in section.threads {
+            let starts = section.silks.filter { $0.thread == thread.number }.compactMap(\.points.first)
+            let middle = starts.reduce(SIMD3<Float>(), +) / Float(starts.count)
+            let (y, z) = (Double(middle.y), Double(middle.z))
+            let angle = 2 * Double.pi * Double(thread.number) / Double(section.threads.count)
+            // Turned back by its place's angle, a thread that agrees points the way they all do.
+            clockwise += SIMD2(y * cos(angle) - z * sin(angle), y * sin(angle) + z * cos(angle))
+            mirrored += SIMD2(y * cos(angle) + z * sin(angle), z * cos(angle) - y * sin(angle))
+            size += y * y + z * z
+        }
+        let whole = (size * Double(section.threads.count)).squareRoot()
+        let (fit, reversed) = (simd_length(clockwise) / whole, simd_length(mirrored) / whole)
+        #expect(fit > 0.7 && fit > reversed + 0.2, "\(id): \(fit), and its mirror \(reversed)")
     }
 
     /// **S leans one way and Z the other**: a section of S turns clockwise seen

@@ -19,6 +19,7 @@ struct BraidSourceTests {
         "yatsuse-8": 66...67,
         "kara-yatsu-8": 60...61,
         "edo-genji-12": 74...75,
+        "juni-hirakara-12": 72...73,
         "jyuroku-kongo-nejiri-16": 88...88,
         "jyuroku-kongo-nejiri-s-16": 89...89,
     ]
