@@ -210,9 +210,10 @@ struct AyasugiTests {
         }
         // 1面 is north, a quarter turn on from the angles' y, and 4面, its right, east.
         let north = Double.pi / 2
-        #expect(section.front == 1.5708)
         let face = shares(front: north)
         #expect(face[1...3].allSatisfy { $0 > 0.8 } && face[6...8].allSatisfy { $0 < 0.2 }, "\(face)")
+        // The corner the card and the solid show first (追補1).
+        #expect(section.front == 0.7854)
         let corner = shares(front: north - .pi / 4)
         #expect(corner[4...5].allSatisfy { $0 < 0.2 }, "\(corner)")
         #expect((corner[0...1] + corner[8...9]).allSatisfy { $0 > 0.8 }, "\(corner)")
