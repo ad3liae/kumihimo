@@ -500,6 +500,148 @@
         }
       }
     },
+    "braid.juroku-kongo-s-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō S"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛組S"
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-s-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16-strand spiral S"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-s-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō S"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛S"
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-s-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 45"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.45"
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-z-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Z"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛組Z"
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-z-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16-strand spiral Z"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-z-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jūroku Kongō Z"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "十六金剛Z"
+          }
+        }
+      }
+    },
+    "braid.juroku-kongo-z-16.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 44"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.44"
+          }
+        }
+      }
+    },
     "braid.jyuroku-kongo-nejiri-16.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",

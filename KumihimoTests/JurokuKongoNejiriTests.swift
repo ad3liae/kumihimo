@@ -137,7 +137,7 @@ struct JurokuKongoNejiriTests {
     /// own name for the braid is nowhere on the screen (the author, 2026-12-16).
     @Test func theNameIsTheRecipeBooksAndBothBooksAreCited() throws {
         #expect(BraidPresetCatalog.availablePresets(threadCount: 16).map(\.displayName)
-                == ["丸源氏", "平源氏", "十六金剛ねじりZ", "十六金剛ねじりS"])
+                == ["丸源氏", "平源氏", "十六金剛S", "十六金剛Z", "十六金剛ねじりZ", "十六金剛ねじりS"])
         for preset in [BraidPresetCatalog.jurokuKongoNejiriZ, BraidPresetCatalog.jurokuKongoNejiriS] {
             let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
             #expect(recipe.name.hasPrefix("十六金剛ねじり組"))
@@ -161,7 +161,7 @@ struct JurokuKongoNejiriTests {
                 == "手順は『かわいい組ひもの教科書』p.89から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
         let pulledApart = [Self.z.id, Self.s.id, BraidPresetID.edoGenji12.rawValue]
         let others = BraidPresetCatalog.presets.filter { !pulledApart.contains($0.id.rawValue) }
-        #expect(others.count == 12)
+        #expect(others.count == 14)
         for preset in others {
             #expect(preset.prototypeNotice.hasSuffix("から。" + alike), "\(preset.displayName)")
         }

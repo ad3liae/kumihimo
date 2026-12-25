@@ -4,9 +4,10 @@ import Testing
 @testable import Kumihimo
 
 /// Task 098: **a project saved with a braid the app has let go of** — 十二金剛組 S
-/// and Z, 十六金剛組 S and Z — opens, says so, and loses nothing until another
-/// choice is made. 返し組 was one of them until Task 113 brought it back
-/// (`YatsuKongoGaeshiTests`), and 江戸八つ組 until Task 123 (`EdoYatsuTests`).
+/// and Z — opens, says so, and loses nothing until another choice is made. 返し組
+/// was one of them until Task 113 brought it back (`YatsuKongoGaeshiTests`), 江戸八つ組
+/// until Task 123 (`EdoYatsuTests`), and 十六金剛組 S and Z until Task 129
+/// (`JurokuKongoTests`).
 @MainActor
 struct UnhandledBraidTests {
     struct LetGo: Sendable, CustomTestStringConvertible {
@@ -20,8 +21,6 @@ struct UnhandledBraidTests {
     nonisolated static let letGo = [
         LetGo(key: "juni-kongo-s-12", name: "十二金剛S", threadCount: 12),
         LetGo(key: "juni-kongo-z-12", name: "十二金剛Z", threadCount: 12),
-        LetGo(key: "juroku-kongo-s-16", name: "十六金剛S", threadCount: 16),
-        LetGo(key: "juroku-kongo-z-16", name: "十六金剛Z", threadCount: 16),
     ]
 
     private static func colours(_ count: Int) -> [ThreadAssignment] {
@@ -95,35 +94,35 @@ struct UnhandledBraidTests {
     }
 
     /// Choosing another braid, or none, lets go of it; so does changing the stand or
-    /// the thread count. **Worked on 十六金剛組 S**, of as many threads as braids the
-    /// app has: until Task 123 on 江戸八つ組.
+    /// the thread count. **Worked on 十二金剛組 S**, of as many threads as braids the
+    /// app has: until Task 123 on 江戸八つ組, and until Task 129 on 十六金剛組 S.
     @Test func anotherChoiceLetsGoOfIt() throws {
-        let sixteen = Self.letGo[2]
-        #expect(sixteen.threadCount == 16)
+        let twelve = Self.letGo[0]
+        #expect(twelve.threadCount == 12)
         let choices: [(ProjectEditorStore) -> Void] = [
-            { $0.selectBraidPreset(.maruGenji16) },
+            { $0.selectBraidPreset(.edoGenji12) },
             { $0.selectBraidPreset(nil) },
             { $0.selectStandKind(.square) },
             { $0.requestThreadCount(8); $0.confirmThreadCountReduction() },
             { $0.requestThreadCount(4); $0.confirmThreadCountReduction() },
         ]
         for (index, choose) in choices.enumerated() {
-            let opened = try open(sixteen)
+            let opened = try open(twelve)
             let store = opened.editor
             choose(store)
             #expect(store.draft.unhandledBraid == nil, "\(index)")
             store.overwrite()
             let project = try opened.saved()
-            #expect(project.selectedBraidRecipeID == (index == 0 ? "maru-genji-16" : nil), "\(index)")
-            #expect(project.braidTypeName == (index == 0 ? "丸源氏" : KumihimoProject.undecidedBraidName))
+            #expect(project.selectedBraidRecipeID == (index == 0 ? "edo-genji-12" : nil), "\(index)")
+            #expect(project.braidTypeName == (index == 0 ? "江戸源氏" : KumihimoProject.undecidedBraidName))
         }
         // Asked to reduce and thought better of it: nothing changes.
-        let opened = try open(sixteen)
+        let opened = try open(twelve)
         let store = opened.editor
         store.requestThreadCount(4)
         store.cancelThreadCountReduction()
-        #expect(try opened.saved().selectedBraidRecipeID == sixteen.key)
-        #expect(store.draft.unhandledBraid?.key == sixteen.key && !store.hasUnsavedChanges)
+        #expect(try opened.saved().selectedBraidRecipeID == twelve.key)
+        #expect(store.draft.unhandledBraid?.key == twelve.key && !store.hasUnsavedChanges)
     }
 
     // MARK: Twelve threads

@@ -1456,6 +1456,93 @@ enum BraidMethodCatalog {
         standHands: ayasugi12StandHands
     )
 
+    // MARK: - Juroku-kongo (Task 071, Task 129)
+
+    /// **十六金剛組 S, the textbook's p.45**: 八つ金剛組's braid with sixteen threads, eight spirals
+    /// where it has four. Four hands a dan, two threads each, 「17の糸を3に、1の糸を19に」;
+    /// 「1段目終了」 leaves every slit one on, clockwise, and two dan braid every thread once.
+    ///
+    /// Transcribed in Task 071, taken out with the braids not yet solved (Task 098) and back
+    /// with its shape (Task 129). **The identifier and the places are the ones it had**, so a
+    /// project saved before Task 098 opens with this braid chosen and its colours where they were.
+    static let jurokuKongoSDisk = jurokuKongoDisk(
+        "the textbook p.45 (16S-スパイラル), one printed dan and its drift",
+        printedDan: [(17, 3), (1, 19), (13, 31), (29, 15), (9, 27), (25, 11), (5, 23), (21, 7)],
+        driftPerDan: 1
+    )
+
+    /// **十六金剛組 Z, the textbook's p.44, from its own figures** and not reflected from S. It
+    /// starts in the same slits; that every slit of it is p.45's n at 3 − n is a check
+    /// (`JurokuKongoTests`). A dan leaves every slit one back.
+    static let jurokuKongoZDisk = jurokuKongoDisk(
+        "the textbook p.44 (16Z-スパイラル), one printed dan and its drift",
+        printedDan: [(2, 16), (18, 32), (6, 20), (22, 4), (10, 24), (26, 8), (14, 28), (30, 12)],
+        driftPerDan: -1
+    )
+
+    private static func jurokuKongoDisk(
+        _ source: String, printedDan: [(Int, Int)], driftPerDan: Int
+    ) -> BraidDiskNotation {
+        guard let disk = BookDiskKongo.cycle(
+            source: source, placeOneOnward: jurokuKongoStartingSlits.placeOneOnward, printedDan: printedDan,
+            driftPerDan: driftPerDan, movesAPrintedStep: 2
+        ) else {
+            preconditionFailure("\(source) does not run as a cycle of its stand")
+        }
+        return disk
+    }
+
+    /// p.44–45's starting slits, places 1 to 16: 1・2, 5・6, 9・10, … 29・30, evenly apart. Drawn
+    /// the way the figure is, slits 4 and 5 either side of the top, so 1・2 are up and to the left.
+    static let jurokuKongoStartingSlits = BraidStartingSlits(
+        notchCount: BookDiskKongo.notchCount,
+        placeOneOnward: BookDiskKongo.pairsAtPlaces([1, 2, 5, 6, 9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30]),
+        slitAtTheTop: 4.5
+    )
+
+    /// **The colours of the textbook's starting figures** (p.45 and p.44), a pair and the pair
+    /// opposite one colour, the same in the same slits on both pages, each set on its nearest of
+    /// the 30 by CIEDE2000 (`Scripts/task129/choose_colouring.py`): the grey of 1・2 and 17・18
+    /// (0.74, 0.75, 0.69) 522 ライトグレー (ΔE 3.9), the greyish mauve of 5・6 and 21・22 (0.79, 0.71,
+    /// 0.69) 504 ピーチ (9.9), the pink of 9・10 and 25・26 (0.94, 0.69, 0.72) 505 ローズ (16.5)
+    /// and the blue of 13・14 and 29・30 (0.40, 0.77, 0.92) 512 水色 (7.4). **Two were parted**: the
+    /// mauve is as near the grey's 522 (8.8), and the pink the mauve's 504 (16.3).
+    static let jurokuKongo16Colouring = byPlace(stand16, [
+        "amerry-f-522", "amerry-f-522",  // 1・2
+        "amerry-f-504", "amerry-f-504",  // 5・6
+        "amerry-f-505", "amerry-f-505",  // 9・10
+        "amerry-f-512", "amerry-f-512",  // 13・14
+        "amerry-f-522", "amerry-f-522",  // 17・18
+        "amerry-f-504", "amerry-f-504",  // 21・22
+        "amerry-f-505", "amerry-f-505",  // 25・26
+        "amerry-f-512", "amerry-f-512",  // 29・30
+    ])
+
+    /// **The measured values are empty**, as 八つ金剛組's are: the solid is the solved shape
+    /// (`Scripts/task129/export/`), whose thread numbers are these places. Its section is one dan.
+    static let jurokuKongoS16Recipe = BraidRecipe(
+        id: "juroku-kongo-s-16",
+        name: String(localized: "braid.juroku-kongo-s-16.fullName"),
+        source: BraidSource(book: .textbook, page: 45),
+        notation: jurokuKongoSDisk,
+        colouring: jurokuKongo16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: jurokuKongoStartingSlits,
+        // p.45 「1段目終了」 after four numbers.
+        handsADan: 4
+    )
+
+    static let jurokuKongoZ16Recipe = BraidRecipe(
+        id: "juroku-kongo-z-16",
+        name: String(localized: "braid.juroku-kongo-z-16.fullName"),
+        source: BraidSource(book: .textbook, page: 44),
+        notation: jurokuKongoZDisk,
+        colouring: jurokuKongo16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: jurokuKongoStartingSlits,
+        handsADan: 4
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1578,7 +1665,7 @@ enum BraidMethodCatalog {
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
-        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        jurokuKongoS16Recipe, jurokuKongoZ16Recipe, jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.
@@ -1594,9 +1681,10 @@ enum BraidMethodCatalog {
 /// **The disk book's spiral tables, read into this repository's disk
 /// notation** (Task 053). The disk book is the textbook (`docs/sources.md`).
 ///
-/// **八つ金剛組 S and Z, and 返し組 (back since Task 113), are what is read here now.**
-/// 江戸八つ組, 十二金剛組 and 十六金剛組 were too, until Task 098 took them out of the
-/// app; the reading is one piece and still says below what each of them asked of it.
+/// **八つ金剛組 S and Z, 返し組 (back since Task 113) and 十六金剛組 S and Z (back since Task
+/// 129) are what is read here now.** 江戸八つ組 and 十二金剛組 were too, until Task 098 took
+/// them out of the app; the reading is one piece and still says below what each of them asked
+/// of it.
 ///
 /// The book prints one dan (段) and says the slit numbers then stand one notch
 /// further round; its later dan are the printed one moved round by that drift.

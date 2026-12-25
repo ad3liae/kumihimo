@@ -11,6 +11,7 @@ struct MaruGenjiSimulationTests {
         }
         #expect(BraidPresetCatalog.availablePresets(threadCount: 16)
                 == [BraidPresetCatalog.maruGenji, BraidPresetCatalog.hiraGenji,
+                    BraidPresetCatalog.jurokuKongoS, BraidPresetCatalog.jurokuKongoZ,
                     BraidPresetCatalog.jurokuKongoNejiriZ, BraidPresetCatalog.jurokuKongoNejiriS])
     }
 
