@@ -33,7 +33,7 @@
 | `$P Scripts/task128/hands.py` | 手順の表と照らし合わせ | 数秒 |
 | `$P Scripts/task128/tubes.py ladder 5 3.5 2.5 2 [--turn free|zero]` | 管の梯子 | 各 3 分 |
 | `$P Scripts/task128/silks.py laid`、`silks.py ladder least --to 1.5 --step 0.5`、`silks.py ladder own …`、`silks.py rung least 2 1.65`（`own` も） | **絹糸の梯子**（採った 1.65 D を含む） | 25 分 |
-| `silks.py rung least 1.65 1.65 --turn free --frm silks_least_zero_lam1.65 --tag free_least`、`back loose --frm …`、`back tight --frm …`、`respace --frm … --step 0.35`、`dan …`、`dan … --repeats 1` | ねじの角を自由に、広げて戻す、詰めて戻す、節点を置き直す、1段を区間に、揺らすだけ | 並べて 30 分 |
+| `silks.py rung least 1.65 1.65 --turn free --frm silks_least_zero_lam1.65 --tag free_least`、`back loose --frm …`、`back tight --frm …`、`respace --frm … --step 0.35`、`dan …`、`dan … --repeats 1` | ねじの角を自由に、広げて戻す、詰めて戻す、節点を置き直す、1段を区間に、揺らすだけ | 並べて 40 分（1段を区間にした解が 36 分） |
 | `silks.py table`、`tubes.py table`、`wound.py <名> …`、`shapes.py`、`shapes.py cuts <名>`、`shapes.py apart <名> <名> …` | 表、どの組みか、平たさと角ばり、切り口、芯の離れ | 各数秒〜1 分 |
 | `read_photos.py photos`、`solves [<名> …]`、`lines <名>`、`order <名>`、`beside <名>` | 写真と解の比べ | 各 1 分まで |
 | `$P Scripts/task128/out.py`、`out.py check` | 書き出しと検査 | 1 分 |
@@ -43,4 +43,4 @@
 
 段階2 の重さ・画素の比べは Task 104・113 の道具のまま（`weigh.sh <Kumihimo.app> <UDID> hira hirakara ayasugi`、`every_braid.sh` と `differ.py`）。
 
-**採った解は `silks_least_zero_lam1.65`**（ねじらない敷き方、ねじ 0、λ 1.65 D = 1段 4.95 D）。広げて戻した解と詰めて戻した解は 1.2〜1.3% 短いが、形は見て分かるほど変わらないので採っていない（結果の 2 節）。
+**採った解は `silks_least_zero_lam1.65`**（ねじらない敷き方、ねじ 0、λ 1.65 D = 1段 4.95 D）。広げて戻した解・詰めて戻した解・1段を区間にした解は 1.1〜1.3% 短いが、形は見て分かるほど変わらないので採っていない（結果の 2 節）。
