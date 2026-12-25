@@ -149,14 +149,14 @@ struct UnhandledBraidTests {
         #expect(store.draft.threadCount == 12 && store.selectedThreadCount == 12)
     }
 
-    /// **A project of twelve saved with a braid let go of is offered the two of twelve and has
-    /// chosen neither** (Task 126, Task 127); changed to another count, it is saved with that.
-    @Test func aProjectOfTwelveIsOfferedTheBraidsOfTwelveAndHasChosenNeither() throws {
+    /// **A project of twelve saved with a braid let go of is offered the three of twelve and has
+    /// chosen none** (Task 126, Task 127, Task 128); changed to another count, it is saved with that.
+    @Test func aProjectOfTwelveIsOfferedTheBraidsOfTwelveAndHasChosenNone() throws {
         let opened = try open(Self.letGo[0])
         let store = opened.editor
         #expect(store.threadCountChoices == [4, 8, 12, 16])
         #expect(store.selectedThreadCount == 12)
-        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12])
+        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12, .ayasugi12])
         #expect(store.draft.selectedBraidPresetID == nil && store.draft.unhandledBraid?.key == Self.letGo[0].key)
         store.requestThreadCount(16)
         #expect(store.draft.threadCount == 16)

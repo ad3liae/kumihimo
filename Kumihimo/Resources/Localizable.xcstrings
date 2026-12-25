@@ -127,6 +127,77 @@
         }
       }
     },
+    "braid.ayasugi-12.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayasugi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "綾杉組"
+          }
+        }
+      }
+    },
+    "braid.ayasugi-12.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cedar-leaf 12-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.ayasugi-12.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayasugi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "綾杉"
+          }
+        }
+      }
+    },
+    "braid.ayasugi-12.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 76–77"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.76–77"
+          }
+        }
+      }
+    },
     "braid.edo-genji-12.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",

@@ -31,7 +31,8 @@ struct BraidStandDrawing: View {
     var body: some View {
         Canvas { context, size in
             let layout = BraidStandLayout(
-                size: size, labels: stage.labels, numbersGoRound: stage.numbersGoRound, seenFromAfar: seenFromAfar
+                size: size, labels: stage.labels, numbersGoRound: stage.numbersGoRound,
+                arrowsReach: stage.arrowsReach, seenFromAfar: seenFromAfar
             ) { text, numberSize in
                 context.resolve(Self.number(text, size: numberSize)).measure(in: size)
             }
@@ -196,7 +197,7 @@ struct BraidStandDrawing: View {
             // two carried half way round each — still read as two.
             let gap = 0.12 / Double(max(stage.geometry.placeCount, 1)) * (arrow.way == .clockwise ? 1 : -1)
             let startPolar = BraidStepFrame.Polar(turn: from + gap, radius: BraidStandLayout.arrowRadius)
-            let endPolar = BraidStepFrame.Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius)
+            let endPolar = BraidStepFrame.Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius + arrow.outward)
             let samples = 48
             for index in 0...samples {
                 let share = Double(index) / Double(samples)

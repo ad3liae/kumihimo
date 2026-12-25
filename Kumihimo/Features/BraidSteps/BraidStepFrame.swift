@@ -56,6 +56,19 @@ struct BraidStepFrame: Equatable {
         /// **It crosses over the arrows before it** (Task 127), which are broken where they
         /// meet, as the books draw a crossing.
         var isOver = false
+        /// **How much further out it ends than it begins** (Task 128), the rim being 1: for
+        /// arrows that go on past where another begins. 綾杉組's two go two thirds of the way
+        /// round each, and on one line the head of either would lie on the tail of the other.
+        var outward: Double = 0
+
+        /// How far round the rim it goes, in turns; none for one straight over the middle.
+        var turnsRound: Double {
+            switch way {
+            case .clockwise: BraidBookWorking.unit(to - from)
+            case .anticlockwise: BraidBookWorking.unit(from - to)
+            case .across: 0
+            }
+        }
     }
 
     /// **In drawing order**: the threads that stay first, the carried ones last,

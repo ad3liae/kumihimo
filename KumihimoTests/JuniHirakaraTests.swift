@@ -227,7 +227,7 @@ struct JuniHirakaraTests {
     }
 
     @Test func itIsTheSecondOfTwelveThreads() {
-        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName) == ["江戸源氏", "十二平唐"])
+        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName).dropFirst().first == "十二平唐")
         #expect(BraidMethodCatalog.recipe(for: .juniHirakara12) == recipe)
         #expect(BraidPresetCatalog.juniHirakara.prototypeNotice
                 == "手順は『かわいい組ひもの教科書』p.72–73から。"

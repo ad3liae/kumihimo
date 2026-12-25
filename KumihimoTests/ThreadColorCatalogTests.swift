@@ -194,11 +194,11 @@ struct ThreadColorCatalogTests {
         #expect(recipe.colouring.allSatisfy { current.contains($0.colorID) }, "\(recipe.id)")
 
         // 角八つ組 (Task 102), 十六金剛ねじり組 (Task 104), 八つ瀬組 (Task 124), 唐八つ組
-        // (Task 125), 江戸源氏組 (Task 126) and 十二平唐組 (Task 127) came after the 30 and had
-        // no colours before them.
+        // (Task 125), 江戸源氏組 (Task 126), 十二平唐組 (Task 127) and 綾杉組 (Task 128) came after the
+        // 30 and had no colours before them.
         let later = [
-            "kaku-yatsu-8", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "juni-hirakara-12", "jyuroku-kongo-nejiri-16",
-            "jyuroku-kongo-nejiri-s-16",
+            "kaku-yatsu-8", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "juni-hirakara-12", "ayasugi-12",
+            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
         ]
         guard !later.contains(recipe.id) else { return }
         let before = try #require(Self.formerColourings[recipe.id])

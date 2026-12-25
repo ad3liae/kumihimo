@@ -74,7 +74,10 @@ struct BraidBookGeometry: Equatable, Sendable {
 /// 2026-09-27: 「1手動かすたびに位置を調整しない」). On a disk a thread is
 /// drawn where the notch it lands in was last drawn, or a notch's drawn width
 /// on from its neighbour; on a face, between the two threads the book lays it
-/// between, a little in towards the middle where there is no room. **At the end
+/// between, a little in towards the middle where there is no room. **A face whose middle the
+/// book keeps open is put back as each hand settles** (Task 128): the book draws every figure
+/// of 綾杉組 with the middle open again, and lifts the six threads of the group to let them down
+/// together after each hand. **At the end
 /// of a dan every thread is set back in the starting form** (「最後に井の形に
 /// 揃えてリセット」) — not a hand. The islands, read off the arrangement by the
 /// gap between neighbours, are matched in their order round to the islands of
@@ -111,7 +114,8 @@ struct BraidBookWorking: Equatable, Sendable {
         let name: String?
         let isHandOver: Bool
         let carries: [Move]
-        /// Moves that go over no thread, made as the hand settles.
+        /// Moves that go over no thread, made as the hand settles: of threads it does not
+        /// carry. One it carries may settle too, from `afterCarrying` to `after`.
         let adjustments: [Move]
         let before: [Int: Seat]
         let afterCarrying: [Int: Seat]
@@ -205,7 +209,7 @@ struct BraidBookWorking: Equatable, Sendable {
             else { return nil }
             form = .stand(standHands)
             homes = worked.homes
-            islandsAtStart = standHands.faces.map(\.places)
+            islandsAtStart = standHands.faces.map(\.places).filter { !$0.isEmpty }
             tableCount = 1
             handsADan = standHands.hands.count
             hands = worked.hands
@@ -540,8 +544,11 @@ struct BraidBookWorking: Equatable, Sendable {
         let apart = geometry.apartOnAFace
         let byNumber = Dictionary(uniqueKeysWithValues: hands.faces.map { ($0.number, $0) })
         func homeSeats(_ face: BraidStandHands.Face, count: Int) -> [Seat] {
-            (0..<count).map {
-                Seat(turn: BraidBookWorking.unit(face.turn + (Double($0) - Double(count - 1) / 2) * step), radius: 1)
+            let open = Double(face.openInTheMiddle) / 2
+            return (0..<count).map {
+                let fromTheMiddle = Double($0) - Double(count - 1) / 2
+                let along = fromTheMiddle + (fromTheMiddle < 0 ? -open : open)
+                return Seat(turn: BraidBookWorking.unit(face.turn + along * step), radius: 1)
             }
         }
         // Each face's threads, clockwise, and where each is drawn.
@@ -592,7 +599,9 @@ struct BraidBookWorking: Equatable, Sendable {
                 let at: Int
                 switch carry.spot {
                 case .face: at = 0
-                case .centre: at = threads.count / 2
+                // Of an odd number, on the given end's side of the middle one (Task 128).
+                case .centre(let end):
+                    at = end == face.clockwiseFirst ? threads.count / 2 : threads.count - threads.count / 2
                 case .insideEnd(let end):
                     at = end == face.clockwiseFirst ? min(1, threads.count) : max(threads.count - 1, 0)
                 case .end(let end): at = end == face.clockwiseFirst ? 0 : threads.count
@@ -607,6 +616,19 @@ struct BraidBookWorking: Equatable, Sendable {
                 ) else { return nil }
                 for (thread, seat) in zip(ordered, placed) { seats[thread] = seat }
                 laid.formUnion(ordered)
+            }
+            let afterCarrying = seats
+            // The threads of a face whose middle is kept open, back in its places.
+            var adjustments = [Move]()
+            for face in hands.faces where face.openInTheMiddle > 0 {
+                guard let threads = faces[face.number], threads.count == face.places.count else { return nil }
+                for (thread, seat) in zip(threads, homeSeats(face, count: threads.count)) {
+                    guard let from = seats[thread] else { return nil }
+                    seats[thread] = seat
+                    guard !isTheSame(from, seat), !taken.contains(where: { $0.thread == thread }) else { continue }
+                    let way: BraidStepWay = between(from.turn, seat.turn) > 0 ? .clockwise : .anticlockwise
+                    adjustments.append(Move(thread: thread, way: way, over: []))
+                }
             }
             let after = seats
             let islands = hands.faces.compactMap { faces[$0.number] }.filter { !$0.isEmpty }
@@ -624,7 +646,7 @@ struct BraidBookWorking: Equatable, Sendable {
             worked.append(Hand(
                 table: 0, name: nil, isHandOver: false,
                 carries: taken.map { Move(thread: $0.thread, way: hand.way, over: []) },
-                adjustments: [], before: before, afterCarrying: after, after: after,
+                adjustments: adjustments, before: before, afterCarrying: afterCarrying, after: after,
                 islands: islands, endsADan: endsADan, setting: setting, standHand: hand
             ))
         }
