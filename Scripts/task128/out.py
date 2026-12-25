@@ -26,7 +26,7 @@ import export as ex  # noqa: E402
 
 EXPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "export")
 ID, TITLE, LAM, WAY = "ayasugi-12", "綾杉組", 1.65, "least"
-FRONT = 1.5708                                    # 1面 square to the camera (Task 128 の指示書): the outline is as wide from 4面, and the rule would turn a corner of it to the front
+FRONT = 0.7854                                    # the right front corner (between 1面 and 4面) square to the camera, as p.76's heading has it: the pink column down the middle, the black at both edges (Task 128 追補1)
 PHOTO = {"黒": pk.BLACK, "桃": pk.PINK}
 TASK = ex.Task("ayasugi", ID, TITLE, [ex._book(ex.TEXTBOOK, 76)], 1, list(range(1, 13)),
                ex._colouring(ex._book(ex.TEXTBOOK, 76), "組みはじめの図の配色（1面の左の3本と3面の右の3本が黒、残りが桃。見出しの写真と同じ。色の値は写真から読んだもの）", PHOTO,

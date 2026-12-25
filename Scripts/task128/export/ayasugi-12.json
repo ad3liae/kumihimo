@@ -37,7 +37,7 @@
     "sha256": "74171ce2d38703d346586a87acd4eca92a7168cc000a5260eb71110dbce20826"
   },
   "outline": {"radius": 3.0418, "widest": 5.9782, "widestAngle": 0.733, "narrowest": 4.7867, "narrowestAngle": 1.6057},
-  "front": 1.5708,
+  "front": 0.7854,
   "checkColouring": {
     "source": {"book": "かわいい組ひもの教科書", "page": 76, "colouring": "組みはじめの図の配色（1面の左の3本と3面の右の3本が黒、残りが桃。見出しの写真と同じ。色の値は写真から読んだもの）"},
     "colours": {"黒": [0.2, 0.17, 0.22], "桃": [0.92, 0.58, 0.6]},

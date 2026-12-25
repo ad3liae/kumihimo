@@ -10,7 +10,9 @@
 
 **The photos** (outside git; README; 600 dpi, plied yarn, all twelve alike). The cord has four columns of 目 round it, the two groups' by turns, and shows one of two views:
 
-- **the face** (`loop`: p.77, left, a loop laid flat): two columns, one of each group, their 目 meeting in a 「く」 down the middle. The three colours come back after a dan.
+- **the face** (`loop`: p.77, left, a loop laid flat): two columns, one of each group, their 目 meeting in a 「く」 down the middle. The three colours come back after a dan. It is the side of
+  4面 (or 2面, the same) that is seen, not 1面's: with the colours going 赤紫→紫→紺 to the right, as they go towards 天, the 「く」 points right, and 1面's points left. The photo turned half round
+  would have the colours the other way too, so it is not that. (Towards the loop's crossing the next face comes round.)
 - **the corner** (`arm`: p.77, right, the straight upper arm; `head`: p.76's heading): one group's column in the middle and the other's at both edges. In `arm` the six colours come back after two
   dans; `head` is one colour a group, so a dan is read off the pink column's own 目, three to a dan.
 
@@ -301,7 +303,7 @@ def turned(st: lk.Straight) -> np.ndarray:
 def beside(names: list[str]) -> str:
     """Each photo over the solves seen as it sees the cord."""
     strips = []
-    for w, side in (("loop", "表（1面）"), ("arm", "右前"), ("head", "右前")):
+    for w, side in (("loop", "右（4面）"), ("arm", "右前"), ("head", "右前")):
         st = along_path(w)[0]
         strips.append((SHOTS[w].title, st.rgb))
         if w == "head":
@@ -315,13 +317,13 @@ def beside(names: list[str]) -> str:
 def app() -> str:
     """Each photo over the app's 3D from the side it sees, in its colours as near as the 30 have them, and the card in the sample colouring; read as the photos are (`shoot.sh`'s shots)."""
     strips = []
-    for w, shot, side in (("loop", "loop", "1面の側"), ("arm", "arm", "右前の角"), ("head", "head", "右前の角")):
+    for w, shot, side in (("loop", "loop", "4面の側"), ("arm", "arm", "右前の角"), ("head", "head", "右前の角")):
         st = along_path(w)[0]
         a = lk.app_strip(f"{shot}.png", 0.94)
         got = read(w, a)
         print(f"{SHOTS[w].title}: アプリの3D（{side}）を同じに読んで 1段 ÷ 幅 {got:.3f}")
         strips += [(SHOTS[w].title, st.rgb[:, ROWS:] if w == "head" else st.rgb), (f"アプリの 3D（{side}、右が天）　1段 ÷ 幅 {got:.3f}", a.rgb)]
-    strips.append(("アプリのカード（見本配色、1面の側）", lk.app_strip("card.png", 0.94).rgb))
+    strips.append(("アプリのカード（見本配色、右前の角）", lk.app_strip("card.png", 0.94).rgb))
     return stacked(strips, "app-beside.png", 7.0)
 
 

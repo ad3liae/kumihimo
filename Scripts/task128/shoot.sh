@@ -27,10 +27,10 @@ sys.exit(sum(max(p) - min(p) > 60 for p in im.get_flattened_data()) < 400)" "$ou
 # 写真の糸の色にいちばん近い 30 色、場所 1 から。
 yabane=525,511,514,514,511,525,525,511,514,514,511,525       # p.77 左「矢絣模様」: 赤紫・紫・紺
 six=515,527,510,501,501,501,503,512,516,501,501,501          # p.77 右「6色のらせん模様」
-shot loop solid $yabane 0
-shot arm solid $six 45
-shot head solid book 45
-shot solid solid book 0
-shot back solid book 180
+# 正面は右前の角（追補1）。そこから 45° 回すと4面の側、-45° で1面の側。p.77 左の輪に写っているのは4面（か2面）の側。
+shot loop solid $yabane 45
+shot arm solid $six 0
+shot head solid book 0
+shot face solid book -45
 shot card card book 0
 xcrun simctl terminate "$udid" "$id" 2>/dev/null || true
