@@ -122,6 +122,11 @@ struct EnglishWordsTests {
             "Move the leftmost North thread to the center of South, and the rightmost South thread to the center of North (clockwise, at the same time)",
             "Move the rightmost North thread to the center of South, and the leftmost South thread to the center of North (counterclockwise, at the same time)",
         ] }),
+        ("juni-kongo-s-12", [
+            "Move the thread at 7 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 8",
+            "Move the thread at 5 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 6",
+            "Move the thread at 9 counterclockwise to the spot beside 4, and the thread at 3 counterclockwise to the spot beside 10",
+        ]),
         ("juroku-kongo-s-16", [
             "Move the thread at 9 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 10",
             "Move the thread at 7 counterclockwise to the spot beside 16, and the thread at 15 counterclockwise to the spot beside 8",

@@ -28,7 +28,7 @@ struct BraidStandAndDetailTests {
         #expect(ids(4) == [.maruYotsu4])
         #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8, .kakuYatsu8, .edoYatsu8, .yatsuse8,
                            .karaYatsu8])
-        #expect(ids(12) == [.edoGenji12, .juniHirakara12, .ayasugi12])
+        #expect(ids(12) == [.edoGenji12, .juniHirakara12, .ayasugi12, .juniKongoS12, .juniKongoZ12])
         #expect(ids(16) == [.maruGenji16, .hiraGenji16, .jurokuKongoS16, .jurokuKongoZ16, .jurokuKongoNejiriZ16,
                             .jurokuKongoNejiriS16])
     }
@@ -70,7 +70,7 @@ struct BraidStandAndDetailTests {
         let container = try makeContainer()
         let service = ProjectEditorPersistenceService(context: container.mainContext)
         let letGo = KumihimoProject(
-            name: "もう無い組み", braidTypeName: "十二金剛S", selectedBraidRecipeID: "juni-kongo-s-12", threadCount: 12
+            name: "もう無い組みの作品", braidTypeName: "もう無い組み", selectedBraidRecipeID: "no-such-braid-12", threadCount: 12
         )
         container.mainContext.insert(letGo)
         #expect(ProjectEditorStore(persistence: service, projectID: letGo.id).choosesStandAndThreadCount)
