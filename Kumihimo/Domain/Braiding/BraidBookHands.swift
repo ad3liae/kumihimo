@@ -88,10 +88,24 @@ struct BraidStandHands: Equatable, Sendable {
         let number: Int
         /// Its middle, in turns clockwise from the top.
         let turn: Double
-        /// The stand's places on it at the start, clockwise.
+        /// The stand's places on it at the start, clockwise. None on a face the book sets no
+        /// thread on (Task 128, 綾杉組's 2面 and 4面), which is still named on the stand.
         let places: [Int]
         /// The end that comes first going clockwise.
         let clockwiseFirst: End
+        /// **Room for so many threads kept open in its middle** (Task 128, 綾杉組's
+        /// 「中央スペース」), between two halves of as many threads. Each hand lays a thread in it,
+        /// and as the hand settles the book has the threads back in their places, the middle
+        /// open again for the next.
+        let openInTheMiddle: Int
+
+        init(number: Int, turn: Double, places: [Int], clockwiseFirst: End, openInTheMiddle: Int = 0) {
+            self.number = number
+            self.turn = turn
+            self.places = places
+            self.clockwiseFirst = clockwiseFirst
+            self.openInTheMiddle = openInTheMiddle
+        }
     }
 
     /// One thread of a hand: taken from `face`, the `fromTheEnd`th from its

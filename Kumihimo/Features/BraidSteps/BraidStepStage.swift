@@ -129,6 +129,8 @@ struct BraidStepStage {
     private let roundBefore: [Int: Int]
     /// Rounds until every thread is back where it began.
     private let roundsToComeBack: Int
+    /// How far out the arrows of its hands reach, the rim being 1.
+    let arrowsReach: Double
 
     var geometry: BraidBookGeometry { working.geometry }
     /// Hands in a round, each shown at the normal speed once.
@@ -189,7 +191,7 @@ struct BraidStepStage {
                 var ways = [Int: BraidStepWay]()
                 for move in hand.carries + hand.adjustments { ways[move.thread] = move.way }
                 let inTurn = hand.standHand?.crosses == true ? hand.carries.map(\.thread) : []
-                let arrows = hand.carries.compactMap { carry in
+                var arrows = hand.carries.compactMap { carry in
                     before[carry.thread].flatMap { from in
                         afterCarrying[carry.thread].map {
                             BraidStepFrame.Arrow(
@@ -198,6 +200,10 @@ struct BraidStepStage {
                             )
                         }
                     }
+                }
+                // Together more than once round, each goes on past where another begins.
+                if arrows.map(\.turnsRound).reduce(0, +) > 1 + 1e-9 {
+                    for index in arrows.indices { arrows[index].outward = BraidStandLayout.arrowLane }
                 }
                 let sentence: String
                 if let standHand = hand.standHand {
@@ -225,7 +231,10 @@ struct BraidStepStage {
                     handOver: handOver,
                     carried: Set(hand.carries.map(\.thread)), inTurn: inTurn,
                     before: before, afterCarrying: afterCarrying, after: after,
-                    settled: Set(hand.adjustments.map(\.thread)), ways: ways, arrows: arrows,
+                    // On a round stand they only make room (Task 128): lit, they would hide
+                    // which threads the hand carries.
+                    settled: hand.standHand == nil ? Set(hand.adjustments.map(\.thread)) : [], ways: ways,
+                    arrows: arrows,
                     sentence: sentence
                 ))
                 if let setting = hand.setting.map(polars) {
@@ -303,6 +312,8 @@ struct BraidStepStage {
         self.fromRoundStart = fromRoundStart
         self.roundBefore = roundBefore
         roundsToComeBack = rounds
+        arrowsReach = BraidStandLayout.arrowRadius
+            + (steps.joined().flatMap(\.stations.arrows).map(\.outward).max() ?? 0)
     }
 
     /// **What to draw at a moment of any step**, the round played again and

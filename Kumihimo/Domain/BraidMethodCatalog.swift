@@ -1361,6 +1361,101 @@ enum BraidMethodCatalog {
         standHands: juniHirakara12StandHands
     )
 
+    // MARK: - Ayasugi (Task 128)
+
+    /// Six notches at 1面 and six at 3面, none at the sides: the threads stand in threes, with
+    /// two notches open between the threes for the two hands that lay a thread there. Place 1
+    /// is 1面's left thread, and the places run clockwise: 1–6 on 1面, 7–12 on 3面.
+    static let ayasugiRestingNotches: [Int: Int] = [
+        32: 1, 1: 2, 2: 3, 5: 4, 6: 5, 7: 6, 16: 7, 17: 8, 18: 9, 21: 10, 22: 11, 23: 12,
+    ]
+
+    /// **綾杉組, the textbook's p.76–77, set down in book C's disk notation**: six hands a dan,
+    /// two threads each, 【3】 and 【5】 as 【1】, 【4】 and 【6】 as 【2】. After each hand its six
+    /// threads are moved on a notch, into the places the figures draw them in.
+    ///
+    /// **A hand is one instant**: the book moves its two threads together
+    /// (「この時計回りの移動は同時に行います」).
+    ///
+    /// **The way round is not told here.** The book takes 【1】's threads clockwise, 215° each —
+    /// the long way, over the seven threads on it — and a move of this notation is read the short
+    /// way. A method is where each thread goes and nothing of the way (`BraidMethod`); the way is
+    /// the stand hands' (`ayasugi12StandHands`) and the solved section's
+    /// (`docs/tasks/128-ayasugi-from-silks.md`).
+    static let ayasugiDisk: BraidDiskNotation = {
+        let clockwise = [
+            (32, 19), (16, 3),                                     // 1: 1面の左端 → 3面の中央、3面の右端 → 1面の中央
+            (1, 32), (2, 1), (3, 2), (17, 16), (18, 17), (19, 18),
+        ]
+        let anticlockwise = [
+            (7, 20), (23, 4),                                      // 2: 1面の右端 → 3面の中央、3面の左端 → 1面の中央
+            (6, 7), (5, 6), (4, 5), (22, 23), (21, 22), (20, 21),
+        ]
+        return BraidDiskNotation(
+            source: "the textbook p.76-77, its six figures set down in book C's disk notation",
+            notchCount: 32,
+            standPositionByRestingNotch: ayasugiRestingNotches,
+            moves: (0..<3).flatMap { _ in clockwise + anticlockwise }.map(BraidMove.init(from:to:)),
+            threadsPerStep: 2,
+            stepReading: .oneStepAnInstant
+        )
+    }()
+
+    /// **The hands as the textbook's figures draw them** (p.76–77), for the step animation: the
+    /// left end of 1面 and the right end of 3面 clockwise to the middles of the faces opposite,
+    /// then the right end and the left end anticlockwise, three times over. 「1段目終了」 after
+    /// six.
+    ///
+    /// **No thread stands on 2面 or 4面**, and the middles of 1面 and 3面 are kept open
+    /// (「中央スペース」, about 4 cm). The book draws them open again at every figure: after a
+    /// hand it lifts the six threads of the group, and lets them go together.
+    static let ayasugi12StandHands: BraidStandHands = {
+        // 1・3・5: 1面の左端の糸を右手で3面の中央へ、3面の右端の糸を左手で1面の中央へ。時計回り。
+        let clockwise = BraidStandHands.StandHand([
+            .init(hand: .right, face: 1, end: .left, toFace: 3, spot: .centre(.right)),
+            .init(hand: .left, face: 3, end: .right, toFace: 1, spot: .centre(.left)),
+        ], way: .clockwise)
+        // 2・4・6: 1面の右端の糸を左手で3面の中央へ、3面の左端の糸を右手で1面の中央へ。反時計回り。
+        let anticlockwise = BraidStandHands.StandHand([
+            .init(hand: .left, face: 1, end: .right, toFace: 3, spot: .centre(.left)),
+            .init(hand: .right, face: 3, end: .left, toFace: 1, spot: .centre(.right)),
+        ], way: .anticlockwise)
+        return BraidStandHands(
+            faces: [
+                BraidStandHands.Face(number: 1, turn: 0, places: Array(1...6), clockwiseFirst: .left, openInTheMiddle: 1),
+                BraidStandHands.Face(number: 4, turn: 0.25, places: [], clockwiseFirst: .far),
+                BraidStandHands.Face(number: 3, turn: 0.5, places: Array(7...12), clockwiseFirst: .right, openInTheMiddle: 1),
+                BraidStandHands.Face(number: 2, turn: 0.75, places: [], clockwiseFirst: .near),
+            ],
+            hands: (0..<3).flatMap { _ in [clockwise, anticlockwise] }
+        )
+    }()
+
+    /// **The colours of the textbook's starting figure** (p.76 「組みはじめ」), measured on its
+    /// bobbins (`Scripts/task128/choose_colouring.py`), each its nearest of the 30: the black
+    /// (0.38, 0.39, 0.38) of the group that goes clockwise — 1面's left three and 3面's right
+    /// three — is 526 チャコール (ΔE 12.6), and the pink (0.92, 0.62, 0.67) of the other 505
+    /// ローズ (12.6). The photograph above the figure is braided so: a pink line down the middle
+    /// between two black edges.
+    static let ayasugi12Colouring = byPlace(stand12, [
+        "amerry-f-526", "amerry-f-526", "amerry-f-526", "amerry-f-505", "amerry-f-505", "amerry-f-505",    // 1面 左から右
+        "amerry-f-526", "amerry-f-526", "amerry-f-526", "amerry-f-505", "amerry-f-505", "amerry-f-505",    // 3面 右から左
+    ])
+
+    /// **The measured values are empty**, as 十二平唐組's are: the solid is the solved shape
+    /// (`Scripts/task128/export/`), whose thread numbers are these places. **Its section is two
+    /// hands, a third of a dan** (Task 128): 【1】 and 【2】 leave the stand as they found it, but
+    /// for which thread is where.
+    static let ayasugi12Recipe = BraidRecipe(
+        id: "ayasugi-12",
+        name: String(localized: "braid.ayasugi-12.fullName"),
+        source: BraidSource(book: .textbook, pages: 76...77),
+        notation: ayasugiDisk,
+        colouring: ayasugi12Colouring,
+        shape: BraidShapeValues(),
+        standHands: ayasugi12StandHands
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -1482,8 +1577,8 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, jurokuKongoNejiriZ16Recipe,
-        jurokuKongoNejiriS16Recipe,
+        karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
+        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
     ]
 
     /// The recipe a preset stands for.

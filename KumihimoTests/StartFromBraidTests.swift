@@ -42,6 +42,7 @@ struct StartFromBraidTests {
             "yatsu-kongo-gaeshi-8": .round,
             "kaku-yatsu-8": .square, "edo-yatsu-8": .round, "yatsuse-8": .flat,
             "kara-yatsu-8": .flat, "edo-genji-12": .flat, "juni-hirakara-12": .flat,
+            "ayasugi-12": .square,
             "maru-genji-16": .round, "hira-genji-16": .flat,
             "jyuroku-kongo-nejiri-16": .twistedFlat, "jyuroku-kongo-nejiri-s-16": .twistedFlat,
         ])

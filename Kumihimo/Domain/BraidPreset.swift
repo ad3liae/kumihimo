@@ -96,6 +96,7 @@ extension BraidPresetID {
     static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
     static let juniHirakara12 = BraidPresetID(rawValue: "juni-hirakara-12")
+    static let ayasugi12 = BraidPresetID(rawValue: "ayasugi-12")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -296,6 +297,21 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.juni-hirakara-12.pages"))
     )
 
+    /// 綾杉組 (Task 128). **`.square`**: a cut across the solved shape is a square with a column of
+    /// threads at each corner. The textbook calls the braid a thick flat one (「厚い平組」); its
+    /// photographs show no edge to measure, and solved with every thread pulled alike it does
+    /// not come out flat.
+    static let ayasugi = BraidPreset(
+        id: .ayasugi12,
+        savedName: "綾杉",
+        displayName: String(localized: "braid.ayasugi-12.name"),
+        gloss: gloss(String(localized: "braid.ayasugi-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .square,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.ayasugi-12.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -339,7 +355,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, edoGenji, juniHirakara, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:

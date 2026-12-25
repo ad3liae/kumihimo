@@ -80,6 +80,7 @@
 | 唐八つ | Kara Yatsu | Thick flat 8-strand |
 | 江戸源氏 | Edo Genji | Thick flat 12-strand |
 | 十二平唐 | Jūni Hirakara | Flat Kara 12-strand |
+| 綾杉 | Ayasugi | Cedar-leaf 12-strand |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
@@ -280,6 +281,15 @@ Task 127 で足した。丸台の面の手で、1手に2本。1手目と2手目�
 | Move the second-from-near West thread to the left end of North, and the second-from-near East thread to the right end of North (left hand, right hand) | 2面の手前から2番目の糸を1面の左端へ、4面の手前から2番目の糸を1面の右端へ（左手・右手） |
 | Move the middle West thread to the left end of South, and the middle East thread to the right end of South (left hand, right hand) | 2面の中央の糸を3面の左端へ、4面の中央の糸を3面の右端へ（左手・右手） |
 | Line up the threads | 位置をそろえる |
+
+#### Ayasugi（綾杉）
+
+Task 128 で足した。1手に2本を同時に回すので、回る向きと「同時に」を言う（丸四つと同じ言い方）。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the leftmost North thread to the center of South, and the rightmost South thread to the center of North (clockwise, at the same time) | 1面の左端の糸を3面の中央へ、3面の右端の糸を1面の中央へ（時計回り、同時に） |
+| Move the rightmost North thread to the center of South, and the leftmost South thread to the center of North (counterclockwise, at the same time) | 1面の右端の糸を3面の中央へ、3面の左端の糸を1面の中央へ（反時計回り、同時に） |
 
 #### Maru Genji（丸源氏）
 

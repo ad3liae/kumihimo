@@ -186,7 +186,8 @@ struct BraidSilkMeshTests {
     /// **A flat braid has its flat side to the camera, and any other its widest**, unless
     /// its header chooses (返し組, Task 113 追補1: 20° on from its widest, where the card
     /// cannot be seen through as it turns back; 江戸源氏組, Task 126: its broad face
-    /// square, for the like reason); every braid is as thick as the others, by the area
+    /// square, for the like reason; 綾杉組, Task 128 追補1: the corner between 1面 and 4面,
+    /// as the book photographs it); every braid is as thick as the others, by the area
     /// across.
     @Test(arguments: ids)
     func aBraidStandsWithItsFrontToTheCamera(id: String) throws {
@@ -202,7 +203,7 @@ struct BraidSilkMeshTests {
             "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
-        let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2]
+        let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4]
         let expected = chosen[id] ?? rule
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
         #expect((section.front != nil) == (chosen[id] != nil))

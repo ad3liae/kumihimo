@@ -15,8 +15,8 @@ import os
 ///
 ///     --ui-testing-yatsu-kongo-solid   the solid, full screen
 ///     --ui-testing-yatsu-kongo-card    the card, as the results list lays it out
-///     --yatsu-kongo-recipe=s|z|gaeshi|yotsu|maru|hira|kaku|edo|yatsuse|kara|genji|hirakara|nejiri-z|
-///                          nejiri-s
+///     --yatsu-kongo-recipe=s|z|gaeshi|yotsu|maru|hira|kaku|edo|yatsuse|kara|genji|hirakara|ayasugi|
+///                          nejiri-z|nejiri-s
 ///                                      which braid (default s)
 ///     --yatsu-kongo-colouring=plain|book|each|fixture1|fixture2|fixture3|weft|arrow|ladder
 ///                                      one colour (the default), the recipe's own,
@@ -48,6 +48,7 @@ enum BraidComparisonPreviewData {
         case "kara": BraidMethodCatalog.karaYatsu8Recipe
         case "genji": BraidMethodCatalog.edoGenji12Recipe
         case "hirakara": BraidMethodCatalog.juniHirakara12Recipe
+        case "ayasugi": BraidMethodCatalog.ayasugi12Recipe
         case "nejiri-z": BraidMethodCatalog.jurokuKongoNejiriZ16Recipe
         case "nejiri-s": BraidMethodCatalog.jurokuKongoNejiriS16Recipe
         default: BraidMethodCatalog.yatsuKongoS8Recipe

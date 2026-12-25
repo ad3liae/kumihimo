@@ -8,8 +8,8 @@ struct BraidSilkSectionTests {
     /// What the research's own tables say: of the five, FORMAT.md (Task 097), of
     /// 角八つ組, Task 101, of 十六金剛ねじり組, Task 105 (written out with its
     /// mirror, the S, by Task 110), of 八つ金剛返し組, Task 112, of 江戸八つ組,
-    /// Task 123, of 八つ瀬組, Task 124, of 唐八つ組, Task 125, of 江戸源氏組, Task 126, and
-    /// of 十二平唐組, Task 127.
+    /// Task 123, of 八つ瀬組, Task 124, of 唐八つ組, Task 125, of 江戸源氏組, Task 126,
+    /// of 十二平唐組, Task 127, and of 綾杉組, Task 128.
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -43,6 +43,7 @@ struct BraidSilkSectionTests {
             points: 6_403, homeAfter: 4
         ),
         Expected(id: "juni-hirakara-12", silksByThread: even(12, 10), points: 3_385, homeAfter: 6),
+        Expected(id: "ayasugi-12", silksByThread: even(12, 10), points: 3_039, homeAfter: 6),
         Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
     ]
@@ -58,6 +59,7 @@ struct BraidSilkSectionTests {
         "Scripts/task097/export", "Scripts/task101/export", "Scripts/task110/export",
         "Scripts/task112/export", "Scripts/task123/export", "Scripts/task124/export",
         "Scripts/task125/export", "Scripts/task126/export", "Scripts/task127/export",
+        "Scripts/task128/export",
     ]
 
     // MARK: The files
