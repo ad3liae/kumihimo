@@ -193,12 +193,12 @@ enum ProjectEditorPreviewData {
         )
     }
 
-    /// Saved with a braid and a thread count from before Task 098.
+    /// Saved with a braid this app does not have (十二金剛組 S until Task 130 brought it back).
     static var unhandledBraidProject: KumihimoProject {
         KumihimoProject(
-            name: "十二金剛の試し組み",
-            braidTypeName: "十二金剛S",
-            selectedBraidRecipeID: "juni-kongo-s-12",
+            name: "もう無い組みの試し組み",
+            braidTypeName: "もう無い組み",
+            selectedBraidRecipeID: "no-such-braid-12",
             threadCount: 12,
             threadAssignments: Array(colorfulAssignments.prefix(12))
         )

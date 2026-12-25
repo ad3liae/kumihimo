@@ -3,11 +3,13 @@ import SwiftData
 import Testing
 @testable import Kumihimo
 
-/// Task 098: **a project saved with a braid the app has let go of** — 十二金剛組 S
-/// and Z — opens, says so, and loses nothing until another choice is made. 返し組
-/// was one of them until Task 113 brought it back (`YatsuKongoGaeshiTests`), 江戸八つ組
-/// until Task 123 (`EdoYatsuTests`), and 十六金剛組 S and Z until Task 129
-/// (`JurokuKongoTests`).
+/// Task 098: **a project saved with a braid the app does not have** opens, says so, and
+/// loses nothing until another choice is made.
+///
+/// **Every braid Task 098 let go of is back** (十二金剛組 S and Z the last, Task 130), and this
+/// stays for the next one: worked on keys no braid has or had. That the braids that came back
+/// open as themselves is `YatsuKongoGaeshiTests`, `EdoYatsuTests`, `JurokuKongoTests` and
+/// `JuniKongoTests`.
 @MainActor
 struct UnhandledBraidTests {
     struct LetGo: Sendable, CustomTestStringConvertible {
@@ -17,11 +19,18 @@ struct UnhandledBraidTests {
         var testDescription: String { key }
     }
 
-    /// The keys and names the app saved until Task 098.
+    /// Keys and names of no braid, as a version with more braids would have saved them.
     nonisolated static let letGo = [
-        LetGo(key: "juni-kongo-s-12", name: "十二金剛S", threadCount: 12),
-        LetGo(key: "juni-kongo-z-12", name: "十二金剛Z", threadCount: 12),
+        LetGo(key: "no-such-braid-12", name: "もう無い組み", threadCount: 12),
+        LetGo(key: "no-such-braid-16", name: "もう無い組みZ", threadCount: 16),
     ]
+
+    /// **The examples are of what they stand for**: no braid the app has is read from them.
+    @Test(arguments: letGo)
+    func theExampleIsNoBraidOfTheApps(_ braid: LetGo) {
+        #expect(BraidSavedBraid.recipe(fromSaved: braid.key) == nil)
+        #expect(!BraidPresetCatalog.presets.contains { $0.id.rawValue == braid.key || $0.savedName == braid.name })
+    }
 
     private static func colours(_ count: Int) -> [ThreadAssignment] {
         (1...count).map { ThreadAssignment(position: $0, colorID: ThreadColorCatalog.colors[$0].id) }
@@ -94,8 +103,8 @@ struct UnhandledBraidTests {
     }
 
     /// Choosing another braid, or none, lets go of it; so does changing the stand or
-    /// the thread count. **Worked on 十二金剛組 S**, of as many threads as braids the
-    /// app has: until Task 123 on 江戸八つ組, and until Task 129 on 十六金剛組 S.
+    /// the thread count. **Worked on the one of twelve threads**, as many as
+    /// braids the app has.
     @Test func anotherChoiceLetsGoOfIt() throws {
         let twelve = Self.letGo[0]
         #expect(twelve.threadCount == 12)
@@ -148,14 +157,14 @@ struct UnhandledBraidTests {
         #expect(store.draft.threadCount == 12 && store.selectedThreadCount == 12)
     }
 
-    /// **A project of twelve saved with a braid let go of is offered the three of twelve and has
-    /// chosen none** (Task 126, Task 127, Task 128); changed to another count, it is saved with that.
+    /// **A project of twelve saved with a braid let go of is offered the five of twelve and has
+    /// chosen none** (Task 126, Task 127, Task 128, Task 130); changed to another count, it is saved with that.
     @Test func aProjectOfTwelveIsOfferedTheBraidsOfTwelveAndHasChosenNone() throws {
         let opened = try open(Self.letGo[0])
         let store = opened.editor
         #expect(store.threadCountChoices == [4, 8, 12, 16])
         #expect(store.selectedThreadCount == 12)
-        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12, .ayasugi12])
+        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12, .ayasugi12, .juniKongoS12, .juniKongoZ12])
         #expect(store.draft.selectedBraidPresetID == nil && store.draft.unhandledBraid?.key == Self.letGo[0].key)
         store.requestThreadCount(16)
         #expect(store.draft.threadCount == 16)

@@ -97,6 +97,8 @@ extension BraidPresetID {
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
     static let juniHirakara12 = BraidPresetID(rawValue: "juni-hirakara-12")
     static let ayasugi12 = BraidPresetID(rawValue: "ayasugi-12")
+    static let juniKongoS12 = BraidPresetID(rawValue: "juni-kongo-s-12")
+    static let juniKongoZ12 = BraidPresetID(rawValue: "juni-kongo-z-12")
     static let jurokuKongoS16 = BraidPresetID(rawValue: "juroku-kongo-s-16")
     static let jurokuKongoZ16 = BraidPresetID(rawValue: "juroku-kongo-z-16")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
@@ -314,6 +316,30 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.ayasugi-12.pages"))
     )
 
+    /// 十二金剛組 S and Z (Task 130), the last of the braids taken out in Task 098 to come back
+    /// with their shape. **The identifiers and the saved names are the ones they had.**
+    static let juniKongoS = BraidPreset(
+        id: .juniKongoS12,
+        savedName: "十二金剛S",
+        displayName: String(localized: "braid.juni-kongo-s-12.name"),
+        gloss: gloss(String(localized: "braid.juni-kongo-s-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-kongo-s-12.pages"))
+    )
+
+    static let juniKongoZ = BraidPreset(
+        id: .juniKongoZ12,
+        savedName: "十二金剛Z",
+        displayName: String(localized: "braid.juni-kongo-z-12.name"),
+        gloss: gloss(String(localized: "braid.juni-kongo-z-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-kongo-z-12.pages"))
+    )
+
     /// 十六金剛組 S and Z (Task 129), taken out with the braids not yet solved (Task 098) and back
     /// with their shape. **The identifiers and the saved names are the ones they had.**
     static let jurokuKongoS = BraidPreset(
@@ -381,7 +407,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, jurokuKongoS, jurokuKongoZ,
+        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ,
         jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 

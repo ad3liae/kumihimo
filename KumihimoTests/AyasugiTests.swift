@@ -233,7 +233,7 @@ struct AyasugiTests {
     }
 
     @Test func itIsTheThirdOfTwelveThreads() {
-        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName) == ["江戸源氏", "十二平唐", "綾杉"])
+        #expect(BraidPresetCatalog.availablePresets(threadCount: 12).map(\.displayName) == ["江戸源氏", "十二平唐", "綾杉", "十二金剛S", "十二金剛Z"])
         #expect(BraidMethodCatalog.recipe(for: .ayasugi12) == recipe)
         #expect(BraidPresetCatalog.ayasugi.prototypeNotice
                 == "手順は『かわいい組ひもの教科書』p.76–77から。"

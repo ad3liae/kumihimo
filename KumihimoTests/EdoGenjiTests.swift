@@ -159,8 +159,8 @@ struct EdoGenjiTests {
 
     // MARK: Projects of twelve threads
 
-    /// **A project of twelve threads saved with a braid the app let go of (Task 098) opens as
-    /// it did**: its braid's name kept, none of the app's chosen for it, its colours as they
+    /// **A project of twelve threads saved with a braid the app does not have opens as it did**
+    /// (十二金剛組 S until Task 130 brought it back; a key no braid has since): its braid's name kept, none of the app's chosen for it, its colours as they
     /// were, and saved again as it was.
     @Test func anOlderProjectOfTwelveThreadsOpensAsItWas() throws {
         let container = try ModelContainer(
@@ -171,7 +171,7 @@ struct EdoGenjiTests {
             ThreadAssignment(position: $0, colorID: ThreadColorID(rawValue: $0 % 3 == 0 ? "amerry-f-513" : "amerry-f-501"))
         }
         let old = KumihimoProject(
-            id: UUID(), name: "十二金剛の作品", braidTypeName: "十二金剛S", selectedBraidRecipeID: "juni-kongo-s-12",
+            id: UUID(), name: "前の版の作品", braidTypeName: "もう無い組み", selectedBraidRecipeID: "no-such-braid-12",
             threadCount: 12, threadAssignments: colours, thumbnailData: nil, createdAt: .now, updatedAt: .now
         )
         container.mainContext.insert(old)
@@ -180,12 +180,12 @@ struct EdoGenjiTests {
         let store = ProjectEditorStore(persistence: service, projectID: old.id)
         #expect(!store.hasLoadError)
         #expect(store.draft.selectedBraidPresetID == nil)
-        #expect(store.draft.unhandledBraid == .init(key: "juni-kongo-s-12", name: "十二金剛S"))
+        #expect(store.draft.unhandledBraid == .init(key: "no-such-braid-12", name: "もう無い組み"))
         #expect(store.draft.threadAssignments == colours)
         store.overwrite()
         let saved = try #require(try service.load(id: old.id))
-        #expect(saved.selectedBraidRecipeID == "juni-kongo-s-12" && saved.braidTypeName == "十二金剛S")
+        #expect(saved.selectedBraidRecipeID == "no-such-braid-12" && saved.braidTypeName == "もう無い組み")
         #expect(saved.threadCount == 12)
-        #expect(ProjectRow.summary(of: saved) == "十二金剛S ・ 丸台 ・ 糸 12本")
+        #expect(ProjectRow.summary(of: saved) == "もう無い組み ・ 丸台 ・ 糸 12本")
     }
 }

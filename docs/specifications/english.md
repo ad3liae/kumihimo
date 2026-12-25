@@ -13,7 +13,7 @@
   「16 threads, marudai」のように途中に並ぶときも小文字。カタログには小文字で持ち、頭に出すときは `ProjectEditorStrings.standLabel` を使う。
 - 画面の文は今までどおり `*Strings` に置き、キーは意味の分かる英字（`home.title`）にする。日本語の文をキーにしない。
 - **保存する組みの名前は訳さない。** 作品には、どの言語でも日本語の名（`BraidPreset.savedName`）を書く。画面に出す名は `displayName`。日本語で保存した作品は英語でも開け、逆も同じ。
-- 作品の名前は、使う人が付けたとおりに出す。扱わなくなった組み（十二金剛 S など）の作品は、英語でも保存したときの日本語の名で出る。
+- 作品の名前は、使う人が付けたとおりに出す。アプリに無い組みの作品（いまは無い。前の版にあって外した組みなど）は、英語でも保存したときの日本語の名で出る。
 - 文言を足すときは日英の両方を入れる。どちらかが欠けると `EnglishWordsTests.everyWordHasItsEnglish` が落ちる。
 
 ## 言葉の表
@@ -81,6 +81,8 @@
 | 江戸源氏 | Edo Genji | Thick flat 12-strand |
 | 十二平唐 | Jūni Hirakara | Flat Kara 12-strand |
 | 綾杉 | Ayasugi | Cedar-leaf 12-strand |
+| 十二金剛S | Jūni Kongō S | 12-strand spiral S |
+| 十二金剛Z | Jūni Kongō Z | 12-strand spiral Z |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 十六金剛S | Jūroku Kongō S | 16-strand spiral S |
@@ -313,6 +315,24 @@ Task 128 で足した。1手に2本を同時に回すので、回る向きと「
 | Move the second-from-left and second-from-right North threads to the center of South (left hand, right hand) | 1面の左から2番目と右から2番目の糸を、3面の中央へ（左手・右手） |
 | Move the leftmost South thread to the right of the leftmost North thread, and the rightmost South thread to the left of the rightmost North thread (left hand, right hand) | 3面の左端の糸を1面の左端の糸の右側へ、3面の右端の糸を1面の右端の糸の左側へ（左手・右手） |
 | Move the leftmost and rightmost North threads to the left and right ends of South (left hand, right hand) | 1面の左端と右端の糸を、3面の左端と右端へ（左手・右手） |
+| Line up the threads | 位置をそろえる |
+
+#### Jūni Kongō S（十二金剛S）
+
+| 英語 | 日本語 |
+|---|---|
+| Move the thread at 7 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 8 | 場所7の糸を左回りに場所2の隣へ、場所1の糸を左回りに場所8の隣へ |
+| Move the thread at 5 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 6 | 場所5の糸を左回りに場所12の隣へ、場所11の糸を左回りに場所6の隣へ |
+| Move the thread at 9 counterclockwise to the spot beside 4, and the thread at 3 counterclockwise to the spot beside 10 | 場所9の糸を左回りに場所4の隣へ、場所3の糸を左回りに場所10の隣へ |
+| Line up the threads | 位置をそろえる |
+
+#### Jūni Kongō Z（十二金剛Z）
+
+| 英語 | 日本語 |
+|---|---|
+| Move the thread at 2 clockwise to the spot beside 7, and the thread at 8 clockwise to the spot beside 1 | 場所2の糸を右回りに場所7の隣へ、場所8の糸を右回りに場所1の隣へ |
+| Move the thread at 4 clockwise to the spot beside 9, and the thread at 10 clockwise to the spot beside 3 | 場所4の糸を右回りに場所9の隣へ、場所10の糸を右回りに場所3の隣へ |
+| Move the thread at 12 clockwise to the spot beside 5, and the thread at 6 clockwise to the spot beside 11 | 場所12の糸を右回りに場所5の隣へ、場所6の糸を右回りに場所11の隣へ |
 | Line up the threads | 位置をそろえる |
 
 #### Jūroku Kongō S（十六金剛S）
