@@ -97,6 +97,8 @@ extension BraidPresetID {
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
     static let juniHirakara12 = BraidPresetID(rawValue: "juni-hirakara-12")
     static let ayasugi12 = BraidPresetID(rawValue: "ayasugi-12")
+    static let jurokuKongoS16 = BraidPresetID(rawValue: "juroku-kongo-s-16")
+    static let jurokuKongoZ16 = BraidPresetID(rawValue: "juroku-kongo-z-16")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
 }
@@ -312,6 +314,30 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(textbookPages: String(localized: "braid.ayasugi-12.pages"))
     )
 
+    /// 十六金剛組 S and Z (Task 129), taken out with the braids not yet solved (Task 098) and back
+    /// with their shape. **The identifiers and the saved names are the ones they had.**
+    static let jurokuKongoS = BraidPreset(
+        id: .jurokuKongoS16,
+        savedName: "十六金剛S",
+        displayName: String(localized: "braid.juroku-kongo-s-16.name"),
+        gloss: gloss(String(localized: "braid.juroku-kongo-s-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.juroku-kongo-s-16.pages"))
+    )
+
+    static let jurokuKongoZ = BraidPreset(
+        id: .jurokuKongoZ16,
+        savedName: "十六金剛Z",
+        displayName: String(localized: "braid.juroku-kongo-z-16.name"),
+        gloss: gloss(String(localized: "braid.juroku-kongo-z-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(textbookPages: String(localized: "braid.juroku-kongo-z-16.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -355,7 +381,8 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, jurokuKongoS, jurokuKongoZ,
+        jurokuKongoNejiriZ, jurokuKongoNejiriS,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:

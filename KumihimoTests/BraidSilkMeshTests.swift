@@ -177,7 +177,10 @@ struct BraidSilkMeshTests {
             #expect(part.vertices.count <= mesh.positions.count / count + longestTube)
             #expect(mesh.indices[part.indices].allSatisfy { part.vertices.contains(Int($0)) })
         }
-        let expected = ["yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2]
+        let expected = [
+            "yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2,
+            "juroku-kongo-s-16": 2, "juroku-kongo-z-16": 2,
+        ]
         #expect(parts.count == expected[id, default: 1])
     }
 
