@@ -43,7 +43,7 @@ struct BraidStepFrame: Equatable {
         /// thread that is, and so its colour, the stage's `threads` says.
         let thread: Int
         let point: CGPoint
-        /// Lit: carried in this hand, or moved by its settling.
+        /// Lit: carried in this hand, until it has settled. What a hand adjusts is not (Task 131).
         let isCarried: Bool
     }
 
