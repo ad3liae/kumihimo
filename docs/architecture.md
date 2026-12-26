@@ -39,6 +39,8 @@ KumihimoUITests/
 
 実際のXcodeターゲット名やディレクトリ名は、プロジェクト作成時に確定する。
 
+アプリのアイコンは `Resources/Assets.xcassets/AppIcon.appiconset/` に置く（Task 132。描き直す道具は `Scripts/task132/render_icon.py`）。
+
 ## 責務の分離
 
 ### View
