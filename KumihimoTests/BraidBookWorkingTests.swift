@@ -72,14 +72,15 @@ struct BraidBookWorkingTests {
     /// Task 125), and on the round stand 丸四つ組 2 (p.52),
     /// 丸源氏 4, 平源氏 6, 角八つ組 4 (p.58–59), 江戸源氏組 4 (p.74–75) and 十二平唐組 4 (p.72–73),
     /// none with an adjustment. **綾杉組 6 (p.76–77), each with four** (Task 128): the other four
-    /// threads of the group whose two it carries, moved on as the hand settles.
+    /// threads of the group whose two it carries, moved on as the hand settles. **内記組 8 and 12**
+    /// (the recipe book's p.68–69, Task 131): the pairs close up after six of its hands.
     @Test(arguments: [
         ("yatsu-kongo-s-8", 8, 0), ("yatsu-kongo-z-8", 8, 0), ("yatsu-kongo-gaeshi-8", 56, 0), ("maru-yotsu-4", 2, 0),
         ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0), ("kaku-yatsu-8", 4, 0), ("edo-yatsu-8", 10, 0),
         ("yatsuse-8", 10, 0), ("kara-yatsu-8", 7, 0), ("edo-genji-12", 4, 0), ("juni-hirakara-12", 4, 0),
         ("ayasugi-12", 6, 24), ("juni-kongo-s-12", 6, 0), ("juni-kongo-z-12", 6, 0),
         ("juroku-kongo-s-16", 8, 0), ("juroku-kongo-z-16", 8, 0),
-        ("jyuroku-kongo-nejiri-16", 4, 0), ("jyuroku-kongo-nejiri-s-16", 4, 0),
+        ("jyuroku-kongo-nejiri-16", 4, 0), ("jyuroku-kongo-nejiri-s-16", 4, 0), ("naiki-16", 8, 12),
     ])
     func handsAndAdjustmentsAPass(recipeID: String, hands: Int, adjustments: Int) throws {
         let pass = try working(try recipe(recipeID)).hands
@@ -92,13 +93,13 @@ struct BraidBookWorkingTests {
     /// (p.95), 平源氏 6 (p.96–97), 角八つ組 4 (p.58–59), 江戸八つ組 10 (p.64), 八つ瀬組 10 (p.66–67),
     /// 唐八つ組 7 (p.60–61), 江戸源氏組 4 (p.74–75), 十二平唐組 4 (p.72–73),
     /// 綾杉組 6 (p.76–77), 十二金剛組 S・Z 3 (p.40–41),
-    /// 十六金剛組 S・Z 4 (p.44–45), 十六金剛ねじり組 Z・S 4 (p.88–89).
+    /// 十六金剛組 S・Z 4 (p.44–45), 十六金剛ねじり組 Z・S 4 (p.88–89), 内記組 8 (the recipe book's p.68–69).
     @Test(arguments: [
         ("yatsu-kongo-s-8", 4), ("yatsu-kongo-z-8", 4), ("yatsu-kongo-gaeshi-8", 4), ("maru-yotsu-4", 2),
         ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4), ("edo-yatsu-8", 10), ("yatsuse-8", 10),
         ("kara-yatsu-8", 7), ("edo-genji-12", 4), ("juni-hirakara-12", 4), ("ayasugi-12", 6),
         ("juni-kongo-s-12", 3), ("juni-kongo-z-12", 3), ("juroku-kongo-s-16", 4), ("juroku-kongo-z-16", 4),
-        ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4),
+        ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4), ("naiki-16", 8),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
         let working = try working(try recipe(recipeID))
@@ -112,7 +113,7 @@ struct BraidBookWorkingTests {
         "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "juni-kongo-s-12", "juni-kongo-z-12",
         "juroku-kongo-s-16", "juroku-kongo-z-16",
         "jyuroku-kongo-nejiri-16",
-        "jyuroku-kongo-nejiri-s-16",
+        "jyuroku-kongo-nejiri-s-16", "naiki-16",
     ])
     func aHandGoesOverAThreadAndAnAdjustmentOverNone(recipeID: String) throws {
         let working = try working(try recipe(recipeID))
@@ -346,7 +347,7 @@ struct BraidBookWorkingTests {
         ("maru-genji-16", 4), ("hira-genji-16", 6), ("kaku-yatsu-8", 4), ("edo-yatsu-8", 10), ("yatsuse-8", 10),
         ("kara-yatsu-8", 7), ("edo-genji-12", 4), ("juni-hirakara-12", 4), ("ayasugi-12", 6),
         ("juni-kongo-s-12", 3), ("juni-kongo-z-12", 3), ("juroku-kongo-s-16", 4), ("juroku-kongo-z-16", 4),
-        ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4),
+        ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4), ("naiki-16", 8),
     ])
     func aRoundIsOneDan(recipeID: String, hands: Int) throws {
         let working = try working(try recipe(recipeID))

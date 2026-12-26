@@ -1228,6 +1228,77 @@
         }
       }
     },
+    "braid.naiki-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naiki"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内記組"
+          }
+        }
+      }
+    },
+    "braid.naiki-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flat 16-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.naiki-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naiki"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内記"
+          }
+        }
+      }
+    },
+    "braid.naiki-16.pages" : {
+      "comment" : "Where the recipe book prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 68–69"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.68–69"
+          }
+        }
+      }
+    },
     "braid.yatsu-kongo-gaeshi-8.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -4137,6 +4208,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立体は、1面と3面の糸を2面と4面の糸の4.5倍の太さにし、240gと100gのおもりで引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+          }
+        }
+      }
+    },
+    "notice.solid.pressedFlat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This braid comes up as a tube, and the 3D shape is that tube pressed flat. It is calculated: it is the one that takes the least length of silk when pressed flat. A real braid may be tighter or looser."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "筒の形に組み上がる紐で、立体はそれを平らにつぶしたときの形です。平らにつぶした中で、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
           }
         }
       }

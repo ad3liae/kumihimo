@@ -240,7 +240,7 @@ struct BraidingModeTests {
 
     /// **Within a hand every number stays on its ball, but in a dan's last hand that
     /// leaves every thread where the dan began** (Task 123 追補1): there the tenth hand of
-    /// 江戸八つ組 and of 八つ瀬組 and the seventh of 唐八つ組 turn them, as their carries go,
+    /// 江戸八つ組 and of 八つ瀬組, the seventh of 唐八つ組 and the eighth of 内記組 turn them, as their carries go,
     /// into the places the balls end at — the next dan's names —, as a setting does; its
     /// step and its words are as they were.
     /// **No other braid has a hand whose numbers turn**, so every other stand is drawn
@@ -250,7 +250,7 @@ struct BraidingModeTests {
         let stage = try session(of: preset.id).stage
         guard stage.numbersGoRound else { return }
         let ends = try #require(stage.working.round.first).ends
-        let endsInTheStartingForm = [BraidPresetID.edoYatsu8, .yatsuse8, .karaYatsu8].contains(preset.id)
+        let endsInTheStartingForm = [BraidPresetID.edoYatsu8, .yatsuse8, .karaYatsu8, .naiki16].contains(preset.id)
         func isOn(_ label: BraidStepStage.ShownLabel, _ ball: BraidStepFrame.Ball) -> Bool {
             abs(BraidBookWorking.between(label.turn, BraidStepFrame.turn(of: ball.point))) < 1e-9
         }

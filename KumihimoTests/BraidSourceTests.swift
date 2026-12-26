@@ -3,8 +3,8 @@ import Testing
 @testable import Kumihimo
 
 /// Task 070: **the step animation and the notes name the book by its published
-/// title** — 『かわいい組ひもの教科書』 and its pages, for every braid that can be
-/// worked out from it, which is every braid so far.
+/// title** — 『かわいい組ひもの教科書』 and its pages, for every braid but 内記組, whose
+/// hands are 『うつくしい組ひもと小物のレシピ』's (Task 131).
 struct BraidSourceTests {
     /// The textbook's pages for each braid's steps (Tasks 066–069).
     private static let textbookPages: [String: ClosedRange<Int>] = [
@@ -28,15 +28,19 @@ struct BraidSourceTests {
         "jyuroku-kongo-nejiri-16": 88...88,
         "jyuroku-kongo-nejiri-s-16": 89...89,
     ]
+    /// The recipe book's, for those whose hands are its own.
+    private static let recipeBookPages: [String: ClosedRange<Int>] = ["naiki-16": 68...69]
 
     /// The names this repository has called the books by, never shown.
     private static let internalNames = ["bookA", "bookC", "book A", "book C", "組ひもディスクの本", "レシピ本"]
 
-    @Test func everyRecipeCitesTheTextbookAtItsPages() {
-        #expect(Set(BraidMethodCatalog.recipes.map(\.id)) == Set(Self.textbookPages.keys))
+    @Test func everyRecipeCitesItsBookAtItsPages() {
+        #expect(Set(BraidMethodCatalog.recipes.map(\.id))
+                == Set(Self.textbookPages.keys).union(Self.recipeBookPages.keys))
         for recipe in BraidMethodCatalog.recipes {
-            #expect(recipe.source?.book == .textbook, "\(recipe.id)")
-            #expect(recipe.source?.pages == Self.textbookPages[recipe.id], "\(recipe.id)")
+            let recipes = Self.recipeBookPages[recipe.id]
+            #expect(recipe.source?.book == (recipes == nil ? .textbook : .recipeBook), "\(recipe.id)")
+            #expect(recipe.source?.pages == recipes ?? Self.textbookPages[recipe.id], "\(recipe.id)")
         }
     }
 

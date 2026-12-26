@@ -50,10 +50,7 @@ struct BraidStepStage {
         let before: [Int: BraidStepFrame.Polar]
         let afterCarrying: [Int: BraidStepFrame.Polar]
         let after: [Int: BraidStepFrame.Polar]
-        /// Threads the settle moves on purpose, lit as they go: the book's
-        /// adjustments.
-        let settled: Set<Int>
-        /// The way round each moving thread goes.
+        /// The way round each thread it carries goes.
         let ways: [Int: BraidStepWay]
         let arrows: [BraidStepFrame.Arrow]
         /// The hand in words, as the picture shows it.
@@ -65,7 +62,7 @@ struct BraidStepStage {
                 hand: hand, handsInDan: handsInDan, isSetting: isSetting,
                 endsInTheStartingForm: endsInTheStartingForm, isFastForward: true,
                 handOver: handOver, carried: carried, inTurn: inTurn,
-                before: before, afterCarrying: afterCarrying, after: after, settled: settled, ways: ways,
+                before: before, afterCarrying: afterCarrying, after: after, ways: ways,
                 arrows: [], sentence: sentence
             )
         }
@@ -189,7 +186,7 @@ struct BraidStepStage {
                 let before = polars(hand.before), afterCarrying = polars(hand.afterCarrying)
                 let after = polars(hand.after)
                 var ways = [Int: BraidStepWay]()
-                for move in hand.carries + hand.adjustments { ways[move.thread] = move.way }
+                for carry in hand.carries { ways[carry.thread] = carry.way }
                 let inTurn = hand.standHand?.crosses == true ? hand.carries.map(\.thread) : []
                 var arrows = hand.carries.compactMap { carry in
                     before[carry.thread].flatMap { from in
@@ -230,10 +227,9 @@ struct BraidStepStage {
                     endsInTheStartingForm: hand.endsADan && hand.setting == nil, isFastForward: false,
                     handOver: handOver,
                     carried: Set(hand.carries.map(\.thread)), inTurn: inTurn,
-                    before: before, afterCarrying: afterCarrying, after: after,
-                    // On a round stand they only make room (Task 128): lit, they would hide
-                    // which threads the hand carries.
-                    settled: hand.standHand == nil ? Set(hand.adjustments.map(\.thread)) : [], ways: ways,
+                    // The threads it adjusts are not lit: they only make room, and would hide
+                    // which it carries (Task 128 on a round stand, Task 131 on a disk).
+                    before: before, afterCarrying: afterCarrying, after: after, ways: ways,
                     arrows: arrows,
                     sentence: sentence
                 ))
@@ -244,7 +240,7 @@ struct BraidStepStage {
                         handOver: handOver,
                         carried: Set(setting.keys.filter { setting[$0] != after[$0] }), inTurn: [],
                         before: after, afterCarrying: setting, after: setting,
-                        settled: [], ways: [:], arrows: [], sentence: BraidStepsStrings.setting
+                        ways: [:], arrows: [], sentence: BraidStepsStrings.setting
                     ))
                 }
             }

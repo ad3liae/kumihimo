@@ -89,6 +89,7 @@
 | 十六金剛Z | Jūroku Kongō Z | 16-strand spiral Z |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
 | 十六金剛ねじりS | Jūroku Kongō Nejiri S | 16-strand flat spiral S |
+| 内記 | Naiki | Flat 16-strand |
 
 iPhone の2列の一覧では Yatsu Kongō Gaeshi と Jūroku Kongō Nejiri Z・S が2行に折り返す。**省略（…）で切れる組みは無い**ので、短い案は作っていない。
 
@@ -374,3 +375,16 @@ Task 128 で足した。1手に2本を同時に回すので、回る向きと「
 | Move the thread at 9 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 10 | 場所9の糸を左回りに場所2の隣へ、場所1の糸を左回りに場所10の隣へ |
 | Move the thread at 11 clockwise to the spot beside 16, and the thread at 15 counterclockwise to the spot beside 12 | 場所11の糸を右回りに場所16の隣へ、場所15の糸を左回りに場所12の隣へ |
 | Line up the threads | 位置をそろえる |
+
+#### Naiki（内記）
+
+| 英語 | 日本語 |
+|---|---|
+| Move the thread at 1 clockwise to the spot beside 3, and the thread at 9 clockwise to the spot beside 11 | 場所1の糸を右回りに場所3の隣へ、場所9の糸を右回りに場所11の隣へ |
+| Move the thread at 3 clockwise to the spot beside 5, and the thread at 11 clockwise to the spot beside 13 | 場所3の糸を右回りに場所5の隣へ、場所11の糸を右回りに場所13の隣へ |
+| Move the thread at 5 clockwise to the spot beside 7, and the thread at 13 clockwise to the spot beside 15 | 場所5の糸を右回りに場所7の隣へ、場所13の糸を右回りに場所15の隣へ |
+| Move the thread at 15 clockwise to 1, and the thread at 7 clockwise to 9 | 場所15の糸を右回りに場所1へ、場所7の糸を右回りに場所9へ |
+| Move the thread at 2 counterclockwise to the spot beside 16, and the thread at 10 counterclockwise to the spot beside 8 | 場所2の糸を左回りに場所16の隣へ、場所10の糸を左回りに場所8の隣へ |
+| Move the thread at 16 counterclockwise to the spot beside 14, and the thread at 8 counterclockwise to the spot beside 6 | 場所16の糸を左回りに場所14の隣へ、場所8の糸を左回りに場所6の隣へ |
+| Move the thread at 14 counterclockwise to the spot beside 12, and the thread at 6 counterclockwise to the spot beside 4 | 場所14の糸を左回りに場所12の隣へ、場所6の糸を左回りに場所4の隣へ |
+| Move the thread at 4 counterclockwise to 2, and the thread at 12 counterclockwise to 10 | 場所4の糸を左回りに場所2へ、場所12の糸を左回りに場所10へ |

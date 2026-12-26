@@ -179,7 +179,7 @@ struct BraidSilkMeshTests {
         }
         let expected = [
             "yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2,
-            "juroku-kongo-s-16": 2, "juroku-kongo-z-16": 2,
+            "juroku-kongo-s-16": 2, "juroku-kongo-z-16": 2, "naiki-16": 2,
         ]
         #expect(parts.count == expected[id, default: 1])
     }
@@ -203,7 +203,7 @@ struct BraidSilkMeshTests {
         let towards = Double.pi / 2 - Double(layout.frontTurn)
         let flat = [
             "hira-genji-16", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "juni-hirakara-12",
-            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16", "naiki-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
         let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4]

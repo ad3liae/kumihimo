@@ -128,6 +128,7 @@ struct ProjectEditorPresentationStateTests {
             BraidPresetCatalog.jurokuKongoZ,
             BraidPresetCatalog.jurokuKongoNejiriZ,
             BraidPresetCatalog.jurokuKongoNejiriS,
+            BraidPresetCatalog.naiki,
         ])
 
         store.requestThreadCount(8)
