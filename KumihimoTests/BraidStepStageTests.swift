@@ -70,7 +70,7 @@ struct BraidStepStageTests {
         #expect(steps.map(\.isSetting) == (0..<stage.stepCount).map { $0 % 5 == 4 })
         let setting = steps[4]
         #expect(setting.hand == 3 && setting.handsInDan == 4 && setting.sentence == "位置をそろえる")
-        #expect(setting.arrows.isEmpty && setting.settled.isEmpty)
+        #expect(setting.arrows.isEmpty)
         #expect(setting.before == steps[3].after)
         #expect(setting.carried == Set(1...8))
         #expect(stage.setting(afterHand: 3) == setting && stage.setting(afterHand: 0) == nil)
@@ -92,7 +92,6 @@ struct BraidStepStageTests {
         ])
         #expect(stage.stepCount == stage.handCount)
         #expect(stage.stations(ofHand: 0).carried == [1, 3] && stage.stations(ofHand: 1).carried == [2, 4])
-        #expect(stage.stations(ofHand: 0).settled.isEmpty)
     }
 
     /// **Hand 1 turns clockwise and hand 2 anticlockwise, the two threads at
@@ -193,9 +192,8 @@ struct BraidStepStageTests {
             for (part, moment) in stage.moments(ofStep: number).enumerated() {
                 let stations = moment.stations, timing = moment.timing
                 let label = "step \(number + 1) part \(part + 1)"
-                // Threads carried or adjusted move over the others on purpose; a
-                // setting's do not.
-                let moving = stations.isSetting ? [] : stations.carried.union(stations.settled)
+                // Threads carried move over the others on purpose; a setting's do not.
+                let moving = stations.isSetting ? [] : stations.carried
                 for reduceMotion in [false, true] {
                     for time in stride(from: 0.0, through: timing.hand, by: min(0.05, timing.hand / 10)) {
                         let frame = BraidStepFrame.at(

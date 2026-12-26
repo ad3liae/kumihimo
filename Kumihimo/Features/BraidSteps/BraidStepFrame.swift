@@ -94,7 +94,6 @@ struct BraidStepFrame: Equatable {
         _ time: Double, of stations: BraidStepStage.Stations, carried carriedThreads: Set<Int>, reduceMotion: Bool,
         timing: BraidStepTiming = .normal, goingBack: Bool = false
     ) -> BraidStepFrame {
-        let settled = stations.settled
         let ways = stations.ways
         let carryStart = timing.lead
         let settleStart = carryStart + timing.carry
@@ -127,16 +126,13 @@ struct BraidStepFrame: Equatable {
                 )
             } else if time < settleEnd {
                 let share = eased((time - settleStart) / timing.settle)
-                point = slide(
-                    from: middle, to: after, way: settled.contains(thread) ? ways[thread] : nil,
-                    share: share, lift: 0
-                )
+                point = slide(from: middle, to: after, way: nil, share: share, lift: 0)
             } else {
                 point = after
             }
             balls.append(Ball(
                 thread: thread, point: point.cartesian,
-                isCarried: (isCarried || settled.contains(thread)) && time < settleEnd && lights
+                isCarried: isCarried && time < settleEnd && lights
             ))
         }
         let turn = { (ball: Ball) in stations.inTurn.firstIndex(of: ball.thread) ?? 0 }

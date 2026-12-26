@@ -199,6 +199,7 @@ struct ThreadColorCatalogTests {
         let later = [
             "kaku-yatsu-8", "yatsuse-8", "kara-yatsu-8", "edo-genji-12", "juni-hirakara-12", "ayasugi-12",
             "juni-kongo-s-12", "juni-kongo-z-12", "juroku-kongo-s-16", "juroku-kongo-z-16", "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16",
+            "naiki-16",
         ]
         guard !later.contains(recipe.id) else { return }
         let before = try #require(Self.formerColourings[recipe.id])

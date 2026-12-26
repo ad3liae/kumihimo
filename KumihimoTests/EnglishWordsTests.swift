@@ -133,6 +133,16 @@ struct EnglishWordsTests {
             "Move the thread at 5 counterclockwise to the spot beside 14, and the thread at 13 counterclockwise to the spot beside 6",
             "Move the thread at 3 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 4",
         ]),
+        ("naiki-16", [
+            "Move the thread at 1 clockwise to the spot beside 3, and the thread at 9 clockwise to the spot beside 11",
+            "Move the thread at 3 clockwise to the spot beside 5, and the thread at 11 clockwise to the spot beside 13",
+            "Move the thread at 5 clockwise to the spot beside 7, and the thread at 13 clockwise to the spot beside 15",
+            "Move the thread at 15 clockwise to 1, and the thread at 7 clockwise to 9",
+            "Move the thread at 2 counterclockwise to the spot beside 16, and the thread at 10 counterclockwise to the spot beside 8",
+            "Move the thread at 16 counterclockwise to the spot beside 14, and the thread at 8 counterclockwise to the spot beside 6",
+            "Move the thread at 14 counterclockwise to the spot beside 12, and the thread at 6 counterclockwise to the spot beside 4",
+            "Move the thread at 4 counterclockwise to 2, and the thread at 12 counterclockwise to 10",
+        ]),
     ]
 
     /// **Every move of a round, as it is read beside the stand.** Run with

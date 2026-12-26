@@ -1739,12 +1739,90 @@ enum BraidMethodCatalog {
         handsADan: 4
     )
 
+    // MARK: - Naiki (Task 131)
+
+    /// **内記組, the recipe book's p.68–69**: eight figures, two threads each, over against each
+    /// other. 【1】〜【4】 take every pair's anticlockwise thread clockwise over its partner to the
+    /// next pair, 【5】〜【8】 the others back the other way, and 「1〜8をくり返す」. It is 江戸八つ組's
+    /// braid with sixteen threads.
+    ///
+    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+    /// | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    /// | from the places | 1, 9 | 3, 11 | 5, 13 | 15, 7 | 2, 10 | 16, 8 | 14, 6 | 4, 12 |
+    ///
+    /// **The book is of the round stand and prints no slits**: its eight pairs are set down here on
+    /// the disk's 32, a pair on n and n + 1 four slits on from the last, a thread laid beside a
+    /// pair on the slit next to it. After each hand the pair it was lifted from closes up, as every
+    /// figure of the book begins with its pairs even; the slits hold the threads again after 【8】.
+    /// The textbook works the same braid on the disk in eighteen figures of one thread (p.102–103;
+    /// `docs/sources.md`).
+    ///
+    /// **The places are the solved section's thread numbers** (`Scripts/task131/export/`).
+    static let naikiDisk: BraidDiskNotation = {
+        guard let disk = BookDiskKongo.rounds(
+            source: "the recipe book p.68-69 (内記組), its eight figures set down on a disk",
+            placeOneOnward: naikiStartingSlits.placeOneOnward,
+            rounds: [[
+                [
+                    (1, 4), (17, 20),                         // 【1】
+                    (5, 8), (21, 24), (4, 5), (20, 21),       // 【2】, and 【1】's two close up
+                    (9, 12), (25, 28), (8, 9), (24, 25),      // 【3】
+                    (29, 1), (13, 17), (28, 29), (12, 13),    // 【4】
+                ],
+                [
+                    (2, 31), (18, 15),                        // 【5】
+                    (30, 27), (14, 11), (31, 30), (15, 14),   // 【6】
+                    (26, 23), (10, 7), (27, 26), (11, 10),    // 【7】
+                    (6, 2), (22, 18), (7, 6), (23, 22),       // 【8】
+                ],
+            ]],
+            movesAPrintedStep: 2
+        )?.first else {
+            preconditionFailure("the recipe book's 内記組 does not run as a cycle of the sixteen-place stand")
+        }
+        return disk
+    }()
+
+    /// The eight pairs of p.68's 「組み始めの糸」, places 1 to 16, 1・2 the pair at the top.
+    static let naikiStartingSlits = BraidStartingSlits(
+        notchCount: BookDiskKongo.notchCount,
+        placeOneOnward: BookDiskKongo.pairsAtPlaces([1, 2, 5, 6, 9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30])
+    )
+
+    /// **The colours of the recipe book's cord**, in the places its p.68 gives them
+    /// (「糸の配色と配置」): red at 3・11, white at 7・15, navy at the rest. The figure prints the
+    /// navy a bright blue, so they are measured on the photograph (p.22), each set on its nearest of
+    /// the 30 by CIEDE2000 (`Scripts/task131/choose_colouring.py`): the navy (0.09, 0.15, 0.37) 514
+    /// 紺 (ΔE 3.7), the red (0.71, 0.21, 0.28) 508 赤 (7.8), the white (0.90, 0.93, 0.95) 501
+    /// オフホワイト (11.1).
+    static let naiki16Colouring = byPlace(stand16, (1...16).map { place in
+        switch place {
+        case 3, 11: "amerry-f-508"
+        case 7, 15: "amerry-f-501"
+        default: "amerry-f-514"
+        }
+    })
+
+    /// **The measured values are empty**, as 江戸八つ組's are: the solid is the solved shape, a tube
+    /// pressed flat (`Scripts/task131/export/`). Its section is one dan.
+    static let naiki16Recipe = BraidRecipe(
+        id: "naiki-16",
+        name: String(localized: "braid.naiki-16.fullName"),
+        source: BraidSource(book: .recipeBook, pages: 68...69),
+        notation: naikiDisk,
+        colouring: naiki16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: naikiStartingSlits,
+        // p.69 「1〜8をくり返す」.
+        handsADan: 8
+    )
+
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
         juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe,
-        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe,
+        jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe, naiki16Recipe,
     ]
 
     /// The recipe a preset stands for.
@@ -1761,8 +1839,8 @@ enum BraidMethodCatalog {
 /// notation** (Task 053). The disk book is the textbook (`docs/sources.md`).
 ///
 /// **八つ金剛組 S and Z, 返し組 (back since Task 113), 十六金剛組 S and Z (Task 129) and
-/// 十二金剛組 S and Z (Task 130) are what is read here now**, and 江戸八つ組 its numbers one
-/// hand each (Task 123).
+/// 十二金剛組 S and Z (Task 130) are what is read here now**, 江戸八つ組 its numbers one hand
+/// each (Task 123), and 内記組, the recipe book's, set down on the same disk (Task 131).
 ///
 /// The book prints one dan (段) and says the slit numbers then stand one notch
 /// further round; its later dan are the printed one moved round by that drift.

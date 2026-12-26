@@ -103,6 +103,7 @@ extension BraidPresetID {
     static let jurokuKongoZ16 = BraidPresetID(rawValue: "juroku-kongo-z-16")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
+    static let naiki16 = BraidPresetID(rawValue: "naiki-16")
 }
 
 enum BraidPresetCatalog {
@@ -113,16 +114,17 @@ enum BraidPresetCatalog {
     /// a photograph's (Task 098). What it does not say is how tight the braider
     /// pulls.
     ///
+    /// The steps are the textbook's but for `book`'s (内記組, Task 131).
     /// `nameFrom` is the book and page a braid's name is from, when the textbook
     /// prints the braid under another (Task 104). `solid` says what was solved
     /// for, where the silks were not all pulled alike (Task 110). `threadsFrom` is the
     /// book and page whose threads and weights those are (Task 126).
     private static func notice(
-        textbookPages pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
+        in book: BraidBook = .textbook, pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
         threadsFrom threads: (book: BraidBook, page: String)? = nil,
         solid: String = String(localized: "notice.solid.alike")
     ) -> String {
-        let steps = String(localized: "notice.steps \(BraidBook.textbook.title) \(pages)")
+        let steps = String(localized: "notice.steps \(book.title) \(pages)")
         let named = name.map { String(localized: "notice.name \($0.book.title) \($0.page)") }
         let hung = threads.map { String(localized: "notice.threads \($0.book.title) \($0.page)") }
         return [named, hung, solid].compactMap { $0 }
@@ -137,7 +139,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .physicalSamples,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.maru-genji-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.maru-genji-16.pages"))
     )
 
     static let hiraGenji = BraidPreset(
@@ -148,7 +150,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 6),
         verificationLevel: .referenceSurface,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.hira-genji-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.hira-genji-16.pages"))
     )
 
     /// The eight-bobbin braids, S and Z.
@@ -164,7 +166,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-s-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.yatsu-kongo-s-8.pages"))
     )
 
     static let yatsuKongoZ = BraidPreset(
@@ -175,7 +177,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-z-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.yatsu-kongo-z-8.pages"))
     )
 
     /// 八つ金剛返し組 (Task 113): S and Z by turns, six dan each. Taken out with the
@@ -188,7 +190,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsu-kongo-gaeshi-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.yatsu-kongo-gaeshi-8.pages"))
     )
 
     /// 丸四つ組 (Task 054), the first braid of four threads. **Read off book A
@@ -203,7 +205,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [4],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.maru-yotsu-4.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.maru-yotsu-4.pages"))
     )
 
     /// 角八つ組 (Task 102), the first braid with corners. **`.movementRules`**,
@@ -219,7 +221,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .square,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.kaku-yatsu-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.kaku-yatsu-8.pages"))
     )
 
     /// 江戸八つ組 (Task 123). Taken out with the braids not yet solved (Task 098)
@@ -234,7 +236,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.edo-yatsu-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.edo-yatsu-8.pages"))
     )
 
     /// 八つ瀬組 (Task 124). **`.flat`**: a cut across the solved shape is 5.41 D by
@@ -249,7 +251,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.18),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.yatsuse-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.yatsuse-8.pages"))
     )
 
     /// 唐八つ組 (Task 125). **`.flat`**: a cut across the solved shape is 5.05 D by 2.92 D
@@ -263,7 +265,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [8],
         crossSectionProfile: .flat(widthToThicknessRatio: 1.73),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.kara-yatsu-8.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.kara-yatsu-8.pages"))
     )
 
     /// 江戸源氏組 (Task 126), the first braid of twelve threads since Task 098. **`.flat`**: a cut
@@ -282,7 +284,7 @@ enum BraidPresetCatalog {
         crossSectionProfile: .flat(widthToThicknessRatio: 1.69),
         verificationLevel: .movementRules,
         prototypeNotice: notice(
-            textbookPages: String(localized: "braid.edo-genji-12.pages"),
+            pages: String(localized: "braid.edo-genji-12.pages"),
             threadsFrom: (book: .recipeBook, page: String(localized: "braid.edo-genji-12.threadPages")),
             solid: String(localized: "notice.solid.edoGenji")
         )
@@ -298,7 +300,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [12],
         crossSectionProfile: .flat(widthToThicknessRatio: 1.75),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-hirakara-12.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juni-hirakara-12.pages"))
     )
 
     /// 綾杉組 (Task 128). **`.square`**: a cut across the solved shape is a square with a column of
@@ -313,7 +315,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [12],
         crossSectionProfile: .square,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.ayasugi-12.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.ayasugi-12.pages"))
     )
 
     /// 十二金剛組 S and Z (Task 130), the last of the braids taken out in Task 098 to come back
@@ -326,7 +328,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [12],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-kongo-s-12.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juni-kongo-s-12.pages"))
     )
 
     static let juniKongoZ = BraidPreset(
@@ -337,7 +339,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [12],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.juni-kongo-z-12.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juni-kongo-z-12.pages"))
     )
 
     /// 十六金剛組 S and Z (Task 129), taken out with the braids not yet solved (Task 098) and back
@@ -350,7 +352,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.juroku-kongo-s-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-s-16.pages"))
     )
 
     static let jurokuKongoZ = BraidPreset(
@@ -361,7 +363,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.juroku-kongo-z-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-z-16.pages"))
     )
 
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
@@ -386,7 +388,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.jyuroku-kongo-nejiri-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
+        prototypeNotice: notice(pages: String(localized: "braid.jyuroku-kongo-nejiri-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
     )
 
     static let jurokuKongoNejiriS = BraidPreset(
@@ -397,7 +399,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .flat(widthToThicknessRatio: 2.29),
         verificationLevel: .movementRules,
-        prototypeNotice: notice(textbookPages: String(localized: "braid.jyuroku-kongo-nejiri-s-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
+        prototypeNotice: notice(pages: String(localized: "braid.jyuroku-kongo-nejiri-s-16.pages"), nameFrom: nejirisName, solid: crossingThreadsPulledHalf)
     )
 
     private static let crossingThreadsPulledHalf = String(localized: "notice.solid.crossingHalf")
@@ -405,10 +407,28 @@ enum BraidPresetCatalog {
         book: BraidBook.recipeBook, page: String(localized: "braid.jyuroku-kongo-nejiri.namePages")
     )
 
+    /// 内記組 (Task 131), the first braid whose steps are the recipe book's. **`.flat`**: a cut across
+    /// the solved shape is 7.95 D by 2.40 D. The hands make a tube, which kept no hollow open however
+    /// it was solved; the books' photographs are of it pressed flat, and so is the solid. The notice
+    /// says both.
+    static let naiki = BraidPreset(
+        id: .naiki16,
+        savedName: "内記",
+        displayName: String(localized: "braid.naiki-16.name"),
+        gloss: gloss(String(localized: "braid.naiki-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .flat(widthToThicknessRatio: 3.31),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(
+            in: .recipeBook, pages: String(localized: "braid.naiki-16.pages"),
+            solid: String(localized: "notice.solid.pressedFlat")
+        )
+    )
+
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ,
-        jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        jurokuKongoNejiriZ, jurokuKongoNejiriS, naiki,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:

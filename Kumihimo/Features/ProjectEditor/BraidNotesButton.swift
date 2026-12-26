@@ -32,7 +32,9 @@ struct BraidNotesButton: View {
             .padding()
         }
         .scrollBounceBehavior(.basedOnSize)
-        .frame(idealWidth: 320, maxWidth: 360)
+        // The height is taken at this width. Beside a short name (内記) an iPhone
+        // has under 300 pt for it, and a wider one would hide the last line.
+        .frame(idealWidth: 280, maxWidth: 360)
     }
 
     private var drawsSolid: Bool {

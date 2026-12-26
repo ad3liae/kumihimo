@@ -25,8 +25,9 @@ enum BraidBook: Equatable, Sendable, CaseIterable {
 }
 
 /// **Where a braid's steps are printed: the book and its pages** (Task 070).
-/// Every braid so far is the textbook's alone, which is what the author asked
-/// for — 「かわいい組ひもの教科書から導出できるものならそれだけ」.
+/// Every braid is the textbook's alone, which is what the author asked for —
+/// 「かわいい組ひもの教科書から導出できるものならそれだけ」 —, but 内記組, whose eight hands
+/// for the round stand are the recipe book's (Task 131).
 struct BraidSource: Equatable, Sendable {
     let book: BraidBook
     /// One page, or a spread.
