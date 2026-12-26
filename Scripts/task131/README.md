@@ -25,6 +25,9 @@
 | `wound.py` | **どの組みひもか**: 16本を組みひもの語として読み、2冊の手・鏡・上下を逆に読んだものと比べる。**一目飛び**（どの糸も1本の上・1本の下を交互）を解から数える |
 | `shapes.py` | 切り口の丸さ・外周・中に入る円・まっすぐ通る円。`cuts` は切り口の絵、`apart` は2つの解の束の芯がどれだけ離れているか、`tubes` は管の表 |
 | `plates.py` | **平らな板2枚で挟んで解く**（追補1）。`tubes`・`press` は H を下げていく、`laid` は板の間の管に絹糸を敷く、`back`・`shake` は板をそのままに広げて（詰めて）戻す・揺らす。`table` は幅・空洞・層の触れ合い・沈んだ目、`same` は2つの解が（天地や鏡、半段のずれを除いて）同じ形かを見る。解は `runs/plates/` |
+| `out.py` | アプリへ渡す書き出し（`export/naiki-16.*`、形式は `Scripts/task097/FORMAT.md`）と、その検査（`check`）。平源氏組との三角形の数の比べも `check` の中。採った解は `plates/silks_shaken2_loose_p_H2.4_lam2.85` |
+| `choose_colouring.py` | 見本配色を、レシピ本 p.22 の写真の糸の色から30色で選ぶ |
+| `shoot.sh` | アプリの比較画面から撮る（正面・裏・斜め・真横・カード） |
 | `peek.py` | 解を1つ描く。配色は2冊の4通り |
 | `read_photos.py` | 2冊の写真から、1段と1目（外周の 1/8）を読む。解の「1段 ÷ 外周」と、写真が求める λ。`drawn` は解の絵を写真と同じに読み、読みの癖を見る。`sheet` は形を見比べる絵 |
 
@@ -82,3 +85,14 @@ $P $S table; $P $S same plates/silks_shaken2_loose_p_H2.4_lam2.85 plates/silks_s
 - `silks.py table` の見出しの「÷（80 L）」は Task 113 の文のままで、値は 160 本で割ってある。
 
 写真（`.build/task131/photo/`）は本のスキャンから切り出したもので、**git にもアプリにも入れない**。
+
+追補2（アプリに載せる）。
+
+```sh
+$P Scripts/task131/out.py; $P Scripts/task131/out.py check                                       # 書き出しと検査（`check weight` のように1つずつも）
+sh Scripts/task098/copy_sections.sh; sh Scripts/task107/draw_pictures.sh                                # アプリの資源と、カードの絵
+$P Scripts/task131/choose_colouring.py                                                                  # 見本配色
+sh Scripts/task131/shoot.sh <Kumihimo.app> <simulator UDID>                                             # 比較画面を入れた Release のビルドを渡す
+```
+
+- **板は解くときの条件で、書き出しには入らない**（見出しの `rule` の文にだけ出る）。

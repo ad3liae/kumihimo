@@ -4,6 +4,7 @@
     .build/task075/venv/bin/python Scripts/task131/read_photos.py solves [SHAPE/NAME ...] # every settled silk solve (or those) by its own numbers, and the lambda each photo asks for
     .build/task075/venv/bin/python Scripts/task131/read_photos.py drawn SHAPE/NAME ...   # these drawn on their broad face and read as the photos are
     .build/task075/venv/bin/python Scripts/task131/read_photos.py beside SHAPE/NAME ...  # the photos over those solves, .build/task131/peek/beside-<the first>.png
+    .build/task075/venv/bin/python Scripts/task131/read_photos.py app                    # the recipe book's photo over the app's 3D and card (`shoot.sh`'s shots/ipad), .build/task131/peek/app-beside.png
     .build/task075/venv/bin/python Scripts/task131/read_photos.py sheet OUT TITLE ... SHAPE/NAME ...   # the shapes to choose from: cuts, face and edge, to one scale, .build/task131/peek/OUT.png
 
 **The photos** (outside git; README). The recipe book's cord is untwisted 組糸 (the author's Kindle picture, 300 dpi of the PDF), a tube **pressed flat**; the textbook's is plied yarn (600 dpi).
@@ -264,6 +265,19 @@ def beside(names: list[str]) -> str:
     return r124.stacked(strips, f"beside-{names[0].replace('/', '-')}.png", 9.0)
 
 
+def app() -> str:
+    """The recipe book's photo over the app's 3D, face and back, and its card, in the sample colouring; read as the photo is."""
+    strips = [(SHOTS["r"].title, photo("r").rgb)]
+    dan, cell, *_ = lattice(photo("r"), "recipe")
+    print(f"写真: 1段 ÷ 幅 {dan:.3f}、1目 ÷ 幅 {cell:.3f}")
+    for name, said in (("far", "アプリの 3D（正面）"), ("back", "アプリの 3D（裏）"), ("card", "アプリのカード")):
+        a = lk.app_strip(f"ipad/{name}.png", 0.94)
+        dan, cell, *_ = lattice(a, "recipe", near=(0.358, 0.236, 1, 0.0, 0.0))
+        print(f"{said}: 1段 ÷ 幅 {dan:.3f}、1目 ÷ 幅 {cell:.3f}")
+        strips.append((f"{said}　1段 ÷ 幅 {dan:.2f}", a.rgb))
+    return r124.stacked(strips, "app-beside.png", 7.0)
+
+
 def _seen(job: tuple[str, str, float, float]) -> np.ndarray:
     """One view of a solve, so many pixels a D whatever its width, a fixed length of it, on grey."""
     np.seterr(all="ignore")
@@ -326,6 +340,8 @@ if __name__ == "__main__":
         drawn(sys.argv[2:])
     elif what == "beside":
         print(beside(sys.argv[2:]))
+    elif what == "app":
+        print(app())
     elif what == "sheet":
         k = (len(sys.argv) - 3) // 2
         print(sheet(sys.argv[2], sys.argv[3:3 + k], sys.argv[3 + k:]))
