@@ -1086,6 +1086,77 @@
         }
       }
     },
+    "braid.kusari-tsunagi-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kusari Tsunagi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖つなぎ組"
+          }
+        }
+      }
+    },
+    "braid.kusari-tsunagi-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chain 8-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.kusari-tsunagi-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kusari Tsunagi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖つなぎ"
+          }
+        }
+      }
+    },
+    "braid.kusari-tsunagi-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 54–55"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.54–55"
+          }
+        }
+      }
+    },
     "braid.maru-genji-16.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -1508,6 +1579,77 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "p.36（8Z-スパイラル）"
+          }
+        }
+      }
+    },
+    "braid.yatsu-tsukushi-8.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Tsukushi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ土筆組"
+          }
+        }
+      }
+    },
+    "braid.yatsu-tsukushi-8.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horsetail 8-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.yatsu-tsukushi-8.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yatsu Tsukushi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "八つ土筆"
+          }
+        }
+      }
+    },
+    "braid.yatsu-tsukushi-8.pages" : {
+      "comment" : "Where the textbook prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pp. 56–57"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.56–57"
           }
         }
       }
@@ -4486,6 +4628,95 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1手戻る"
+          }
+        }
+      }
+    },
+    "steps.border.1.2" : {
+      "comment" : "The border between two sides of the marudai, where a thread stands, in a sentence. In English the corner it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Northwest"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1\u2060・\u20602\u2060面\u2060の\u2060境"
+          }
+        }
+      }
+    },
+    "steps.border.2.3" : {
+      "comment" : "The border between two sides of the marudai, where a thread stands, in a sentence. In English the corner it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Southwest"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2\u2060・\u20603\u2060面\u2060の\u2060境"
+          }
+        }
+      }
+    },
+    "steps.border.3.4" : {
+      "comment" : "The border between two sides of the marudai, where a thread stands, in a sentence. In English the corner it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Southeast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3\u2060・\u20604\u2060面\u2060の\u2060境"
+          }
+        }
+      }
+    },
+    "steps.border.4.1" : {
+      "comment" : "The border between two sides of the marudai, where a thread stands, in a sentence. In English the corner it is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Northeast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4\u2060・\u20601\u2060面\u2060の\u2060境"
+          }
+        }
+      }
+    },
+    "steps.border.other %lld %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the border of sides %1$lld and %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld\u2060・\u2060%2$lld\u2060面\u2060の\u2060境"
           }
         }
       }

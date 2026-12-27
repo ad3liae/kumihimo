@@ -94,6 +94,8 @@ extension BraidPresetID {
     static let edoYatsu8 = BraidPresetID(rawValue: "edo-yatsu-8")
     static let yatsuse8 = BraidPresetID(rawValue: "yatsuse-8")
     static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
+    static let kusariTsunagi8 = BraidPresetID(rawValue: "kusari-tsunagi-8")
+    static let yatsuTsukushi8 = BraidPresetID(rawValue: "yatsu-tsukushi-8")
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
     static let juniHirakara12 = BraidPresetID(rawValue: "juni-hirakara-12")
     static let ayasugi12 = BraidPresetID(rawValue: "ayasugi-12")
@@ -268,6 +270,33 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(pages: String(localized: "braid.kara-yatsu-8.pages"))
     )
 
+    /// 鎖つなぎ組 (Task 133), which the textbook recommends to someone working a round stand for
+    /// the first time. **`.round`**, as the book calls it, with the hollows and swellings of its
+    /// eight lines of stitches.
+    static let kusariTsunagi = BraidPreset(
+        id: .kusariTsunagi8,
+        savedName: "鎖つなぎ",
+        displayName: String(localized: "braid.kusari-tsunagi-8.name"),
+        gloss: gloss(String(localized: "braid.kusari-tsunagi-8.gloss")),
+        supportedThreadCounts: [8],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(pages: String(localized: "braid.kusari-tsunagi-8.pages"))
+    )
+
+    /// 八つ土筆組 (Task 133), 鎖つなぎ組's neighbour in the textbook: the same stand, its upright and
+    /// flat threads worked twice a dan.
+    static let yatsuTsukushi = BraidPreset(
+        id: .yatsuTsukushi8,
+        savedName: "八つ土筆",
+        displayName: String(localized: "braid.yatsu-tsukushi-8.name"),
+        gloss: gloss(String(localized: "braid.yatsu-tsukushi-8.gloss")),
+        supportedThreadCounts: [8],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(pages: String(localized: "braid.yatsu-tsukushi-8.pages"))
+    )
+
     /// 江戸源氏組 (Task 126), the first braid of twelve threads since Task 098. **`.flat`**: a cut
     /// across the solved shape is 4.53 D by 2.68 D, the textbook's 「厚い平組」. Its four threads of
     /// 1面 and 3面 are four and a half times as thick as the others, and hang from 240 g where
@@ -427,8 +456,9 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, edoGenji, juniHirakara, ayasugi, juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ,
-        jurokuKongoNejiriZ, jurokuKongoNejiriS, naiki,
+        yatsuse, karaYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
+        juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoNejiriZ, jurokuKongoNejiriS,
+        naiki,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:
