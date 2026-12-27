@@ -10,8 +10,8 @@ struct BraidSilkSectionTests {
     /// mirror, the S, by Task 110), of 八つ金剛返し組, Task 112, of 江戸八つ組,
     /// Task 123, of 八つ瀬組, Task 124, of 唐八つ組, Task 125, of 江戸源氏組, Task 126,
     /// of 十二平唐組, Task 127, of 綾杉組, Task 128, of 十六金剛組, Task 129, and
-    /// 十二金剛組, Task 130 (the Z the S's mirror in both), of 内記組, Task 131, and of
-    /// 鎖つなぎ組 and 八つ土筆組, Task 133.
+    /// 十二金剛組, Task 130 (the Z the S's mirror in both), of 内記組, Task 131, of
+    /// 鎖つなぎ組 and 八つ土筆組, Task 133, and of 変わり唐八つ組, Task 134.
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -38,6 +38,7 @@ struct BraidSilkSectionTests {
         Expected(id: "edo-yatsu-8", silksByThread: even(8, 10), points: 2_546, homeAfter: 4),
         Expected(id: "yatsuse-8", silksByThread: even(8, 10), points: 3_129, homeAfter: 4),
         Expected(id: "kara-yatsu-8", silksByThread: even(8, 10), points: 2_542, homeAfter: 4),
+        Expected(id: "kawari-kara-yatsu-8", silksByThread: even(8, 10), points: 2_649, homeAfter: 4),
         Expected(id: "kusari-tsunagi-8", silksByThread: even(8, 10), points: 3_637, homeAfter: 2),
         Expected(id: "yatsu-tsukushi-8", silksByThread: even(8, 10), points: 5_328, homeAfter: 2),
         // The threads of 1面 and 3面 are of four and a half times as many.
@@ -69,7 +70,7 @@ struct BraidSilkSectionTests {
         "Scripts/task112/export", "Scripts/task123/export", "Scripts/task124/export",
         "Scripts/task125/export", "Scripts/task126/export", "Scripts/task127/export",
         "Scripts/task128/export", "Scripts/task129/export", "Scripts/task130/export",
-        "Scripts/task131/export", "Scripts/task133/export",
+        "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export",
     ]
 
     // MARK: The files
