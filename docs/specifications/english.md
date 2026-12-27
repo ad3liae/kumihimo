@@ -64,6 +64,16 @@
 **食い違う組みは無い。** 面の名で手順を言う組みは丸四つ・角八つ・丸源氏・平源氏の4つで、『かわいい組ひもの教科書』p.52・p.58・p.94・p.96 の図に刷られた面の番号が
 どれもこの向きであることを見て確かめた。ほかの5つはディスクの番号で言うので、面の名は出ない。
 
+**面と面の境**（鎖つなぎ組・八つ土筆組、Task 133）は、日本語では教科書の「1・2面の境界上」を縮めて「1・2面の境」、英語では台の絵の角の方角で言う。
+2つの組みの面の番号が上の表の向きであることは、教科書 p.54〜57 の図で確かめた。英語は worker が当てたもので、作者の確認はまだ。
+
+| 日本語 | 台の絵 | 英語 |
+|---|---|---|
+| 1・2面の境 | 左上 | Northwest |
+| 2・3面の境 | 左下 | Southwest |
+| 3・4面の境 | 右下 | Southeast |
+| 4・1面の境 | 右上 | Northeast |
+
 ### 組みの名前
 
 ローマ字を主に、短い英語の説明を下に添える（作者）。説明は一覧・ほかの組み方・編集画面の見出しに出て、VoiceOver も名前に続けて読む。ホームの行では名前だけ。
@@ -78,6 +88,8 @@
 | 江戸八つ | Edo Yatsu | Edo 8-strand |
 | 八つ瀬 | Yatsuse | Flat 8-strand |
 | 唐八つ | Kara Yatsu | Thick flat 8-strand |
+| 鎖つなぎ | Kusari Tsunagi | Chain 8-strand |
+| 八つ土筆 | Yatsu Tsukushi | Horsetail 8-strand |
 | 江戸源氏 | Edo Genji | Thick flat 12-strand |
 | 十二平唐 | Jūni Hirakara | Flat Kara 12-strand |
 | 綾杉 | Ayasugi | Cedar-leaf 12-strand |
@@ -255,6 +267,21 @@ Task 125 で足した。7手が1段で、手の後に「位置をそろえる」
 | Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6 | 場所3の糸を右回りに場所5へ、場所8の糸を左回りに場所6へ |
 | Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1 | 場所4の糸を左回りに場所2へ、場所7の糸を右回りに場所1へ |
 | Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot | 場所2と場所6の糸を右回りに、場所1と場所5の糸を左回りに1つ寄せる |
+
+#### Kusari Tsunagi（鎖つなぎ）
+
+Task 133 で足した。丸台の手で、1手に向かい合う2本を同時に入れかえる。はじめの2手は丸四つと同じ文。1段は4手。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the North thread to South, and the South thread to North (clockwise, at the same time) | 1面の糸を3面へ、3面の糸を1面へ（時計回り、同時に） |
+| Move the West thread to East, and the East thread to West (counterclockwise, at the same time) | 2面の糸を4面へ、4面の糸を2面へ（反時計回り、同時に） |
+| Move the Northwest thread to Southeast, and the Southeast thread to Northwest (clockwise, at the same time) | 1・2面の境の糸を3・4面の境へ、3・4面の境の糸を1・2面の境へ（時計回り、同時に） |
+| Move the Southwest thread to Northeast, and the Northeast thread to Southwest (counterclockwise, at the same time) | 2・3面の境の糸を4・1面の境へ、4・1面の境の糸を2・3面の境へ（反時計回り、同時に） |
+
+#### Yatsu Tsukushi（八つ土筆）
+
+Task 133 で足した。鎖つなぎのはじめの2手を2度くり返してから、斜めの2手。1段は6手で、文は鎖つなぎの4つだけ（1・2手目と3・4手目は同じ文）。
 
 #### Edo Genji（江戸源氏）
 
