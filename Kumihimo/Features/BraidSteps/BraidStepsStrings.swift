@@ -71,6 +71,20 @@ enum BraidStepsStrings {
         }
     }
 
+    /// **A border of two faces, in a sentence** (Task 133): 「1・2面の境」, the textbook's
+    /// 「1・2面の境界上」 said shorter. In English the corner it is, Northwest. **The name is never
+    /// broken in two**: the catalogue has `wordJoiner` between its letters, as in 「1つ」.
+    static func place(_ name: BraidStandHands.Name) -> String {
+        switch name {
+        case .face(let number): face(number)
+        case .border(1, 2): String(localized: "steps.border.1.2")
+        case .border(2, 3): String(localized: "steps.border.2.3")
+        case .border(3, 4): String(localized: "steps.border.3.4")
+        case .border(4, 1): String(localized: "steps.border.4.1")
+        case let .border(one, other): String(localized: "steps.border.other \(one) \(other)")
+        }
+    }
+
     /// The same face as it is marked round the stand: 「1面」, 「N」 in English.
     static func faceLabel(_ number: Int) -> String {
         switch number {
@@ -180,7 +194,7 @@ enum BraidStepsStrings {
            first.face == second.face, first.toFace == second.toFace,
            let one = first.end.map({ pick($0, first.fromTheEnd) }),
            let other = second.end.map({ pick($0, second.fromTheEnd) }) {
-            let (from, to) = (face(first.face), face(first.toFace))
+            let (from, to) = (place(first.face), place(first.toFace))
             if case .centre = first.spot, case .centre = second.spot {
                 return String(localized: "steps.stand.toCentre \(from) \(one) \(other) \(to) \(aside)")
             }
@@ -212,7 +226,7 @@ enum BraidStepsStrings {
 
     /// 「3面の左端の糸」, 「2面の中央の糸」, or 「1面の糸」 for a face's one thread.
     private static func taken(_ carry: BraidStandHands.Carry) -> String {
-        let face = face(carry.face)
+        let face = place(carry.face)
         if carry.isTheMiddle { return String(localized: "steps.thread.middle \(face)") }
         guard let end = carry.end else { return String(localized: "steps.thread.only \(face)") }
         return String(localized: "steps.thread.picked \(face) \(pick(end, carry.fromTheEnd))")
@@ -221,7 +235,7 @@ enum BraidStepsStrings {
     /// 「1面の中央」「1面の左端の糸の右側」「1面の左端」, or 「3面」 for a face its thread
     /// has just left.
     private static func laid(_ carry: BraidStandHands.Carry) -> String {
-        let face = face(carry.toFace)
+        let face = place(carry.toFace)
         return switch carry.spot {
         case .face: face
         case .centre: String(localized: "steps.to.centre \(face)")
@@ -278,7 +292,7 @@ enum BraidStepsStrings {
 
     /// What VoiceOver reads for the stand: the count, then the hand — the hand
     /// alone while fast-forwarding. **Without the mark for the lines**, which would come
-    /// between the letters of 「1つ」 as it is read (Task 125 追補1).
+    /// between the letters of 「1つ」 and 「1・2面の境」 as it is read (Task 125 追補1).
     static func accessibilityValue(count: String?, sentence: String) -> String {
         let sentence = sentence.replacingOccurrences(of: wordJoiner, with: "")
         guard let count else { return sentence }

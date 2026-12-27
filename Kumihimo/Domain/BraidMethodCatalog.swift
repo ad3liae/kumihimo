@@ -941,6 +941,115 @@ enum BraidMethodCatalog {
         standHands: kakuYatsu8StandHands
     )
 
+    // MARK: - Kusari-tsunagi and yatsu-tsukushi (Task 133)
+
+    /// **鎖つなぎ組, the textbook's p.54–55, set down in the disk notation**: four hands a dan,
+    /// each two threads over against each other changing places at once — 縦 clockwise, 横
+    /// anticlockwise, 左斜め clockwise, 右斜め anticlockwise. It is 丸四つ組 worked upright and flat
+    /// and then on the slant (「縦横方向と斜め方向でそれぞれ1回」), and is written as `maruYotsuDisk`
+    /// is: a carry lands on the notch just short of the place it takes, on the side it comes
+    /// from. The recipe book's p.46 prints the same four.
+    ///
+    /// **The places are the solved section's thread numbers** (`Scripts/task133/export/`,
+    /// `numbering`), clockwise from the middle of 1面: 1 1面, 2 the border of 4面 and 1面, 3 4面, 4
+    /// that of 3面 and 4面, 5 3面, 6 that of 2面 and 3面, 7 2面, 8 that of 1面 and 2面.
+    static let kusariTsunagiDisk = diskOfEight("the textbook p.54-55, its four figures set down in this "
+        + "repository's disk notation", [
+        (1, 16), (17, 32),     // 1: 縦, 1面 ↔ 3面, clockwise
+        (25, 10), (9, 26),     // 2: 横, 2面 ↔ 4面, anticlockwise
+        (29, 12), (13, 28),    // 3: 左斜め, 1・2面の境 ↔ 3・4面の境, clockwise
+        (21, 6), (5, 22),      // 4: 右斜め, 2・3面の境 ↔ 4・1面の境, anticlockwise
+        (16, 17), (32, 1), (10, 9), (26, 25), (12, 13), (28, 29), (6, 5), (22, 21),
+    ])
+
+    /// **八つ土筆組's first two hands** (the textbook's p.56, 【1】 and 【2】): 縦 and 横 alone, the four
+    /// threads on the borders left where they are.
+    static let yatsuTsukushiFirstDisk = diskOfEight("the textbook p.56, its figures 1 and 2 set down in this "
+        + "repository's disk notation", [
+        (1, 16), (17, 32),     // 1: 縦, clockwise
+        (25, 10), (9, 26),     // 2: 横, anticlockwise
+        (16, 17), (32, 1), (10, 9), (26, 25),
+    ])
+
+    /// The stand both are worked on: a thread in the middle of each face and one on each border
+    /// between two (「1〜4面の各中央、1〜4面の各境界上に、それぞれの糸を配置します」), evenly round.
+    private static let facesAndBorders = [
+        BraidStandHands.Face(number: 1, turn: 0, places: [1], clockwiseFirst: .left),
+        BraidStandHands.Face(borderOf: 4, and: 1, turn: 0.125, place: 2),
+        BraidStandHands.Face(number: 4, turn: 0.25, places: [3], clockwiseFirst: .far),
+        BraidStandHands.Face(borderOf: 3, and: 4, turn: 0.375, place: 4),
+        BraidStandHands.Face(number: 3, turn: 0.5, places: [5], clockwiseFirst: .right),
+        BraidStandHands.Face(borderOf: 2, and: 3, turn: 0.625, place: 6),
+        BraidStandHands.Face(number: 2, turn: 0.75, places: [7], clockwiseFirst: .near),
+        BraidStandHands.Face(borderOf: 1, and: 2, turn: 0.875, place: 8),
+    ]
+
+    /// Two threads over against each other changed at once: the right hand's, said first, and
+    /// the left hand's.
+    private static func change(
+        _ right: BraidStandHands.Name, _ left: BraidStandHands.Name, _ way: BraidStepWay
+    ) -> BraidStandHands.StandHand {
+        .init([.init(hand: .right, face: right, end: nil, toFace: left, spot: .face),
+               .init(hand: .left, face: left, end: nil, toFace: right, spot: .face)], way: way)
+    }
+
+    // 縦: 1面の糸を右手で3面へ、3面の糸を左手で1面へ。この時計回りの移動は同時に。
+    private static let upright = change(1, 3, .clockwise)
+    // 横: 2面の糸を右手で4面へ、4面の糸を左手で2面へ。この反時計回りの移動は同時に。
+    private static let flat = change(2, 4, .anticlockwise)
+    // 左斜め: 1・2面の境界上の糸を右手で、3・4面の境界上の糸を左手で取り、入れ替える。時計回りに同時に。
+    private static let leftSlant = change(.border(1, 2), .border(3, 4), .clockwise)
+    // 右斜め: 2・3面の境界上の糸を右手で、4・1面の境界上の糸を左手で取り、入れ替える。反時計回りに同時に。
+    private static let rightSlant = change(.border(2, 3), .border(4, 1), .anticlockwise)
+
+    /// The textbook's p.54–55, 【1】〜【4】; 「糸の色は【組みはじめ】と同じ」 after the four.
+    static let kusariTsunagi8StandHands = BraidStandHands(
+        faces: facesAndBorders, hands: [upright, flat, leftSlant, rightSlant]
+    )
+
+    /// The textbook's p.56–57, 【1】〜【6】: 縦横 twice and the slants once.
+    static let yatsuTsukushi8StandHands = BraidStandHands(
+        faces: facesAndBorders, hands: [upright, flat, upright, flat, leftSlant, rightSlant]
+    )
+
+    /// **The colours of the textbook's starting figures** (p.54 and p.56, printed in the same
+    /// two), measured on their bobbins and set on the nearest of the 30 by CIEDE2000
+    /// (`Scripts/task133/choose_colouring.py`): the pink (0.88, 0.22, 0.52) 505 ローズ (ΔE 14.6),
+    /// the teal (0.02, 0.63, 0.72) 528 ターコイズ (8.7). One pair is pink, 縦 in 鎖つなぎ組 and
+    /// 右斜め in 八つ土筆組.
+    private static func onePairPink(_ pink: Set<Int>) -> [ThreadAssignment] {
+        byPlace(stand8, (1...8).map { pink.contains($0) ? "amerry-f-505" : "amerry-f-528" })
+    }
+
+    static let kusariTsunagi8Colouring = onePairPink([1, 5])
+    static let yatsuTsukushi8Colouring = onePairPink([2, 6])
+
+    /// **The measured values are empty**, as 角八つ組's are: the solid is the solved shape
+    /// (`Scripts/task133/export/`). Its section is one dan, after which each pair has changed
+    /// places; every thread is home after two.
+    static let kusariTsunagi8Recipe = BraidRecipe(
+        id: "kusari-tsunagi-8",
+        name: String(localized: "braid.kusari-tsunagi-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 54...55),
+        notation: kusariTsunagiDisk,
+        colouring: kusariTsunagi8Colouring,
+        shape: BraidShapeValues(),
+        standHands: kusariTsunagi8StandHands
+    )
+
+    /// **Two tables in turn**: a table carries each thread once, and here the threads of 縦 and 横
+    /// go twice a dan — 【1】 and 【2】, then 【3】〜【6】, which are 鎖つなぎ組's four. A dan leaves the
+    /// upright and flat threads where they began and changes the slanting pairs.
+    static let yatsuTsukushi8Recipe = BraidRecipe(
+        id: "yatsu-tsukushi-8",
+        name: String(localized: "braid.yatsu-tsukushi-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 56...57),
+        rounds: [yatsuTsukushiFirstDisk, kusariTsunagiDisk],
+        colouring: yatsuTsukushi8Colouring,
+        shape: BraidShapeValues(),
+        standHands: yatsuTsukushi8StandHands
+    )
+
     // MARK: - Edo-yatsu (Task 009, Task 057, Task 123)
 
     /// **江戸八つ組, the textbook's p.64–65**: on the disk, one move a figure,
@@ -1820,7 +1929,8 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        karaYatsu8Recipe, edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
+        karaYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
+        edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
         juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe,
         jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe, naiki16Recipe,
     ]

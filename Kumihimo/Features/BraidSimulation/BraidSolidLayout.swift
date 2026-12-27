@@ -22,8 +22,9 @@ struct BraidSolidLayout: Equatable, Sendable {
     let frontTurn: Float
 
     /// From how many times as wide as it is thick a braid is flat. The flat braid is
-    /// 2.1 times, the round ones within a tenth of as wide as they are thick, and the
-    /// square one 1.24 times, corner to corner against side to side.
+    /// 2.1 times, the round ones within a tenth of as wide as they are thick — 鎖つなぎ組,
+    /// whose stitches stand out, 1.17 times (Task 133) — and the square one 1.24 times,
+    /// corner to corner against side to side.
     static let flatFrom = 1.5
 
     init(section: BraidSilkSection) {

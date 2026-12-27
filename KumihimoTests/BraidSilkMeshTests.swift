@@ -180,6 +180,7 @@ struct BraidSilkMeshTests {
         let expected = [
             "yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2,
             "juroku-kongo-s-16": 2, "juroku-kongo-z-16": 2, "naiki-16": 2,
+            "yatsu-tsukushi-8": 2,
         ]
         #expect(parts.count == expected[id, default: 1])
     }
@@ -190,8 +191,9 @@ struct BraidSilkMeshTests {
     /// its header chooses (返し組, Task 113 追補1: 20° on from its widest, where the card
     /// cannot be seen through as it turns back; 江戸源氏組, Task 126: its broad face
     /// square, for the like reason; 綾杉組, Task 128 追補1: the corner between 1面 and 4面,
-    /// as the book photographs it); every braid is as thick as the others, by the area
-    /// across.
+    /// as the book photographs it; 鎖つなぎ組 and 八つ土筆組, Task 133: the pink line, 1面 of the
+    /// one and the border of 4面 and 1面 of the other, as the book photographs them); every
+    /// braid is as thick as the others, by the area across.
     @Test(arguments: ids)
     func aBraidStandsWithItsFrontToTheCamera(id: String) throws {
         let section = try SharedMeshes.section(id)
@@ -206,7 +208,10 @@ struct BraidSilkMeshTests {
             "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16", "naiki-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
-        let chosen = ["yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4]
+        let chosen = [
+            "yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4,
+            "kusari-tsunagi-8": .pi / 2, "yatsu-tsukushi-8": .pi / 4,
+        ]
         let expected = chosen[id] ?? rule
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
         #expect((section.front != nil) == (chosen[id] != nil))

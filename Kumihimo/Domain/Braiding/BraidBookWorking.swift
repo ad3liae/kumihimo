@@ -542,7 +542,7 @@ struct BraidBookWorking: Equatable, Sendable {
               hands.faces.flatMap(\.places).count == count else { return nil }
         let step = geometry.faceTurn
         let apart = geometry.apartOnAFace
-        let byNumber = Dictionary(uniqueKeysWithValues: hands.faces.map { ($0.number, $0) })
+        let byName = Dictionary(uniqueKeysWithValues: hands.faces.map { ($0.name, $0) })
         func homeSeats(_ face: BraidStandHands.Face, count: Int) -> [Seat] {
             let open = Double(face.openInTheMiddle) / 2
             return (0..<count).map {
@@ -552,10 +552,10 @@ struct BraidBookWorking: Equatable, Sendable {
             }
         }
         // Each face's threads, clockwise, and where each is drawn.
-        var faces = [Int: [Int]]()
+        var faces = [BraidStandHands.Name: [Int]]()
         var seats = [Int: Seat]()
         for face in hands.faces {
-            faces[face.number] = face.places
+            faces[face.name] = face.places
             for (place, seat) in zip(face.places, homeSeats(face, count: face.places.count)) { seats[place] = seat }
         }
         let homes = seats
@@ -565,7 +565,7 @@ struct BraidBookWorking: Equatable, Sendable {
             // Take every thread of the hand first, each from where it stands.
             var taken = [(carry: BraidStandHands.Carry, thread: Int)]()
             for carry in hand.carries {
-                guard let face = byNumber[carry.face], let threads = faces[carry.face] else { return nil }
+                guard let face = byName[carry.face], let threads = faces[carry.face] else { return nil }
                 let at: Int
                 if let end = carry.end {
                     at = end == face.clockwiseFirst ? carry.fromTheEnd : threads.count - 1 - carry.fromTheEnd
@@ -589,7 +589,7 @@ struct BraidBookWorking: Equatable, Sendable {
             // second hand): there is no thread between them to be drawn past.
             var laid = Set<Int>()
             for (carry, thread) in taken where !laid.contains(thread) {
-                guard let face = byNumber[carry.toFace], var threads = faces[carry.toFace] else { return nil }
+                guard let face = byName[carry.toFace], var threads = faces[carry.toFace] else { return nil }
                 let together = taken.filter {
                     !laid.contains($0.thread) && $0.carry.toFace == carry.toFace
                         && (threads.isEmpty || Self.together($0.carry.spot, carry.spot))
@@ -621,7 +621,7 @@ struct BraidBookWorking: Equatable, Sendable {
             // The threads of a face whose middle is kept open, back in its places.
             var adjustments = [Move]()
             for face in hands.faces where face.openInTheMiddle > 0 {
-                guard let threads = faces[face.number], threads.count == face.places.count else { return nil }
+                guard let threads = faces[face.name], threads.count == face.places.count else { return nil }
                 for (thread, seat) in zip(threads, homeSeats(face, count: threads.count)) {
                     guard let from = seats[thread] else { return nil }
                     seats[thread] = seat
@@ -631,13 +631,13 @@ struct BraidBookWorking: Equatable, Sendable {
                 }
             }
             let after = seats
-            let islands = hands.faces.compactMap { faces[$0.number] }.filter { !$0.isEmpty }
+            let islands = hands.faces.compactMap { faces[$0.name] }.filter { !$0.isEmpty }
             let endsADan = index == hands.hands.count - 1
             var setting: [Int: Seat]?
             if endsADan {
                 var back = [Int: Seat]()
                 for face in hands.faces {
-                    guard let threads = faces[face.number], threads.count == face.places.count else { return nil }
+                    guard let threads = faces[face.name], threads.count == face.places.count else { return nil }
                     for (thread, seat) in zip(threads, homeSeats(face, count: threads.count)) { back[thread] = seat }
                 }
                 if back != seats { setting = back }

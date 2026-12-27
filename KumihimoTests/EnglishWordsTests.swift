@@ -106,6 +106,14 @@ struct EnglishWordsTests {
             "Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1",
             "Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot",
         ]),
+        ("yatsu-tsukushi-8", [
+            "Move the North thread to South, and the South thread to North (clockwise, at the same time)",
+            "Move the West thread to East, and the East thread to West (counterclockwise, at the same time)",
+            "Move the North thread to South, and the South thread to North (clockwise, at the same time)",
+            "Move the West thread to East, and the East thread to West (counterclockwise, at the same time)",
+            "Move the Northwest thread to Southeast, and the Southeast thread to Northwest (clockwise, at the same time)",
+            "Move the Southwest thread to Northeast, and the Northeast thread to Southwest (counterclockwise, at the same time)",
+        ]),
         ("edo-genji-12", [
             "Move the leftmost and rightmost South threads to the center of North (left hand, right hand)",
             "Move the leftmost and rightmost North threads to the left and right ends of South (left hand, right hand)",

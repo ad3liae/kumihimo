@@ -83,9 +83,19 @@ struct BraidStandHands: Equatable, Sendable {
         case end(End)
     }
 
+    /// **Where a thread stands, as the book names it**: a face by its number, 1面 …, or the
+    /// border between two (Task 133, 鎖つなぎ組's 「1・2面の境界上」), which has no number of its
+    /// own and no sign on the stand.
+    enum Name: Hashable, Sendable, ExpressibleByIntegerLiteral {
+        case face(Int)
+        case border(Int, Int)
+
+        init(integerLiteral number: Int) { self = .face(number) }
+    }
+
     struct Face: Equatable, Sendable {
-        /// The book's number for it: 1面 …
-        let number: Int
+        /// The book's name for it: 1面 …
+        let name: Name
         /// Its middle, in turns clockwise from the top.
         let turn: Double
         /// The stand's places on it at the start, clockwise. None on a face the book sets no
@@ -100,11 +110,20 @@ struct BraidStandHands: Equatable, Sendable {
         let openInTheMiddle: Int
 
         init(number: Int, turn: Double, places: [Int], clockwiseFirst: End, openInTheMiddle: Int = 0) {
-            self.number = number
+            name = .face(number)
             self.turn = turn
             self.places = places
             self.clockwiseFirst = clockwiseFirst
             self.openInTheMiddle = openInTheMiddle
+        }
+
+        /// **The border of two faces, one thread on it** (Task 133). It has no ends to tell apart.
+        init(borderOf one: Int, and other: Int, turn: Double, place: Int) {
+            name = .border(one, other)
+            self.turn = turn
+            places = [place]
+            clockwiseFirst = .left
+            openInTheMiddle = 0
         }
     }
 
@@ -113,15 +132,15 @@ struct BraidStandHands: Equatable, Sendable {
     /// its middle one (`isTheMiddle`) — and laid on `toFace` at `spot`.
     struct Carry: Equatable, Sendable {
         let hand: Hand
-        let face: Int
+        let face: Name
         let end: End?
         let fromTheEnd: Int
         /// 「中央の糸」 of an odd number on the face (Task 102).
         let isTheMiddle: Bool
-        let toFace: Int
+        let toFace: Name
         let spot: Spot
 
-        init(hand: Hand, face: Int, end: End?, fromTheEnd: Int = 0, toFace: Int, spot: Spot) {
+        init(hand: Hand, face: Name, end: End?, fromTheEnd: Int = 0, toFace: Name, spot: Spot) {
             self.hand = hand
             self.face = face
             self.end = end
@@ -132,7 +151,7 @@ struct BraidStandHands: Equatable, Sendable {
         }
 
         /// 「2面の中央の糸」: the middle one of the face's three.
-        init(hand: Hand, middleOf face: Int, toFace: Int, spot: Spot) {
+        init(hand: Hand, middleOf face: Name, toFace: Name, spot: Spot) {
             self.hand = hand
             self.face = face
             end = nil
