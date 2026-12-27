@@ -88,6 +88,7 @@
 | 江戸八つ | Edo Yatsu | Edo 8-strand |
 | 八つ瀬 | Yatsuse | Flat 8-strand |
 | 唐八つ | Kara Yatsu | Thick flat 8-strand |
+| 変わり唐八つ | Kawari Kara Yatsu | Kara variant 8-strand |
 | 鎖つなぎ | Kusari Tsunagi | Chain 8-strand |
 | 八つ土筆 | Yatsu Tsukushi | Horsetail 8-strand |
 | 江戸源氏 | Edo Genji | Thick flat 12-strand |
@@ -267,6 +268,10 @@ Task 125 で足した。7手が1段で、手の後に「位置をそろえる」
 | Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6 | 場所3の糸を右回りに場所5へ、場所8の糸を左回りに場所6へ |
 | Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1 | 場所4の糸を左回りに場所2へ、場所7の糸を右回りに場所1へ |
 | Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot | 場所2と場所6の糸を右回りに、場所1と場所5の糸を左回りに1つ寄せる |
+
+#### Kawari Kara Yatsu（変わり唐八つ）
+
+Task 134 で足した。7手が1段で、文は唐八つの7つと同じ。**5手目と6手目の順だけが逆**（5手目が場所4と7の糸、6手目が場所3と8の糸）。
 
 #### Kusari Tsunagi（鎖つなぎ）
 
