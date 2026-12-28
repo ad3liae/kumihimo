@@ -197,7 +197,7 @@ struct YatsuKongoTests {
         #expect(BraidPresetCatalog.availablePresets(threadCount: 8)
                 == [BraidPresetCatalog.yatsuKongoS, BraidPresetCatalog.yatsuKongoZ,
                     BraidPresetCatalog.yatsuKongoGaeshi, BraidPresetCatalog.kakuYatsu, BraidPresetCatalog.edoYatsu,
-                    BraidPresetCatalog.yatsuse, BraidPresetCatalog.karaYatsu,
+                    BraidPresetCatalog.yatsuse, BraidPresetCatalog.karaYatsu, BraidPresetCatalog.kawariKaraYatsu,
                     BraidPresetCatalog.kusariTsunagi, BraidPresetCatalog.yatsuTsukushi])
     }
 

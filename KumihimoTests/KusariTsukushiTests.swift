@@ -200,7 +200,7 @@ struct KusariTsukushiTests {
     }
 
     @Test func theyComeAfterTheOtherBraidsOfEight() {
-        #expect(BraidPresetCatalog.availablePresets(threadCount: 8).suffix(3).map(\.displayName) == ["唐八つ", "鎖つなぎ", "八つ土筆"])
+        #expect(BraidPresetCatalog.availablePresets(threadCount: 8).suffix(2).map(\.displayName) == ["鎖つなぎ", "八つ土筆"])
         for (preset, id, pages) in [
             (BraidPresetCatalog.kusariTsunagi, BraidPresetID.kusariTsunagi8, "54–55"),
             (BraidPresetCatalog.yatsuTsukushi, .yatsuTsukushi8, "56–57"),

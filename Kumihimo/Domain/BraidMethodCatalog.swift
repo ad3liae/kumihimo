@@ -1285,6 +1285,67 @@ enum BraidMethodCatalog {
         handsADan: 7
     )
 
+    // MARK: - Kawari-kara-yatsu (Task 134)
+
+    /// **変わり唐八つ組, the textbook's p.62–63**: 唐八つ組's seven figures from the same
+    /// starting slits, **with its fifth and sixth the other way about**.
+    ///
+    /// | figure | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+    /// | --- | --- | --- | --- | --- | --- | --- | --- |
+    /// | slit | 4→14 | 5→27 | 20→30 | 21→11 | 13→5, 28→4 | 12→20, 29→21 | 11→12, 14→13, 30→29, 27→28 |
+    ///
+    /// Every thread goes where 唐八つ組's does, and the same way round. What differs is which
+    /// of two neighbours passes over the other, 3 or 4 of the east pair and 7 or 8 of the
+    /// west one: here 4 and 7, whose turn is first, pass over the two still in their slits.
+    /// **It is another cord** (`Scripts/task134/wound.py`), and its two faces are not alike
+    /// (`docs/tasks/134-kawari-kara-yatsu-from-silks.md`).
+    ///
+    /// **【3】 before 【4】 matters**, though the book allows either (p.63), as in 唐八つ組.
+    static let kawariKaraYatsuDisk: BraidDiskNotation = {
+        let figures: [[(Int, Int)]] = [
+            [(4, 14)], [(5, 27)], [(20, 30)], [(21, 11)],
+            [(13, 5), (28, 4)], [(12, 20), (29, 21)], [(11, 12), (14, 13), (30, 29), (27, 28)],
+        ]
+        // The book's slit -> the stand's notch.
+        let notches = [4: 1, 5: 5, 11: 8, 12: 9, 13: 13, 14: 14, 20: 17, 21: 21, 27: 24, 28: 25, 29: 29, 30: 30]
+        let moves = figures.joined().compactMap { move in
+            notches[move.0].flatMap { from in notches[move.1].map { BraidMove(from: from, to: $0) } }
+        }
+        return BraidDiskNotation(
+            source: "the textbook p.62-63 (変わり唐八つ組), its seven printed figures",
+            notchCount: BookDiskKongo.standNotchCount(places: 8),
+            standPositionByRestingNotch: diskRestingNotchesForEight,
+            moves: moves,
+            threadsPerStep: 1,
+            bookSteps: figures.map { figure in
+                BraidBookStep(moves: figure.map { BraidMove(from: $0.0, to: $0.1) }, isAHand: true)
+            }
+        )
+    }()
+
+    /// **The colours of the textbook's starting figure** (p.62 「組みはじめ」), measured
+    /// (`Scripts/task134/choose_colouring.py`): 唐八つ組's own two in the same places, the
+    /// north and the south pairs salmon (0.96, 0.69, 0.62), 504 ピーチ (ΔE 8.0), the east and
+    /// the west ones violet (0.58, 0.44, 0.66), 511 紫 (13.0). The photograph above the figure
+    /// is braided so.
+    static let kawariKaraYatsu8Colouring = karaYatsu8Colouring
+
+    /// **The measured values are empty**, as 唐八つ組's are: the solid is the solved shape
+    /// (`Scripts/task134/export/`), whose thread numbers are these places.
+    static let kawariKaraYatsu8Recipe = BraidRecipe(
+        id: "kawari-kara-yatsu-8",
+        name: String(localized: "braid.kawari-kara-yatsu-8.fullName"),
+        source: BraidSource(book: .textbook, pages: 62...63),
+        notation: kawariKaraYatsuDisk,
+        colouring: kawariKaraYatsu8Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: BraidStartingSlits(
+            notchCount: BookDiskKongo.notchCount, placeOneOnward: karaYatsuStartingSlits
+        ),
+        // p.63 「1段目終了」 after seven figures.
+        handsADan: 7
+    )
+
     // MARK: - Edo-genji (Task 126)
 
     /// Twelve of book C's sixteen resting notches (`diskRestingNotches`): its north and its
@@ -1929,7 +1990,7 @@ enum BraidMethodCatalog {
     static let recipes: [BraidRecipe] = [
         maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
-        karaYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
+        karaYatsu8Recipe, kawariKaraYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
         edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
         juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe,
         jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe, naiki16Recipe,

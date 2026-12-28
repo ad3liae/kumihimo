@@ -94,6 +94,7 @@ extension BraidPresetID {
     static let edoYatsu8 = BraidPresetID(rawValue: "edo-yatsu-8")
     static let yatsuse8 = BraidPresetID(rawValue: "yatsuse-8")
     static let karaYatsu8 = BraidPresetID(rawValue: "kara-yatsu-8")
+    static let kawariKaraYatsu8 = BraidPresetID(rawValue: "kawari-kara-yatsu-8")
     static let kusariTsunagi8 = BraidPresetID(rawValue: "kusari-tsunagi-8")
     static let yatsuTsukushi8 = BraidPresetID(rawValue: "yatsu-tsukushi-8")
     static let edoGenji12 = BraidPresetID(rawValue: "edo-genji-12")
@@ -268,6 +269,20 @@ enum BraidPresetCatalog {
         crossSectionProfile: .flat(widthToThicknessRatio: 1.73),
         verificationLevel: .movementRules,
         prototypeNotice: notice(pages: String(localized: "braid.kara-yatsu-8.pages"))
+    )
+
+    /// 変わり唐八つ組 (Task 134): 唐八つ組 with its fifth and sixth hands the other way about.
+    /// **`.flat`**: a cut across the solved shape is 4.76 D by 3.09 D, a little
+    /// thicker than 唐八つ組's. Its silks are all pulled alike.
+    static let kawariKaraYatsu = BraidPreset(
+        id: .kawariKaraYatsu8,
+        savedName: "変わり唐八つ",
+        displayName: String(localized: "braid.kawari-kara-yatsu-8.name"),
+        gloss: gloss(String(localized: "braid.kawari-kara-yatsu-8.gloss")),
+        supportedThreadCounts: [8],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.54),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(pages: String(localized: "braid.kawari-kara-yatsu-8.pages"))
     )
 
     /// 鎖つなぎ組 (Task 133), which the textbook recommends to someone working a round stand for
@@ -456,7 +471,7 @@ enum BraidPresetCatalog {
 
     static let presets = [
         maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
-        yatsuse, karaYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
+        yatsuse, karaYatsu, kawariKaraYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
         juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoNejiriZ, jurokuKongoNejiriS,
         naiki,
     ]

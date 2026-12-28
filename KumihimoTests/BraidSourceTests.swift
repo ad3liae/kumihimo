@@ -18,6 +18,7 @@ struct BraidSourceTests {
         "edo-yatsu-8": 64...65,
         "yatsuse-8": 66...67,
         "kara-yatsu-8": 60...61,
+        "kawari-kara-yatsu-8": 62...63,
         "kusari-tsunagi-8": 54...55,
         "yatsu-tsukushi-8": 56...57,
         "edo-genji-12": 74...75,
