@@ -32,7 +32,7 @@ struct BraidSourceTests {
         "jyuroku-kongo-nejiri-s-16": 89...89,
     ]
     /// The recipe book's, for those whose hands are its own.
-    private static let recipeBookPages: [String: ClosedRange<Int>] = ["hirakara-16": 67...67, "naiki-16": 68...69]
+    private static let recipeBookPages: [String: ClosedRange<Int>] = ["marukara-16": 66...66, "hirakara-16": 67...67, "naiki-16": 68...69]
 
     /// The names this repository has called the books by, never shown.
     private static let internalNames = ["bookA", "bookC", "book A", "book C", "組ひもディスクの本", "レシピ本"]

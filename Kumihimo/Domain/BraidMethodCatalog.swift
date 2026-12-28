@@ -1987,7 +1987,55 @@ enum BraidMethodCatalog {
         handsADan: 8
     )
 
-    // MARK: - Hirakara (Task 135)
+    // MARK: - Marukara and hirakara (Tasks 135 and 136)
+
+    /// The recipe book's fifth figure of both, 「組みやすい位置に置き直す」: every thread back to the
+    /// four places of its face, in the order it stands there.
+    private static let sixteenKaraSetBack = [
+        (1, 2), (32, 1), (6, 5), (7, 6),
+        (9, 10), (8, 9), (14, 13), (15, 14),
+        (17, 18), (16, 17), (22, 21), (23, 22),
+        (25, 26), (24, 25), (30, 29), (31, 30),
+    ]
+
+    /// **丸唐組, the recipe book's p.66, set down in book C's disk notation**: four hands a dan,
+    /// two threads each, over against each other. 「時計回りと反時計回りに2本飛ばして組みます」: the
+    /// second thread of every face goes clockwise over the two before it, 【1】 and 【2】, and the
+    /// third back the other way, 【3】 and 【4】.
+    ///
+    /// **The two threads of a hand never meet**, so a hand is one instant. The braid is its own
+    /// mirror: there is no S and Z of it (`docs/tasks/135-maru-hira-kara-from-silks.md`).
+    static let marukaraDisk = disk("the recipe book p.66, its four figures set down in book C's disk notation", [
+        (2, 8), (18, 24),      // 1: 1面の左から2番目 → 4面の奥、3面の右から2番目 → 2面の手前
+        (10, 16), (26, 32),    // 2: 4面の5本の中央 → 3面の右端、2面の5本の中央 → 1面の左端
+        (5, 31), (21, 15),     // 3: 1面の右から2番目 → 2面の奥、3面の左から2番目 → 4面の手前
+        (13, 7), (29, 23),     // 4: 4面の5本の中央 → 1面の右端、2面の5本の中央 → 3面の左端
+    ] + sixteenKaraSetBack, stepReading: .oneStepAnInstant)
+
+    /// **The hands as the recipe book's figures draw them** (p.66), for the step animation: two
+    /// threads at once round the rim, 時計回り in 【1】 and 【2】, 反時計回り in 【3】 and 【4】. Its
+    /// faces have no numbers there; they are 十六丸源氏組's here. Threads are counted as they stand
+    /// when the hand takes them, the one just laid with them.
+    ///
+    /// **The book marks both hands of 【3】 左**, and one hand is a misprint: every other figure
+    /// has a thread in each hand. 3面's is taken for the right hand's, which is on its side.
+    static let marukara16StandHands = BraidStandHands(
+        faces: textbookRoundStandFaces,
+        hands: [
+            // 1: 1面の左から2番目の糸を右手で4面の奥へ、3面の右から2番目の糸を左手で2面の手前へ。
+            .init([.init(hand: .right, face: 1, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.far)),
+                   .init(hand: .left, face: 3, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.near))], way: .clockwise),
+            // 2: 4面の5本の中央の糸を右手で3面の右端へ、2面の中央の糸を左手で1面の左端へ。
+            .init([.init(hand: .right, middleOf: 4, toFace: 3, spot: .end(.right)),
+                   .init(hand: .left, middleOf: 2, toFace: 1, spot: .end(.left))], way: .clockwise),
+            // 3: 1面の右から2番目の糸を左手で2面の奥へ、3面の左から2番目の糸を右手で4面の手前へ。
+            .init([.init(hand: .left, face: 1, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.far)),
+                   .init(hand: .right, face: 3, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.near))], way: .anticlockwise),
+            // 4: 4面の5本の中央の糸を右手で1面の右端へ、2面の中央の糸を左手で3面の左端へ。
+            .init([.init(hand: .right, middleOf: 4, toFace: 1, spot: .end(.right)),
+                   .init(hand: .left, middleOf: 2, toFace: 3, spot: .end(.left))], way: .anticlockwise),
+        ]
+    )
 
     /// **平唐組, the recipe book's p.67, set down in book C's disk notation**: 十二平唐組's four
     /// hands with sixteen threads, two more on 4面 and on 2面.
@@ -2005,12 +2053,7 @@ enum BraidMethodCatalog {
         (18, 31), (21, 8),     // 2: 3面の右から2番目 → 2面の奥、その上を、左から2番目 → 4面の奥
         (26, 32), (13, 7),     // 3: 2面の手前から3番目 → 1面の左端、4面の手前から3番目 → 1面の右端
         (29, 23), (10, 16),    // 4: 2面の奥から3番目 → 3面の左端、4面の奥から3番目 → 3面の右端
-        // 5: 「組みやすい位置に置き直す」: every thread back to the four places of its face.
-        (1, 2), (32, 1), (6, 5), (7, 6),
-        (9, 10), (8, 9), (14, 13), (15, 14),
-        (17, 18), (16, 17), (22, 21), (23, 22),
-        (25, 26), (24, 25), (30, 29), (31, 30),
-    ])
+    ] + sixteenKaraSetBack)
 
     /// **The hands as the recipe book's figures draw them** (p.67), for the step animation: the
     /// thread that goes under is carried first, as the book numbers them, and the other over it
@@ -2040,6 +2083,9 @@ enum BraidMethodCatalog {
     /// CIEDE2000 (`Scripts/task135/choose_colouring.py`), on the side of the cord the light falls on:
     /// the yellow (0.79, 0.70, 0.39) 503 マスタード (ΔE 9.6), the blue (0.46, 0.69, 0.76) 512 水色 (9.8).
     ///
+    /// **The same two colours on 丸唐組** (p.66), to be held side by side: its own cord on that
+    /// photograph reads (0.83, 0.72, 0.44) and (0.49, 0.71, 0.77), nearest the same two (ΔE 10.3, 8.5).
+    ///
     /// The threads go round in two loops of eight, each of one colour: on each broad face the one
     /// down the middle and the other at the edges.
     static let hirakara16Colouring = byPlace(stand16, [
@@ -2049,6 +2095,28 @@ enum BraidMethodCatalog {
         karaYellow, karaYellow, karaBlue, karaBlue,        // 2面 手前から奥
         karaYellow, karaYellow,                            // 1面 左の2本
     ])
+
+    /// 丸唐組's colouring b (p.66): on every face yellow, two blue, yellow, and the cord's colour
+    /// changes dan by dan.
+    static let marukara16Colouring = byPlace(stand16, [
+        karaBlue, karaYellow,                              // 1面 右の2本（左の2本は終わり）
+        karaYellow, karaBlue, karaBlue, karaYellow,        // 4面 奥から手前
+        karaYellow, karaBlue, karaBlue, karaYellow,        // 3面 右から左
+        karaYellow, karaBlue, karaBlue, karaYellow,        // 2面 手前から奥
+        karaYellow, karaBlue,                              // 1面 左の2本
+    ])
+
+    /// **The measured values are empty**, as 平唐組's are. The solid is the solved shape held round
+    /// from all sides (`Scripts/task136/export/`), whose thread numbers are these places.
+    static let marukara16Recipe = BraidRecipe(
+        id: "marukara-16",
+        name: String(localized: "braid.marukara-16.fullName"),
+        source: BraidSource(book: .recipeBook, page: 66),
+        notation: marukaraDisk,
+        colouring: marukara16Colouring,
+        shape: BraidShapeValues(),
+        standHands: marukara16StandHands
+    )
 
     /// **The measured values are empty**, as 十二平唐組's are: the solid is the solved shape
     /// (`Scripts/task135/export/`), whose thread numbers are these places.
@@ -2063,7 +2131,7 @@ enum BraidMethodCatalog {
     )
 
     static let recipes: [BraidRecipe] = [
-        maruGenji16Recipe, hiraGenji16Recipe, hirakara16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
+        maruGenji16Recipe, hiraGenji16Recipe, marukara16Recipe, hirakara16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, kawariKaraYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
         edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,

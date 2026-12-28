@@ -137,7 +137,7 @@ struct JurokuKongoNejiriTests {
     /// own name for the braid is nowhere on the screen (the author, 2026-12-16).
     @Test func theNameIsTheRecipeBooksAndBothBooksAreCited() throws {
         #expect(BraidPresetCatalog.availablePresets(threadCount: 16).map(\.displayName)
-                == ["丸源氏", "平源氏", "平唐", "十六金剛S", "十六金剛Z", "十六金剛ねじりZ", "十六金剛ねじりS", "内記"])
+                == ["丸源氏", "平源氏", "丸唐", "平唐", "十六金剛S", "十六金剛Z", "十六金剛ねじりZ", "十六金剛ねじりS", "内記"])
         for preset in [BraidPresetCatalog.jurokuKongoNejiriZ, BraidPresetCatalog.jurokuKongoNejiriS] {
             let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
             #expect(recipe.name.hasPrefix("十六金剛ねじり組"))
@@ -151,8 +151,8 @@ struct JurokuKongoNejiriTests {
     /// **The notice says what this braid's solid was solved for** (Task 110, the
     /// reviewer's words): the crossing threads pulled half as hard. Every other
     /// braid's silks were pulled alike, and their notices say the plain sum — but
-    /// 江戸源氏組's, by its book's weights (Task 126, `EdoGenjiTests`), and 内記組's, a tube
-    /// pressed flat (Task 131, `NaikiTests`).
+    /// 江戸源氏組's, by its book's weights (Task 126, `EdoGenjiTests`), 内記組's, a tube
+    /// pressed flat (Task 131, `NaikiTests`), and 丸唐組's, held round (Task 136, `MarukaraTests`).
     @Test func onlyThisBraidsNoticeSaysTheCrossingThreadsWerePulledHalf() {
         let half = "立体は、横の糸を他の糸の半分の力で引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
         let alike = "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
@@ -160,7 +160,8 @@ struct JurokuKongoNejiriTests {
                 == "手順は『かわいい組ひもの教科書』p.88から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
         #expect(BraidPresetCatalog.jurokuKongoNejiriS.prototypeNotice
                 == "手順は『かわいい組ひもの教科書』p.89から。名前は『うつくしい組ひもと小物のレシピ』p.65から。" + half)
-        let pulledApart = [Self.z.id, Self.s.id, BraidPresetID.edoGenji12.rawValue, BraidPresetID.naiki16.rawValue]
+        let pulledApart = [Self.z.id, Self.s.id, BraidPresetID.edoGenji12.rawValue, BraidPresetID.naiki16.rawValue,
+                           BraidPresetID.marukara16.rawValue]
         let others = BraidPresetCatalog.presets.filter { !pulledApart.contains($0.id.rawValue) }
         #expect(others.count == 20)
         for preset in others {

@@ -193,7 +193,8 @@ struct BraidSilkMeshTests {
     /// square, for the like reason; 綾杉組, Task 128 追補1: the corner between 1面 and 4面,
     /// as the book photographs it; 鎖つなぎ組 and 八つ土筆組, Task 133: the pink line, 1面 of the
     /// one and the border of 4面 and 1面 of the other, as the book photographs them; 変わり唐八つ組,
-    /// Task 134: of its two broad faces, which are not alike, the one the book photographs); every
+    /// Task 134: of its two broad faces, which are not alike, the one the book photographs; 丸唐組,
+    /// Task 136: the side whose colours lie as on the book's photograph); every
     /// braid is as thick as the others, by the area across.
     @Test(arguments: ids)
     func aBraidStandsWithItsFrontToTheCamera(id: String) throws {
@@ -209,10 +210,10 @@ struct BraidSilkMeshTests {
             "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16", "naiki-16", "hirakara-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
-        let chosen = [
+        let chosen: [String: Double] = [
             "yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4,
             "kawari-kara-yatsu-8": 3 * .pi / 2, "kusari-tsunagi-8": .pi / 2, "yatsu-tsukushi-8": .pi / 4,
-            "hirakara-16": 3 * .pi / 2,
+            "hirakara-16": 3 * .pi / 2, "marukara-16": 172 * .pi / 180,
         ]
         let expected = chosen[id] ?? rule
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
