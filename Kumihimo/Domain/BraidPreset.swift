@@ -107,6 +107,7 @@ extension BraidPresetID {
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
     static let naiki16 = BraidPresetID(rawValue: "naiki-16")
+    static let hirakara16 = BraidPresetID(rawValue: "hirakara-16")
 }
 
 enum BraidPresetCatalog {
@@ -469,8 +470,21 @@ enum BraidPresetCatalog {
         )
     )
 
+    /// 平唐組 (Task 135), whose steps are the recipe book's: 「断面が長方形のひも」. **`.flat`**: a cut
+    /// across the solved shape is 6.56 D by 3.64 D.
+    static let hirakara = BraidPreset(
+        id: .hirakara16,
+        savedName: "平唐",
+        displayName: String(localized: "braid.hirakara-16.name"),
+        gloss: gloss(String(localized: "braid.hirakara-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .flat(widthToThicknessRatio: 1.80),
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(in: .recipeBook, pages: String(localized: "braid.hirakara-16.pages"))
+    )
+
     static let presets = [
-        maruGenji, hiraGenji, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
+        maruGenji, hiraGenji, hirakara, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         yatsuse, karaYatsu, kawariKaraYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
         juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoNejiriZ, jurokuKongoNejiriS,
         naiki,

@@ -206,12 +206,13 @@ struct BraidSilkMeshTests {
         let towards = Double.pi / 2 - Double(layout.frontTurn)
         let flat = [
             "hira-genji-16", "yatsuse-8", "kara-yatsu-8", "kawari-kara-yatsu-8", "edo-genji-12", "juni-hirakara-12",
-            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16", "naiki-16",
+            "jyuroku-kongo-nejiri-16", "jyuroku-kongo-nejiri-s-16", "naiki-16", "hirakara-16",
         ]
         let rule = flat.contains(id) ? outline.narrowestAngle : outline.widestAngle
         let chosen = [
             "yatsu-kongo-gaeshi-8": outline.widestAngle + 20 * .pi / 180, "edo-genji-12": .pi / 2, "ayasugi-12": .pi / 4,
             "kawari-kara-yatsu-8": 3 * .pi / 2, "kusari-tsunagi-8": .pi / 2, "yatsu-tsukushi-8": .pi / 4,
+            "hirakara-16": 3 * .pi / 2,
         ]
         let expected = chosen[id] ?? rule
         #expect(abs((towards - expected).remainder(dividingBy: 2 * .pi)) < 1e-4)
