@@ -1441,6 +1441,77 @@
         }
       }
     },
+    "braid.marukara-16.fullName" : {
+      "comment" : "The braid's whole name, read aloud with its 3D view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marukara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸唐組"
+          }
+        }
+      }
+    },
+    "braid.marukara-16.gloss" : {
+      "comment" : "What the romanized name means, under it. Empty in Japanese, whose name says it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round Kara 16-strand"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
+    },
+    "braid.marukara-16.name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marukara"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丸唐"
+          }
+        }
+      }
+    },
+    "braid.marukara-16.pages" : {
+      "comment" : "Where the recipe book prints the steps.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. 66"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p.66"
+          }
+        }
+      }
+    },
     "braid.naiki-16.fullName" : {
       "comment" : "The braid's whole name, read aloud with its 3D view.",
       "extractionState" : "manual",
@@ -4492,6 +4563,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立体は、1面と3面の糸を2面と4面の糸の4.5倍の太さにし、240gと100gのおもりで引いたときに、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+          }
+        }
+      }
+    },
+    "notice.solid.heldRound" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 3D shape is this braid held round from all sides. It is calculated: it is the one that takes the least length of silk when held round. A real braid may be tighter or looser."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立体は、まわりから丸く押さえたときの形です。丸く押さえた中で、絹糸の長さが最も短くなる形を計算で解いたものです。締め具合は実物と違うことがあります。"
           }
         }
       }

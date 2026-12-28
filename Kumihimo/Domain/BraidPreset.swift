@@ -107,6 +107,7 @@ extension BraidPresetID {
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
     static let naiki16 = BraidPresetID(rawValue: "naiki-16")
+    static let marukara16 = BraidPresetID(rawValue: "marukara-16")
     static let hirakara16 = BraidPresetID(rawValue: "hirakara-16")
 }
 
@@ -470,6 +471,24 @@ enum BraidPresetCatalog {
         )
     )
 
+    /// 丸唐組 (Tasks 135 and 136), whose steps are the recipe book's. **`.round`**, as its name calls
+    /// it. The threads' pull alone leaves it a flat shape or a three-cornered one, as it was begun;
+    /// the cord of the book's photograph looks round, and the solid is the shape held round from
+    /// all sides (the author's choice). The notice says so.
+    static let marukara = BraidPreset(
+        id: .marukara16,
+        savedName: "丸唐",
+        displayName: String(localized: "braid.marukara-16.name"),
+        gloss: gloss(String(localized: "braid.marukara-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(
+            in: .recipeBook, pages: String(localized: "braid.marukara-16.pages"),
+            solid: String(localized: "notice.solid.heldRound")
+        )
+    )
+
     /// 平唐組 (Task 135), whose steps are the recipe book's: 「断面が長方形のひも」. **`.flat`**: a cut
     /// across the solved shape is 6.56 D by 3.64 D.
     static let hirakara = BraidPreset(
@@ -484,7 +503,7 @@ enum BraidPresetCatalog {
     )
 
     static let presets = [
-        maruGenji, hiraGenji, hirakara, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
+        maruGenji, hiraGenji, marukara, hirakara, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         yatsuse, karaYatsu, kawariKaraYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
         juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoNejiriZ, jurokuKongoNejiriS,
         naiki,

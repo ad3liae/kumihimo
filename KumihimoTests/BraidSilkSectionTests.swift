@@ -56,6 +56,7 @@ struct BraidSilkSectionTests {
         Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "naiki-16", silksByThread: even(16, 10), points: 5_537, homeAfter: 8),
+        Expected(id: "marukara-16", silksByThread: even(16, 10), points: 3_744, homeAfter: 8),
         Expected(id: "hirakara-16", silksByThread: even(16, 10), points: 4_097, homeAfter: 8),
     ]
 
@@ -72,6 +73,7 @@ struct BraidSilkSectionTests {
         "Scripts/task125/export", "Scripts/task126/export", "Scripts/task127/export",
         "Scripts/task128/export", "Scripts/task129/export", "Scripts/task130/export",
         "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export", "Scripts/task135/export",
+        "Scripts/task136/export",
     ]
 
     // MARK: The files

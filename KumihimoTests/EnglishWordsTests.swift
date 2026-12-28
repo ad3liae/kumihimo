@@ -151,6 +151,12 @@ struct EnglishWordsTests {
             "Move the thread at 5 counterclockwise to the spot beside 14, and the thread at 13 counterclockwise to the spot beside 6",
             "Move the thread at 3 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 4",
         ]),
+        ("marukara-16", [
+            "Move the second-from-left North thread to the far end of East, and the second-from-right South thread to the near end of West (clockwise, at the same time)",
+            "Move the middle East thread to the right end of South, and the middle West thread to the left end of North (clockwise, at the same time)",
+            "Move the second-from-right North thread to the far end of West, and the second-from-left South thread to the near end of East (counterclockwise, at the same time)",
+            "Move the middle East thread to the right end of North, and the middle West thread to the left end of South (counterclockwise, at the same time)",
+        ]),
         ("hirakara-16", [
             "Move the second-from-left North thread to the near end of East, and the second-from-right North thread to the near end of West (right hand, left hand; left hand on top)",
             "Move the second-from-right South thread to the far end of West, and the second-from-left South thread to the far end of East (left hand, right hand; right hand on top)",
