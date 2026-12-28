@@ -70,7 +70,7 @@ Task 135 で、丸唐組は張力だけでは丸くならず、ほとんど同�
 
 ## 結果（worker）
 
-**状態（2026-12-29、Claude Code。枝 `claude/task-136-marukara-round`）: 段階1の線をすべて越え、丸唐組をアプリに載せた。** 審査前。push も PR もしていない。
+**状態（2026-12-29、Claude Code。枝 `claude/task-136-marukara-round`）: 段階1の線をすべて越え、丸唐組をアプリに載せた。** 審査前。
 道具と作り直し方は `Scripts/task136/README.md`。絵は `.build/task136/peek/`（git の外）。長さの単位 D は糸1本の束の太さ、λ は1段の長さ、H は筒の直径。
 
 **先に見てほしいこと**
