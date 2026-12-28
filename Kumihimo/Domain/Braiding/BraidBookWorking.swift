@@ -656,16 +656,22 @@ struct BraidBookWorking: Equatable, Sendable {
     /// **Where threads laid together on a face are drawn**: evenly between the
     /// two they are laid between — or a step past the one there is, or about the
     /// face's middle, a step apart, on an empty face —, on the rim if they touch none there,
-    /// else as little in towards the middle as parts them.
+    /// else as little in towards the middle as parts them. **A step past an end's thread may
+    /// already be taken by one laid at the next face's end** (Task 135, 十六平唐組's third and
+    /// fourth hands): then they go between the two, not in front of that one on its own spoke.
     private static func lay(
         _ count: Int, between left: Double?, and right: Double?, onFaceAt middleOfFace: Double,
         step: Double, apart: Double, clearOf others: [Seat]
     ) -> [Seat]? {
+        /// Two steps past an end's thread, or the next thread that way if nearer.
+        func reach(_ gaps: [Double]) -> Double {
+            gaps.filter { $0 > 1e-9 && $0 < 2 * step - 1e-9 }.min() ?? 2 * step
+        }
         let from: Double, to: Double
         switch (left, right) {
         case let (l?, r?): from = l; to = l + unit(r - l)
-        case let (l?, nil): from = l; to = l + 2 * step
-        case let (nil, r?): from = r - 2 * step; to = r
+        case let (l?, nil): from = l; to = l + reach(others.map { unit($0.turn - l) })
+        case let (nil, r?): from = r - reach(others.map { unit(r - $0.turn) }); to = r
         case (nil, nil):
             let half = Double(count + 1) / 2 * step
             from = middleOfFace - half; to = middleOfFace + half

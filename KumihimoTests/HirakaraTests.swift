@@ -60,6 +60,22 @@ struct HirakaraTests {
         #expect(try working().hands.map { $0.islands.map(\.count) } == [[2, 5, 4, 5], [2, 6, 2, 6], [4, 5, 2, 5], [4, 4, 4, 4]])
     }
 
+    /// **The last two hands lay a thread at a face's end next to one the second hand or the first
+    /// laid at the next face's end**: the book's 【4】 and 【5】 draw it on its own face's side, between
+    /// that one and its face's own end thread, not in front of either. No other braid does this.
+    @Test func aThreadLaidBesideTheNextFacesStandsOnItsOwnSide() throws {
+        let hands = try working().hands
+        // The thread laid, its face's own end thread, and the one the next face was given before.
+        for (hand, laid, own, next) in [(2, 5, 2, 9), (2, 12, 15, 8), (3, 4, 7, 16), (3, 13, 10, 1)] {
+            let after = hands[hand].after
+            let at = try #require(after[laid]), end = try #require(after[own]), other = try #require(after[next])
+            let toEnd = BraidBookWorking.between(at.turn, end.turn), toOther = BraidBookWorking.between(at.turn, other.turn)
+            #expect(toEnd * toOther < 0, "thread \(laid) stands between")
+            #expect(abs(abs(toEnd) - 0.025) < 1e-9 && abs(abs(toOther) - 0.025) < 1e-9, "thread \(laid), halfway")
+            #expect(end.radius == 1 && other.radius == 1 && at.radius < 1 && at.radius >= 0.9, "thread \(laid)")
+        }
+    }
+
     /// **The two that cross go one after the other, the one on top last**, and its arrow breaks the
     /// lower's; the other hands carry theirs at once.
     @Test func theThreadsThatCrossGoInTurnTheUpperLast() throws {
