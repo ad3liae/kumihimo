@@ -98,6 +98,7 @@
 | 十二金剛Z | Jūni Kongō Z | 12-strand spiral Z |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
+| 平唐 | Hirakara | Flat Kara 16-strand |
 | 十六金剛S | Jūroku Kongō S | 16-strand spiral S |
 | 十六金剛Z | Jūroku Kongō Z | 16-strand spiral Z |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
@@ -406,6 +407,18 @@ Task 128 で足した。1手に2本を同時に回すので、回る向きと「
 | Move the thread at 7 counterclockwise to the spot beside 4, and the thread at 3 clockwise to the spot beside 8 | 場所7の糸を左回りに場所4の隣へ、場所3の糸を右回りに場所8の隣へ |
 | Move the thread at 9 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 10 | 場所9の糸を左回りに場所2の隣へ、場所1の糸を左回りに場所10の隣へ |
 | Move the thread at 11 clockwise to the spot beside 16, and the thread at 15 counterclockwise to the spot beside 12 | 場所11の糸を右回りに場所16の隣へ、場所15の糸を左回りに場所12の隣へ |
+| Line up the threads | 位置をそろえる |
+
+#### Hirakara（平唐）
+
+Task 135 で足した。手順はレシピ本 p.67。文の形は十二平唐と同じで、2面と4面の糸が2本多いので、3手目が「3番目」になる。4手目の「中央」は5本の真ん中。
+
+| 英語 | 日本語 |
+|---|---|
+| Move the second-from-left North thread to the near end of East, and the second-from-right North thread to the near end of West (right hand, left hand; left hand on top) | 1面の左から2番目の糸を4面の手前へ、1面の右から2番目の糸を2面の手前へ（右手・左手、左手が上） |
+| Move the second-from-right South thread to the far end of West, and the second-from-left South thread to the far end of East (left hand, right hand; right hand on top) | 3面の右から2番目の糸を2面の奥へ、3面の左から2番目の糸を4面の奥へ（左手・右手、右手が上） |
+| Move the third-from-near West thread to the left end of North, and the third-from-near East thread to the right end of North (left hand, right hand) | 2面の手前から3番目の糸を1面の左端へ、4面の手前から3番目の糸を1面の右端へ（左手・右手） |
+| Move the middle West thread to the left end of South, and the middle East thread to the right end of South (left hand, right hand) | 2面の中央の糸を3面の左端へ、4面の中央の糸を3面の右端へ（左手・右手） |
 | Line up the threads | 位置をそろえる |
 
 #### Naiki（内記）
