@@ -56,6 +56,7 @@ struct BraidSilkSectionTests {
         Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "naiki-16", silksByThread: even(16, 10), points: 5_537, homeAfter: 8),
+        Expected(id: "hirakara-16", silksByThread: even(16, 10), points: 4_097, homeAfter: 8),
     ]
 
     private static func even(_ threads: Int, _ silks: Int) -> [Int: Int] {
@@ -70,7 +71,7 @@ struct BraidSilkSectionTests {
         "Scripts/task112/export", "Scripts/task123/export", "Scripts/task124/export",
         "Scripts/task125/export", "Scripts/task126/export", "Scripts/task127/export",
         "Scripts/task128/export", "Scripts/task129/export", "Scripts/task130/export",
-        "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export",
+        "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export", "Scripts/task135/export",
     ]
 
     // MARK: The files

@@ -1987,8 +1987,83 @@ enum BraidMethodCatalog {
         handsADan: 8
     )
 
+    // MARK: - Hirakara (Task 135)
+
+    /// **平唐組, the recipe book's p.67, set down in book C's disk notation**: 十二平唐組's four
+    /// hands with sixteen threads, two more on 4面 and on 2面.
+    ///
+    /// **The two threads of 【1】 cross, and those of 【2】**, and which goes over the other makes
+    /// the braid, as in 十二平唐組; this book says which: 「左手の糸が上になる」 in 【1】, 「右手の糸が
+    /// 上になる」 in 【2】. The lower is set down first, each an instant of its own. **【3】 before
+    /// 【4】 matters**: the other way about it is another braid (`Scripts/task135/wound.py`).
+    ///
+    /// The book's own photograph (p.21) shows the mirror of this, as if the other thread went over in
+    /// both; its words and its figures agree with each other and are what is followed
+    /// (`docs/sources.md`).
+    static let hirakaraDisk = disk("the recipe book p.67, its four figures set down in book C's disk notation", [
+        (2, 15), (5, 24),      // 1: 1面の左から2番目 → 4面の手前、その上を、右から2番目 → 2面の手前
+        (18, 31), (21, 8),     // 2: 3面の右から2番目 → 2面の奥、その上を、左から2番目 → 4面の奥
+        (26, 32), (13, 7),     // 3: 2面の手前から3番目 → 1面の左端、4面の手前から3番目 → 1面の右端
+        (29, 23), (10, 16),    // 4: 2面の奥から3番目 → 3面の左端、4面の奥から3番目 → 3面の右端
+        // 5: 「組みやすい位置に置き直す」: every thread back to the four places of its face.
+        (1, 2), (32, 1), (6, 5), (7, 6),
+        (9, 10), (8, 9), (14, 13), (15, 14),
+        (17, 18), (16, 17), (22, 21), (23, 22),
+        (25, 26), (24, 25), (30, 29), (31, 30),
+    ])
+
+    /// **The hands as the recipe book's figures draw them** (p.67), for the step animation: the
+    /// thread that goes under is carried first, as the book numbers them, and the other over it
+    /// (`StandHand.crosses`), as 十二平唐組's.
+    static let hirakara16StandHands = BraidStandHands(
+        faces: textbookRoundStandFaces,
+        hands: [
+            // 1: 1面の左から2番目の糸を右手で4面の手前へ、右から2番目の糸を左手で2面の手前へ。
+            .init([.init(hand: .right, face: 1, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.near)),
+                   .init(hand: .left, face: 1, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.near))], crosses: true),
+            // 2: 3面の右から2番目の糸を左手で2面の奥へ、左から2番目の糸を右手で4面の奥へ。
+            .init([.init(hand: .left, face: 3, end: .right, fromTheEnd: 1, toFace: 2, spot: .end(.far)),
+                   .init(hand: .right, face: 3, end: .left, fromTheEnd: 1, toFace: 4, spot: .end(.far))], crosses: true),
+            // 3: 2面の手前から3番目の糸を左手で1面の左端へ、4面の手前から3番目の糸を右手で1面の右端へ。
+            .init([.init(hand: .left, face: 2, end: .near, fromTheEnd: 2, toFace: 1, spot: .end(.left)),
+                   .init(hand: .right, face: 4, end: .near, fromTheEnd: 2, toFace: 1, spot: .end(.right))]),
+            // 4: 2面の5本の中央の糸を左手で3面の左端へ、4面の中央の糸を右手で3面の右端へ。
+            .init([.init(hand: .left, middleOf: 2, toFace: 3, spot: .end(.left)),
+                   .init(hand: .right, middleOf: 4, toFace: 3, spot: .end(.right))]),
+        ]
+    )
+
+    private static let (karaYellow, karaBlue) = ("amerry-f-503", "amerry-f-512")
+
+    /// **The recipe book's colouring b** (「糸の配色と配置」, p.67), its yellow 105 and its light blue
+    /// 158, measured on its photograph of the cord (p.21) and each set on its nearest of the 30 by
+    /// CIEDE2000 (`Scripts/task135/choose_colouring.py`), on the side of the cord the light falls on:
+    /// the yellow (0.79, 0.70, 0.39) 503 マスタード (ΔE 9.6), the blue (0.46, 0.69, 0.76) 512 水色 (9.8).
+    ///
+    /// The threads go round in two loops of eight, each of one colour: on each broad face the one
+    /// down the middle and the other at the edges.
+    static let hirakara16Colouring = byPlace(stand16, [
+        karaYellow, karaYellow,                            // 1面 右の2本
+        karaBlue, karaBlue, karaYellow, karaYellow,        // 4面 奥から手前
+        karaBlue, karaBlue, karaBlue, karaBlue,            // 3面
+        karaYellow, karaYellow, karaBlue, karaBlue,        // 2面 手前から奥
+        karaYellow, karaYellow,                            // 1面 左の2本
+    ])
+
+    /// **The measured values are empty**, as 十二平唐組's are: the solid is the solved shape
+    /// (`Scripts/task135/export/`), whose thread numbers are these places.
+    static let hirakara16Recipe = BraidRecipe(
+        id: "hirakara-16",
+        name: String(localized: "braid.hirakara-16.fullName"),
+        source: BraidSource(book: .recipeBook, page: 67),
+        notation: hirakaraDisk,
+        colouring: hirakara16Colouring,
+        shape: BraidShapeValues(),
+        standHands: hirakara16StandHands
+    )
+
     static let recipes: [BraidRecipe] = [
-        maruGenji16Recipe, hiraGenji16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
+        maruGenji16Recipe, hiraGenji16Recipe, hirakara16Recipe, yatsuKongoS8Recipe, yatsuKongoZ8Recipe,
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, kawariKaraYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
         edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,

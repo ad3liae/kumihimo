@@ -124,8 +124,9 @@ struct JuniHirakaraTests {
         #expect(hands.map { meet($0.arrows) } == [true, true, false, false])
     }
 
-    /// **No other braid's hands cross**: their arrows and their times are as they were.
-    @Test(arguments: BraidMethodCatalog.recipes.filter { $0.id != "juni-hirakara-12" })
+    /// **No other braid's hands cross**, but 平唐組's (Task 135, `HirakaraTests`): their arrows and
+    /// their times are as they were.
+    @Test(arguments: BraidMethodCatalog.recipes.filter { !["juni-hirakara-12", "hirakara-16"].contains($0.id) })
     func noOtherBraidsHandsCross(recipe: BraidRecipe) throws {
         let stand = try #require(BraidMethodCatalog.stand(for: recipe))
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
