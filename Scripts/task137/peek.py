@@ -3,6 +3,7 @@
     .build/task075/venv/bin/python Scripts/task137/peek.py sides NAME               # one solve from eight sides, the recipe book's colours
     .build/task075/venv/bin/python Scripts/task137/peek.py beside NAME ... [figure]   # the photo over every one of them, each turned to the side that is most like it; `figure`: the textbook's heading of p.46, in its colours
     .build/task075/venv/bin/python Scripts/task137/peek.py close NAME ... [turned]   # two turns enlarged, the photo's and every solve's: whose order of hands is it? `turned`: the photo the other way up
+    .build/task075/venv/bin/python Scripts/task137/peek.py app                        # the photo over the app's 3D and card (`shoot137.sh`'s shots)
 
 天 to the right in all (the photo is turned half round for it, as Task 129's: its S has the colours in the same order as the page's 15). The four colours fill half the circle, so eight sides over
 half a turn show all there is; `best_side` lays the picture along the photo, side by side, and takes the side and the place where the colours agree best (over a round, nothing stretched).
@@ -181,8 +182,25 @@ def close(names: list[str], turned: bool = False, half: float = 1.25) -> str:
     return path
 
 
+def app() -> str:
+    """The app's 3D in the photo's colouring, from the side most like it, laid where it agrees best; then in the sample colouring, and the card."""
+    lk.APP = os.path.join(base.HOME, "shots")
+    ph = photo()
+    shots = [(float(f[6:-4]), lk.app_strip(f, 0.94).rgb) for f in sorted(os.listdir(lk.APP)) if f.startswith("photo-")]
+    got = [(alike(ph, im, 4.0), d, im) for d, im in shots]
+    (v, i, j), d, im = max(got, key=lambda g: g[0][0])
+    pad = np.full((R, max(0, i - j), 3), 255.0)
+    strips = [(PHOTOS["recipe"][1], ph), (f"アプリの 3D、写真に合わせた配色（{d:g}° 回した所、色の合い方 {v:.2f}）", np.concatenate([pad, im[:, max(0, j - i):]], axis=1)),
+              ("アプリの 3D、見本配色（初めの向き）", lk.app_strip("book.png", 0.94).rgb), ("アプリのカード（見本配色）", lk.app_strip("card.png", 0.94).rgb)]
+    print("、".join(f"{q:g}° {g[0]:.2f}" for g, q, _ in got))
+    return stacked(strips, "app-beside.png", 14.0)
+
+
 if __name__ == "__main__":
     np.seterr(all="ignore")
+    if sys.argv[1] == "app":
+        print(app())
+        raise SystemExit
     if sys.argv[1] == "close":
         print(close([a for a in sys.argv[2:] if a != "turned"], "turned" in sys.argv))
         raise SystemExit

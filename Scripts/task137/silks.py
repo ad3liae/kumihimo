@@ -4,6 +4,7 @@
     .build/task075/venv/bin/python Scripts/task137/silks.py solve textbook6 3 [--threads 3]  # laid round the tubes of 3 D, grown, solved
     .build/task075/venv/bin/python Scripts/task137/silks.py rung NAME LAM                    # one more, pressed (or drawn out) from a solve
     .build/task075/venv/bin/python Scripts/task137/silks.py back loose|tight NAME            # Task 111's
+    .build/task075/venv/bin/python Scripts/task137/silks.py round zero|free NAME             # the whole round, no mirror: does it stay, and what does its own turn save?
     .build/task075/venv/bin/python Scripts/task137/silks.py table
 
 **Laying** (`lay`). As Task 096's `least`: a bundle's section is carried along its core without turning about it, and what it is off by when the yarn is home is spread over the way. Here the
@@ -117,10 +118,10 @@ def path_of(tag: str, how: str, lam: float) -> str:
     return os.path.join(one.RUNS, f"silks_{tag}_{how}_lam{lam:g}.npz")
 
 
-def solve(tag: str, how: str, lam: float, sh: fr.Shape, first: fr.Shape, meta: dict, log, limit: float, threads: int, clock: float) -> fr.Shape | None:
+def solve(tag: str, how: str, lam: float, sh: fr.Shape, first: fr.Shape, meta: dict, log, limit: float, threads: int, clock: float, turn: str = "glide") -> fr.Shape | None:
     path = path_of(tag, how, lam)
-    one.use(len(base.YARN_OF), "glide")
-    meta = dict(meta, tag=tag, how=how, turn="glide", way="least", lam=lam, n=N, unit=D, yarn_of=base.YARN_OF, s_max=fr.S_MAX, spring=fr.SPRING, first_p=first.p, first_off=first.off, first_psi=first.psi)
+    one.use(len(base.YARN_OF), turn)
+    meta = dict(meta, tag=tag, how=how, turn=turn, way="least", lam=lam, n=N, unit=D, yarn_of=base.YARN_OF, s_max=fr.S_MAX, spring=fr.SPRING, first_p=first.p, first_off=first.off, first_psi=first.psi)
 
     def keep(shape, rounds, done="running", **more):
         fr.save(path, shape, done=done, rounds=json.dumps(rounds), **meta, **more)
@@ -161,13 +162,25 @@ def on(name: str, how: str, lam: float, log, limit: float, threads: int, unfinis
     return os.path.basename(path_of(tag, how, lam))[:-4] if got is not None else None
 
 
-def back(word: str, name: str, limit: float, threads: int) -> None:
+def back(word: str, name: str, limit: float, threads: int, unfinished: bool = False) -> None:
     lam = float(fr.load(os.path.join(one.RUNS, name + ".npz"))[1]["lam"])
     by = dict(loose=1.25, tight=0.9)[word]
     log = one.logger(f"silks_{word}_{name}")
-    nm = on(name, f"{word}{by:g}", round(lam * by, 4), log, limit, threads)
+    nm = on(name, f"{word}{by:g}", round(lam * by, 4), log, limit, threads, unfinished)
     if nm:
         on(nm, word, lam, log, limit, threads)
+
+
+def round_(name: str, turn: str, limit: float, threads: int) -> None:
+    """The whole round solved on from a solve of half of one, with no mirror to hold it: `turn` "zero" or "free"."""
+    clock = time.perf_counter()
+    half, g = fr.load(os.path.join(one.RUNS, name + ".npz"))
+    first, tag, lam = gl.whole(half), str(g["tag"]), float(g["lam"])
+    log = one.logger(f"silks_round-{turn}_{name}")
+    log(f"--- {time.strftime('%Y-%m-%d %H:%M:%S')} silks {tag}, the whole round of {name}, its turn {turn}, pid {os.getpid()}, {threads} threads")
+    got = solve(tag, f"round-{turn}", lam, first, first, dict(grown="[]", shrink=1.0, above=lam, began=name), log, limit, threads, clock, turn)
+    if got is not None:
+        log(f"  the round's turn {math.degrees(got.psi):+.3f} deg, sum {100 * (one.ratio(got) / one.ratio(half) - 1):+.4f}% of the half's")
 
 
 def table() -> None:
@@ -182,19 +195,21 @@ def table() -> None:
 if __name__ == "__main__":
     np.seterr(all="ignore")
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("laid", "solve", "rung", "back", "table"))
+    ap.add_argument("what", choices=("laid", "solve", "rung", "back", "round", "table"))
     ap.add_argument("a", nargs="?")
     ap.add_argument("b", nargs="?")
     ap.add_argument("--how", default="laid")
-    ap.add_argument("--unfinished", action="store_true")                # from a solve stopped on its way: for a look, not for a shape to keep
+    ap.add_argument("--unfinished", action="store_true")                # begun from a solve stopped on its way; the new one is solved to its end like any other
     ap.add_argument("--threads", type=int, default=3)
-    ap.add_argument("--limit", type=float, default=5400.0)
+    ap.add_argument("--limit", type=float, default=5400.0)             # s: 90 minutes a solve
     a = ap.parse_args()
     if a.what in ("laid", "solve"):
         from_tubes(a.a, float(a.b), a.limit, a.threads, a.what == "laid")
     elif a.what == "rung":
         on(a.a, a.how, float(a.b), one.logger(f"silks_{a.a}_to{a.b}"), a.limit, a.threads, a.unfinished)
     elif a.what == "back":
-        back(a.a, a.b, a.limit, a.threads)
+        back(a.a, a.b, a.limit, a.threads, a.unfinished)
+    elif a.what == "round":
+        round_(a.b, a.a, a.limit, a.threads)
     else:
         table()
