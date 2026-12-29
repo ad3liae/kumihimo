@@ -9,17 +9,13 @@ import simd
 /// every section is the same surface, turned and moved — and met with its
 /// triangles. The nearest one's thread is followed back to the number it had in
 /// section 0, which is its place on the stand (`BraidSilkColours`). No braid's name
-/// is read, and nothing is kept for the purpose but a ball round each piece of
-/// tube, so that only the few pieces near the line have their triangles met.
+/// is read.
+///
+/// **The surface is not kept for the purpose** (Task 137 追補2). A ball round the piece
+/// of tube between two rings says whether the line may meet it, and how near. The pieces
+/// are taken from the nearest on, and only the silks come to before the thread is found
+/// have their tubes made, on the spot (`BraidSilkTubes`).
 struct BraidThreadPicker: Sendable {
-    /// The piece of a silk's tube between two rings, and a ball that holds it.
-    private struct Piece {
-        let middle: SIMD3<Float>
-        let radius: Float
-        /// Where its triangles begin in the surface's indices.
-        let firstIndex: Int
-    }
-
     /// Where a line starts and the way it goes, D.
     private struct Line {
         let start: SIMD3<Float>
@@ -27,40 +23,26 @@ struct BraidThreadPicker: Sendable {
     }
 
     private let section: BraidSilkSection
-    private let mesh: BraidSilkMesh
+    private let tubes: BraidSilkTubes
     private let layout: BraidSolidLayout
-    private let pieces: [Piece]
-    private let indicesAPiece: Int
     /// What the surface reaches along the axis, and out from it.
     private let lowest: Float
     private let highest: Float
     private let reach: Float
 
-    init(section: BraidSilkSection, mesh: BraidSilkMesh, sides: Int = BraidSilkMesh.sides) {
+    init(section: BraidSilkSection) {
         self.section = section
-        self.mesh = mesh
+        tubes = BraidSilkTubes(section: section, sides: BraidSilkMesh.sides)
         layout = BraidSolidLayout(section: section)
-        indicesAPiece = sides * 6
-        let thickness = Float(section.silkDiameter / 2 * BraidSilkMesh.cornerReach(sides: sides))
 
-        var pieces = [Piece]()
-        pieces.reserveCapacity(mesh.indices.count / indicesAPiece)
         var (lowest, highest, reach) = (Float.infinity, -Float.infinity, Float(0))
         for silk in section.silks {
-            for (from, to) in zip(silk.points, silk.points.dropFirst()) {
-                pieces.append(Piece(
-                    middle: (from + to) / 2,
-                    radius: simd_distance(from, to) / 2 + thickness,
-                    firstIndex: pieces.count * indicesAPiece
-                ))
-            }
             for point in silk.points {
-                lowest = min(lowest, point.x - thickness)
-                highest = max(highest, point.x + thickness)
-                reach = max(reach, simd_length(SIMD2(point.y, point.z)) + thickness)
+                lowest = min(lowest, point.x - tubes.cornerRadius)
+                highest = max(highest, point.x + tubes.cornerRadius)
+                reach = max(reach, simd_length(SIMD2(point.y, point.z)) + tubes.cornerRadius)
             }
         }
-        self.pieces = pieces
         (self.lowest, self.highest, self.reach) = (lowest, highest, reach)
     }
 
@@ -99,8 +81,7 @@ struct BraidThreadPicker: Sendable {
             }
         }
         guard let nearest else { return nil }
-        let number = section.threads[nearest.thread].number
-        return section.threadsOfSectionZero(inSection: nearest.section)[number]
+        return section.threadsOfSectionZero(inSection: nearest.section)[nearest.thread]
     }
 
     /// The sections with any of their surface where the line is inside the cylinder
@@ -117,32 +98,48 @@ struct BraidThreadPicker: Sendable {
         return first..<max(first, last + 1)
     }
 
+    /// The thread, by its number in the section, whose surface the line meets first.
     private func meet(_ line: Line, nearerThan limit: Float) -> (distance: Float, thread: Int)? {
         let squared = simd_length_squared(line.way)
+        // The pieces of tube the line may meet, and the nearest that each could be met.
+        var pieces = [(from: Float, silk: Int, ring: Int)]()
+        for (index, silk) in section.silks.enumerated() {
+            for ring in 0..<(silk.points.count - 1) {
+                let (start, end) = (silk.points[ring], silk.points[ring + 1])
+                let radius = simd_distance(start, end) / 2 + tubes.cornerRadius
+                let toMiddle = (start + end) / 2 - line.start
+                let along = simd_dot(toMiddle, line.way)
+                guard
+                    simd_length_squared(toMiddle) - along * along / squared <= radius * radius
+                else { continue }
+                pieces.append((along / squared - radius / squared.squareRoot(), index, ring))
+            }
+        }
+        pieces.sort { $0.from < $1.from }
+
         var nearest = limit
         var thread: Int?
-        mesh.indices.withUnsafeBufferPointer { indices in
-            mesh.positions.withUnsafeBufferPointer { positions in
-                for piece in pieces {
-                    let to = piece.middle - line.start
-                    let along = simd_dot(to, line.way)
-                    guard
-                        simd_length_squared(to) - along * along / squared <= piece.radius * piece.radius
-                    else { continue }
-                    for first in stride(
-                        from: piece.firstIndex, to: piece.firstIndex + indicesAPiece, by: 3
-                    ) {
-                        let a = Int(indices[first])
-                        guard
-                            let distance = Self.distance(
-                                along: line, toTriangle: positions[a],
-                                positions[Int(indices[first + 1])], positions[Int(indices[first + 2])]
-                            ),
-                            distance < nearest
-                        else { continue }
-                        nearest = distance
-                        thread = mesh.threadIndices[a]
-                    }
+        var waysOut = [Int: [SIMD3<Float>]]()
+        for piece in pieces {
+            // Nor could any after it be nearer.
+            guard piece.from < nearest else { break }
+            let silk = section.silks[piece.silk]
+            let made = waysOut[piece.silk] ?? tubes.waysOut(ofSilk: piece.silk)
+            waysOut[piece.silk] = made
+            let corners = [piece.ring, piece.ring + 1].map { ring in
+                made[(ring * tubes.sides)..<((ring + 1) * tubes.sides)].map {
+                    silk.points[ring] + tubes.cornerRadius * $0
+                }
+            }
+            for side in 0..<tubes.sides {
+                let next = (side + 1) % tubes.sides
+                let (a, b, c, d) = (corners[0][side], corners[0][next], corners[1][side], corners[1][next])
+                for case let distance? in [
+                    Self.distance(along: line, toTriangle: a, b, c),
+                    Self.distance(along: line, toTriangle: b, d, c),
+                ] where distance < nearest {
+                    nearest = distance
+                    thread = silk.thread
                 }
             }
         }

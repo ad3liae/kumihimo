@@ -40,9 +40,7 @@ final class BraidSolidScene {
     /// One a section until the thread numbers come home, and then round again.
     private var materials: [PhysicallyBasedMaterial]
     private var entities = [Int: ModelEntity]()
-    private lazy var picker = BraidThreadPicker(
-        section: section, mesh: BraidSilkMeshes.mesh(for: section)
-    )
+    private lazy var picker = BraidThreadPicker(section: section)
 
     /// What to zoom a braid by for it to be `openingShare` of the view across, flat
     /// braids and round ones alike. **Only the viewer's**: the cards' pictures are drawn
