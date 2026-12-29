@@ -4550,6 +4550,24 @@
         }
       }
     },
+    "notice.fitted %@" : {
+      "comment" : "Follows notice.solid.alike. The argument is the title of the book whose photographs these were read from.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The length of a round and the angle of the twist are matched to the photographs in %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1段の長さとねじれの角は、『%@』の写真に合わせています。"
+          }
+        }
+      }
+    },
     "notice.joined %@ %@" : {
       "comment" : "Two sentences one after the other.",
       "extractionState" : "manual",

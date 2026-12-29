@@ -124,16 +124,18 @@ enum BraidPresetCatalog {
     /// `nameFrom` is the book and page a braid's name is from, when the textbook
     /// prints the braid under another (Task 104). `solid` says what was solved
     /// for, where the silks were not all pulled alike (Task 110). `threadsFrom` is the
-    /// book and page whose threads and weights those are (Task 126).
+    /// book and page whose threads and weights those are (Task 126). `fittedTo` is the book by
+    /// whose photographs a dan's length and its turn were settled (Task 139).
     private static func notice(
         in book: BraidBook = .textbook, pages: String, nameFrom name: (book: BraidBook, page: String)? = nil,
         threadsFrom threads: (book: BraidBook, page: String)? = nil,
-        solid: String = String(localized: "notice.solid.alike")
+        solid: String = String(localized: "notice.solid.alike"), fittedTo photographs: BraidBook? = nil
     ) -> String {
         let steps = String(localized: "notice.steps \(book.title) \(pages)")
         let named = name.map { String(localized: "notice.name \($0.book.title) \($0.page)") }
         let hung = threads.map { String(localized: "notice.threads \($0.book.title) \($0.page)") }
-        return [named, hung, solid].compactMap { $0 }
+        let fitted = photographs.map { String(localized: "notice.fitted \($0.title)") }
+        return [named, hung, solid, fitted].compactMap { $0 }
             .reduce(steps) { String(localized: "notice.joined \($0) \($1)") }
     }
 
@@ -390,7 +392,8 @@ enum BraidPresetCatalog {
     )
 
     /// 十六金剛組 S and Z (Task 129), taken out with the braids not yet solved (Task 098) and back
-    /// with their shape. **The identifiers and the saved names are the ones they had.**
+    /// with their shape. **The identifiers and the saved names are the ones they had.** A dan's length
+    /// and its turn are the recipe book's photographs' (p.20, Task 139), and the notice says so.
     static let jurokuKongoS = BraidPreset(
         id: .jurokuKongoS16,
         savedName: "十六金剛S",
@@ -399,7 +402,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-s-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-s-16.pages"), fittedTo: .recipeBook)
     )
 
     static let jurokuKongoZ = BraidPreset(
@@ -410,11 +413,12 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-z-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-z-16.pages"), fittedTo: .recipeBook)
     )
 
-    /// 十六金剛返し組 (Task 137): S and Z by turns, six dan each. **The notice cites the textbook alone**
-    /// (追補1): the recipe book's p.64 turns another way, at one stitch.
+    /// 十六金剛返し組 (Task 137): S and Z by turns, six dan each. **The steps are the textbook's alone**
+    /// (追補1): the recipe book's p.64 turns another way, at one stitch. The recipe book is cited for its
+    /// photographs only, as for S and Z (Task 139).
     static let jurokuKongoGaeshi = BraidPreset(
         id: .jurokuKongoGaeshi16,
         savedName: "十六金剛返し",
@@ -423,7 +427,7 @@ enum BraidPresetCatalog {
         supportedThreadCounts: [16],
         crossSectionProfile: .round,
         verificationLevel: .movementRules,
-        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-gaeshi-16.pages"))
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-gaeshi-16.pages"), fittedTo: .recipeBook)
     )
 
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**

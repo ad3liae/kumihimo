@@ -153,8 +153,9 @@ struct JurokuKongoTests {
 
     @Test func theNoticesCiteTheTextbooksPages() {
         let solid = "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
-        #expect(BraidPresetCatalog.jurokuKongoS.prototypeNotice == "手順は『かわいい組ひもの教科書』p.45から。" + solid)
-        #expect(BraidPresetCatalog.jurokuKongoZ.prototypeNotice == "手順は『かわいい組ひもの教科書』p.44から。" + solid)
+        let fitted = "1段の長さとねじれの角は、『うつくしい組ひもと小物のレシピ』の写真に合わせています。"
+        #expect(BraidPresetCatalog.jurokuKongoS.prototypeNotice == "手順は『かわいい組ひもの教科書』p.45から。" + solid + fitted)
+        #expect(BraidPresetCatalog.jurokuKongoZ.prototypeNotice == "手順は『かわいい組ひもの教科書』p.44から。" + solid + fitted)
         #expect([Self.s.name, Self.z.name] == ["十六金剛組S", "十六金剛組Z"])
     }
 
