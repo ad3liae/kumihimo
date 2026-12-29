@@ -152,30 +152,21 @@ struct BraidSilkMeshTests {
         }
     }
 
-    /// **The parts the solid is handed to RealityKit in are the surface, cut between
-    /// its tubes** (Task 113 追補1): every vertex and every triangle once, in order,
-    /// as few parts as keep each to about the size, and each triangle within its own
-    /// part.
+    /// **The solid is handed to RealityKit a run of silks at a time** (Task 113 追補1):
+    /// every silk once, in order, and as few runs as keep each one's surface to about the
+    /// size.
     @Test(arguments: ids)
-    func thePartsAreTheSurfaceCutBetweenItsTubes(id: String) throws {
-        let mesh = try SharedMeshes.mesh(id)
+    func thePartsAreEverySilkOnceInAsFewRunsAsKeepToTheSize(id: String) throws {
+        let section = try SharedMeshes.section(id)
         let most = BraidSolidScene.verticesADescriptor
-        let parts = mesh.parts(ofAbout: most)
-        let count = (mesh.positions.count + most - 1) / most
-        #expect(parts.count == count)
-        #expect(parts.first?.vertices.lowerBound == 0 && parts.first?.indices.lowerBound == 0)
-        #expect(parts.last?.vertices.upperBound == mesh.positions.count)
-        #expect(parts.last?.indices.upperBound == mesh.indices.count)
-        for (part, next) in zip(parts, parts.dropFirst()) {
-            #expect(part.vertices.upperBound == next.vertices.lowerBound)
-            #expect(part.indices.upperBound == next.indices.lowerBound)
-        }
-        let tubeStarts = Set(mesh.tubes.map(\.firstVertex))
-        let longestTube = try #require(mesh.tubes.map(\.ringCount).max()) * BraidSilkMesh.sides
+        let vertices = section.silks.map { $0.points.count * BraidSilkMesh.sides }
+        let all = vertices.reduce(0, +)
+        let parts = BraidSilkMesh.parts(of: section, ofAbout: most)
+        #expect(parts.count == (all + most - 1) / most)
+        #expect(parts.flatMap { Array($0) } == Array(section.silks.indices))
+        let longestTube = try #require(vertices.max())
         for part in parts {
-            #expect(tubeStarts.contains(part.vertices.lowerBound))
-            #expect(part.vertices.count <= mesh.positions.count / count + longestTube)
-            #expect(mesh.indices[part.indices].allSatisfy { part.vertices.contains(Int($0)) })
+            #expect(vertices[part].reduce(0, +) <= all / parts.count + longestTube)
         }
         let expected = [
             "yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2,
@@ -183,6 +174,30 @@ struct BraidSilkMeshTests {
             "yatsu-tsukushi-8": 2, "juroku-kongo-gaeshi-16": 13,
         ]
         #expect(parts.count == expected[id, default: 1])
+    }
+
+    /// **The parts, each made by itself, are the whole surface** (Task 137 追補2): the same
+    /// vertices to the bit, as lit, and the same triangles, on a braid that turns from
+    /// section to section and on one that does not.
+    @Test(arguments: ["yatsu-kongo-s-8", "yatsu-tsukushi-8"])
+    func thePartsMadeOneByOneAreTheWholeSurface(id: String) throws {
+        let section = try SharedMeshes.section(id)
+        let whole = try SharedMeshes.mesh(id)
+        let shade = BraidSilkOpenness(section: section)
+        let runs = BraidSilkMesh.parts(of: section, ofAbout: BraidSolidScene.verticesADescriptor)
+        #expect(runs.count > 1)
+        let parts = runs.map { BraidSilkMesh(section: section, silks: $0, shade: shade) }
+        #expect(parts.flatMap(\.positions) == whole.positions)
+        #expect(parts.flatMap(\.normals) == whole.normals)
+        #expect(parts.flatMap(\.threadIndices) == whole.threadIndices)
+        #expect(parts.flatMap(\.openness) == whole.openness)
+        var before: UInt32 = 0
+        var indices = [UInt32]()
+        for part in parts {
+            indices.append(contentsOf: part.indices.map { $0 + before })
+            before += UInt32(part.positions.count)
+        }
+        #expect(indices == whole.indices)
     }
 
     // MARK: How it stands, and the card

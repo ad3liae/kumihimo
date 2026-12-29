@@ -83,17 +83,27 @@ enum BraidSilkPictures {
     static func picture(
         of section: BraidSilkSection, width: Int, height: Int
     ) -> BraidSilkPicture? {
-        if let picture = store[section.id], picture.width == width, picture.height == height {
+        func last() -> BraidSilkPicture? {
+            store[section.id].flatMap { $0.width == width && $0.height == height ? $0 : nil }
+        }
+        if let picture = last() { return picture }
+        if let picture = carried(id: section.id, width: width, height: height) {
+            store[section.id] = picture
             return picture
         }
-        let picture = carried(id: section.id, width: width, height: height)
-            ?? BraidSilkPicture(
-                section: section, mesh: BraidSilkMeshes.mesh(for: section),
-                width: width, height: height
+        return drawing.withLock {
+            if let picture = last() { return picture }
+            let picture = BraidSilkPicture(
+                section: section, mesh: BraidSilkMesh(section: section), width: width, height: height
             )
-        store[section.id] = picture
-        return picture
+            store[section.id] = picture
+            return picture
+        }
     }
+
+    /// Held while a picture is drawn: the braid's surface is made for it and let go, and
+    /// two askers never draw the same one.
+    private static let drawing = NSLock()
 
     /// The picture the app was built with (`BraidSilkPictureFile`), cut to the width
     /// asked for. `nil` at a height or a width it was not drawn for.
