@@ -18,6 +18,7 @@ $app/Domain/BraidSilk/BraidSilkSectionFile.swift
 $app/Features/BraidSimulation/BraidSolidLayout.swift
 $app/Features/BraidSimulation/BraidSilkOpenness.swift
 $app/Features/BraidSimulation/BraidSilkMesh.swift
+$app/Features/BraidSimulation/BraidSilkTubes.swift
 $app/Features/BraidSimulation/BraidSilkPicture.swift
 $app/Features/BraidSimulation/BraidSilkPictureFile.swift"
 
