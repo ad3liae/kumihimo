@@ -102,6 +102,7 @@
 | 平唐 | Hirakara | Flat Kara 16-strand |
 | 十六金剛S | Jūroku Kongō S | 16-strand spiral S |
 | 十六金剛Z | Jūroku Kongō Z | 16-strand spiral Z |
+| 十六金剛返し | Jūroku Kongō Gaeshi | 16-strand reversing spiral |
 | 十六金剛ねじりZ | Jūroku Kongō Nejiri Z | 16-strand flat spiral Z |
 | 十六金剛ねじりS | Jūroku Kongō Nejiri S | 16-strand flat spiral S |
 | 内記 | Naiki | Flat 16-strand |
@@ -389,6 +390,36 @@ Task 128 で足した。1手に2本を同時に回すので、回る向きと「
 | Move the thread at 6 clockwise to the spot beside 13, and the thread at 14 clockwise to the spot beside 5 | 場所6の糸を右回りに場所13の隣へ、場所14の糸を右回りに場所5の隣へ |
 | Move the thread at 8 clockwise to the spot beside 15, and the thread at 16 clockwise to the spot beside 7 | 場所8の糸を右回りに場所15の隣へ、場所16の糸を右回りに場所7の隣へ |
 | Line up the threads | 位置をそろえる |
+
+#### Jūroku Kongō Gaeshi（十六金剛返し）
+
+| 英語 | 日本語 |
+|---|---|
+| S spiral (work these 4 moves 6 times): Move the thread at 9 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 10 | Sの組み（この4手を6回くり返す）：場所9の糸を左回りに場所2の隣へ、場所1の糸を左回りに場所10の隣へ |
+| S spiral (work these 4 moves 6 times): Move the thread at 7 counterclockwise to the spot beside 16, and the thread at 15 counterclockwise to the spot beside 8 | Sの組み（この4手を6回くり返す）：場所7の糸を左回りに場所16の隣へ、場所15の糸を左回りに場所8の隣へ |
+| S spiral (work these 4 moves 6 times): Move the thread at 5 counterclockwise to the spot beside 14, and the thread at 13 counterclockwise to the spot beside 6 | Sの組み（この4手を6回くり返す）：場所5の糸を左回りに場所14の隣へ、場所13の糸を左回りに場所6の隣へ |
+| S spiral (work these 4 moves 6 times): Move the thread at 3 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 4 | Sの組み（この4手を6回くり返す）：場所3の糸を左回りに場所12の隣へ、場所11の糸を左回りに場所4の隣へ |
+| Line up the threads | 位置をそろえる |
+| Changeover: Move the thread at 2 over its neighbor to the spot beside 1 | 持ち替え：場所2の糸を、隣の糸を越えて場所1の隣へ |
+| Changeover: Move the thread at 4 over its neighbor to the spot beside 3 | 持ち替え：場所4の糸を、隣の糸を越えて場所3の隣へ |
+| Changeover: Move the thread at 6 over its neighbor to the spot beside 5 | 持ち替え：場所6の糸を、隣の糸を越えて場所5の隣へ |
+| Changeover: Move the thread at 8 over its neighbor to the spot beside 7 | 持ち替え：場所8の糸を、隣の糸を越えて場所7の隣へ |
+| Changeover: Move the thread at 10 over its neighbor to the spot beside 9 | 持ち替え：場所10の糸を、隣の糸を越えて場所9の隣へ |
+| Changeover: Move the thread at 12 over its neighbor to the spot beside 11 | 持ち替え：場所12の糸を、隣の糸を越えて場所11の隣へ |
+| Changeover: Move the thread at 14 over its neighbor to the spot beside 13 | 持ち替え：場所14の糸を、隣の糸を越えて場所13の隣へ |
+| Changeover: Move the thread at 16 over its neighbor to the spot beside 15 | 持ち替え：場所16の糸を、隣の糸を越えて場所15の隣へ |
+| Z spiral (work these 4 moves 6 times): Move the thread at 2 clockwise to the spot beside 9, and the thread at 10 clockwise to the spot beside 1 | Zの組み（この4手を6回くり返す）：場所2の糸を右回りに場所9の隣へ、場所10の糸を右回りに場所1の隣へ |
+| Z spiral (work these 4 moves 6 times): Move the thread at 4 clockwise to the spot beside 11, and the thread at 12 clockwise to the spot beside 3 | Zの組み（この4手を6回くり返す）：場所4の糸を右回りに場所11の隣へ、場所12の糸を右回りに場所3の隣へ |
+| Z spiral (work these 4 moves 6 times): Move the thread at 6 clockwise to the spot beside 13, and the thread at 14 clockwise to the spot beside 5 | Zの組み（この4手を6回くり返す）：場所6の糸を右回りに場所13の隣へ、場所14の糸を右回りに場所5の隣へ |
+| Z spiral (work these 4 moves 6 times): Move the thread at 8 clockwise to the spot beside 15, and the thread at 16 clockwise to the spot beside 7 | Zの組み（この4手を6回くり返す）：場所8の糸を右回りに場所15の隣へ、場所16の糸を右回りに場所7の隣へ |
+| Changeover: Move the thread at 1 over its neighbor to the spot beside 2 | 持ち替え：場所1の糸を、隣の糸を越えて場所2の隣へ |
+| Changeover: Move the thread at 3 over its neighbor to the spot beside 4 | 持ち替え：場所3の糸を、隣の糸を越えて場所4の隣へ |
+| Changeover: Move the thread at 5 over its neighbor to the spot beside 6 | 持ち替え：場所5の糸を、隣の糸を越えて場所6の隣へ |
+| Changeover: Move the thread at 7 over its neighbor to the spot beside 8 | 持ち替え：場所7の糸を、隣の糸を越えて場所8の隣へ |
+| Changeover: Move the thread at 9 over its neighbor to the spot beside 10 | 持ち替え：場所9の糸を、隣の糸を越えて場所10の隣へ |
+| Changeover: Move the thread at 11 over its neighbor to the spot beside 12 | 持ち替え：場所11の糸を、隣の糸を越えて場所12の隣へ |
+| Changeover: Move the thread at 13 over its neighbor to the spot beside 14 | 持ち替え：場所13の糸を、隣の糸を越えて場所14の隣へ |
+| Changeover: Move the thread at 15 over its neighbor to the spot beside 16 | 持ち替え：場所15の糸を、隣の糸を越えて場所16の隣へ |
 
 #### Jūroku Kongō Nejiri Z（十六金剛ねじりZ）
 
