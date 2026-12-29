@@ -21,6 +21,7 @@
 | `along.py` | 持ち替えから1段ずつ離れながら、太さ・断面・帯の傾き・1段の回り・真ん中の空き・一様な所との隔たりを測る。`apart` は解どうしの隔たり。1解 約 30 秒 |
 | `out.py` | 採った解（`TAKEN`）を1工程ぶんにして `export/` へ書き出す。`check` は書き出しだけを読んで確かめる |
 | `shoot137.sh`、`peek.py app` | アプリの 3D とカードを撮り、写真と並べる |
+| `appears.sh`、`appears.swift` | 3D が出る瞬間を録り、紐が一部だけ先に見えるコマが無いかを読む（追補2）。1回 9 秒 |
 | `choose_colouring.py` | レシピ本 p.64「糸の配色と配置」の色を測り、30色からいちばん近い色を選ぶ |
 
 `.build/task075/venv/bin/python` で動かす。解は `.build/task137/runs/`、絵は `.build/task137/peek/`、写真は `.build/task137/photo/`（どれも git の外。写真は本のスキャンなので、git にもアプリにも入れない）。
