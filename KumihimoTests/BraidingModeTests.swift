@@ -131,22 +131,24 @@ struct BraidingModeTests {
 
     /// **返し組 is braided a hand a tap, every time, and counted as the book counts it**
     /// (Task 113 追補1): twelve dans a 工程, six of S and six of Z, and the hand-overs
-    /// between them named and counted in none. Closed anywhere, it opens there again.
-    @Test func theTurningBraidIsBraidedAHandATapInTwelveDans() throws {
-        let session = try session(of: .yatsuKongoGaeshi8)
+    /// between them named and counted in none — 「持ち替え 1 / 4 手目」 with eight threads and
+    /// 「1 / 8 手目」 with sixteen (Task 137). Closed anywhere, it opens there again.
+    @Test(arguments: [(BraidPresetID.yatsuKongoGaeshi8, 4), (.jurokuKongoGaeshi16, 8)])
+    func theTurningBraidIsBraidedAHandATapInTwelveDans(braid: BraidPresetID, handsOver: Int) throws {
+        let session = try session(of: braid)
         let stage = session.stage
         #expect(stage.fastForwardSteps.isEmpty)
         #expect(stage.durations.allSatisfy { $0 == BraidStepTiming.normal.hand })
         let all = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
-        #expect(all.filter { !$0.isSetting }.count == 12 * 4 + 2 * 4)
-        #expect(all.allSatisfy { $0.handsInDan == 4 })
+        #expect(all.filter { !$0.isSetting }.count == 12 * 4 + 2 * handsOver)
+        #expect(all.allSatisfy { $0.handsInDan == ($0.handOver == nil ? 4 : handsOver) })
         #expect(all.filter { $0.handOver != nil && !$0.isSetting }.allSatisfy { $0.sentence.hasPrefix("持ち替え：") })
         var headings = [session.heading(ofStep: 0)]
         for _ in 0..<stage.stepCount {
             session.forward()
             let step = session.playback.step
             if headings.last != session.heading(ofStep: step) { headings.append(session.heading(ofStep: step)) }
-            let again = try self.session(of: .yatsuKongoGaeshi8, at: session.progress)
+            let again = try self.session(of: braid, at: session.progress)
             #expect(again.playback.step == step)
         }
         let dans = { (range: ClosedRange<Int>) in range.map { BraidingStrings.dan($0) } }
@@ -162,7 +164,7 @@ struct BraidingModeTests {
 
     /// **Every other braid is braided as it was** (Task 113 追補1): none has a dan worked
     /// again or a hand-over, so playing every time changes none of its steps.
-    @Test(arguments: BraidPresetCatalog.presets.filter { $0.id != .yatsuKongoGaeshi8 })
+    @Test(arguments: BraidPresetCatalog.presets.filter { ![.yatsuKongoGaeshi8, .jurokuKongoGaeshi16].contains($0.id) })
     func everyOtherBraidIsBraidedAsItWas(preset: BraidPreset) throws {
         let recipe = try #require(BraidMethodCatalog.recipe(for: preset.id))
         let stand = try #require(BraidMethodCatalog.stand(for: recipe))
@@ -182,9 +184,11 @@ struct BraidingModeTests {
     /// **Opened again where it was left, the stand is drawn as it was, numbers and all,
     /// and every number is on its ball** (Task 115, the author: 「糸位置のラベルは初期配置に
     /// しないで」): 返し組 at 「持ち替え 4 / 4 手目」, three of its four pairs crossed, and
-    /// 八つ金剛 S at its third hand. **On a disk a number goes with its ball**, and no number
+    /// 八つ金剛 S at its third hand, and 十六金剛返し組 in a hand-over and in a dan (Task 137). **On a disk a number goes with its ball**, and no number
     /// stands at a place left empty.
-    @Test(arguments: [(BraidPresetID.yatsuKongoGaeshi8, 33), (.yatsuKongoS8, 2)])
+    @Test(arguments: [
+        (BraidPresetID.yatsuKongoGaeshi8, 33), (.yatsuKongoS8, 2), (.jurokuKongoGaeshi16, 33), (.jurokuKongoGaeshi16, 7),
+    ])
     func openedAgainTheNumbersAreOnTheBallsAsBefore(braid: BraidPresetID, steps: Int) throws {
         let braided = try session(of: braid)
         for _ in 0..<steps { braided.forward() }
@@ -195,7 +199,7 @@ struct BraidingModeTests {
         }
         let shown = picture(braided)
         #expect(picture(opened) == shown)
-        if braid == .yatsuKongoGaeshi8 {
+        if steps == 33 {
             let stations = braided.stage.stations(ofStep: steps)
             #expect(braided.heading(ofStep: steps) == "持ち替え" && stations.hand == 3 && !stations.isSetting)
         }

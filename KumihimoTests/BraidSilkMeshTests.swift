@@ -180,7 +180,7 @@ struct BraidSilkMeshTests {
         let expected = [
             "yatsu-kongo-gaeshi-8": 4, "yatsu-kongo-s-8": 2, "yatsu-kongo-z-8": 2, "maru-genji-16": 2, "edo-genji-12": 2,
             "juroku-kongo-s-16": 2, "juroku-kongo-z-16": 2, "naiki-16": 2,
-            "yatsu-tsukushi-8": 2,
+            "yatsu-tsukushi-8": 2, "juroku-kongo-gaeshi-16": 13,
         ]
         #expect(parts.count == expected[id, default: 1])
     }
