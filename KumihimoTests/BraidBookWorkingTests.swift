@@ -80,7 +80,7 @@ struct BraidBookWorkingTests {
         ("yatsuse-8", 10, 0), ("kara-yatsu-8", 7, 0), ("kawari-kara-yatsu-8", 7, 0), ("kusari-tsunagi-8", 4, 0), ("yatsu-tsukushi-8", 6, 0),
         ("edo-genji-12", 4, 0), ("juni-hirakara-12", 4, 0),
         ("ayasugi-12", 6, 24), ("juni-kongo-s-12", 6, 0), ("juni-kongo-z-12", 6, 0),
-        ("juroku-kongo-s-16", 8, 0), ("juroku-kongo-z-16", 8, 0),
+        ("juroku-kongo-s-16", 8, 0), ("juroku-kongo-z-16", 8, 0), ("juroku-kongo-gaeshi-16", 64, 0),
         ("jyuroku-kongo-nejiri-16", 4, 0), ("jyuroku-kongo-nejiri-s-16", 4, 0), ("marukara-16", 4, 0), ("hirakara-16", 4, 0), ("naiki-16", 8, 12),
     ])
     func handsAndAdjustmentsAPass(recipeID: String, hands: Int, adjustments: Int) throws {
@@ -101,6 +101,7 @@ struct BraidBookWorkingTests {
         ("kara-yatsu-8", 7), ("kawari-kara-yatsu-8", 7), ("kusari-tsunagi-8", 4), ("yatsu-tsukushi-8", 6),
         ("edo-genji-12", 4), ("juni-hirakara-12", 4), ("ayasugi-12", 6),
         ("juni-kongo-s-12", 3), ("juni-kongo-z-12", 3), ("juroku-kongo-s-16", 4), ("juroku-kongo-z-16", 4),
+        ("juroku-kongo-gaeshi-16", 4),
         ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4), ("marukara-16", 4), ("hirakara-16", 4), ("naiki-16", 8),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
@@ -113,7 +114,7 @@ struct BraidBookWorkingTests {
     /// over none.**
     @Test(arguments: [
         "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "juni-kongo-s-12", "juni-kongo-z-12",
-        "juroku-kongo-s-16", "juroku-kongo-z-16",
+        "juroku-kongo-s-16", "juroku-kongo-z-16", "juroku-kongo-gaeshi-16",
         "jyuroku-kongo-nejiri-16",
         "jyuroku-kongo-nejiri-s-16", "naiki-16",
     ])
@@ -168,13 +169,18 @@ struct BraidBookWorkingTests {
 
     /// **Only after a dan's last hand, and then every thread stands in the
     /// starting form** (Task 068 3.2): 八つ金剛 2/2/2/2, 丸源氏 4/4/4/4, each
-    /// place taken once.
+    /// place taken once. **A hand-over is set back once, after all its hands** (Task 137).
     @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
     func setBackOnlyAtTheEndOfADan(recipeID: String) throws {
         let working = try working(try recipe(recipeID))
         let homes = Set(working.homes.values.map { [$0.turn, $0.radius] })
+        var handsDone = 0
         for (index, hand) in working.hands.enumerated() {
-            #expect(hand.endsADan == ((index + 1) % working.handsADan == 0), "\(recipeID) hand \(index + 1)")
+            handsDone += 1
+            let next = index + 1 < working.hands.count ? working.hands[index + 1] : nil
+            #expect(hand.endsADan == (hand.isHandOver ? next?.isHandOver != true : handsDone == working.handsADan),
+                    "\(recipeID) hand \(index + 1)")
+            if hand.endsADan { handsDone = 0 }
             if !hand.endsADan {
                 #expect(hand.setting == nil, "\(recipeID) hand \(index + 1)")
             } else {

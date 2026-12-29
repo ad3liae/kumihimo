@@ -29,7 +29,8 @@ struct BraidStandAndDetailTests {
         #expect(ids(8) == [.yatsuKongoS8, .yatsuKongoZ8, .yatsuKongoGaeshi8, .kakuYatsu8, .edoYatsu8, .yatsuse8,
                            .karaYatsu8, .kawariKaraYatsu8, .kusariTsunagi8, .yatsuTsukushi8])
         #expect(ids(12) == [.edoGenji12, .juniHirakara12, .ayasugi12, .juniKongoS12, .juniKongoZ12])
-        #expect(ids(16) == [.maruGenji16, .hiraGenji16, .marukara16, .hirakara16, .jurokuKongoS16, .jurokuKongoZ16, .jurokuKongoNejiriZ16,
+        #expect(ids(16) == [.maruGenji16, .hiraGenji16, .marukara16, .hirakara16, .jurokuKongoS16, .jurokuKongoZ16,
+                            .jurokuKongoGaeshi16, .jurokuKongoNejiriZ16,
                             .jurokuKongoNejiriS16, .naiki16])
     }
 
@@ -105,7 +106,8 @@ struct BraidStandAndDetailTests {
         // itself.
         store.selectStandKind(.round)
         #expect(store.availableBraidPresets.map(\.id)
-                == [.maruGenji16, .hiraGenji16, .marukara16, .hirakara16, .jurokuKongoS16, .jurokuKongoZ16, .jurokuKongoNejiriZ16,
+                == [.maruGenji16, .hiraGenji16, .marukara16, .hirakara16, .jurokuKongoS16, .jurokuKongoZ16,
+                            .jurokuKongoGaeshi16, .jurokuKongoNejiriZ16,
                             .jurokuKongoNejiriS16, .naiki16])
         #expect(store.draft.selectedBraidPresetID == nil)
         #expect(store.draft.threadAssignments == colours)

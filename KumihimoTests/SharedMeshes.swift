@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Kumihimo
 
@@ -5,10 +6,11 @@ import Testing
 /// the solved shapes since Task 098).
 ///
 /// A section is read and checked against its header, and its surface built, the
-/// first time something asks, and handed to everything after — by the app's own
-/// stores (`BraidSilkLibrary`, `BraidSilkMeshes`), so a test also reads the very
-/// surface the screens draw. **Handing a test a shared one does not change what it
-/// checks**: they are values, and nothing about a colouring is in them.
+/// first time something asks, and handed to everything after. The sections are the
+/// app's own (`BraidSilkLibrary`); **the surfaces are kept here alone**, since the app
+/// lets each go once it is handed over (Task 137 追補2). **Handing a test a shared one
+/// does not change what it checks**: they are values, and nothing about a colouring is
+/// in them.
 ///
 /// **Not for a test whose question is the reading or the making itself.** Those
 /// call `BraidSilkSectionFile` and `BraidSilkMesh.init` directly.
@@ -19,6 +21,24 @@ enum SharedMeshes {
     }
 
     static func mesh(_ id: String) throws -> BraidSilkMesh {
-        BraidSilkMeshes.mesh(for: try section(id))
+        let section = try section(id)
+        return store.mesh(for: section)
     }
+
+    private final class Store: @unchecked Sendable {
+        // Held while a mesh is built, so that two askers never build the same one.
+        private let lock = NSLock()
+        private var meshes = [String: BraidSilkMesh]()
+
+        func mesh(for section: BraidSilkSection) -> BraidSilkMesh {
+            lock.withLock {
+                if let mesh = meshes[section.id] { return mesh }
+                let mesh = BraidSilkMesh(section: section)
+                meshes[section.id] = mesh
+                return mesh
+            }
+        }
+    }
+
+    private static let store = Store()
 }

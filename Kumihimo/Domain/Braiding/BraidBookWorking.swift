@@ -189,7 +189,8 @@ struct BraidBookWorking: Equatable, Sendable {
     /// The islands at the start, each its places clockwise.
     let islandsAtStart: [[Int]]
     let tableCount: Int
-    /// Hands to a dan: the book's 「1段目終了」.
+    /// Hands to a dan: the book's 「1段目終了」. **A hand-over is no dan and has as many hands as it
+    /// has** (返し組: four with eight threads, eight with sixteen, Task 137).
     let handsADan: Int
     /// **One pass through the tables**, each thread named by the place it
     /// stands at when the braid begins.
@@ -231,7 +232,7 @@ struct BraidBookWorking: Equatable, Sendable {
             return nil
         }
         self.geometry = geometry
-        guard let round = Self.round(of: hands, handsADan: handsADan, homes: homes) else { return nil }
+        guard let round = Self.round(of: hands, homes: homes) else { return nil }
         self.round = round
     }
 
@@ -240,13 +241,14 @@ struct BraidBookWorking: Equatable, Sendable {
     /// **The pass's dans, each told by places, the shortest run of them that
     /// comes round again, and dans the same running shown once.** `nil` when a
     /// dan does not begin and end with every thread at a place.
-    private static func round(of hands: [Hand], handsADan: Int, homes: [Int: Seat]) -> [Dan]? {
+    private static func round(of hands: [Hand], homes: [Int: Seat]) -> [Dan]? {
         func place(_ seat: Seat) -> Int? { homes.first { isTheSame($0.value, seat) }?.key }
         var dans = [Dan]()
         var standing = homes
-        for start in stride(from: 0, to: hands.count, by: handsADan) {
-            let own = Array(hands[start..<min(start + handsADan, hands.count)])
-            guard let last = own.last else { return nil }
+        var own = [Hand]()
+        for last in hands {
+            own.append(last)
+            guard last.endsADan else { continue }
             var name = [Int: Int]()
             for (thread, seat) in standing {
                 guard let at = place(seat) else { return nil }
@@ -260,7 +262,9 @@ struct BraidBookWorking: Equatable, Sendable {
             }
             dans.append(Dan(hands: own.map { $0.renamed(name) }, repeats: 1, ends: ends))
             standing = leaves
+            own = []
         }
+        guard own.isEmpty else { return nil }
         guard !dans.isEmpty else { return [] }
         // The shortest run of dans that the pass repeats.
         let period = (1...dans.count).first { length in
@@ -284,15 +288,19 @@ struct BraidBookWorking: Equatable, Sendable {
     private static func onTheDisk(recipe: BraidRecipe, disk start: Disk, handsADan: Int) -> [Hand]? {
         var disk = start
         var hands = [Hand]()
+        // Of the dan being worked, or of the hand-over, which goes on for as long as the book's does.
+        var handsDone = 0
         for (table, notation) in recipe.rounds.enumerated() {
             var open: (part: PartHand, name: String?, isHandOver: Bool)?
             var failed = false
-            func close() {
+            func close(beforeAHandOver: Bool = false) {
                 guard let current = open else { return }
                 open = nil
+                handsDone += 1
                 let after = disk.seats()
                 let islands = disk.islands()
-                let endsADan = (hands.count + 1) % handsADan == 0
+                let endsADan = current.isHandOver ? !beforeAHandOver : handsDone == handsADan
+                if endsADan { handsDone = 0 }
                 var setting: [Int: Seat]?
                 if endsADan {
                     switch disk.setBack() {
@@ -314,7 +322,7 @@ struct BraidBookWorking: Equatable, Sendable {
                 // Whether it goes over a thread is read before it moves.
                 guard let moved = disk.moves(moves) else { return nil }
                 if step.isAHand || moved.contains(where: { !$0.over.isEmpty }) {
-                    close()
+                    close(beforeAHandOver: step.isHandOver)
                     let before = disk.seats()
                     guard disk.apply(moves) else { return nil }
                     open = (
@@ -332,7 +340,7 @@ struct BraidBookWorking: Equatable, Sendable {
             guard !failed else { return nil }
     }
         // A pass ends a dan: it is where the drawing comes round again.
-        guard hands.count % handsADan == 0 else { return nil }
+        guard handsDone == 0 else { return nil }
         return hands
     }
 

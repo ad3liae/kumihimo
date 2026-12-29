@@ -1791,6 +1791,74 @@ enum BraidMethodCatalog {
         handsADan: 4
     )
 
+    // MARK: - Juroku-kongo gaeshi (Task 137)
+
+    /// **十六金剛返し組 (16S&Z-スパイラル), from the textbook's p.46–47**: 十六金剛組's dan, six of S, a
+    /// hand-over, six of Z and a hand-over back, as 八つ金剛返し組 is of 八つ金剛組's. After the
+    /// hand-over back every thread is on the slit it began at.
+    ///
+    /// **Z begins with the pair S would have taken next** ([7] 7→21 and 23→5, beside the pair [4]
+    /// laid last, anticlockwise). The recipe book's p.64 begins it with the pair on the other side,
+    /// and that is another braid, by the one stitch in the middle of the turn
+    /// (`docs/tasks/137-jyuroku-kongo-gaeshi.md`).
+    ///
+    /// **[6] and [12] lift eight threads in one figure**; each is a hand here, as in 八つ金剛返し組.
+    /// All four runs are in the slits the book prints: the pairs stand there when each begins.
+    static let jurokuKongoGaeshiRounds: [BraidDiskNotation] = {
+        let s = [(17, 3), (1, 19), (13, 31), (29, 15), (9, 27), (25, 11), (5, 23), (21, 7)]          // p.46 [1]–[4]
+        let z = [(7, 21), (23, 5), (11, 25), (27, 9), (15, 29), (31, 13), (19, 1), (3, 17)]          // p.47 [7]–[10]
+        let over = [(8, 6), (12, 10), (16, 14), (20, 18), (24, 22), (28, 26), (32, 30), (4, 2)]      // p.46 [6]
+        let back = [(32, 2), (4, 6), (8, 10), (12, 14), (16, 18), (20, 22), (24, 26), (28, 30)]      // p.47 [12]
+        func sDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(s, driftPerDan: 1, times: times) }
+        func zDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(z, driftPerDan: -1, times: times) }
+        guard let rounds = BookDiskKongo.rounds(
+            source: "the textbook p.46–47 (十六金剛返し組)",
+            placeOneOnward: jurokuKongoStartingSlits.placeOneOnward,
+            rounds: [
+                [sDan(0), sDan(1)], [sDan(2), sDan(3)], [sDan(4), sDan(5), over],
+                [zDan(0), zDan(1)], [zDan(2), zDan(3)], [zDan(4), zDan(5), back],
+            ],
+            names: Array(repeating: String(localized: "steps.table.s"), count: 3)
+                + Array(repeating: String(localized: "steps.table.z"), count: 3),
+            handOverName: String(localized: "steps.handOver"),
+            movesAPrintedStep: 2
+        ) else {
+            preconditionFailure("the textbook's 十六金剛返し組 does not run on the sixteen-place stand")
+        }
+        return rounds
+    }()
+
+    /// **The colours of the recipe book's p.64**, 「糸の配色と配置」, so that the braid can be looked at
+    /// beside its photograph (p.20): a pair and the pair opposite one colour, clockwise from 1・2, each
+    /// set on its nearest of the 30 by CIEDE2000 (`Scripts/task137/choose_colouring.py`): the pink of
+    /// 1・2 (0.97, 0.78, 0.80) 504 ピーチ (ΔE 13.9), the yellow-green of 5・6 (0.80, 0.88, 0.63) 530
+    /// 薄黄緑 (5.4), the light blue of 9・10 (0.62, 0.85, 0.96) 512 水色 (3.1) and the yellow of 13・14
+    /// (0.99, 0.83, 0.46) 503 マスタード (10.6). **The yellow's nearest is 502 レモン (10.1)**, which is
+    /// hard to tell from the 530 beside it (9.8 apart, where 503 is 22.5).
+    static let jurokuKongoGaeshi16Colouring = byPlace(stand16, [
+        "amerry-f-504", "amerry-f-504",  // 1・2
+        "amerry-f-530", "amerry-f-530",  // 5・6
+        "amerry-f-512", "amerry-f-512",  // 9・10
+        "amerry-f-503", "amerry-f-503",  // 13・14
+        "amerry-f-504", "amerry-f-504",  // 17・18
+        "amerry-f-530", "amerry-f-530",  // 21・22
+        "amerry-f-512", "amerry-f-512",  // 25・26
+        "amerry-f-503", "amerry-f-503",  // 29・30
+    ])
+
+    /// The solid is the solved shape (`Scripts/task137/export/`), whose section is the whole round:
+    /// twelve dan and the two hand-overs. It begins in 十六金剛組's slits (p.46), so its places are theirs.
+    static let jurokuKongoGaeshi16Recipe = BraidRecipe(
+        id: "juroku-kongo-gaeshi-16",
+        name: String(localized: "braid.juroku-kongo-gaeshi-16.fullName"),
+        source: BraidSource(book: .textbook, pages: 46...47),
+        rounds: jurokuKongoGaeshiRounds,
+        colouring: jurokuKongoGaeshi16Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: jurokuKongoStartingSlits,
+        handsADan: 4
+    )
+
     // MARK: - Juroku-kongo-nejiri (Task 104)
 
     /// **十六金剛ねじり組 Z, the textbook's p.88, set down on the stand's disk**:
@@ -2135,7 +2203,7 @@ enum BraidMethodCatalog {
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, kawariKaraYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
         edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
-        juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe,
+        juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe, jurokuKongoGaeshi16Recipe,
         jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe, naiki16Recipe,
     ]
 
@@ -2320,7 +2388,8 @@ enum BookDiskKongo {
                     // A thread braided in the step before: the hand-over.
                     printed.append(BraidMove(from: from, to: to))
                     printedHandsOver = printedHandsOver || braided.contains(thread)
-                    if printed.count == movesAPrintedStep {
+                    // A hand-over's threads are lifted one by one, however many the dan's numbers move.
+                    if printedHandsOver || printed.count == movesAPrintedStep {
                         bookSteps.append(BraidBookStep(
                             moves: printed, isHandOver: printedHandsOver, isAHand: everyNumberAHand
                         ))

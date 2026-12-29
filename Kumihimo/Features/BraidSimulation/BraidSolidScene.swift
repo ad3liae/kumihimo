@@ -6,8 +6,8 @@ import simd
 /// The scene a braid is drawn in: its sections laid end to end, the camera and the
 /// lights.
 ///
-/// **One mesh, however long the braid is.** A section is built once; the cord is
-/// that mesh stood again and again, turned and moved as the solution says
+/// **One section's meshes, however long the braid is.** A section is built once; the cord is
+/// those meshes stood again and again, turned and moved as the solution says
 /// (`BraidSilkSection.placed`). What differs from one section to the next is which
 /// colour each thread has there, and that is the material's: a vertex says which
 /// thread it is of and how open to the light, and the material's texture has the
@@ -35,14 +35,14 @@ final class BraidSolidScene {
 
     private let section: BraidSilkSection
     private let layout: BraidSolidLayout
-    private let mesh: MeshResource
+    /// A section, in the parts it was handed over in.
+    private let meshes: [MeshResource]
     private let braid = Entity()
     /// One a section until the thread numbers come home, and then round again.
     private var materials: [PhysicallyBasedMaterial]
-    private var entities = [Int: ModelEntity]()
-    private lazy var picker = BraidThreadPicker(
-        section: section, mesh: BraidSilkMeshes.mesh(for: section)
-    )
+    /// A section's, one a part.
+    private var entities = [Int: [ModelEntity]]()
+    private lazy var picker = BraidThreadPicker(section: section)
 
     /// What to zoom a braid by for it to be `openingShare` of the view across, flat
     /// braids and round ones alike. **Only the viewer's**: the cards' pictures are drawn
@@ -56,7 +56,7 @@ final class BraidSolidScene {
     init(section: BraidSilkSection, assignments: [ThreadAssignment], selected: Set<Int> = []) throws {
         self.section = section
         layout = BraidSolidLayout(section: section)
-        mesh = try Self.mesh(for: section)
+        meshes = try Self.meshes(for: section)
         materials = try Self.materials(for: section, assignments: assignments, selected: selected)
 
         braid.scale = SIMD3(repeating: layout.unitsPerD)
@@ -100,14 +100,16 @@ final class BraidSolidScene {
             sectionLength: Float(section.length) * layout.unitsPerD
         ) else { return }
         for index in sections where entities[index] == nil {
-            let entity = ModelEntity(mesh: mesh, materials: [material(inSection: index)])
-            entity.orientation = simd_quatf(
-                angle: Float((Double(index) * section.turn).remainder(dividingBy: 2 * .pi)),
-                axis: SIMD3(1, 0, 0)
-            )
-            entity.position.x = Float(Double(index) * section.length)
-            braid.addChild(entity)
-            entities[index] = entity
+            entities[index] = meshes.map { mesh in
+                let entity = ModelEntity(mesh: mesh, materials: [material(inSection: index)])
+                entity.orientation = simd_quatf(
+                    angle: Float((Double(index) * section.turn).remainder(dividingBy: 2 * .pi)),
+                    axis: SIMD3(1, 0, 0)
+                )
+                entity.position.x = Float(Double(index) * section.length)
+                braid.addChild(entity)
+                return entity
+            }
         }
     }
 
@@ -121,8 +123,8 @@ final class BraidSolidScene {
     /// **Nothing is built again.**
     func paint(_ assignments: [ThreadAssignment], selected: Set<Int> = []) throws {
         materials = try Self.materials(for: section, assignments: assignments, selected: selected)
-        for (index, entity) in entities {
-            entity.model?.materials = [material(inSection: index)]
+        for (index, parts) in entities {
+            for entity in parts { entity.model?.materials = [material(inSection: index)] }
         }
     }
 
@@ -131,45 +133,55 @@ final class BraidSolidScene {
         return materials[((index % count) + count) % count]
     }
 
-    // MARK: - The mesh
+    // MARK: - The meshes
 
     /// The sections built so far. **A shape has no colours in it**, so each is
     /// built once while the app runs.
-    private static var meshes = [String: MeshResource]()
+    private static var built = [String: [MeshResource]]()
 
-    /// **About as many vertices as this to one descriptor, at most** (Task 113 追補1).
-    /// RealityKit takes a great deal more than a descriptor's size for the moment it
-    /// builds it: 返し組's section, 145,592 vertices in one, took the app from 56 MB
-    /// to 95 MB, and in four parts to 68 MB. **Nothing drawn changes**: RealityKit
-    /// still works out each vertex's tangents within its own tube, and every braid's
-    /// picture is the same to the pixel. `MeshResource.Contents` took less (58 MB),
-    /// but it is given no tangents and every braid's shading moved, by up to 7 of
-    /// 255.
+    /// **About as many vertices as this to one mesh, at most** (Task 113 追補1).
+    /// RealityKit takes a great deal more than a mesh's size for the moment it builds it.
+    /// **Nothing drawn changes**: RealityKit still works out each vertex's tangents within
+    /// its own tube, and every braid's picture is the same to the pixel.
+    /// `MeshResource.Contents` is given no tangents, and every braid's shading moved, by up
+    /// to 7 of 255.
     nonisolated static let verticesADescriptor = 40_000
 
-    private static func mesh(for section: BraidSilkSection) throws -> MeshResource {
-        if let mesh = meshes[section.id] { return mesh }
-        let surface = BraidSilkMeshes.mesh(for: section)
-        let palette = SIMD2(Float(section.threads.count), Float(paletteShades))
-        let descriptors = surface.parts(ofAbout: verticesADescriptor).enumerated().map { number, part in
-            var descriptor = MeshDescriptor(name: "\(section.id)-\(number)")
-            descriptor.positions = MeshBuffer(Array(surface.positions[part.vertices]))
-            descriptor.normals = MeshBuffer(Array(surface.normals[part.vertices]))
-            descriptor.textureCoordinates = MeshBuffer(
-                part.vertices.map { vertex in
-                    // The middle of the thread's column; texture rows count from the
-                    // bottom up, as RealityKit has them.
-                    (SIMD2(Float(surface.threadIndices[vertex]), surface.openness[vertex] * (palette.y - 1))
-                        + 0.5) / palette
+    /// **A part is made, handed over and let go before the next is made** (Task 137 追補2),
+    /// so that the app never holds the whole surface, nor RealityKit the room to build all
+    /// of it. The caller has them all or none: a braid is never stood in part.
+    private static func meshes(for section: BraidSilkSection) throws -> [MeshResource] {
+        if let meshes = built[section.id] { return meshes }
+        let shade = BraidSilkOpenness(section: section)
+        let meshes = try BraidSilkMesh.parts(of: section, ofAbout: verticesADescriptor)
+            .enumerated().map { number, silks in
+                try autoreleasepool {
+                    try MeshResource.generate(from: [descriptor(
+                        of: BraidSilkMesh(section: section, silks: silks, shade: shade),
+                        named: "\(section.id)-\(number)", threadCount: section.threads.count
+                    )])
                 }
-            )
-            let first = UInt32(part.vertices.lowerBound)
-            descriptor.primitives = .triangles(surface.indices[part.indices].map { $0 - first })
-            return descriptor
-        }
-        let mesh = try MeshResource.generate(from: descriptors)
-        meshes[section.id] = mesh
-        return mesh
+            }
+        built[section.id] = meshes
+        return meshes
+    }
+
+    private static func descriptor(
+        of surface: BraidSilkMesh, named name: String, threadCount: Int
+    ) -> MeshDescriptor {
+        let palette = SIMD2(Float(threadCount), Float(paletteShades))
+        var descriptor = MeshDescriptor(name: name)
+        descriptor.positions = MeshBuffer(surface.positions)
+        descriptor.normals = MeshBuffer(surface.normals)
+        descriptor.textureCoordinates = MeshBuffer(
+            zip(surface.threadIndices, surface.openness).map { thread, openness in
+                // The middle of the thread's column; texture rows count from the
+                // bottom up, as RealityKit has them.
+                (SIMD2(Float(thread), openness * (palette.y - 1)) + 0.5) / palette
+            }
+        )
+        descriptor.primitives = .triangles(surface.indices)
+        return descriptor
     }
 
     // MARK: - The colours

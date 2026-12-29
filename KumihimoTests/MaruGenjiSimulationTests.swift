@@ -14,6 +14,7 @@ struct MaruGenjiSimulationTests {
                     BraidPresetCatalog.marukara,
                     BraidPresetCatalog.hirakara,
                     BraidPresetCatalog.jurokuKongoS, BraidPresetCatalog.jurokuKongoZ,
+                    BraidPresetCatalog.jurokuKongoGaeshi,
                     BraidPresetCatalog.jurokuKongoNejiriZ, BraidPresetCatalog.jurokuKongoNejiriS,
                     BraidPresetCatalog.naiki])
     }

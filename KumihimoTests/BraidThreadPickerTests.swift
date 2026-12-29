@@ -83,6 +83,67 @@ struct BraidThreadPickerTests {
         }
     }
 
+    /// **The thread picked is the one picked off the whole surface** (Task 137 追補2), on
+    /// every braid: front and back, along the middle and out to both edges and past them.
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
+    func theThreadPickedIsTheOneTheWholeSurfaceGives(id: String) throws {
+        let section = try SharedMeshes.section(id)
+        let scale = BraidSolidScene.openingScale(of: section)
+        // A third of the view's height across: to 0.5 at the edge, and 0.6 off it.
+        let across = Self.view.height * Double(BraidSolidScene.openingShare)
+        let rows = [-0.6, -0.48, -0.25, 0, 0.25, 0.48, 0.6].map { Self.view.height / 2 + $0 * across }
+        let points = Array(stride(from: 12, to: Self.view.width, by: 48)).flatMap { x in
+            rows.map { CGPoint(x: x, y: $0) }
+        }
+        let picked = try Self.pickedBothWays(section, at: points, scale: scale)
+        #expect(Set(picked.compactMap { $0 }).count >= min(section.threads.count / 2, 6), "\(picked)")
+        #expect(picked.contains(nil))
+    }
+
+    /// The same, close by where 返し組 turn back: a hand-over at the section's ends and
+    /// another in its middle, both in the view with the braid held furthest off.
+    @Test(arguments: ["yatsu-kongo-gaeshi-8", "juroku-kongo-gaeshi-16"])
+    func theThreadPickedIsTheSameWhereTheBraidTurnsBack(id: String) throws {
+        let section = try SharedMeshes.section(id)
+        let layout = BraidSolidLayout(section: section)
+        let scale = BraidViewerController.minimumScale
+        let size = layout.unitsPerD * scale
+        let toEdge = tan(BraidSolidScene.verticalFieldOfView / 2)
+        // The points of the view over places on the side towards the camera, D.
+        func seen(_ x: Double, _ y: Double) -> CGPoint {
+            let near = BraidSolidScene.cameraDistance - Float(section.outline.narrowest / 2) * size
+            let half = Self.view.height / 2 / Double(near * toEdge) * Double(size)
+            return CGPoint(x: Self.view.width / 2 + x * half, y: Self.view.height / 2 - y * half)
+        }
+        let rows = [-0.44, -0.2, 0, 0.2, 0.44].map { $0 * section.outline.widest }
+        let places = [0, section.length / 2].flatMap { turn in
+            [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map { turn + $0 }
+        }
+        let points = places.flatMap { place in rows.map { seen(place, $0) } }
+        #expect(points.allSatisfy { CGRect(origin: .zero, size: Self.view).contains($0) })
+        let picked = try Self.pickedBothWays(section, at: points, scale: scale)
+        #expect(Set(picked.compactMap { $0 }).count > section.threads.count * 3 / 4)
+    }
+
+    /// What the app picks at each point, front and back, each held against
+    /// `WholeSurfacePicker`.
+    private static func pickedBothWays(
+        _ section: BraidSilkSection, at points: [CGPoint], scale: Float
+    ) throws -> [Int?] {
+        let picker = BraidThreadPicker(section: section)
+        let whole = WholeSurfacePicker(section: section, mesh: try SharedMeshes.mesh(section.id))
+        return [Float(0), .pi].flatMap { roll in
+            points.map { point in
+                let picked = picker.place(at: point, in: view, roll: roll, scale: scale)
+                #expect(
+                    picked == whole.place(at: point, in: view, roll: roll, scale: scale),
+                    "\(section.id) at \(point), turned \(roll)"
+                )
+                return picked
+            }
+        }
+    }
+
     /// **A colour chosen in the detail goes into the draft and onto the braid, and
     /// only the materials change**: the same entities, with the same mesh.
     @Test func aColourChosenGoesIntoTheDraftAndBuildsNothingAgain() throws {
@@ -118,7 +179,7 @@ struct BraidThreadPickerTests {
     }
 
     private static func picker(_ id: String) throws -> BraidThreadPicker {
-        BraidThreadPicker(section: try SharedMeshes.section(id), mesh: try SharedMeshes.mesh(id))
+        BraidThreadPicker(section: try SharedMeshes.section(id))
     }
 
     private static func drawn(

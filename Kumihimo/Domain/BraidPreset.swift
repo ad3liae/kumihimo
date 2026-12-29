@@ -104,6 +104,7 @@ extension BraidPresetID {
     static let juniKongoZ12 = BraidPresetID(rawValue: "juni-kongo-z-12")
     static let jurokuKongoS16 = BraidPresetID(rawValue: "juroku-kongo-s-16")
     static let jurokuKongoZ16 = BraidPresetID(rawValue: "juroku-kongo-z-16")
+    static let jurokuKongoGaeshi16 = BraidPresetID(rawValue: "juroku-kongo-gaeshi-16")
     static let jurokuKongoNejiriZ16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-16")
     static let jurokuKongoNejiriS16 = BraidPresetID(rawValue: "jyuroku-kongo-nejiri-s-16")
     static let naiki16 = BraidPresetID(rawValue: "naiki-16")
@@ -412,6 +413,19 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-z-16.pages"))
     )
 
+    /// 十六金剛返し組 (Task 137): S and Z by turns, six dan each. **The notice cites the textbook alone**
+    /// (追補1): the recipe book's p.64 turns another way, at one stitch.
+    static let jurokuKongoGaeshi = BraidPreset(
+        id: .jurokuKongoGaeshi16,
+        savedName: "十六金剛返し",
+        displayName: String(localized: "braid.juroku-kongo-gaeshi-16.name"),
+        gloss: gloss(String(localized: "braid.juroku-kongo-gaeshi-16.gloss")),
+        supportedThreadCounts: [16],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(pages: String(localized: "braid.juroku-kongo-gaeshi-16.pages"))
+    )
+
     /// 十六金剛ねじり組 (Task 104), Z and S. **The name is the recipe book's**
     /// (p.65; the author, 2026-12-16), so the notice cites it beside the
     /// textbook's hands; the textbook's own name for the braid is kept off the
@@ -505,8 +519,8 @@ enum BraidPresetCatalog {
     static let presets = [
         maruGenji, hiraGenji, marukara, hirakara, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         yatsuse, karaYatsu, kawariKaraYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
-        juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoNejiriZ, jurokuKongoNejiriS,
-        naiki,
+        juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoGaeshi, jurokuKongoNejiriZ,
+        jurokuKongoNejiriS, naiki,
     ]
 
     /// Every braid, **fewest threads first**, and those of as many in the order above:
