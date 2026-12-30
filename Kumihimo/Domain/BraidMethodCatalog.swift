@@ -1714,6 +1714,58 @@ enum BraidMethodCatalog {
         handsADan: 3
     )
 
+    // MARK: - Juni-kongo gaeshi (Task 140)
+
+    /// **十二金剛返し組 (12S&Z-スパイラル), from the textbook's p.42–43**: 十二金剛組's dan, six of S, a
+    /// hand-over, six of Z and a hand-over back, as 八つ金剛返し組 and 十六金剛返し組 are of theirs. After
+    /// the hand-over back every thread is on the slit it began at.
+    ///
+    /// **Z begins with the pair the book's [6] has** (7→21 and 23→5), and not with the one p.40 does,
+    /// whose dan is this one in another order: which pair is braided first after a hand-over is part of
+    /// what the turn looks like.
+    ///
+    /// **[5] and [10] lift six threads in one figure**; each is a hand here, as in the other two. All
+    /// four runs are in the slits the book prints: the pairs stand there when each begins. (The six
+    /// pairs are not evenly apart on the disk, so a figure is right only where the book has them.)
+    static let juniKongoGaeshiRounds: [BraidDiskNotation] = {
+        let s = [(17, 3), (1, 19), (12, 30), (28, 14), (6, 24), (22, 8)]                 // p.42 [1]–[3]
+        let z = [(7, 21), (23, 5), (12, 26), (28, 10), (18, 32), (2, 16)]                // p.42 [6]–[8]
+        let over = [(8, 6), (13, 11), (19, 17), (24, 22), (29, 27), (3, 1)]              // p.42 [5]
+        let back = [(32, 2), (5, 7), (11, 13), (16, 18), (21, 23), (27, 29)]             // p.43 [10]
+        func sDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(s, driftPerDan: 1, times: times) }
+        func zDan(_ times: Int) -> [(Int, Int)] { BookDiskKongo.dan(z, driftPerDan: -1, times: times) }
+        guard let rounds = BookDiskKongo.rounds(
+            source: "the textbook p.42–43 (十二金剛返し組)",
+            placeOneOnward: juniKongoStartingSlits.placeOneOnward,
+            rounds: [
+                [sDan(0), sDan(1)], [sDan(2), sDan(3)], [sDan(4), sDan(5), over],
+                [zDan(0), zDan(1)], [zDan(2), zDan(3)], [zDan(4), zDan(5), back],
+            ],
+            names: Array(repeating: String(localized: "steps.table.s"), count: 3)
+                + Array(repeating: String(localized: "steps.table.z"), count: 3),
+            handOverName: String(localized: "steps.handOver"),
+            movesAPrintedStep: 2
+        ) else {
+            preconditionFailure("the textbook's 十二金剛返し組 does not run on the twelve-place stand")
+        }
+        return rounds
+    }()
+
+    /// The solid is the solved shape (`Scripts/task140/export/`), whose section is the whole round:
+    /// twelve dan and the two hand-overs. It begins in 十二金剛組's slits (p.42), so its places are theirs;
+    /// and **its starting figure has 十二金剛組's colours in the same slits**
+    /// (`Scripts/task140/choose_colouring.py`), so its colouring is theirs too.
+    static let juniKongoGaeshi12Recipe = BraidRecipe(
+        id: "juni-kongo-gaeshi-12",
+        name: String(localized: "braid.juni-kongo-gaeshi-12.fullName"),
+        source: BraidSource(book: .textbook, pages: 42...43),
+        rounds: juniKongoGaeshiRounds,
+        colouring: juniKongo12Colouring,
+        shape: BraidShapeValues(),
+        startingSlits: juniKongoStartingSlits,
+        handsADan: 3
+    )
+
     // MARK: - Juroku-kongo (Task 071, Task 129)
 
     /// **十六金剛組 S, the textbook's p.45**: 八つ金剛組's braid with sixteen threads, eight spirals
@@ -2203,7 +2255,8 @@ enum BraidMethodCatalog {
         yatsuKongoGaeshi8Recipe, maruYotsu4Recipe, kakuYatsu8Recipe, edoYatsu8Recipe, yatsuse8Recipe,
         karaYatsu8Recipe, kawariKaraYatsu8Recipe, kusariTsunagi8Recipe, yatsuTsukushi8Recipe,
         edoGenji12Recipe, juniHirakara12Recipe, ayasugi12Recipe,
-        juniKongoS12Recipe, juniKongoZ12Recipe, jurokuKongoS16Recipe, jurokuKongoZ16Recipe, jurokuKongoGaeshi16Recipe,
+        juniKongoS12Recipe, juniKongoZ12Recipe, juniKongoGaeshi12Recipe,
+        jurokuKongoS16Recipe, jurokuKongoZ16Recipe, jurokuKongoGaeshi16Recipe,
         jurokuKongoNejiriZ16Recipe, jurokuKongoNejiriS16Recipe, naiki16Recipe,
     ]
 

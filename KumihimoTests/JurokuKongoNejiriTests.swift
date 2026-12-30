@@ -163,7 +163,7 @@ struct JurokuKongoNejiriTests {
         let pulledApart = [Self.z.id, Self.s.id, BraidPresetID.edoGenji12.rawValue, BraidPresetID.naiki16.rawValue,
                            BraidPresetID.marukara16.rawValue]
         let others = BraidPresetCatalog.presets.filter { !pulledApart.contains($0.id.rawValue) }
-        #expect(others.count == 21)
+        #expect(others.count == 22)
         // 十六金剛's three say one thing more, and no other braid does (Task 139).
         let fitted = "1段の長さとねじれの角は、『うつくしい組ひもと小物のレシピ』の写真に合わせています。"
         let byPhotographs: Set<BraidPresetID> = [.jurokuKongoS16, .jurokuKongoZ16, .jurokuKongoGaeshi16]

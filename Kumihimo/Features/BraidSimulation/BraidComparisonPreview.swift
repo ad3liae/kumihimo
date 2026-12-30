@@ -16,8 +16,8 @@ import os
 ///     --ui-testing-yatsu-kongo-solid   the solid, full screen
 ///     --ui-testing-yatsu-kongo-card    the card, as the results list lays it out
 ///     --yatsu-kongo-recipe=s|z|gaeshi|yotsu|maru|hira|kaku|edo|yatsuse|kara|kawari|kusari|tsukushi|
-///                          genji|hirakara|ayasugi|kongo12-s|kongo12-z|kongo16-s|kongo16-z|kongo16-gaeshi|
-///                          nejiri-z|nejiri-s|naiki|kara16-maru|kara16-hira
+///                          genji|hirakara|ayasugi|kongo12-s|kongo12-z|kongo12-gaeshi|kongo16-s|kongo16-z|
+///                          kongo16-gaeshi|nejiri-z|nejiri-s|naiki|kara16-maru|kara16-hira
 ///                                      which braid (default s)
 ///     --yatsu-kongo-colouring=plain|book|each|fixture1|fixture2|fixture3|weft|arrow|ladder
 ///                                      one colour (the default), the recipe's own,
@@ -55,6 +55,7 @@ enum BraidComparisonPreviewData {
         case "ayasugi": BraidMethodCatalog.ayasugi12Recipe
         case "kongo12-s": BraidMethodCatalog.juniKongoS12Recipe
         case "kongo12-z": BraidMethodCatalog.juniKongoZ12Recipe
+        case "kongo12-gaeshi": BraidMethodCatalog.juniKongoGaeshi12Recipe
         case "kongo16-s": BraidMethodCatalog.jurokuKongoS16Recipe
         case "kongo16-z": BraidMethodCatalog.jurokuKongoZ16Recipe
         case "kongo16-gaeshi": BraidMethodCatalog.jurokuKongoGaeshi16Recipe
