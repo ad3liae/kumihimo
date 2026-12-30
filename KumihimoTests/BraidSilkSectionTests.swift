@@ -9,9 +9,9 @@ struct BraidSilkSectionTests {
     /// 角八つ組, Task 101, of 十六金剛ねじり組, Task 105 (written out with its
     /// mirror, the S, by Task 110), of 八つ金剛返し組, Task 112, of 江戸八つ組,
     /// Task 123, of 八つ瀬組, Task 124, of 唐八つ組, Task 125, of 江戸源氏組, Task 126,
-    /// of 十二平唐組, Task 127, of 綾杉組, Task 128, of 十六金剛組, Task 129, and
-    /// 十二金剛組, Task 130 (the Z the S's mirror in both), of 内記組, Task 131, of
-    /// 鎖つなぎ組 and 八つ土筆組, Task 133, of 変わり唐八つ組, Task 134, and of 十六金剛返し組, Task 137.
+    /// of 十二平唐組, Task 127, of 綾杉組, Task 128, of 内記組, Task 131, of
+    /// 鎖つなぎ組 and 八つ土筆組, Task 133, of 変わり唐八つ組, Task 134, and of 十六金剛組,
+    /// 十二金剛組 (the Z the S's mirror in both) and 十六金剛返し組, Task 139.
     struct Expected: Sendable, CustomTestStringConvertible {
         let id: String
         let silksByThread: [Int: Int]
@@ -49,11 +49,11 @@ struct BraidSilkSectionTests {
         ),
         Expected(id: "juni-hirakara-12", silksByThread: even(12, 10), points: 3_385, homeAfter: 6),
         Expected(id: "ayasugi-12", silksByThread: even(12, 10), points: 3_039, homeAfter: 6),
-        Expected(id: "juni-kongo-s-12", silksByThread: even(12, 10), points: 3_365, homeAfter: 4),
-        Expected(id: "juni-kongo-z-12", silksByThread: even(12, 10), points: 3_365, homeAfter: 4),
-        Expected(id: "juroku-kongo-s-16", silksByThread: even(16, 10), points: 5_503, homeAfter: 4),
-        Expected(id: "juroku-kongo-z-16", silksByThread: even(16, 10), points: 5_503, homeAfter: 4),
-        Expected(id: "juroku-kongo-gaeshi-16", silksByThread: even(16, 10), points: 61_876, homeAfter: 1),
+        Expected(id: "juni-kongo-s-12", silksByThread: even(12, 10), points: 3_296, homeAfter: 4),
+        Expected(id: "juni-kongo-z-12", silksByThread: even(12, 10), points: 3_296, homeAfter: 4),
+        Expected(id: "juroku-kongo-s-16", silksByThread: even(16, 10), points: 5_273, homeAfter: 4),
+        Expected(id: "juroku-kongo-z-16", silksByThread: even(16, 10), points: 5_273, homeAfter: 4),
+        Expected(id: "juroku-kongo-gaeshi-16", silksByThread: even(16, 10), points: 63_108, homeAfter: 1),
         Expected(id: "jyuroku-kongo-nejiri-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "jyuroku-kongo-nejiri-s-16", silksByThread: even(16, 10), points: 4_325, homeAfter: 4),
         Expected(id: "naiki-16", silksByThread: even(16, 10), points: 5_537, homeAfter: 8),
@@ -72,9 +72,8 @@ struct BraidSilkSectionTests {
         "Scripts/task097/export", "Scripts/task101/export", "Scripts/task110/export",
         "Scripts/task112/export", "Scripts/task123/export", "Scripts/task124/export",
         "Scripts/task125/export", "Scripts/task126/export", "Scripts/task127/export",
-        "Scripts/task128/export", "Scripts/task129/export", "Scripts/task130/export",
-        "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export", "Scripts/task135/export",
-        "Scripts/task136/export", "Scripts/task137/export",
+        "Scripts/task128/export", "Scripts/task131/export", "Scripts/task133/export", "Scripts/task134/export", "Scripts/task135/export",
+        "Scripts/task136/export", "Scripts/task139/export",
     ]
 
     // MARK: The files

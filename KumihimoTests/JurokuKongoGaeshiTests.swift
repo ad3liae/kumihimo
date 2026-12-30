@@ -144,11 +144,13 @@ struct JurokuKongoGaeshiTests {
 
     // MARK: The preset
 
-    /// **The textbook alone is cited** (Task 137 追補1): the recipe book turns another way.
+    /// **The steps are the textbook's alone** (Task 137 追補1): the recipe book turns another way, and is
+    /// cited for its photographs only (Task 139).
     @Test func theNoticeCitesTheTextbook() {
         let preset = BraidPresetCatalog.jurokuKongoGaeshi
         #expect(preset.prototypeNotice == "手順は『かわいい組ひもの教科書』p.46–47（16S&Z-スパイラル）から。"
-                + "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。")
+                + "立体は、絹糸の長さの和が最小になる形を計算で解いたものです。締め具合は実物と違うことがあります。"
+                + "1段の長さとねじれの角は、『うつくしい組ひもと小物のレシピ』の写真に合わせています。")
         #expect(preset.displayName == "十六金剛返し" && preset.savedName == "十六金剛返し" && recipe.name == "十六金剛返し組")
     }
 
