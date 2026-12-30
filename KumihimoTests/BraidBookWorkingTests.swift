@@ -79,7 +79,7 @@ struct BraidBookWorkingTests {
         ("maru-genji-16", 4, 0), ("hira-genji-16", 6, 0), ("kaku-yatsu-8", 4, 0), ("edo-yatsu-8", 10, 0),
         ("yatsuse-8", 10, 0), ("kara-yatsu-8", 7, 0), ("kawari-kara-yatsu-8", 7, 0), ("kusari-tsunagi-8", 4, 0), ("yatsu-tsukushi-8", 6, 0),
         ("edo-genji-12", 4, 0), ("juni-hirakara-12", 4, 0),
-        ("ayasugi-12", 6, 24), ("juni-kongo-s-12", 6, 0), ("juni-kongo-z-12", 6, 0),
+        ("ayasugi-12", 6, 24), ("juni-kongo-s-12", 6, 0), ("juni-kongo-z-12", 6, 0), ("juni-kongo-gaeshi-12", 48, 0),
         ("juroku-kongo-s-16", 8, 0), ("juroku-kongo-z-16", 8, 0), ("juroku-kongo-gaeshi-16", 64, 0),
         ("jyuroku-kongo-nejiri-16", 4, 0), ("jyuroku-kongo-nejiri-s-16", 4, 0), ("marukara-16", 4, 0), ("hirakara-16", 4, 0), ("naiki-16", 8, 12),
     ])
@@ -101,7 +101,7 @@ struct BraidBookWorkingTests {
         ("kara-yatsu-8", 7), ("kawari-kara-yatsu-8", 7), ("kusari-tsunagi-8", 4), ("yatsu-tsukushi-8", 6),
         ("edo-genji-12", 4), ("juni-hirakara-12", 4), ("ayasugi-12", 6),
         ("juni-kongo-s-12", 3), ("juni-kongo-z-12", 3), ("juroku-kongo-s-16", 4), ("juroku-kongo-z-16", 4),
-        ("juroku-kongo-gaeshi-16", 4),
+        ("juroku-kongo-gaeshi-16", 4), ("juni-kongo-gaeshi-12", 3),
         ("jyuroku-kongo-nejiri-16", 4), ("jyuroku-kongo-nejiri-s-16", 4), ("marukara-16", 4), ("hirakara-16", 4), ("naiki-16", 8),
     ])
     func handsADanAreTheBooks(recipeID: String, hands: Int) throws {
@@ -113,7 +113,7 @@ struct BraidBookWorkingTests {
     /// **On a disk, every hand's carry goes over a thread and every adjustment
     /// over none.**
     @Test(arguments: [
-        "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "juni-kongo-s-12", "juni-kongo-z-12",
+        "yatsu-kongo-s-8", "yatsu-kongo-z-8", "yatsu-kongo-gaeshi-8", "juni-kongo-s-12", "juni-kongo-z-12", "juni-kongo-gaeshi-12",
         "juroku-kongo-s-16", "juroku-kongo-z-16", "juroku-kongo-gaeshi-16",
         "jyuroku-kongo-nejiri-16",
         "jyuroku-kongo-nejiri-s-16", "naiki-16",

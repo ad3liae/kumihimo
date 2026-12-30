@@ -164,7 +164,7 @@ struct UnhandledBraidTests {
         let store = opened.editor
         #expect(store.threadCountChoices == [4, 8, 12, 16])
         #expect(store.selectedThreadCount == 12)
-        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12, .ayasugi12, .juniKongoS12, .juniKongoZ12])
+        #expect(store.availableBraidPresets.map(\.id) == [.edoGenji12, .juniHirakara12, .ayasugi12, .juniKongoS12, .juniKongoZ12, .juniKongoGaeshi12])
         #expect(store.draft.selectedBraidPresetID == nil && store.draft.unhandledBraid?.key == Self.letGo[0].key)
         store.requestThreadCount(16)
         #expect(store.draft.threadCount == 16)

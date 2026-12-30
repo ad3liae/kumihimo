@@ -39,7 +39,7 @@ struct OtherBraidsTests {
             ProjectEditorStore(persistence: service, startingWith: id).otherBraids.count
         }
         #expect(others(of: .maruYotsu4) == 0)
-        #expect(others(of: .edoGenji12) == 4)
+        #expect(others(of: .edoGenji12) == 5)
         #expect(others(of: .yatsuKongoS8) == 9)
         #expect(others(of: .maruGenji16) == 9)
     }

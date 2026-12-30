@@ -102,7 +102,7 @@ struct BraidThreadPickerTests {
 
     /// The same, close by where 返し組 turn back: a hand-over at the section's ends and
     /// another in its middle, both in the view with the braid held furthest off.
-    @Test(arguments: ["yatsu-kongo-gaeshi-8", "juroku-kongo-gaeshi-16"])
+    @Test(arguments: ["yatsu-kongo-gaeshi-8", "juroku-kongo-gaeshi-16", "juni-kongo-gaeshi-12"])
     func theThreadPickedIsTheSameWhereTheBraidTurnsBack(id: String) throws {
         let section = try SharedMeshes.section(id)
         let layout = BraidSolidLayout(section: section)
@@ -117,7 +117,7 @@ struct BraidThreadPickerTests {
         }
         let rows = [-0.44, -0.2, 0, 0.2, 0.44].map { $0 * section.outline.widest }
         let places = [0, section.length / 2].flatMap { turn in
-            [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map { turn + $0 }
+            [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2].map { turn + $0 }
         }
         let points = places.flatMap { place in rows.map { seen(place, $0) } }
         #expect(points.allSatisfy { CGRect(origin: .zero, size: Self.view).contains($0) })

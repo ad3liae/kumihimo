@@ -102,6 +102,7 @@ extension BraidPresetID {
     static let ayasugi12 = BraidPresetID(rawValue: "ayasugi-12")
     static let juniKongoS12 = BraidPresetID(rawValue: "juni-kongo-s-12")
     static let juniKongoZ12 = BraidPresetID(rawValue: "juni-kongo-z-12")
+    static let juniKongoGaeshi12 = BraidPresetID(rawValue: "juni-kongo-gaeshi-12")
     static let jurokuKongoS16 = BraidPresetID(rawValue: "juroku-kongo-s-16")
     static let jurokuKongoZ16 = BraidPresetID(rawValue: "juroku-kongo-z-16")
     static let jurokuKongoGaeshi16 = BraidPresetID(rawValue: "juroku-kongo-gaeshi-16")
@@ -391,6 +392,19 @@ enum BraidPresetCatalog {
         prototypeNotice: notice(pages: String(localized: "braid.juni-kongo-z-12.pages"))
     )
 
+    /// 十二金剛返し組 (Task 140): S and Z by turns, six dan each, the textbook's p.42–43. **Nothing is
+    /// fitted to a photograph**: a dan's length is 十二金剛組's (Task 138, 139), and its turn is as it was solved.
+    static let juniKongoGaeshi = BraidPreset(
+        id: .juniKongoGaeshi12,
+        savedName: "十二金剛返し",
+        displayName: String(localized: "braid.juni-kongo-gaeshi-12.name"),
+        gloss: gloss(String(localized: "braid.juni-kongo-gaeshi-12.gloss")),
+        supportedThreadCounts: [12],
+        crossSectionProfile: .round,
+        verificationLevel: .movementRules,
+        prototypeNotice: notice(pages: String(localized: "braid.juni-kongo-gaeshi-12.pages"))
+    )
+
     /// 十六金剛組 S and Z (Task 129), taken out with the braids not yet solved (Task 098) and back
     /// with their shape. **The identifiers and the saved names are the ones they had.** A dan's length
     /// and its turn are the recipe book's photographs' (p.20, Task 139), and the notice says so.
@@ -523,7 +537,7 @@ enum BraidPresetCatalog {
     static let presets = [
         maruGenji, hiraGenji, marukara, hirakara, yatsuKongoS, yatsuKongoZ, yatsuKongoGaeshi, maruYotsu, kakuYatsu, edoYatsu,
         yatsuse, karaYatsu, kawariKaraYatsu, kusariTsunagi, yatsuTsukushi, edoGenji, juniHirakara, ayasugi,
-        juniKongoS, juniKongoZ, jurokuKongoS, jurokuKongoZ, jurokuKongoGaeshi, jurokuKongoNejiriZ,
+        juniKongoS, juniKongoZ, juniKongoGaeshi, jurokuKongoS, jurokuKongoZ, jurokuKongoGaeshi, jurokuKongoNejiriZ,
         jurokuKongoNejiriS, naiki,
     ]
 

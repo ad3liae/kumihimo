@@ -10,9 +10,9 @@ set -eu
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 # 丸四つ組・八つ金剛組 S/Z・平源氏組・丸源氏組は 097（099 が書いた3つも同じ所）、角八つ組は 101、
-# 十六金剛ねじり組 Z/S は 110（105 の w = 0.5 の解とその鏡）、八つ金剛返し組は 112、江戸八つ組は 123、八つ瀬組は 124、唐八つ組は 125、江戸源氏組は 126、十二平唐組は 127、綾杉組は 128、内記組は 131（平らにつぶした形）、鎖つなぎ組と八つ土筆組は 133、変わり唐八つ組は 134、平唐組は 135、丸唐組は 136（丸く押さえた形）、十六金剛組 S/Z・十二金剛組 S/Z（どちらも Z は S の鏡）・十六金剛返し組は 139。103・104・105 の export/ は研究の記録、129・130・137 のは 139 の前の形の記録で、写さない。
+# 十六金剛ねじり組 Z/S は 110（105 の w = 0.5 の解とその鏡）、八つ金剛返し組は 112、江戸八つ組は 123、八つ瀬組は 124、唐八つ組は 125、江戸源氏組は 126、十二平唐組は 127、綾杉組は 128、内記組は 131（平らにつぶした形）、鎖つなぎ組と八つ土筆組は 133、変わり唐八つ組は 134、平唐組は 135、丸唐組は 136（丸く押さえた形）、十六金剛組 S/Z・十二金剛組 S/Z（どちらも Z は S の鏡）・十六金剛返し組は 139、十二金剛返し組は 140。103・104・105 の export/ は研究の記録、129・130・137 のは 139 の前の形の記録で、写さない。
 # **足したら KumihimoTests/BraidSilkSectionTests.swift の sources にも足すこと。**
-sources="Scripts/task097/export Scripts/task101/export Scripts/task110/export Scripts/task112/export Scripts/task123/export Scripts/task124/export Scripts/task125/export Scripts/task126/export Scripts/task127/export Scripts/task128/export Scripts/task131/export Scripts/task133/export Scripts/task134/export Scripts/task135/export Scripts/task136/export Scripts/task139/export"
+sources="Scripts/task097/export Scripts/task101/export Scripts/task110/export Scripts/task112/export Scripts/task123/export Scripts/task124/export Scripts/task125/export Scripts/task126/export Scripts/task127/export Scripts/task128/export Scripts/task131/export Scripts/task133/export Scripts/task134/export Scripts/task135/export Scripts/task136/export Scripts/task139/export Scripts/task140/export"
 to="$root/Kumihimo/Resources/BraidSections"
 
 # 正本を1つに集めたもの。これと写しを比べる。

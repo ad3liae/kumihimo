@@ -96,6 +96,7 @@
 | 綾杉 | Ayasugi | Cedar-leaf 12-strand |
 | 十二金剛S | Jūni Kongō S | 12-strand spiral S |
 | 十二金剛Z | Jūni Kongō Z | 12-strand spiral Z |
+| 十二金剛返し | Jūni Kongō Gaeshi | 12-strand reversing spiral |
 | 丸源氏 | Maru Genji | Round Genji 16-strand |
 | 平源氏 | Hira Genji | Flat Genji 16-strand |
 | 丸唐 | Marukara | Round Kara 16-strand |
@@ -370,6 +371,30 @@ Task 128 で足した。1手に2本を同時に回すので、回る向きと「
 | Move the thread at 4 clockwise to the spot beside 9, and the thread at 10 clockwise to the spot beside 3 | 場所4の糸を右回りに場所9の隣へ、場所10の糸を右回りに場所3の隣へ |
 | Move the thread at 12 clockwise to the spot beside 5, and the thread at 6 clockwise to the spot beside 11 | 場所12の糸を右回りに場所5の隣へ、場所6の糸を右回りに場所11の隣へ |
 | Line up the threads | 位置をそろえる |
+
+#### Jūni Kongō Gaeshi（十二金剛返し）
+
+| 英語 | 日本語 |
+|---|---|
+| S spiral (work these 3 moves 6 times): Move the thread at 7 counterclockwise to the spot beside 2, and the thread at 1 counterclockwise to the spot beside 8 | Sの組み（この3手を6回くり返す）：場所7の糸を左回りに場所2の隣へ、場所1の糸を左回りに場所8の隣へ |
+| S spiral (work these 3 moves 6 times): Move the thread at 5 counterclockwise to the spot beside 12, and the thread at 11 counterclockwise to the spot beside 6 | Sの組み（この3手を6回くり返す）：場所5の糸を左回りに場所12の隣へ、場所11の糸を左回りに場所6の隣へ |
+| S spiral (work these 3 moves 6 times): Move the thread at 3 counterclockwise to the spot beside 10, and the thread at 9 counterclockwise to the spot beside 4 | Sの組み（この3手を6回くり返す）：場所3の糸を左回りに場所10の隣へ、場所9の糸を左回りに場所4の隣へ |
+| Line up the threads | 位置をそろえる |
+| Changeover: Move the thread at 2 over its neighbor to the spot beside 1 | 持ち替え：場所2の糸を、隣の糸を越えて場所1の隣へ |
+| Changeover: Move the thread at 4 over its neighbor to the spot beside 3 | 持ち替え：場所4の糸を、隣の糸を越えて場所3の隣へ |
+| Changeover: Move the thread at 6 over its neighbor to the spot beside 5 | 持ち替え：場所6の糸を、隣の糸を越えて場所5の隣へ |
+| Changeover: Move the thread at 8 over its neighbor to the spot beside 7 | 持ち替え：場所8の糸を、隣の糸を越えて場所7の隣へ |
+| Changeover: Move the thread at 10 over its neighbor to the spot beside 9 | 持ち替え：場所10の糸を、隣の糸を越えて場所9の隣へ |
+| Changeover: Move the thread at 12 over its neighbor to the spot beside 11 | 持ち替え：場所12の糸を、隣の糸を越えて場所11の隣へ |
+| Z spiral (work these 3 moves 6 times): Move the thread at 2 clockwise to the spot beside 7, and the thread at 8 clockwise to the spot beside 1 | Zの組み（この3手を6回くり返す）：場所2の糸を右回りに場所7の隣へ、場所8の糸を右回りに場所1の隣へ |
+| Z spiral (work these 3 moves 6 times): Move the thread at 4 clockwise to the spot beside 9, and the thread at 10 clockwise to the spot beside 3 | Zの組み（この3手を6回くり返す）：場所4の糸を右回りに場所9の隣へ、場所10の糸を右回りに場所3の隣へ |
+| Z spiral (work these 3 moves 6 times): Move the thread at 6 clockwise to the spot beside 11, and the thread at 12 clockwise to the spot beside 5 | Zの組み（この3手を6回くり返す）：場所6の糸を右回りに場所11の隣へ、場所12の糸を右回りに場所5の隣へ |
+| Changeover: Move the thread at 1 over its neighbor to the spot beside 2 | 持ち替え：場所1の糸を、隣の糸を越えて場所2の隣へ |
+| Changeover: Move the thread at 3 over its neighbor to the spot beside 4 | 持ち替え：場所3の糸を、隣の糸を越えて場所4の隣へ |
+| Changeover: Move the thread at 5 over its neighbor to the spot beside 6 | 持ち替え：場所5の糸を、隣の糸を越えて場所6の隣へ |
+| Changeover: Move the thread at 7 over its neighbor to the spot beside 8 | 持ち替え：場所7の糸を、隣の糸を越えて場所8の隣へ |
+| Changeover: Move the thread at 9 over its neighbor to the spot beside 10 | 持ち替え：場所9の糸を、隣の糸を越えて場所10の隣へ |
+| Changeover: Move the thread at 11 over its neighbor to the spot beside 12 | 持ち替え：場所11の糸を、隣の糸を越えて場所12の隣へ |
 
 #### Jūroku Kongō S（十六金剛S）
 
