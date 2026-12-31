@@ -192,7 +192,7 @@ struct BraidStepStage {
                     before[carry.thread].flatMap { from in
                         afterCarrying[carry.thread].map {
                             BraidStepFrame.Arrow(
-                                from: from.turn, to: $0.turn, way: carry.way,
+                                thread: carry.thread, from: from.turn, to: $0.turn, way: carry.way,
                                 isOver: (inTurn.firstIndex(of: carry.thread) ?? 0) > 0
                             )
                         }
@@ -348,12 +348,12 @@ struct BraidStepStage {
     }
 
     /// **The stand at a moment of any step**: the moment, its frame, and the numbers.
-    func picture(atStep step: Int, time: Double, reduceMotion: Bool, goingBack: Bool = false) -> Picture {
+    func picture(atStep step: Int, time: Double, reduceMotion: Bool) -> Picture {
         let moment = moment(atStep: step, time: time, reduceMotion: reduceMotion)
         let stations = moment.stations
         let frame = BraidStepFrame.at(
             moment.time, of: stations, carried: stations.carried,
-            reduceMotion: reduceMotion, timing: moment.timing, goingBack: goingBack
+            reduceMotion: reduceMotion, timing: moment.timing
         )
         return Picture(
             moment: moment, frame: frame, labels: shownLabels(on: frame, at: moment, reduceMotion: reduceMotion)

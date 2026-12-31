@@ -309,7 +309,9 @@ struct BraidStepStageTests {
         #expect(between(homeTurn(stage, 2), turn) > 0 && between(turn, homeTurn(stage, 5)) > 0)
         #expect(hypot(ball.point.x, ball.point.y) > 1)
         let landing = try #require(stations.afterCarrying[5])
-        #expect(frame.arrows == [BraidStepFrame.Arrow(from: homeTurn(stage, 5), to: landing.turn, way: .anticlockwise)])
+        #expect(frame.arrows == [BraidStepFrame.Arrow(
+            thread: 5, from: homeTurn(stage, 5), to: landing.turn, way: .anticlockwise, gone: 0.5
+        )])
         let places = [stations.before, stations.afterCarrying, stations.after].compactMap { $0[5] }.map(\.cartesian)
         for time in stride(from: 0.0, through: BraidStepTiming.normal.hand, by: 0.05) {
             let still = BraidStepFrame.at(time, of: stations, carried: stations.carried, reduceMotion: true)
@@ -370,21 +372,101 @@ struct BraidStepStageTests {
         #expect(playback.position(at: later + hand) == .init(hand: 1, time: 0))
     }
 
-    /// Going back over a hand (Task 108 追補1), its threads pass where they passed, and its
-    /// arrow — which points the way they came — waits until they are back.
-    @Test func goingBackTheArrowWaitsForTheThreads() throws {
-        let recipe = try #require(BraidMethodCatalog.recipe(for: .maruGenji16))
-        let stage = try #require(BraidMethodCatalog.stand(for: recipe).flatMap {
-            BraidStepStage(recipe: recipe, stand: $0)
-        })
-        let stations = stage.stations(ofStep: 0)
-        func frame(_ time: Double, goingBack: Bool) -> BraidStepFrame {
-            .at(time, of: stations, carried: stations.carried, reduceMotion: false, goingBack: goingBack)
+    /// **Each arrow is used up from its root as its thread goes** (Task 141): whole until the
+    /// thread moves, never longer than a moment before, its root level with the ball, and gone
+    /// once the thread lands — of threads carried in turn, each with its own. With
+    /// 「視差効果を減らす」 it is whole or gone, as its ball is switched.
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
+    func anArrowIsUsedUpAsItsThreadGoes(recipeID: String) throws {
+        let stage = try stage(try recipe(recipeID))
+        let places = stage.geometry.placeCount
+        func length(_ line: [CGPoint]) -> Double {
+            zip(line, line.dropFirst()).reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
         }
+        for hand in 0..<stage.handCount {
+            let stations = stage.stations(ofHand: hand)
+            let timing = BraidStepTiming.normal.inTurn(stations.inTurn.count)
+            func frame(_ time: Double, still: Bool = false) -> BraidStepFrame {
+                .at(time, of: stations, carried: stations.carried, reduceMotion: still, timing: timing)
+            }
+            #expect(frame(0).arrows == stations.arrows && frame(timing.lead).arrows == stations.arrows)
+            #expect(frame(timing.lead + timing.carry + 1e-6).arrows.isEmpty)
+            var before = Dictionary(uniqueKeysWithValues: stations.arrows.map {
+                ($0.thread, length($0.line(placeCount: places)))
+            })
+            #expect(Set(before.keys) == stations.carried)
+            for time in stride(from: timing.lead, to: timing.lead + timing.carry, by: 0.05) {
+                let now = frame(time)
+                for (thread, last) in before {
+                    let line = now.arrows.first { $0.thread == thread }?.line(placeCount: places) ?? []
+                    #expect(length(line) <= last + 1e-9, "hand \(hand + 1), thread \(thread), \(time)")
+                    before[thread] = length(line)
+                    // On its way, and not within a ball's room of either end, which an arrow
+                    // stops short of.
+                    guard let root = line.first, line.count > 1, let way = stations.ways[thread], way != .across,
+                          let ball = now.balls.first(where: { $0.thread == thread }) else { continue }
+                    let apart = between(BraidStepFrame.turn(of: ball.point), BraidStepFrame.turn(of: root))
+                    #expect(abs(apart) <= 0.12 / Double(places) + 1e-9, "hand \(hand + 1), thread \(thread), \(time)")
+                }
+                #expect(frame(time, still: true).arrows.allSatisfy { stations.arrows.contains($0) })
+            }
+            #expect(frame(timing.lead + timing.carry, still: true).arrows.isEmpty)
+        }
+    }
+
+    /// **Of two that cross, the upper's arrow is whole until the lower's is used up**
+    /// (Task 141; 十二平唐組, Task 127).
+    @Test func arrowsInTurnAreUsedUpInTurn() throws {
+        let stations = try stage(try recipe("juni-hirakara-12")).stations(ofHand: 0)
+        let timing = BraidStepTiming.normal.inTurn(stations.inTurn.count)
+        func gone(_ share: Double) -> [Double] {
+            BraidStepFrame.at(
+                timing.lead + timing.carry * share, of: stations, carried: stations.carried,
+                reduceMotion: false, timing: timing
+            ).arrows.map(\.gone)
+        }
+        let lower = gone(0.25), upper = gone(0.75)
+        #expect(lower.count == 2 && abs(lower[0] - 0.5) < 1e-9 && lower[1] == 0)
+        #expect(upper.count == 1 && abs(upper[0] - 0.5) < 1e-9)
+    }
+
+    /// **No arrow goes all the way round** (Task 141): no hand sets a thread down where it took
+    /// it up, and an arrow round the rim is a little shorter than its thread's own way.
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
+    func noArrowGoesAllTheWayRound(recipeID: String) throws {
+        let stage = try stage(try recipe(recipeID))
+        for hand in 0..<stage.handCount {
+            for arrow in stage.stations(ofHand: hand).arrows {
+                #expect(abs(between(arrow.from, arrow.to)) > 0.05, "hand \(hand + 1)")
+                #expect(arrow.turnsRound < 0.66, "hand \(hand + 1)")
+                guard arrow.way != .across else { continue }
+                let line = arrow.line(placeCount: stage.geometry.placeCount)
+                let drawn = zip(line, line.dropFirst()).reduce(0) {
+                    $0 + abs(between(BraidStepFrame.turn(of: $1.0), BraidStepFrame.turn(of: $1.1)))
+                }
+                #expect(drawn < arrow.turnsRound && drawn > 0, "hand \(hand + 1)")
+            }
+        }
+    }
+
+    /// Going back over a hand (Task 108 追補1), its threads pass where they passed, and its
+    /// arrow **grows back to its root with them** (Task 141).
+    @Test func goingBackTheArrowGrowsBackWithTheThreads() throws {
+        let stage = try stage(try recipe("maru-genji-16"))
+        let start = Date(timeIntervalSinceReferenceDate: 0)
         let timing = BraidStepTiming.normal
-        let middle = timing.lead + timing.carry / 2
-        #expect(frame(middle, goingBack: true).balls == frame(middle, goingBack: false).balls)
-        #expect(frame(middle, goingBack: true).arrows.isEmpty && !frame(middle, goingBack: false).arrows.isEmpty)
-        #expect(frame(timing.lead, goingBack: true) == frame(0, goingBack: false))
+        var playback = BraidStepPlayback(durations: stage.durations)
+        playback.stepForward(at: start)
+        playback.settle(at: start + timing.hand)
+        playback.stepBack(at: start + timing.hand)
+        // Its threads settled, half way back, and back.
+        let frames = [0, timing.settle + timing.carry / 2, timing.settle + timing.carry].map { time in
+            let position = playback.position(at: start + timing.hand + time)
+            return stage.picture(atStep: position.hand, time: position.time, reduceMotion: false).frame
+        }
+        #expect(frames[0].arrows.isEmpty)
+        #expect(frames[1].arrows.count == 2 && frames[1].arrows.allSatisfy { abs($0.gone - 0.5) < 1e-6 })
+        #expect(frames[2].arrows.map(\.thread) == stage.stations(ofStep: 0).arrows.map(\.thread))
+        #expect(frames[2].arrows.allSatisfy { $0.gone < 1e-9 })
     }
 }

@@ -61,9 +61,7 @@ final class BraidingSession: Identifiable {
     /// **The stand as it is drawn there** (Task 115): the same picture, numbers and all,
     /// whether the braid was gone on with to here or opened again here.
     func picture(at position: BraidStepPlayback.Position, reduceMotion: Bool) -> BraidStepStage.Picture {
-        stage.picture(
-            atStep: position.hand, time: position.time, reduceMotion: reduceMotion, goingBack: position.isGoingBack
-        )
+        stage.picture(atStep: position.hand, time: position.time, reduceMotion: reduceMotion)
     }
 
     func tap() { change { $0.tap(at: .now) } }

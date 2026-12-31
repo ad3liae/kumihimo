@@ -178,36 +178,19 @@ struct BraidStandDrawing: View {
         }
     }
 
-    /// An arc just outside the rim from the place left to the place reached,
-    /// the way the thread goes, with its head at the end; straight over the
-    /// middle for a thread carried across. **One that crosses over the arrows before it breaks
-    /// them where they meet** (Task 127), as the textbook's figures do.
+    /// What is left of an arrow (`BraidStepFrame.Arrow.line`), with its head at the end.
+    /// **One that crosses over the arrows before it breaks them where they meet** (Task 127),
+    /// as the textbook's figures do: only with what is left of it (Task 141).
     private func drawArrow(
         _ arrow: BraidStepFrame.Arrow, marks: Marks, in context: inout GraphicsContext,
         onCanvas: (CGPoint) -> CGPoint
     ) {
-        let from = arrow.from, to = arrow.to
-        var points = [CGPoint]()
-        if arrow.way == .across {
-            let start = BraidStepFrame.Polar(turn: from, radius: 0.8).cartesian
-            let end = BraidStepFrame.Polar(turn: to, radius: 0.8).cartesian
-            points = [onCanvas(start), onCanvas(end)]
-        } else {
-            // A little short of both places, so two arrows that meet — a hand of
-            // two carried half way round each — still read as two.
-            let gap = 0.12 / Double(max(stage.geometry.placeCount, 1)) * (arrow.way == .clockwise ? 1 : -1)
-            let startPolar = BraidStepFrame.Polar(turn: from + gap, radius: BraidStandLayout.arrowRadius)
-            let endPolar = BraidStepFrame.Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius + arrow.outward)
-            let samples = 48
-            for index in 0...samples {
-                let share = Double(index) / Double(samples)
-                let polar = BraidStepFrame.slide(
-                    from: startPolar, to: endPolar, way: arrow.way, share: share, lift: 0
-                )
-                points.append(onCanvas(polar.cartesian))
-            }
-        }
-        guard points.count >= 2, let tip = points.last else { return }
+        let points = arrow.line(placeCount: stage.geometry.placeCount).map(onCanvas)
+        guard points.count >= 2, let root = points.first, let tip = points.last else { return }
+        let length = marks.arrowHead, spread: CGFloat = .pi / 7
+        // Once its line is used up as far as its head, the head goes too, or it would be left
+        // alone (Task 141).
+        guard arrow.gone == 0 || hypot(tip.x - root.x, tip.y - root.y) > length * cos(spread) else { return }
         let back = points[points.count - 2]
         let angle = atan2(tip.y - back.y, tip.x - back.x)
         var line = points
@@ -226,7 +209,6 @@ struct BraidStandDrawing: View {
         }
         context.stroke(path, with: .color(.accentColor), style: StrokeStyle(lineWidth: marks.arrowWidth, lineCap: .round))
 
-        let length = marks.arrowHead, spread: CGFloat = .pi / 7
         var head = Path()
         head.move(to: tip)
         head.addLine(to: CGPoint(x: tip.x - length * cos(angle - spread), y: tip.y - length * sin(angle - spread)))
