@@ -242,7 +242,7 @@ struct BraidingView: View {
         let step = session.playback.step
         let stations = session.stage.stations(ofStep: step)
         // A hand-over's sentence says its name; it begins no dan.
-        let begins = stations.hand == 0 && !stations.isSetting && stations.handOver == nil
+        let begins = session.beginsADan(atStep: step)
         AccessibilityNotification.Announcement(
             BraidStepsStrings.accessibilityValue(
                 count: begins ? BraidingStrings.dan(session.dan(ofStep: step)) : nil, sentence: stations.sentence

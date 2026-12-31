@@ -8,8 +8,8 @@ enum BraidStepsStrings {
     static let stepBack = String(localized: "steps.back")
     static let stepForward = String(localized: "steps.forward")
     static let standAccessibilityLabel = String(localized: "steps.stand.accessibilityLabel")
-    /// **Setting every thread back in the starting form once a dan is done**
-    /// (Task 068): not a hand, and 「段」 is not said.
+    /// **Lining the threads up**, back in the starting form once a dan is done (Task 068) or
+    /// on the way (Task 142): not a hand, and 「段」 is not said.
     static let setting = String(localized: "steps.setting")
 
     /// **The book the steps come from, by its title** (Task 070):
@@ -73,7 +73,7 @@ enum BraidStepsStrings {
 
     /// **A border of two faces, in a sentence** (Task 133): 「1・2面の境」, the textbook's
     /// 「1・2面の境界上」 said shorter. In English the corner it is, Northwest. **The name is never
-    /// broken in two**: the catalogue has `wordJoiner` between its letters, as in 「1つ」.
+    /// broken in two**: the catalogue has `wordJoiner` between its letters.
     static func place(_ name: BraidStandHands.Name) -> String {
         switch name {
         case .face(let number): face(number)
@@ -112,11 +112,7 @@ enum BraidStepsStrings {
     /// 「場所1の糸を左回りに場所3の隣へ、場所3の糸を左回りに場所1の隣へ」; a
     /// hand-over 「場所2の糸を、隣の糸を越えて場所1の隣へ」.
     ///
-    /// **A hand that goes over no thread slides**, and is said by how far and not by
-    /// where to (Task 124 追補1): 「場所3と場所7の糸を、左回りに1つ寄せる」 — 八つ瀬組's
-    /// 【1】【6】 and 江戸八つ組's 【5】【10】, a slit each. By where to it would name the same
-    /// place twice, 「場所3の糸を左回りに場所3の隣へ」. Its `from` is the number the ball has
-    /// on the stand (Task 125).
+    /// A hand that goes over no thread is not said here: it is `setting` (Task 142).
     ///
     /// **A braid of several tables says which, in the book's words** (Task
     /// 062): 「Sの組み：…」, and 「持ち替え：…」 for a hand-over — the names the
@@ -126,12 +122,10 @@ enum BraidStepsStrings {
     /// sentence of its own in the catalogue, and only its parts — the thread, the way,
     /// where it goes — are put in here. The same for `standSentence`.
     static func diskSentence(
-        carries: [(from: Spot, to: Spot, way: BraidStepWay)], isHandOver: Bool, isSlide: Bool, name: String?
+        carries: [(from: Spot, to: Spot, way: BraidStepWay)], isHandOver: Bool, name: String?
     ) -> String {
         let said: String
-        if isSlide, let slid = slideSentence(carries.map { (from: $0.from, way: $0.way) }) {
-            said = slid
-        } else if carries.count == 1, let carry = carries.first {
+        if carries.count == 1, let carry = carries.first {
             said = isHandOver
                 ? String(localized: "steps.disk.handOver \(carry.from.words) \(carry.to.words)")
                 : String(localized: "steps.disk.carry \(carry.from.words) \(way(carry.way)) \(carry.to.words)")
@@ -142,30 +136,6 @@ enum BraidStepsStrings {
             said = String(localized: "steps.disk.atOnce \(together(each))")
         }
         return named(name, said)
-    }
-
-    /// 「場所1の糸を、右回りに1つ寄せる」, two threads slid the same way said together, or
-    /// two pairs slid each its way (唐八つ組's 【7】, Task 125): 「場所2と場所6の糸を右回りに、
-    /// 場所1と場所5の糸を左回りに1つ寄せる」. `nil` for any other, which has no sentence for
-    /// it.
-    ///
-    /// **「1つ」 is never broken in two** (Task 125 追補1): Japanese breaks between any two
-    /// letters, and the catalogue has `wordJoiner` between these.
-    private static func slideSentence(_ slides: [(from: Spot, way: BraidStepWay)]) -> String? {
-        func words(_ way: BraidStepWay) -> [String] {
-            slides.filter { $0.way == way }.sorted { $0.from.place < $1.from.place }.map(\.from.words)
-        }
-        let (right, left) = (words(.clockwise), words(.anticlockwise))
-        let (toTheRight, toTheLeft) = (way(.clockwise), way(.anticlockwise))
-        guard right.count + left.count == slides.count else { return nil }
-        let all = right + left, oneWay = left.isEmpty ? toTheRight : toTheLeft
-        return switch (right.count, left.count) {
-        case (1, 0), (0, 1): String(localized: "steps.disk.slide \(all[0]) \(oneWay)")
-        case (2, 0), (0, 2): String(localized: "steps.disk.slideBoth \(all[0]) \(all[1]) \(oneWay)")
-        case (2, 2):
-            String(localized: "steps.disk.slidePairs \(all[0]) \(all[1]) \(toTheRight) \(all[2]) \(all[3]) \(toTheLeft)")
-        default: nil
-        }
     }
 
     /// 「右回りに」, or 「中央を横切って」.
@@ -292,7 +262,7 @@ enum BraidStepsStrings {
 
     /// What VoiceOver reads for the stand: the count, then the hand — the hand
     /// alone while fast-forwarding. **Without the mark for the lines**, which would come
-    /// between the letters of 「1つ」 and 「1・2面の境」 as it is read (Task 125 追補1).
+    /// between the letters of 「1・2面の境」 as it is read (Task 125 追補1).
     static func accessibilityValue(count: String?, sentence: String) -> String {
         let sentence = sentence.replacingOccurrences(of: wordJoiner, with: "")
         guard let count else { return sentence }

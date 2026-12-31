@@ -81,6 +81,73 @@ struct BraidStepStageTests {
         }
     }
 
+    /// **The disk's hands that go over no thread line up, wherever in the dan they are, and
+    /// no other braid has one** (Task 142): nothing lit, no arrow, none ridden over, each the
+    /// short way it went as a hand, and not counted — the hand before it is, or the first where
+    /// the dan begins with one. A round stand's hands stay hands, 角八つ組's round a corner with no
+    /// thread between too.
+    @Test func theHandsThatGoOverNoneLineUp() throws {
+        var linesUp = [String: [Int]]()
+        for recipe in BraidMethodCatalog.recipes {
+            let stage = try stage(recipe)
+            let round = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
+            for (step, stations) in round.enumerated() {
+                let said = "\(recipe.id) step \(step + 1)"
+                #expect(stations.isSetting == (stations.sentence == "位置をそろえる"), "\(said)")
+                #expect((stations.isSetting || stations.isFastForward) == stations.arrows.isEmpty, "\(said)")
+                #expect((0..<stations.handsInDan).contains(stations.hand), "\(said)")
+                // Never said twice running, the round after's first step too.
+                #expect(!stations.isSetting || !stage.stations(ofStep: step + 1).isSetting, "\(said)")
+                guard stations.isSetting else { continue }
+                for time in stride(from: 0.0, through: BraidStepTiming.normal.hand, by: 0.05) {
+                    let frame = BraidStepFrame.at(time, of: stations, carried: stations.carried, reduceMotion: false)
+                    #expect(frame.balls.allSatisfy { !$0.isCarried && hypot($0.point.x, $0.point.y) < 1 + 1e-9 })
+                    #expect(frame.arrows.isEmpty, "\(said)")
+                }
+            }
+            // The working's own hands, one step each: which of them are settings.
+            let hands = stage.working.round.flatMap(\.hands)
+            guard hands.count == stage.stepCount else { continue }
+            let these = hands.indices.filter { round[$0].isSetting }
+            #expect(these == hands.indices.filter { index in
+                hands[index].standHand == nil && hands[index].carries.allSatisfy(\.over.isEmpty)
+            })
+            if !these.isEmpty { linesUp[recipe.id] = these.map { $0 + 1 } }
+            #expect(these.allSatisfy { round[$0].carried == Set(hands[$0].carries.map(\.thread)) })
+        }
+        #expect(linesUp == ["edo-yatsu-8": [5, 10], "yatsuse-8": [1, 6], "kara-yatsu-8": [7], "kawari-kara-yatsu-8": [7]])
+
+        func counts(_ id: String) throws -> [String] {
+            let stage = try stage(try recipe(id))
+            return (0..<stage.stepCount).map { stage.stations(ofStep: $0) }.map { "\($0.hand + 1)/\($0.handsInDan)" }
+        }
+        #expect(try counts("edo-yatsu-8")
+            == ["1/8", "2/8", "3/8", "4/8", "4/8", "5/8", "6/8", "7/8", "8/8", "8/8"])
+        #expect(try counts("yatsuse-8")
+            == ["1/8", "1/8", "2/8", "3/8", "4/8", "4/8", "5/8", "6/8", "7/8", "8/8"])
+        #expect(try counts("kara-yatsu-8") == ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6", "6/6"])
+    }
+
+    /// **A setting straight after another is one with it** (Task 142): no braid's dan has the
+    /// two, so the two are put together here from 唐八つ組's last step.
+    @Test func aSettingGoesOnIntoTheOneAfterIt() throws {
+        let stage = try stage(try recipe("kara-yatsu-8"))
+        let first = stage.stations(ofStep: 6)
+        // The one after sets thread 3 on, and leaves the others where the first put them.
+        var after = first.after
+        after[3] = BraidStepFrame.Polar(turn: 0.5, radius: 1)
+        let second = BraidStepStage.Stations(
+            hand: first.hand, handsInDan: first.handsInDan, isSetting: true, endsInTheStartingForm: true,
+            isFastForward: false, handOver: nil, carried: [3], inTurn: [], before: first.after,
+            afterCarrying: after, after: after, ways: [:], arrows: [], sentence: first.sentence
+        )
+        let one = first.goingOn(to: second)
+        #expect(one.isSetting && one.endsInTheStartingForm && one.sentence == "位置をそろえる")
+        #expect(one.hand == first.hand && one.handsInDan == first.handsInDan)
+        #expect(one.before == first.before && one.after == after && one.afterCarrying == after)
+        #expect(one.carried == first.carried.union([3]) && one.arrows.isEmpty)
+    }
+
     // MARK: 3. 丸四つ組 as the textbook works it (p.52)
 
     /// **丸四つ組 in the textbook's words** (p.52), and nothing to set back.
@@ -310,7 +377,7 @@ struct BraidStepStageTests {
         #expect(hypot(ball.point.x, ball.point.y) > 1)
         let landing = try #require(stations.afterCarrying[5])
         #expect(frame.arrows == [BraidStepFrame.Arrow(
-            thread: 5, from: homeTurn(stage, 5), to: landing.turn, way: .anticlockwise, gone: 0.5
+            thread: 5, from: homeTurn(stage, 5), to: landing.turn, landingRadius: landing.radius, way: .anticlockwise, gone: 0.5
         )])
         let places = [stations.before, stations.afterCarrying, stations.after].compactMap { $0[5] }.map(\.cartesian)
         for time in stride(from: 0.0, through: BraidStepTiming.normal.hand, by: 0.05) {
@@ -411,6 +478,46 @@ struct BraidStepStageTests {
                 #expect(frame(time, still: true).arrows.allSatisfy { stations.arrows.contains($0) })
             }
             #expect(frame(timing.lead + timing.carry, still: true).arrows.isEmpty)
+        }
+    }
+
+    /// **A ring stands where each thread carried is set down, at its arrow's tip** (Task 142):
+    /// where the carry leaves the thread and not where it settles; from the start of the hand
+    /// until its ball is there, played or switched; and none in a setting or a fast-forward.
+    @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
+    func aRingStandsWhereAThreadIsLaidUntilItIs(recipeID: String) throws {
+        let stage = try stage(try recipe(recipeID))
+        let places = Double(stage.geometry.placeCount)
+        func isAt(_ one: CGPoint, _ other: CGPoint?) -> Bool {
+            other.map { hypot(one.x - $0.x, one.y - $0.y) < 1e-9 } ?? false
+        }
+        for step in 0..<stage.stepCount {
+            for moment in stage.moments(ofStep: step) {
+                let (stations, timing) = (moment.stations, moment.timing)
+                let isShown = !stations.isSetting && !stations.isFastForward
+                for reduceMotion in [false, true] {
+                    for time in stride(from: 0.0, through: timing.hand, by: timing.hand / 40) {
+                        let frame = BraidStepFrame.at(
+                            time, of: stations, carried: stations.carried, reduceMotion: reduceMotion, timing: timing
+                        )
+                        // Those still on their way: not set down yet, nor settled after.
+                        let waiting = frame.balls.filter { ball in
+                            stations.carried.contains(ball.thread) && time < timing.lead + timing.carry
+                                && !isAt(ball.point, stations.afterCarrying[ball.thread]?.cartesian)
+                        }.map(\.thread)
+                        #expect(Set(frame.arrows.map(\.thread)) == (isShown ? Set(waiting) : []),
+                                "step \(step + 1) at \(time) \(reduceMotion)")
+                        for arrow in frame.arrows {
+                            #expect(isAt(arrow.landing, stations.afterCarrying[arrow.thread]?.cartesian))
+                        }
+                    }
+                }
+                for arrow in stations.arrows {
+                    let tip = try #require(arrow.line(placeCount: stage.geometry.placeCount).last)
+                    let apart = between(BraidStepFrame.turn(of: tip), BraidStepFrame.turn(of: arrow.landing))
+                    #expect(abs(apart) <= 0.12 / places + 1e-9, "step \(step + 1), thread \(arrow.thread)")
+                }
+            }
         }
     }
 

@@ -42,6 +42,9 @@ final class BraidingSession: Identifiable {
     /// does not count it as one (Task 113 追補1).
     func dan(ofStep step: Int) -> Int { steps.progress(atStep: step).dans + 1 }
 
+    /// Whether a step is the first of its dan: a hand, or a setting (Task 142: 八つ瀬組).
+    func beginsADan(atStep step: Int) -> Bool { steps.progress(atStep: step).hands == 0 }
+
     /// 「12 段目」, or 「持ち替え」 for a hand-over's steps.
     func heading(ofStep step: Int) -> String {
         BraidingStrings.heading(dan: dan(ofStep: step), handOver: stage.stations(ofStep: step).handOver)

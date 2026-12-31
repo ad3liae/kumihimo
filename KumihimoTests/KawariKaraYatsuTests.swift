@@ -101,7 +101,8 @@ struct KawariKaraYatsuTests {
         }
         #expect(hands[6].carries.map(\.way) == [.clockwise, .anticlockwise, .anticlockwise, .clockwise])
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-        #expect(stage.handCount == 7 && stage.fastForwardSteps.isEmpty)
+        // The last goes over none: it lines up, and is not counted (Task 142).
+        #expect(stage.handCount == 6 && stage.stepCount == 7 && stage.fastForwardSteps.isEmpty)
     }
 
     /// **The table is the book's figures on the stand's notches**: every move between the
@@ -121,7 +122,7 @@ struct KawariKaraYatsuTests {
     @Test func theHandsAreSaidByTheirPlaces() throws {
         func sentences(_ recipe: BraidRecipe) throws -> [String] {
             let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-            return (0..<7).map { stage.stations(ofHand: $0).sentence }
+            return (0..<7).map { stage.stations(ofStep: $0).sentence }
         }
         let these = try sentences(recipe), others = try sentences(kara)
         #expect(these == [
@@ -131,7 +132,7 @@ struct KawariKaraYatsuTests {
             "場所6の糸を、左回りに場所3の隣へ",
             "場所4の糸を左回りに場所2へ、場所7の糸を右回りに場所1へ",
             "場所3の糸を右回りに場所5へ、場所8の糸を左回りに場所6へ",
-            "場所2と場所6の糸を右回りに、場所1と場所5の糸を左回りに1\u{2060}つ寄せる",
+            "位置をそろえる",
         ])
         #expect(these == [0, 1, 2, 3, 5, 4, 6].map { others[$0] })
     }

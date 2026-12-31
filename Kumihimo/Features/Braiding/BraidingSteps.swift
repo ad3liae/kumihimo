@@ -1,6 +1,9 @@
 /// **The steps of a braid's animation counted in dans** (Task 108). The animation counts
 /// its steps on and on from 0 (`BraidStepStage`); a dan is the hands 「3 / 4 手目」 counts,
-/// and the setting back after them where there is one.
+/// and the settings among them and after them.
+///
+/// **What is kept counts steps, the settings too**, and not the hands the words count: a
+/// hand that came to be a setting (Task 142) left every place kept before where it was.
 ///
 /// **A hand-over is no dan** (Task 113 追補1: the book counts 返し組's 工程 as twelve, six of
 /// S and six of Z): its steps count on from the dan before it. A fast-forward would count
@@ -12,14 +15,7 @@ struct BraidingSteps: Equatable {
     private let stepsInARound: Int
 
     init(stage: BraidStepStage) {
-        self.init(
-            danStarts: (0..<stage.stepCount).filter {
-                let stations = stage.stations(ofStep: $0)
-                return stations.hand == 0 && !stations.isSetting && !stations.isFastForward
-                    && stations.handOver == nil
-            },
-            stepsInARound: stage.stepCount
-        )
+        self.init(danStarts: stage.danStarts, stepsInARound: stage.stepCount)
     }
 
     init(danStarts: [Int], stepsInARound: Int) {

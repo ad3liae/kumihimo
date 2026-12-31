@@ -54,6 +54,8 @@ struct BraidStepFrame: Equatable {
         let thread: Int
         let from: Double
         let to: Double
+        /// How far out its thread is set down, the rim being 1.
+        let landingRadius: Double
         let way: BraidStepWay
         /// **It crosses over the arrows before it** (Task 127), which are broken where they
         /// meet, as the books draw a crossing.
@@ -74,6 +76,10 @@ struct BraidStepFrame: Equatable {
             case .across: 0
             }
         }
+
+        /// **Where its thread is set down** (Task 142, the author: 「行き先を示すのはとても良い案」):
+        /// a ring stands there for as long as there is an arrow.
+        var landing: CGPoint { Polar(turn: to, radius: landingRadius).cartesian }
 
         /// How far out an arrow straight over the middle begins and ends, inside the balls.
         private static let acrossRadius: Double = 0.8
@@ -114,7 +120,7 @@ struct BraidStepFrame: Equatable {
     /// turn, each over the one before (Task 127).
     let balls: [Ball]
     /// Whole from the start of the hand; **each used up from its root as its thread goes, and
-    /// gone once the thread lands** (Task 141).
+    /// gone once the thread lands** (Task 141), and the ring where it lands with it (Task 142).
     let arrows: [Arrow]
 
     /// How far out a carried thread rides at the middle of its slide, so it is
