@@ -471,9 +471,9 @@ struct BraidStepStageTests {
                     #expect(length(line) <= last + 1e-9, "hand \(hand + 1), thread \(thread), \(time)")
                     before[thread] = length(line)
                     // On its way, and not within a ball's room of either end, which an arrow
-                    // stops short of; and not one over the middle, its ball out on the rim (Task 143).
+                    // stops short of; and not one inside the balls, its own out on the rim (Task 143).
                     guard let root = line.first, line.count > 1, let way = stations.ways[thread], way != .across,
-                          !now.arrows.contains(where: \.isOverTheMiddle), let ball = now.balls.first(where: { $0.thread == thread }) else { continue }
+                          !now.arrows.contains(where: \.isInsideTheBalls), let ball = now.balls.first(where: { $0.thread == thread }) else { continue }
                     let apart = between(BraidStepFrame.turn(of: ball.point), BraidStepFrame.turn(of: root))
                     #expect(abs(apart) <= 0.12 / Double(places) + 1e-9, "hand \(hand + 1), thread \(thread), \(time)")
                 }
@@ -518,7 +518,8 @@ struct BraidStepStageTests {
                     }
                 }
                 for arrow in stations.arrows {
-                    guard let landing = arrow.landing else { continue }
+                    // One inside the balls comes at its ring aslant (`AyasugiTests`).
+                    guard let landing = arrow.landing, !arrow.isInsideTheBalls else { continue }
                     let tip = try #require(arrow.line(placeCount: stage.geometry.placeCount).last)
                     let apart = between(BraidStepFrame.turn(of: tip), BraidStepFrame.turn(of: landing))
                     #expect(abs(apart) <= 0.12 / places + 1e-9, "step \(step + 1), thread \(arrow.thread)")
@@ -552,7 +553,7 @@ struct BraidStepStageTests {
             for arrow in stage.stations(ofHand: hand).arrows {
                 #expect(abs(between(arrow.from, arrow.to)) > 0.05, "hand \(hand + 1)")
                 #expect(arrow.turnsRound < 0.66, "hand \(hand + 1)")
-                guard arrow.way != .across, !arrow.isOverTheMiddle else { continue }
+                guard arrow.way != .across, !arrow.isInsideTheBalls else { continue }
                 let line = arrow.line(placeCount: stage.geometry.placeCount)
                 let drawn = zip(line, line.dropFirst()).reduce(0) {
                     $0 + abs(between(BraidStepFrame.turn(of: $1.0), BraidStepFrame.turn(of: $1.1)))
@@ -562,44 +563,42 @@ struct BraidStepStageTests {
         }
     }
 
-    /// **Two carried the same way, all the way round between them, are shown over the middle**
+    /// **Two carried the same way, all the way round between them, are shown inside the balls**
     /// (Task 143), and only in these four: outside the rim their arrows would ring the stand.
-    /// Each passes the middle on the side its thread goes by, clear of the hole, and comes near
-    /// no ball but the two. Where the two change places they keep well apart from end to end, and
-    /// no ring stands on either ball.
+    /// Each is clear of the hole and of every ball, and the two keep well apart from end to end.
+    /// Where the two change places each passes the middle on the side its thread goes by, and no
+    /// ring stands on either ball; 綾杉組's keep to the near side (追補1).
     @Test(arguments: BraidMethodCatalog.recipes.map(\.id))
-    func twoThatRingTheStandAreShownOverTheMiddle(recipeID: String) throws {
+    func twoThatRingTheStandAreShownInsideTheBalls(recipeID: String) throws {
         let stage = try stage(try recipe(recipeID))
         let places = stage.geometry.placeCount
         let hands = (0..<stage.handCount).map { stage.stations(ofHand: $0) }
-        let over = hands.filter { $0.arrows.contains(where: \.isOverTheMiddle) }
+        let inside = hands.filter { $0.arrows.contains(where: \.isInsideTheBalls) }
         let expected = ["maru-yotsu-4": 2, "kusari-tsunagi-8": 4, "yatsu-tsukushi-8": 6, "ayasugi-12": 6]
-        #expect(over.count == expected[recipeID] ?? 0)
-        for stations in hands where !over.contains(stations) {
+        #expect(inside.count == expected[recipeID] ?? 0)
+        for stations in hands where !inside.contains(stations) {
             #expect(stations.arrows.map(\.turnsRound).reduce(0, +) < 0.9 && !stations.arrows.contains(where: \.changesPlaces))
         }
         func apart(_ one: CGPoint, _ other: CGPoint) -> Double { hypot(one.x - other.x, one.y - other.y) }
-        for stations in over {
+        for stations in inside {
             #expect(stations.arrows.count == 2)
             let changes = recipeID != "ayasugi-12"
             let lines = stations.arrows.map { $0.line(placeCount: places) }
             for (arrow, line) in zip(stations.arrows, lines) {
-                #expect(arrow.isOverTheMiddle && arrow.changesPlaces == changes)
-                #expect(line.allSatisfy { hypot($0.x, $0.y) < 0.81 }, "inside the balls")
+                #expect(arrow.isInsideTheBalls && arrow.changesPlaces == changes)
+                #expect(line.allSatisfy { hypot($0.x, $0.y) < 0.9 }, "inside the balls")
                 #expect(line.allSatisfy { hypot($0.x, $0.y) > 0.4 }, "clear of the hole")
-                // Half way along, half way round the way its thread goes.
+                // Half way along, half way round the way its thread goes, or the other way.
                 let half = line[line.count / 2], side: Double = arrow.way == .clockwise ? 1 : -1
                 let turn = BraidStepFrame.turn(of: half)
-                #expect(abs(between(arrow.from + side * arrow.turnsRound / 2, turn)) < 1e-9)
+                #expect(abs(between(arrow.from + side * arrow.turnsRound / 2 + (changes ? 0 : 0.5), turn)) < 1e-9)
                 for (thread, seat) in stations.before {
                     let least = line.map { apart($0, seat.cartesian) }.min() ?? 0
                     #expect(least > stage.geometry.ballRadius + 0.1, "thread \(arrow.thread) by \(thread)")
                 }
             }
-            if changes {
-                let least = lines[0].flatMap { one in lines[1].map { apart(one, $0) } }.min() ?? 0
-                #expect(least > 0.35)
-            }
+            let least = lines[0].flatMap { one in lines[1].map { apart(one, $0) } }.min() ?? 0
+            #expect(least > 0.35)
             for reduceMotion in [false, true] {
                 for time in stride(from: 0.0, through: BraidStepTiming.normal.hand, by: 0.1) {
                     let frame = BraidStepFrame.at(

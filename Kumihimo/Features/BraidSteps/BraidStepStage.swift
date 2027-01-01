@@ -233,7 +233,7 @@ struct BraidStepStage {
                         }
                     }
                 }
-                // **Two the same way, all the way round between them, are drawn over the middle**
+                // **Two the same way, all the way round between them, are drawn inside the balls**
                 // (Task 143): outside the rim they would ring the stand.
                 if arrows.count == 2, arrows[0].way == arrows[1].way,
                    arrows[0].turnsRound + arrows[1].turnsRound > 1 - 1e-9 {
@@ -241,7 +241,7 @@ struct BraidStepStage {
                         abs(BraidBookWorking.between($0.to, $1.from)) < 1e-9
                     }
                     for index in arrows.indices {
-                        arrows[index].isOverTheMiddle = true
+                        arrows[index].isInsideTheBalls = true
                         arrows[index].changesPlaces = changesPlaces
                     }
                 }
