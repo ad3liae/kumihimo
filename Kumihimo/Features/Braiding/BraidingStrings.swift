@@ -43,8 +43,8 @@ enum BraidingStrings {
     static let startAgainConfirm = String(localized: "braiding.startAgain.confirm")
     static let cancel = String(localized: "common.cancel")
 
-    /// VoiceOver: the dan, then what the steps read for the stand.
-    static func accessibilityValue(dan: Int, handOver: String? = nil, count: String, sentence: String) -> String {
+    /// VoiceOver: the dan, then what the steps read for the stand. No count for a setting.
+    static func accessibilityValue(dan: Int, handOver: String? = nil, count: String?, sentence: String) -> String {
         let hand = BraidStepsStrings.accessibilityValue(count: count, sentence: sentence)
         return String(localized: "braiding.accessibilityValue \(place(dan: dan, handOver: handOver)) \(hand)")
     }

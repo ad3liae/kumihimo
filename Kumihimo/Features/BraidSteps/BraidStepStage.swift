@@ -6,7 +6,9 @@ import Foundation
 /// its carries set the threads down, and after it has settled — the book's
 /// adjustments made. **At the end of a dan one more step sets every thread back
 /// in the starting form**: it is not a hand, and the count stays at the dan's
-/// last.
+/// last. **A hand of the disk that goes over no thread is such a step too** (Task
+/// 142, the author: 「整えるだけのものは、サイクル終わりの整えと同じ扱いでOK」),
+/// wherever in the dan it is: it makes no stitch, and only lines the threads up.
 ///
 /// **The round plays on and on, and the threads go on with it** (Task 068
 /// 追補1): a ball is named by the place it stands at as its dan begins, and
@@ -25,15 +27,18 @@ import Foundation
 /// its faces are what the stand is labelled with.
 struct BraidStepStage {
     struct Stations: Equatable {
-        /// The hand it is in its dan, or the dan's last for a setting, from 0.
+        /// The hand it is in its dan, from 0; for a setting the hand before it, or the
+        /// first where its dan begins with one (Task 142: 八つ瀬組).
         let hand: Int
-        /// Hands in its dan.
+        /// Hands in its dan, the settings not counted: not always as many as the book's
+        /// (Task 142).
         let handsInDan: Int
-        /// **Setting the threads back once a dan is done**: not a hand, and
-        /// nothing lit.
+        /// **Lining the threads up**, once a dan is done or within it (Task 142): not a
+        /// hand, and nothing lit.
         let isSetting: Bool
-        /// **A dan's last hand that leaves every thread where the dan began**, so
-        /// that no setting follows it (Task 123 追補1: 江戸八つ組's tenth hand).
+        /// **The step that ends its dan with every thread where the dan began**: the
+        /// setting back, or the last hand where none follows it (Task 123 追補1, 八つ瀬組's).
+        /// The numbers turn over in it.
         let endsInTheStartingForm: Bool
         /// **Worked again, fast-forwarded** (Task 069): nothing lit, no arrow.
         let isFastForward: Bool
@@ -55,6 +60,22 @@ struct BraidStepStage {
         let arrows: [BraidStepFrame.Arrow]
         /// The hand in words, as the picture shows it.
         let sentence: String
+
+        /// 「3 / 4 手目」, and **`nil` for a setting, which is no hand** (Task 142 追補1): with the
+        /// number of the hand before it, or of the one to come, two steps running were the same.
+        var count: String? { isSetting ? nil : BraidStepsStrings.count(hand + 1, of: handsInDan) }
+
+        /// **This setting and the one straight after it as one** (Task 142), so that the
+        /// same is never said twice running: every thread goes to where the second leaves it.
+        func goingOn(to next: Stations) -> Stations {
+            Stations(
+                hand: hand, handsInDan: handsInDan, isSetting: true,
+                endsInTheStartingForm: next.endsInTheStartingForm, isFastForward: isFastForward,
+                handOver: handOver, carried: Set(before.keys.filter { before[$0] != next.after[$0] }), inTurn: [],
+                before: before, afterCarrying: next.after, after: next.after, ways: [:],
+                arrows: [], sentence: sentence
+            )
+        }
 
         /// The same, fast-forwarded and said otherwise.
         func fastForwarded(saying sentence: String) -> Stations {
@@ -139,6 +160,10 @@ struct BraidStepStage {
     var durations: [Double] { steps.map { $0.reduce(0) { $0 + $1.timing.hand } } }
     /// The steps that fast-forward.
     var fastForwardSteps: Set<Int> { Set(doneSaying.keys) }
+    /// **The steps of a round that begin a dan**, whatever they are: a hand, or a setting
+    /// (Task 142: 八つ瀬組). A hand-over is no dan (Task 113 追補1), and a fast-forward goes
+    /// on with the one it repeats.
+    let danStarts: [Int]
 
     /// `fastForwards`: whether a dan the book works again and again is played at
     /// the normal speed once and fast-forwarded the rest of the times, or played
@@ -180,7 +205,19 @@ struct BraidStepStage {
             // The dan once, at the normal speed: its hands and its setting.
             var once = [Stations]()
             let named = dan.hands.first.flatMap { working.tableCount > 1 || $0.isHandOver ? $0.name : nil }
-            let name = BraidStepsStrings.danName(named, hands: dan.hands.count, repeats: dan.repeats)
+            // **A hand of the disk that goes over no thread lines up, and is not counted**
+            // (Task 142). A round stand's table does not say what its hands go over.
+            let linesUp = dan.hands.map { $0.standHand == nil && $0.carries.allSatisfy(\.over.isEmpty) }
+            let handsInDan = linesUp.filter { !$0 }.count
+            var hands = 0
+            func append(_ stations: Stations) {
+                if stations.isSetting, let last = once.last, last.isSetting {
+                    once[once.count - 1] = last.goingOn(to: stations)
+                } else {
+                    once.append(stations)
+                }
+            }
+            let name = BraidStepsStrings.danName(named, hands: handsInDan, repeats: dan.repeats)
             let handOver = dan.hands.first.flatMap { $0.isHandOver ? $0.name : nil }
             for (index, hand) in dan.hands.enumerated() {
                 let before = polars(hand.before), afterCarrying = polars(hand.afterCarrying)
@@ -192,8 +229,8 @@ struct BraidStepStage {
                     before[carry.thread].flatMap { from in
                         afterCarrying[carry.thread].map {
                             BraidStepFrame.Arrow(
-                                thread: carry.thread, from: from.turn, to: $0.turn, way: carry.way,
-                                isOver: (inTurn.firstIndex(of: carry.thread) ?? 0) > 0
+                                thread: carry.thread, from: from.turn, to: $0.turn, landingRadius: $0.radius,
+                                way: carry.way, isOver: (inTurn.firstIndex(of: carry.thread) ?? 0) > 0
                             )
                         }
                     }
@@ -203,40 +240,37 @@ struct BraidStepStage {
                     for index in arrows.indices { arrows[index].outward = BraidStandLayout.arrowLane }
                 }
                 let sentence: String
-                if let standHand = hand.standHand {
+                if linesUp[index] {
+                    sentence = BraidStepsStrings.setting
+                } else if let standHand = hand.standHand {
                     sentence = BraidStepsStrings.named(name, BraidStepsStrings.standSentence(standHand))
                 } else {
-                    // **A thread that slides is called by the number its ball has on the
-                    // stand** (Task 125): 江戸八つ組's tenth hand slides 「2」, which stands
-                    // beside place 8 with 「8」 gone from there.
-                    let isSlide = hand.carries.allSatisfy { $0.over.isEmpty }
                     sentence = BraidStepsStrings.diskSentence(
                         carries: hand.carries.map { carry in
-                            (from: isSlide ? BraidStepsStrings.Spot(place: carry.thread, isBeside: false)
-                                : spot(at: before[carry.thread]?.turn ?? 0, taking: nil),
+                            (from: spot(at: before[carry.thread]?.turn ?? 0, taking: nil),
                              to: spot(at: afterCarrying[carry.thread]?.turn ?? 0, taking: dan.ends[carry.thread]),
                              way: carry.way)
                         },
                         isHandOver: hand.isHandOver,
-                        isSlide: isSlide,
                         name: name
                     )
                 }
-                once.append(Stations(
-                    hand: index, handsInDan: dan.hands.count, isSetting: false,
+                if !linesUp[index] { hands += 1 }
+                append(Stations(
+                    hand: max(hands - 1, 0), handsInDan: handsInDan, isSetting: linesUp[index],
                     endsInTheStartingForm: hand.endsADan && hand.setting == nil, isFastForward: false,
                     handOver: handOver,
                     carried: Set(hand.carries.map(\.thread)), inTurn: inTurn,
                     // The threads it adjusts are not lit: they only make room, and would hide
                     // which it carries (Task 128 on a round stand, Task 131 on a disk).
                     before: before, afterCarrying: afterCarrying, after: after, ways: ways,
-                    arrows: arrows,
+                    arrows: linesUp[index] ? [] : arrows,
                     sentence: sentence
                 ))
                 if let setting = hand.setting.map(polars) {
-                    once.append(Stations(
-                        hand: index, handsInDan: dan.hands.count, isSetting: true,
-                        endsInTheStartingForm: false, isFastForward: false,
+                    append(Stations(
+                        hand: max(hands - 1, 0), handsInDan: handsInDan, isSetting: true,
+                        endsInTheStartingForm: true, isFastForward: false,
                         handOver: handOver,
                         carried: Set(setting.keys.filter { setting[$0] != after[$0] }), inTurn: [],
                         before: after, afterCarrying: setting, after: setting,
@@ -260,13 +294,13 @@ struct BraidStepStage {
             if fastForwards, dan.repeats > 1 {
                 var fast = [Part]()
                 for time in 2...dan.repeats {
-                    let saying = BraidStepsStrings.repeating(named, hands: dan.hands.count, time: time, of: dan.repeats)
+                    let saying = BraidStepsStrings.repeating(named, hands: handsInDan, time: time, of: dan.repeats)
                     fast += once.map {
                         Part(stations: $0.fastForwarded(saying: saying), timing: .fastForward, dan: worked)
                     }
                     worked += 1
                 }
-                doneSaying[steps.count] = BraidStepsStrings.repeated(named, hands: dan.hands.count, times: dan.repeats)
+                doneSaying[steps.count] = BraidStepsStrings.repeated(named, hands: handsInDan, times: dan.repeats)
                 steps.append(fast)
             }
         }
@@ -309,6 +343,11 @@ struct BraidStepStage {
         self.steps = steps
         self.doneSaying = doneSaying
         self.handSteps = handSteps
+        danStarts = steps.indices.filter {
+            let part = steps[$0][0]
+            return part.stations.handOver == nil && !part.stations.isFastForward
+                && ($0 == 0 || steps[$0 - 1][0].dan != part.dan)
+        }
         self.fromRoundStart = fromRoundStart
         self.roundBefore = roundBefore
         roundsToComeBack = rounds
@@ -366,14 +405,14 @@ struct BraidStepStage {
     /// beside 「2」. A place left empty has no number. **As the threads are set back the
     /// number turns into the place the ball is set back at**, so that the next dan
     /// begins with every number on its place, as the words of that dan call them.
-    /// **A dan that ends with every thread where it began has no setting, and its
-    /// last hand turns the numbers instead, as its carries go** (Task 123 追補1:
-    /// 江戸八つ組's tenth hand, whose words are left as they are). Within any other
-    /// hand a number stays what it is. A round stand's faces stay where they are.
+    /// **A dan that ends with every thread where it began has no setting back, and its
+    /// last step turns the numbers instead, as its carries go** (Task 123 追補1). Within
+    /// any other step, a setting on the way too (Task 142), a number stays what it is. A
+    /// round stand's faces stay where they are.
     private func shownLabels(on frame: BraidStepFrame, at moment: Moment, reduceMotion: Bool) -> [ShownLabel] {
         guard numbersGoRound else { return labels.map { ShownLabel(text: $0.text, turn: $0.turn) } }
         let stations = moment.stations
-        let turns = stations.isSetting || stations.endsInTheStartingForm
+        let turns = stations.endsInTheStartingForm
         let setBack = turns
             ? BraidStepFrame.carried(at: moment.time, timing: moment.timing, reduceMotion: reduceMotion) : 0
         return frame.balls.sorted { $0.thread < $1.thread }.flatMap { ball -> [ShownLabel] in

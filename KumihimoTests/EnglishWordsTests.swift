@@ -78,20 +78,16 @@ struct EnglishWordsTests {
             "Move the thread at 7 clockwise to 1",
             "Move the thread at 5 clockwise to 7",
             "Move the thread at 3 clockwise to 5",
-            "Slide the thread at 1 clockwise by one spot",
             "Move the thread at 2 counterclockwise to the spot beside 8",
             "Move the thread at 4 counterclockwise to 2",
             "Move the thread at 6 counterclockwise to 4",
             "Move the thread at 8 counterclockwise to 6",
-            "Slide the thread at 2 counterclockwise by one spot",
         ]),
         ("yatsuse-8", [
-            "Slide the threads at 3 and 7 counterclockwise by one spot",
             "Move the thread at 1 clockwise to 3",
             "Move the thread at 5 clockwise to 7",
             "Move the thread at the spot beside 3 clockwise to 5",
             "Move the thread at the spot beside 7 clockwise to 1",
-            "Slide the threads at 4 and 8 clockwise by one spot",
             "Move the thread at 2 counterclockwise to 8",
             "Move the thread at 6 counterclockwise to 4",
             "Move the thread at the spot beside 4 counterclockwise to 2",
@@ -104,7 +100,6 @@ struct EnglishWordsTests {
             "Move the thread at 6 counterclockwise to the spot beside 3",
             "Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6",
             "Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1",
-            "Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot",
         ]),
         // 唐八つ組's, the fifth and the sixth the other way about (Task 134).
         ("kawari-kara-yatsu-8", [
@@ -114,7 +109,6 @@ struct EnglishWordsTests {
             "Move the thread at 6 counterclockwise to the spot beside 3",
             "Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1",
             "Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6",
-            "Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot",
         ]),
         ("yatsu-tsukushi-8", [
             "Move the North thread to South, and the South thread to North (clockwise, at the same time)",
@@ -185,9 +179,14 @@ struct EnglishWordsTests {
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
         let round = (0..<stage.stepCount).map { stage.stations(ofStep: $0) }
         #expect(round.filter { !$0.isSetting }.map(\.sentence) == moves)
-        // A dan that ends in the starting form has nothing to line up.
-        let linesUp = !round.contains(where: \.endsInTheStartingForm)
-        #expect(round.filter(\.isSetting).map(\.sentence) == (linesUp ? ["Line up the threads"] : []))
+        // Once at the end of the dan; for a hand that goes over none, where it is (Task 142);
+        // and never in a dan whose hands leave every thread where it began.
+        let linesUp = ["edo-yatsu-8": 2, "yatsuse-8": 2, "maru-yotsu-4": 0, "yatsu-tsukushi-8": 0, "ayasugi-12": 0, "naiki-16": 0]
+        #expect(round.filter(\.isSetting).map(\.sentence)
+            == Array(repeating: "Line up the threads", count: linesUp[braid] ?? 1))
+        #expect(round.allSatisfy { $0.isSetting == ($0.count == nil) })
+        #expect(BraidingStrings.accessibilityValue(dan: 1, count: nil, sentence: BraidStepsStrings.setting)
+            == "Round 1, Line up the threads")
         #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: 4)]
             == ["Round 12", "·", "Move 3 of 4"])
     }

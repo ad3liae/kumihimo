@@ -61,7 +61,8 @@ struct YatsuseTests {
             [.clockwise], [.anticlockwise], [.anticlockwise], [.anticlockwise], [.anticlockwise],
         ])
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-        #expect(stage.handCount == 10 && stage.fastForwardSteps.isEmpty)
+        // The two that go over none line up, and are not counted (Task 142).
+        #expect(stage.handCount == 8 && stage.stepCount == 10 && stage.fastForwardSteps.isEmpty)
     }
 
     /// **江戸八つ組's dan and this one part only in what the threads go over**: the stand
@@ -110,17 +111,17 @@ struct YatsuseTests {
 
     // MARK: The words
 
-    /// 【1】 and 【6】: two threads slid a slit, said by how far (追補1); 【4】, 【5】, 【9】 and
-    /// 【10】: a thread carried on from beside its place.
+    /// 【1】 and 【6】 line the threads up (Task 142); 【4】, 【5】, 【9】 and 【10】: a thread
+    /// carried on from beside its place.
     @Test func theHandsAreSaidByTheirPlaces() throws {
         let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-        #expect((0..<10).map { stage.stations(ofHand: $0).sentence } == [
-            "場所3と場所7の糸を、左回りに1\u{2060}つ寄せる",
+        #expect((0..<10).map { stage.stations(ofStep: $0).sentence } == [
+            "位置をそろえる",
             "場所1の糸を、右回りに場所3へ",
             "場所5の糸を、右回りに場所7へ",
             "場所3の隣の糸を、右回りに場所5へ",
             "場所7の隣の糸を、右回りに場所1へ",
-            "場所4と場所8の糸を、右回りに1\u{2060}つ寄せる",
+            "位置をそろえる",
             "場所2の糸を、左回りに場所8へ",
             "場所6の糸を、左回りに場所4へ",
             "場所4の隣の糸を、左回りに場所2へ",

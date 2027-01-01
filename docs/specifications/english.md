@@ -26,7 +26,7 @@
 | 組ひも（アプリ名） | Kumihimo | 作者 |
 | 丸台・角台 | marudai・kakudai | 作者。ラベルや見出しの頭では Marudai・Kakudai（上の「決まり」。今は編集画面の右肩だけ、Task 121） |
 | 玉 | tama | 作者。VoiceOver の文にだけ出る |
-| 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"） | 作者 |
+| 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"）。「位置をそろえる」の間は番号も「·」も無く "Round 12"（Task 142 追補1） | 作者 |
 | 1面・2面・3面・4面 | North・West・South・East（台の縁では N・W・S・E） | 作者。対応は次の節 |
 | 組み・組み方 | braid | worker |
 | 作品 | project | worker。iOS の書類の言い方にそろえた |
@@ -36,9 +36,8 @@
 | 奥・手前の糸 | farthest・nearest | worker。far だと "far East threads" が「極東」に読める |
 | 左から2番目 | second-from-left | worker |
 | 場所5、場所2の隣 | 5、the spot beside 2 | worker |
-| 1つ寄せる | Slide … by one spot | worker（Task 124 追補1、125）。ほかの糸の上を通らない手だけ |
 | 右回り・左回り（ディスク）、時計回り・反時計回り（丸台） | clockwise・counterclockwise | worker。英語では同じ語になる |
-| 位置をそろえる | Line up the threads | worker |
+| 位置をそろえる | Line up the threads | worker。段の終わりと、ほかの糸の上を通らない手（Task 142。それまで後のほうは「1つ寄せる」Slide … by one spot と言っていた） |
 | 持ち替え | Changeover | worker |
 | Sの組み・Zの組み | S spiral・Z spiral | worker |
 | 組みはじめる | Start Braiding | worker |
@@ -227,7 +226,7 @@ iPhone の2列の一覧では Yatsu Kongō Gaeshi と Jūroku Kongō Nejiri Z・
 
 #### Edo Yatsu（江戸八つ）
 
-Task 123 で足した。10手が1段で、手の後に「位置をそろえる」は無い（1段で全部の糸が組みはじめのスリットに戻る）。
+Task 123 で足した。1段は8手で、4手目と8手目の後に「位置をそろえる」が入る（Task 142。本では10手で、「位置をそろえる」は本の【5】【10】）。
 
 | 英語 | 日本語 |
 |---|---|
@@ -235,25 +234,25 @@ Task 123 で足した。10手が1段で、手の後に「位置をそろえる�
 | Move the thread at 7 clockwise to 1 | 場所7の糸を、右回りに場所1へ |
 | Move the thread at 5 clockwise to 7 | 場所5の糸を、右回りに場所7へ |
 | Move the thread at 3 clockwise to 5 | 場所3の糸を、右回りに場所5へ |
-| Slide the thread at 1 clockwise by one spot | 場所1の糸を、右回りに1つ寄せる |
+| Line up the threads | 位置をそろえる |
 | Move the thread at 2 counterclockwise to the spot beside 8 | 場所2の糸を、左回りに場所8の隣へ |
 | Move the thread at 4 counterclockwise to 2 | 場所4の糸を、左回りに場所2へ |
 | Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
 | Move the thread at 8 counterclockwise to 6 | 場所8の糸を、左回りに場所6へ |
-| Slide the thread at 2 counterclockwise by one spot | 場所2の糸を、左回りに1つ寄せる |
+| Line up the threads | 位置をそろえる |
 
 #### Yatsuse（八つ瀬）
 
-Task 124 で足した。10手が1段で、手の後に「位置をそろえる」は無い。1手目と6手目は、2本を同時に隣へ寄せる。
+Task 124 で足した。1段は8手で、段のはじめと4手目の後に「位置をそろえる」が入る（Task 142。本では10手で、「位置をそろえる」は本の【1】【6】）。
 
 | 英語 | 日本語 |
 |---|---|
-| Slide the threads at 3 and 7 counterclockwise by one spot | 場所3と場所7の糸を、左回りに1つ寄せる |
+| Line up the threads | 位置をそろえる |
 | Move the thread at 1 clockwise to 3 | 場所1の糸を、右回りに場所3へ |
 | Move the thread at 5 clockwise to 7 | 場所5の糸を、右回りに場所7へ |
 | Move the thread at the spot beside 3 clockwise to 5 | 場所3の隣の糸を、右回りに場所5へ |
 | Move the thread at the spot beside 7 clockwise to 1 | 場所7の隣の糸を、右回りに場所1へ |
-| Slide the threads at 4 and 8 clockwise by one spot | 場所4と場所8の糸を、右回りに1つ寄せる |
+| Line up the threads | 位置をそろえる |
 | Move the thread at 2 counterclockwise to 8 | 場所2の糸を、左回りに場所8へ |
 | Move the thread at 6 counterclockwise to 4 | 場所6の糸を、左回りに場所4へ |
 | Move the thread at the spot beside 4 counterclockwise to 2 | 場所4の隣の糸を、左回りに場所2へ |
@@ -261,7 +260,7 @@ Task 124 で足した。10手が1段で、手の後に「位置をそろえる�
 
 #### Kara Yatsu（唐八つ）
 
-Task 125 で足した。7手が1段で、手の後に「位置をそろえる」は無い。5手目と6手目は2本を同時に運び、7手目は4本を2本ずつ逆向きに寄せる。
+Task 125 で足した。1段は6手で、6手目の後に「位置をそろえる」が入る（Task 142。本では7手で、「位置をそろえる」は本の【7】）。5手目と6手目は2本を同時に運ぶ。
 
 | 英語 | 日本語 |
 |---|---|
@@ -271,11 +270,11 @@ Task 125 で足した。7手が1段で、手の後に「位置をそろえる」
 | Move the thread at 6 counterclockwise to the spot beside 3 | 場所6の糸を、左回りに場所3の隣へ |
 | Move the thread at 3 clockwise to 5, and the thread at 8 counterclockwise to 6 | 場所3の糸を右回りに場所5へ、場所8の糸を左回りに場所6へ |
 | Move the thread at 4 counterclockwise to 2, and the thread at 7 clockwise to 1 | 場所4の糸を左回りに場所2へ、場所7の糸を右回りに場所1へ |
-| Slide the threads at 2 and 6 clockwise and the threads at 1 and 5 counterclockwise by one spot | 場所2と場所6の糸を右回りに、場所1と場所5の糸を左回りに1つ寄せる |
+| Line up the threads | 位置をそろえる |
 
 #### Kawari Kara Yatsu（変わり唐八つ）
 
-Task 134 で足した。7手が1段で、文は唐八つの7つと同じ。**5手目と6手目の順だけが逆**（5手目が場所4と7の糸、6手目が場所3と8の糸）。
+Task 134 で足した。1段は6手で、文は唐八つと同じ。**5手目と6手目の順だけが逆**（5手目が場所4と7の糸、6手目が場所3と8の糸）。
 
 #### Kusari Tsunagi（鎖つなぎ）
 

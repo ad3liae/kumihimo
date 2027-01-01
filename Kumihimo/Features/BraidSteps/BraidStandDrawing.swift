@@ -113,12 +113,22 @@ struct BraidStandDrawing: View {
                     )
                 }
             }
+
+            // Over the balls, for a thread is often laid where another stands: a line only,
+            // so that the one under it is still seen (Task 142).
+            for arrow in frame.arrows {
+                context.stroke(
+                    circle(at: onCanvas(arrow.landing), radius: ballRadius),
+                    with: .color(.accentColor), style: marks.landing(radius: ballRadius)
+                )
+            }
         }
         .aspectRatio(1, contentMode: .fit)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// What shows the hand, in points: the ring round a ball carried, and the arrow.
+    /// What shows the hand, in points: the ring round a ball carried, the arrow, and the ring
+    /// where it is laid.
     private struct Marks {
         var ringGap: CGFloat = 4
         var ringWidth: CGFloat = 3
@@ -136,6 +146,14 @@ struct BraidStandDrawing: View {
             arrowWidth = max(arrowWidth, scale * 0.035)
             arrowHead = max(arrowHead, scale * 0.14)
             lineStopsShort = arrowHead * 0.7
+        }
+
+        /// **The dotted ring where a thread is laid** (Task 142): as thick as the arrow, and
+        /// thinner round a small ball, which would have too few dots to read as a ring. Round
+        /// dots, a whole number of them, so that none is cut where the ring closes.
+        func landing(radius: CGFloat) -> StrokeStyle {
+            let width = min(arrowWidth, radius * 0.24), round = 2 * .pi * radius
+            return StrokeStyle(lineWidth: width, lineCap: .round, dash: [0, round / (round / (width * 2)).rounded()])
         }
     }
 

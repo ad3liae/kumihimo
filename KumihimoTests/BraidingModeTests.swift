@@ -98,8 +98,9 @@ struct BraidingModeTests {
     // MARK: Dans
 
     /// **丸四つ組 has two hands a dan; 八つ金剛 four, and the setting back**, which is still
-    /// of the dan. The dan goes up past its end, and down again going back.
-    @Test(arguments: [(BraidPresetID.maruYotsu4, 2), (.yatsuKongoS8, 5)])
+    /// of the dan. The dan goes up past its end, and down again going back. **The settings
+    /// among a dan's hands are of it too**, the one 八つ瀬組's begins with as well (Task 142).
+    @Test(arguments: [(BraidPresetID.maruYotsu4, 2), (.yatsuKongoS8, 5), (.edoYatsu8, 10), (.yatsuse8, 10), (.karaYatsu8, 7)])
     func aDanIsCountedAtItsEnd(braid: BraidPresetID, steps: Int) throws {
         let session = try session(of: braid)
         for step in 1..<steps {
@@ -115,6 +116,37 @@ struct BraidingModeTests {
         let last = steps - 1, isSetting = session.stage.stations(ofStep: last).isSetting
         #expect(session.stepCounted(at: .init(hand: last, time: 0.5, isGoingBack: true)) == (isSetting ? steps : last))
         #expect(session.stepCounted(at: .init(hand: last, time: 0)) == last)
+    }
+
+    /// **While the threads are lined up VoiceOver reads the dan and that, and no number**
+    /// (Task 142 追補1); a hand with its number, as before.
+    @Test func aSettingIsReadWithNoNumber() throws {
+        let stage = try session(of: .yatsuse8).stage
+        func read(_ step: Int) -> String {
+            let stations = stage.stations(ofStep: step)
+            return BraidingStrings.accessibilityValue(dan: 1, count: stations.count, sentence: stations.sentence)
+        }
+        #expect(read(0) == "1段目、位置をそろえる" && read(5) == read(0))
+        #expect(read(1) == "1段目、1 / 8 手目。場所1の糸を、右回りに場所3へ")
+    }
+
+    /// **A place kept while the hands that go over none were counted opens at the same hand**
+    /// (Task 142): what is kept counts the steps of a dan, the settings too, and so still
+    /// counts the book's own hands. The dan said at its beginning is said there, whatever it
+    /// begins with.
+    @Test(arguments: [BraidPresetID.edoYatsu8, .yatsuse8, .karaYatsu8, .kawariKaraYatsu8])
+    func aPlaceKeptBeforeOpensAtTheSameHand(braid: BraidPresetID) throws {
+        let book = try session(of: braid).stage.working.hands
+        for dans in [0, 1, 5] {
+            for hands in book.indices {
+                let session = try session(of: braid, at: BraidingProgress(dans: dans, hands: hands))
+                let step = session.playback.step
+                #expect(step == dans * book.count + hands)
+                #expect(session.stage.stations(ofStep: step).carried == Set(book[hands].carries.map(\.thread)))
+                #expect(session.progress == BraidingProgress(dans: dans, hands: hands))
+                #expect(session.dan(ofStep: step) == dans + 1 && session.beginsADan(atStep: step) == (hands == 0))
+            }
+        }
     }
 
     /// Every braid can be braided, and how far it has come says the step to go on from.
@@ -221,9 +253,8 @@ struct BraidingModeTests {
     /// **No number jumps** (Task 115): at the end of every step of a round the numbers are
     /// those the next step begins with — setting the threads back turns each number into
     /// the place its ball is set back at —, and a round stand's faces stay where they are.
-    /// **江戸八つ組's dan, 八つ瀬組's, 唐八つ組's and 変わり唐八つ組's end with no setting**, every thread where the
-    /// dan began, and their last hand turns the numbers instead (Task 123 追補1, Task 124,
-    /// Task 125).
+    /// **A dan whose book sets nothing back** ends with every thread where it began, and its
+    /// last step turns the numbers instead (Task 123 追補1, Task 124, Task 125).
     @Test(arguments: BraidPresetCatalog.presets)
     func noNumberJumps(preset: BraidPreset) throws {
         let stage = try session(of: preset.id).stage
@@ -244,13 +275,12 @@ struct BraidingModeTests {
         }
     }
 
-    /// **Within a hand every number stays on its ball, but in a dan's last hand that
-    /// leaves every thread where the dan began** (Task 123 追補1): there the tenth hand of
-    /// 江戸八つ組 and of 八つ瀬組, the seventh of 唐八つ組 and of 変わり唐八つ組, and the eighth of 内記組 turn them, as their carries go,
-    /// into the places the balls end at — the next dan's names —, as a setting does; its
-    /// step and its words are as they were.
-    /// **No other braid has a hand whose numbers turn**, so every other stand is drawn
-    /// as before: in each hand, at every moment, each ball has its own number and no other.
+    /// **Every number stays on its ball but in the step a dan ends with**, where every thread
+    /// is back where the dan began: the last hand of 八つ瀬組 and of 内記組 turns them, as its
+    /// carries go, into the places the balls end at — the next dan's names —, as a setting does
+    /// (Task 123 追補1), and so does the last step of 江戸八つ組, 唐八つ組 and 変わり唐八つ組, a setting
+    /// itself (Task 142). **In any other step, a setting on the way too**, each ball has its own
+    /// number at every moment and no other.
     @Test(arguments: BraidPresetCatalog.presets)
     func numbersTurnWithinAHandOnlyWhereTheDanEndsInTheStartingForm(preset: BraidPreset) throws {
         let stage = try session(of: preset.id).stage
@@ -265,25 +295,27 @@ struct BraidingModeTests {
                 picture.labels.contains { $0.text == name(ball.thread).map { "\($0)" } && isOn($0, ball) && $0.opacity == 1 }
             }
         }
+        let turnsInAHand = [BraidPresetID.yatsuse8, .naiki16].contains(preset.id)
         var turned = [Int]()
         for reduceMotion in [false, true] {
             for step in 0..<stage.stepCount {
                 let duration = stage.durations[step]
                 for share in stride(from: 0.0, through: 1.0, by: 0.05) {
                     let picture = stage.picture(atStep: step, time: duration * share, reduceMotion: reduceMotion)
-                    guard !picture.moment.stations.isSetting else { continue }
+                    let stations = picture.moment.stations
+                    guard !stations.isSetting || !stations.endsInTheStartingForm else { continue }
                     let said = "\(preset.id.rawValue) step \(step) at \(share) \(reduceMotion)"
                     if named(picture, { $0 }) { continue }
                     turned.append(step)
-                    #expect(endsInTheStartingForm && step == stage.stepCount - 1, "\(said)")
-                    #expect(share > 0 && picture.moment.stations.endsInTheStartingForm, "\(said)")
+                    #expect(turnsInAHand && step == stage.stepCount - 1, "\(said)")
+                    #expect(share > 0 && stations.endsInTheStartingForm, "\(said)")
                 }
                 if endsInTheStartingForm, step == stage.stepCount - 1 {
                     #expect(named(stage.picture(atStep: step, time: duration, reduceMotion: reduceMotion)) { ends[$0] })
                 }
             }
         }
-        #expect(turned.isEmpty != endsInTheStartingForm)
+        #expect(turned.isEmpty != turnsInAHand)
     }
 
     // MARK: Kept with the project
@@ -412,57 +444,6 @@ struct BraidingModeTests {
                 #expect(size >= 22, "\(preset.id.rawValue) \(largeText) \(size)")
             }
         }
-    }
-
-    /// **「1つ」 stays on one line** (Task 125 追補1), in every hand that slides a thread, at
-    /// the size the braid's words are given; the mark that keeps it there takes no width,
-    /// no line is added past the room, and VoiceOver is not given it.
-    @Test(arguments: [
-        CGSize(width: 369, height: 653), CGSize(width: 710, height: 237),
-        CGSize(width: 796, height: 1_020), CGSize(width: 1_156, height: 660),
-    ])
-    func aSlidesCountIsNotBrokenInTwo(room: CGSize) throws {
-        let mark = BraidStepsStrings.wordJoiner
-        for (largeText, largest) in [(false, 54.0), (true, 95.0)] {
-            let words = BraidingLayout(room: room, largeText: largeText).words
-            for braid in [BraidPresetID.edoYatsu8, .yatsuse8, .karaYatsu8, .kawariKaraYatsu8] {
-                let sentences = try session(of: braid).sentences
-                let font = UIFont.systemFont(
-                    ofSize: BraidingWords.size(of: sentences, in: words, largest: largest), weight: .semibold
-                )
-                let slides = sentences.filter { $0.contains("つ寄せる") }
-                #expect(slides.count == ([.karaYatsu8, .kawariKaraYatsu8].contains(braid) ? 1 : 2))
-                for slide in slides {
-                    let plain = slide.replacingOccurrences(of: mark, with: "")
-                    #expect(slide.contains("1\(mark)つ寄せる") && plain.count == slide.count - 1)
-                    #expect(BraidStepsStrings.accessibilityValue(count: nil, sentence: slide) == plain)
-                    #expect(abs(width(of: slide, font) - width(of: plain, font)) < 0.01)
-                    let rows = BraidingWords.lines(of: slide).flatMap { self.rows(of: $0, font, in: words.width) }
-                    #expect(rows.filter { $0.contains("1\(mark)つ") }.count == 1, "\(braid.rawValue) \(rows)")
-                    // The dan above them and the book below, as `size` reckons them.
-                    let taken = CGFloat(rows.count + 1) * ceil(font.lineHeight) + 0.7 * font.pointSize
-                        + ceil(UIFont.systemFont(ofSize: 12).lineHeight)
-                    #expect(taken <= words.height, "\(braid.rawValue) \(rows)")
-                }
-            }
-        }
-    }
-
-    private func width(of text: String, _ font: UIFont) -> CGFloat {
-        (text as NSString).size(withAttributes: [.font: font]).width
-    }
-
-    /// A line as it is broken in a width.
-    private func rows(of line: String, _ font: UIFont, in width: CGFloat) -> [String] {
-        let text = NSAttributedString(string: line, attributes: [.font: font])
-        let typesetter = CTTypesetterCreateWithAttributedString(text)
-        var (rows, start) = ([String](), 0)
-        while start < text.length {
-            let length = CTTypesetterSuggestLineBreak(typesetter, start, Double(width))
-            rows.append(text.attributedSubstring(from: NSRange(location: start, length: length)).string)
-            start += length
-        }
-        return rows
     }
 
     // MARK: -
