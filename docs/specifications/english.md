@@ -26,7 +26,7 @@
 | 組ひも（アプリ名） | Kumihimo | 作者 |
 | 丸台・角台 | marudai・kakudai | 作者。ラベルや見出しの頭では Marudai・Kakudai（上の「決まり」。今は編集画面の右肩だけ、Task 121） |
 | 玉 | tama | 作者。VoiceOver の文にだけ出る |
-| 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"） | 作者 |
+| 段・手（「12 段目 3 / 4 手目」） | round・move（"Round 12 · Move 3 of 4"）。「位置をそろえる」の間は番号も「·」も無く "Round 12"（Task 142 追補1） | 作者 |
 | 1面・2面・3面・4面 | North・West・South・East（台の縁では N・W・S・E） | 作者。対応は次の節 |
 | 組み・組み方 | braid | worker |
 | 作品 | project | worker。iOS の書類の言い方にそろえた |
