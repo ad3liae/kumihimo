@@ -118,36 +118,41 @@ struct AyasugiTests {
         }
     }
 
-    /// **Its two arrows go on past where the other begins, and end further out**, so that neither
-    /// head lies on the other's line; the numbers stand outside them. No other braid's arrows do.
-    @Test func itsArrowsEndOutsideWhereTheOthersBegin() throws {
+    /// **Each of its arrows goes all but straight to the ring in the open middle of the face
+    /// opposite** (Task 143 追補1, the author: crossing as the book's do, they looked like a loop or
+    /// a knot). They do not change places, so the rings stand; each passes the middle on its own
+    /// side, bowed a little away from it, and points at its ring.
+    @Test func itsArrowsGoStraightToTheOpenMiddles() throws {
         let stage = try stage()
-        #expect(stage.arrowsReach == BraidStandLayout.arrowRadius + BraidStandLayout.arrowLane)
         for step in 0..<stage.stepCount {
-            let arrows = stage.stations(ofStep: step).arrows
-            #expect(arrows.count == 2 && arrows.allSatisfy { $0.outward == BraidStandLayout.arrowLane })
-        }
-        let size = CGSize(width: 300, height: 300)
-        let layout = BraidStandLayout(size: size, labels: stage.labels, arrowsReach: stage.arrowsReach) { text, size in
-            CGSize(width: size * CGFloat(text.count), height: size)
-        }
-        for label in stage.labels {
-            let point = layout.point(of: BraidStepStage.ShownLabel(text: label.text, turn: label.turn))
-            let far = hypot(point.x - layout.middle.x, point.y - layout.middle.y) / layout.scale
-            #expect(far > stage.arrowsReach, "\(label.text)")
-            #expect(CGRect(origin: .zero, size: size).insetBy(dx: 5, dy: 5).contains(point), "\(label.text)")
+            let stations = stage.stations(ofStep: step)
+            #expect(stations.arrows.count == 2)
+            #expect(stations.arrows.allSatisfy { $0.isInsideTheBalls && !$0.changesPlaces })
+            for arrow in stations.arrows {
+                let landing = try #require(arrow.landing)
+                let line = arrow.line(placeCount: stage.geometry.placeCount)
+                let root = try #require(line.first), tip = try #require(line.last)
+                let length = zip(line, line.dropFirst()).reduce(0) { $0 + hypot($1.1.x - $1.0.x, $1.1.y - $1.0.y) }
+                let straight = hypot(tip.x - root.x, tip.y - root.y)
+                #expect(length > straight && length < 1.02 * straight, "step \(step + 1)")
+                // Bowed away from the middle: half way along, further out than the straight line.
+                let half = line[line.count / 2]
+                #expect(hypot(half.x, half.y) > hypot((root.x + tip.x) / 2, (root.y + tip.y) / 2) + 0.03)
+                // Gone on with as its head points, it meets the ring near its own middle.
+                let back = line[line.count - 2], last = hypot(tip.x - back.x, tip.y - back.y)
+                let aside = ((landing.x - tip.x) * (tip.y - back.y) - (landing.y - tip.y) * (tip.x - back.x)) / last
+                #expect(abs(aside) < stage.geometry.ballRadius / 4, "step \(step + 1): \(aside)")
+                #expect(hypot(landing.x - tip.x, landing.y - tip.y) > stage.geometry.ballRadius + 0.1)
+                #expect(stations.before.values.allSatisfy {
+                    hypot($0.cartesian.x - landing.x, $0.cartesian.y - landing.y) > 2 * stage.geometry.ballRadius
+                }, "step \(step + 1)")
+            }
         }
     }
 
     @Test(arguments: BraidMethodCatalog.recipes.filter { $0.id != "ayasugi-12" })
-    func noOtherBraidsArrowsOrMiddlesAreChanged(recipe: BraidRecipe) throws {
-        let stand = try #require(BraidMethodCatalog.stand(for: recipe))
-        let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-        #expect(stage.arrowsReach == BraidStandLayout.arrowRadius)
+    func noOtherBraidKeepsAMiddleOpen(recipe: BraidRecipe) {
         #expect(recipe.standHands?.faces.allSatisfy { $0.openInTheMiddle == 0 && !$0.places.isEmpty } ?? true)
-        for step in 0..<stage.stepCount {
-            #expect(stage.stations(ofStep: step).arrows.allSatisfy { $0.outward == 0 })
-        }
     }
 
     // MARK: The numbers
