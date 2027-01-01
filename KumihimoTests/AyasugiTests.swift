@@ -118,36 +118,28 @@ struct AyasugiTests {
         }
     }
 
-    /// **Its two arrows go on past where the other begins, and end further out**, so that neither
-    /// head lies on the other's line; the numbers stand outside them. No other braid's arrows do.
-    @Test func itsArrowsEndOutsideWhereTheOthersBegin() throws {
+    /// **Its two arrows are drawn over the middle, as the textbook's figures are** (Task 143). They
+    /// do not change places — each is laid in the open middle of the face opposite — so a ring
+    /// stands there, which the book draws too. The two cross, in the book as here, and neither is
+    /// broken: they go at once, and neither thread goes over the other.
+    @Test func itsArrowsGoOverTheMiddleToTheOpenMiddles() throws {
         let stage = try stage()
-        #expect(stage.arrowsReach == BraidStandLayout.arrowRadius + BraidStandLayout.arrowLane)
         for step in 0..<stage.stepCount {
-            let arrows = stage.stations(ofStep: step).arrows
-            #expect(arrows.count == 2 && arrows.allSatisfy { $0.outward == BraidStandLayout.arrowLane })
-        }
-        let size = CGSize(width: 300, height: 300)
-        let layout = BraidStandLayout(size: size, labels: stage.labels, arrowsReach: stage.arrowsReach) { text, size in
-            CGSize(width: size * CGFloat(text.count), height: size)
-        }
-        for label in stage.labels {
-            let point = layout.point(of: BraidStepStage.ShownLabel(text: label.text, turn: label.turn))
-            let far = hypot(point.x - layout.middle.x, point.y - layout.middle.y) / layout.scale
-            #expect(far > stage.arrowsReach, "\(label.text)")
-            #expect(CGRect(origin: .zero, size: size).insetBy(dx: 5, dy: 5).contains(point), "\(label.text)")
+            let stations = stage.stations(ofStep: step)
+            #expect(stations.arrows.count == 2)
+            #expect(stations.arrows.allSatisfy { $0.isOverTheMiddle && !$0.changesPlaces && !$0.isOver })
+            for arrow in stations.arrows {
+                let landing = try #require(arrow.landing)
+                #expect(stations.before.values.allSatisfy {
+                    hypot($0.cartesian.x - landing.x, $0.cartesian.y - landing.y) > 2 * stage.geometry.ballRadius
+                }, "step \(step + 1)")
+            }
         }
     }
 
     @Test(arguments: BraidMethodCatalog.recipes.filter { $0.id != "ayasugi-12" })
-    func noOtherBraidsArrowsOrMiddlesAreChanged(recipe: BraidRecipe) throws {
-        let stand = try #require(BraidMethodCatalog.stand(for: recipe))
-        let stage = try #require(BraidStepStage(recipe: recipe, stand: stand))
-        #expect(stage.arrowsReach == BraidStandLayout.arrowRadius)
+    func noOtherBraidKeepsAMiddleOpen(recipe: BraidRecipe) {
         #expect(recipe.standHands?.faces.allSatisfy { $0.openInTheMiddle == 0 && !$0.places.isEmpty } ?? true)
-        for step in 0..<stage.stepCount {
-            #expect(stage.stations(ofStep: step).arrows.allSatisfy { $0.outward == 0 })
-        }
     }
 
     // MARK: The numbers

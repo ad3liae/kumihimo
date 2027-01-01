@@ -147,8 +147,6 @@ struct BraidStepStage {
     private let roundBefore: [Int: Int]
     /// Rounds until every thread is back where it began.
     private let roundsToComeBack: Int
-    /// How far out the arrows of its hands reach, the rim being 1.
-    let arrowsReach: Double
 
     var geometry: BraidBookGeometry { working.geometry }
     /// Hands in a round, each shown at the normal speed once.
@@ -235,9 +233,17 @@ struct BraidStepStage {
                         }
                     }
                 }
-                // Together more than once round, each goes on past where another begins.
-                if arrows.map(\.turnsRound).reduce(0, +) > 1 + 1e-9 {
-                    for index in arrows.indices { arrows[index].outward = BraidStandLayout.arrowLane }
+                // **Two the same way, all the way round between them, are drawn over the middle**
+                // (Task 143): outside the rim they would ring the stand.
+                if arrows.count == 2, arrows[0].way == arrows[1].way,
+                   arrows[0].turnsRound + arrows[1].turnsRound > 1 - 1e-9 {
+                    let changesPlaces = zip(arrows, arrows.reversed()).allSatisfy {
+                        abs(BraidBookWorking.between($0.to, $1.from)) < 1e-9
+                    }
+                    for index in arrows.indices {
+                        arrows[index].isOverTheMiddle = true
+                        arrows[index].changesPlaces = changesPlaces
+                    }
                 }
                 let sentence: String
                 if linesUp[index] {
@@ -351,8 +357,6 @@ struct BraidStepStage {
         self.fromRoundStart = fromRoundStart
         self.roundBefore = roundBefore
         roundsToComeBack = rounds
-        arrowsReach = BraidStandLayout.arrowRadius
-            + (steps.joined().flatMap(\.stations.arrows).map(\.outward).max() ?? 0)
     }
 
     /// **What to draw at a moment of any step**, the round played again and

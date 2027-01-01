@@ -60,10 +60,12 @@ struct BraidStepFrame: Equatable {
         /// **It crosses over the arrows before it** (Task 127), which are broken where they
         /// meet, as the books draw a crossing.
         var isOver = false
-        /// **How much further out it ends than it begins** (Task 128), the rim being 1: for
-        /// arrows that go on past where another begins. 綾杉組's two go two thirds of the way
-        /// round each, and on one line the head of either would lie on the tail of the other.
-        var outward: Double = 0
+        /// **Drawn over the middle, though its thread goes round the rim** (Task 143): one of two
+        /// that go the same way and all the way round between them, which outside the rim ring
+        /// the stand and read as turning it. It bulges to the side its thread goes by.
+        var isOverTheMiddle = false
+        /// **The two change places**: each is set down where the other was taken up.
+        var changesPlaces = false
         /// **How much of its way its thread has gone** (Task 141), from 0 to 1: the arrow is
         /// used up from its root as the thread goes along it.
         var gone: Double = 0
@@ -78,15 +80,24 @@ struct BraidStepFrame: Equatable {
         }
 
         /// **Where its thread is set down** (Task 142, the author: 「行き先を示すのはとても良い案」):
-        /// a ring stands there for as long as there is an arrow.
-        var landing: CGPoint { Polar(turn: to, radius: landingRadius).cartesian }
+        /// a ring stands there for as long as there is an arrow. **None for two that change
+        /// places** (Task 143), whose rings would lie on each other's balls and say nothing.
+        var landing: CGPoint? { changesPlaces ? nil : Polar(turn: to, radius: landingRadius).cartesian }
 
-        /// How far out an arrow straight over the middle begins and ends, inside the balls.
+        /// How far out an arrow over the middle begins and ends, inside the balls.
         private static let acrossRadius: Double = 0.8
+        /// **How far from the middle one that bulges passes it** (Task 143): the two are as far
+        /// apart there as nearly half the board, clear of the hole between them and of the balls
+        /// at the sides, as the author asked (「中央部はもっとあけていい」).
+        private static let bulge: Double = 0.5
+        /// How far to its own side it begins and ends, in turns, where the other ends and begins
+        /// (the author: 「始点と終点で二つの矢印が重なるような感じではなく」).
+        private static let aside: Double = 0.04
 
         /// **What is left of its line** (Task 141), from its root to its tip, on a stand of
         /// unit radius: an arc just outside the rim the way the thread goes; straight over the
-        /// middle for a thread carried across. The root stands level with the ball.
+        /// middle for a thread carried across. The root stands level with the ball. **One that
+        /// bulges over the middle** (Task 143) is used up by as much as its thread has gone.
         func line(placeCount: Int) -> [CGPoint] {
             let whole: (Double) -> CGPoint
             let root: Double, samples: Int
@@ -97,13 +108,26 @@ struct BraidStepFrame: Equatable {
                 // The ball goes from rim to rim, along a longer line beside it.
                 root = 0.5 + (gone - 0.5) / Self.acrossRadius
                 samples = 1
+            } else if isOverTheMiddle {
+                let side: Double = way == .clockwise ? 1 : -1, apart = changesPlaces ? side * Self.aside : 0
+                let start = Polar(turn: from + apart, radius: Self.acrossRadius).cartesian
+                let end = Polar(turn: to - apart, radius: Self.acrossRadius).cartesian
+                let middle = Polar(turn: from + side * turnsRound / 2, radius: Self.bulge).cartesian
+                // The parabola through the three, past the middle half way along.
+                whole = { share in
+                    let (a, b, c) = ((1 - share) * (1 - 2 * share), 4 * share * (1 - share), share * (2 * share - 1))
+                    return CGPoint(
+                        x: a * start.x + b * middle.x + c * end.x, y: a * start.y + b * middle.y + c * end.y
+                    )
+                }
+                root = gone
+                samples = 48
             } else {
-                // A little short of both places, so two arrows that meet — a hand of
-                // two carried half way round each — still read as two.
+                // A little short of both places.
                 let short = 0.12 / Double(max(placeCount, 1))
                 let gap = way == .clockwise ? short : -short
                 let start = Polar(turn: from + gap, radius: BraidStandLayout.arrowRadius)
-                let end = Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius + outward)
+                let end = Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius)
                 whole = { BraidStepFrame.slide(from: start, to: end, way: way, share: $0, lift: 0).cartesian }
                 let drawn = turnsRound - 2 * short
                 root = drawn > 0 ? (turnsRound * gone - short) / drawn : gone

@@ -31,8 +31,7 @@ struct BraidStandDrawing: View {
     var body: some View {
         Canvas { context, size in
             let layout = BraidStandLayout(
-                size: size, labels: stage.labels, numbersGoRound: stage.numbersGoRound,
-                arrowsReach: stage.arrowsReach, seenFromAfar: seenFromAfar
+                size: size, labels: stage.labels, numbersGoRound: stage.numbersGoRound, seenFromAfar: seenFromAfar
             ) { text, numberSize in
                 context.resolve(Self.number(text, size: numberSize)).measure(in: size)
             }
@@ -116,9 +115,9 @@ struct BraidStandDrawing: View {
 
             // Over the balls, for a thread is often laid where another stands: a line only,
             // so that the one under it is still seen (Task 142).
-            for arrow in frame.arrows {
+            for landing in frame.arrows.compactMap(\.landing) {
                 context.stroke(
-                    circle(at: onCanvas(arrow.landing), radius: ballRadius),
+                    circle(at: onCanvas(landing), radius: ballRadius),
                     with: .color(.accentColor), style: marks.landing(radius: ballRadius)
                 )
             }
