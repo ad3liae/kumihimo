@@ -184,6 +184,9 @@ struct EnglishWordsTests {
         let linesUp = ["edo-yatsu-8": 2, "yatsuse-8": 2, "maru-yotsu-4": 0, "yatsu-tsukushi-8": 0, "ayasugi-12": 0, "naiki-16": 0]
         #expect(round.filter(\.isSetting).map(\.sentence)
             == Array(repeating: "Line up the threads", count: linesUp[braid] ?? 1))
+        #expect(round.allSatisfy { $0.isSetting == ($0.count == nil) })
+        #expect(BraidingStrings.accessibilityValue(dan: 1, count: nil, sentence: BraidStepsStrings.setting)
+            == "Round 1, Line up the threads")
         #expect([BraidingStrings.dan(12), BraidingStrings.separator, BraidStepsStrings.count(3, of: 4)]
             == ["Round 12", "·", "Move 3 of 4"])
     }

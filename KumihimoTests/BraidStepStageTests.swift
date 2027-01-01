@@ -70,6 +70,7 @@ struct BraidStepStageTests {
         #expect(steps.map(\.isSetting) == (0..<stage.stepCount).map { $0 % 5 == 4 })
         let setting = steps[4]
         #expect(setting.hand == 3 && setting.handsInDan == 4 && setting.sentence == "位置をそろえる")
+        #expect(setting.count == nil && steps[3].count == "4 / 4 手目")
         #expect(setting.arrows.isEmpty)
         #expect(setting.before == steps[3].after)
         #expect(setting.carried == Set(1...8))
@@ -96,6 +97,8 @@ struct BraidStepStageTests {
                 #expect(stations.isSetting == (stations.sentence == "位置をそろえる"), "\(said)")
                 #expect((stations.isSetting || stations.isFastForward) == stations.arrows.isEmpty, "\(said)")
                 #expect((0..<stations.handsInDan).contains(stations.hand), "\(said)")
+                // No number for what is no hand (追補1), on the screen or read out.
+                #expect(stations.isSetting == (stations.count == nil), "\(said)")
                 // Never said twice running, the round after's first step too.
                 #expect(!stations.isSetting || !stage.stations(ofStep: step + 1).isSetting, "\(said)")
                 guard stations.isSetting else { continue }
@@ -117,15 +120,14 @@ struct BraidStepStageTests {
         }
         #expect(linesUp == ["edo-yatsu-8": [5, 10], "yatsuse-8": [1, 6], "kara-yatsu-8": [7], "kawari-kara-yatsu-8": [7]])
 
-        func counts(_ id: String) throws -> [String] {
+        func counts(_ id: String) throws -> [String?] {
             let stage = try stage(try recipe(id))
-            return (0..<stage.stepCount).map { stage.stations(ofStep: $0) }.map { "\($0.hand + 1)/\($0.handsInDan)" }
+            return (0..<stage.stepCount).map { stage.stations(ofStep: $0).count }
         }
-        #expect(try counts("edo-yatsu-8")
-            == ["1/8", "2/8", "3/8", "4/8", "4/8", "5/8", "6/8", "7/8", "8/8", "8/8"])
-        #expect(try counts("yatsuse-8")
-            == ["1/8", "1/8", "2/8", "3/8", "4/8", "4/8", "5/8", "6/8", "7/8", "8/8"])
-        #expect(try counts("kara-yatsu-8") == ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6", "6/6"])
+        func hands(_ range: ClosedRange<Int>, of total: Int) -> [String?] { range.map { "\($0) / \(total) 手目" } }
+        #expect(try counts("edo-yatsu-8") == hands(1...4, of: 8) + [nil] + hands(5...8, of: 8) + [nil])
+        #expect(try counts("yatsuse-8") == [nil] + hands(1...4, of: 8) + [nil] + hands(5...8, of: 8))
+        #expect(try counts("kara-yatsu-8") == hands(1...6, of: 6) + [nil])
     }
 
     /// **A setting straight after another is one with it** (Task 142): no braid's dan has the

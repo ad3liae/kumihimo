@@ -118,6 +118,18 @@ struct BraidingModeTests {
         #expect(session.stepCounted(at: .init(hand: last, time: 0)) == last)
     }
 
+    /// **While the threads are lined up VoiceOver reads the dan and that, and no number**
+    /// (Task 142 追補1); a hand with its number, as before.
+    @Test func aSettingIsReadWithNoNumber() throws {
+        let stage = try session(of: .yatsuse8).stage
+        func read(_ step: Int) -> String {
+            let stations = stage.stations(ofStep: step)
+            return BraidingStrings.accessibilityValue(dan: 1, count: stations.count, sentence: stations.sentence)
+        }
+        #expect(read(0) == "1段目、位置をそろえる" && read(5) == read(0))
+        #expect(read(1) == "1段目、1 / 8 手目。場所1の糸を、右回りに場所3へ")
+    }
+
     /// **A place kept while the hands that go over none were counted opens at the same hand**
     /// (Task 142): what is kept counts the steps of a dan, the settings too, and so still
     /// counts the book's own hands. The dan said at its beginning is said there, whatever it

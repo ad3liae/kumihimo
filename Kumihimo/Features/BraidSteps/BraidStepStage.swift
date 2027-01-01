@@ -61,6 +61,10 @@ struct BraidStepStage {
         /// The hand in words, as the picture shows it.
         let sentence: String
 
+        /// 「3 / 4 手目」, and **`nil` for a setting, which is no hand** (Task 142 追補1): with the
+        /// number of the hand before it, or of the one to come, two steps running were the same.
+        var count: String? { isSetting ? nil : BraidStepsStrings.count(hand + 1, of: handsInDan) }
+
         /// **This setting and the one straight after it as one** (Task 142), so that the
         /// same is never said twice running: every thread goes to where the second leaves it.
         func goingOn(to next: Stations) -> Stations {

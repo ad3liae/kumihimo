@@ -9,7 +9,8 @@ import UIKit
 struct BraidingWords: View {
     /// 「12 段目」, or 「持ち替え」 (`BraidingStrings.heading`).
     let heading: String
-    let count: String
+    /// 「3 / 4 手目」; `nil` while the threads are lined up, and the heading stands alone.
+    let count: String?
     let sentence: String
     let source: BraidSource?
     /// The sentence's text size, from `size(of:in:)`.
@@ -21,14 +22,16 @@ struct BraidingWords: View {
             HStack(alignment: .firstTextBaseline, spacing: size * (separator.isEmpty ? 0.6 : 0.25)) {
                 Text(heading)
                     .font(.system(size: size, weight: .bold).monospacedDigit())
-                if !separator.isEmpty {
-                    Text(separator)
-                        .font(.system(size: size, weight: .bold))
+                if let count {
+                    if !separator.isEmpty {
+                        Text(separator)
+                            .font(.system(size: size, weight: .bold))
+                            .foregroundStyle(.secondary)
+                    }
+                    Text(count)
+                        .font(.system(size: size * Self.countShare, weight: .medium).monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
-                Text(count)
-                    .font(.system(size: size * Self.countShare, weight: .medium).monospacedDigit())
-                    .foregroundStyle(.secondary)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.5)

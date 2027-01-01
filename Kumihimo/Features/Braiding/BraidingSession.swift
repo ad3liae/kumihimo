@@ -50,7 +50,7 @@ final class BraidingSession: Identifiable {
         BraidingStrings.heading(dan: dan(ofStep: step), handOver: stage.stations(ofStep: step).handOver)
     }
 
-    /// The step whose dan and hand are shown. **The dan goes down once the setting at its end
+    /// The step whose dan is shown. **The dan goes down once the setting at its end
     /// is undone**: until then it is the one come back from.
     func stepCounted(at position: BraidStepPlayback.Position) -> Int {
         position.isGoingBack && stage.stations(ofStep: position.hand).isSetting ? position.hand + 1 : position.hand

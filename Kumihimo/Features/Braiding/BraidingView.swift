@@ -103,11 +103,8 @@ struct BraidingView: View {
                 threads: picture.moment.threads, labels: picture.labels, seenFromAfar: true
             )
             .frame(width: layout.standSide, height: layout.standSide)
-            let countedStep = session.stepCounted(at: position)
-            let counted = session.stage.stations(ofStep: countedStep)
             let words = BraidingWords(
-                heading: session.heading(ofStep: countedStep),
-                count: BraidStepsStrings.count(counted.hand + 1, of: counted.handsInDan),
+                heading: session.heading(ofStep: session.stepCounted(at: position)), count: stations.count,
                 sentence: stations.sentence, source: session.source, size: wordSize
             )
             .frame(width: layout.words.width, height: layout.words.height)
@@ -231,8 +228,7 @@ struct BraidingView: View {
         let stations = session.stage.stations(ofStep: session.playback.step)
         return BraidingStrings.accessibilityValue(
             dan: session.dan(ofStep: session.playback.step), handOver: stations.handOver,
-            count: BraidStepsStrings.count(stations.hand + 1, of: stations.handsInDan),
-            sentence: stations.sentence
+            count: stations.count, sentence: stations.sentence
         )
     }
 
