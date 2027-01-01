@@ -50,6 +50,8 @@ struct BraidStepFrame: Equatable {
     /// From where the carried thread stands to where it is set down, in turns
     /// clockwise from the top, the way it goes.
     struct Arrow: Equatable {
+        /// The thread it is for, named as its ball is.
+        let thread: Int
         let from: Double
         let to: Double
         let way: BraidStepWay
@@ -60,6 +62,9 @@ struct BraidStepFrame: Equatable {
         /// arrows that go on past where another begins. 綾杉組's two go two thirds of the way
         /// round each, and on one line the head of either would lie on the tail of the other.
         var outward: Double = 0
+        /// **How much of its way its thread has gone** (Task 141), from 0 to 1: the arrow is
+        /// used up from its root as the thread goes along it.
+        var gone: Double = 0
 
         /// How far round the rim it goes, in turns; none for one straight over the middle.
         var turnsRound: Double {
@@ -69,13 +74,47 @@ struct BraidStepFrame: Equatable {
             case .across: 0
             }
         }
+
+        /// How far out an arrow straight over the middle begins and ends, inside the balls.
+        private static let acrossRadius: Double = 0.8
+
+        /// **What is left of its line** (Task 141), from its root to its tip, on a stand of
+        /// unit radius: an arc just outside the rim the way the thread goes; straight over the
+        /// middle for a thread carried across. The root stands level with the ball.
+        func line(placeCount: Int) -> [CGPoint] {
+            let whole: (Double) -> CGPoint
+            let root: Double, samples: Int
+            if way == .across {
+                let start = Polar(turn: from, radius: Self.acrossRadius).cartesian
+                let end = Polar(turn: to, radius: Self.acrossRadius).cartesian
+                whole = { CGPoint(x: start.x + (end.x - start.x) * $0, y: start.y + (end.y - start.y) * $0) }
+                // The ball goes from rim to rim, along a longer line beside it.
+                root = 0.5 + (gone - 0.5) / Self.acrossRadius
+                samples = 1
+            } else {
+                // A little short of both places, so two arrows that meet — a hand of
+                // two carried half way round each — still read as two.
+                let short = 0.12 / Double(max(placeCount, 1))
+                let gap = way == .clockwise ? short : -short
+                let start = Polar(turn: from + gap, radius: BraidStandLayout.arrowRadius)
+                let end = Polar(turn: to - gap, radius: BraidStandLayout.arrowRadius + outward)
+                whole = { BraidStepFrame.slide(from: start, to: end, way: way, share: $0, lift: 0).cartesian }
+                let drawn = turnsRound - 2 * short
+                root = drawn > 0 ? (turnsRound * gone - short) / drawn : gone
+                samples = 48
+            }
+            let begins = min(max(root, 0), 1)
+            let rest = (0...samples).map { Double($0) / Double(samples) }.filter { $0 > begins }
+            return ([begins] + rest).map(whole)
+        }
     }
 
     /// **In drawing order**: the threads that stay first, the carried ones last,
     /// so a carried thread and its line lie over the ones it passes. Of threads carried in
     /// turn, each over the one before (Task 127).
     let balls: [Ball]
-    /// Shown from the start of the hand until its carry lands.
+    /// Whole from the start of the hand; **each used up from its root as its thread goes, and
+    /// gone once the thread lands** (Task 141).
     let arrows: [Arrow]
 
     /// How far out a carried thread rides at the middle of its slide, so it is
@@ -87,12 +126,12 @@ struct BraidStepFrame: Equatable {
     /// after — the book's adjustments (Task 067). **A setting at the end of a
     /// dan** (Task 068) slides every thread it moves the short way to the
     /// starting form, lighting none and lifting none. **A hand fast-forwarded**
-    /// (Task 069) lights none and shows no arrow. **Going back over a hand, its arrow
-    /// waits for the threads**: it points the other way from the way they are going, and
-    /// shows the hand to be worked once they are back.
+    /// (Task 069) lights none and shows no arrow. **Each arrow is as long as the way its
+    /// thread has still to go** (Task 141, the author: 「糸束の動きに合わせて…矢印の長さが消費されていく」),
+    /// so going back over a hand it grows back to its root as the thread returns.
     static func at(
         _ time: Double, of stations: BraidStepStage.Stations, carried carriedThreads: Set<Int>, reduceMotion: Bool,
-        timing: BraidStepTiming = .normal, goingBack: Bool = false
+        timing: BraidStepTiming = .normal
     ) -> BraidStepFrame {
         let ways = stations.ways
         let carryStart = timing.lead
@@ -138,8 +177,16 @@ struct BraidStepFrame: Equatable {
         let turn = { (ball: Ball) in stations.inTurn.firstIndex(of: ball.thread) ?? 0 }
         balls = balls.filter { !$0.isCarried }
             + balls.filter(\.isCarried).sorted { (turn($0), $0.thread) < (turn($1), $1.thread) }
-        let pointsTheWay = goingBack ? time <= carryStart : time < settleStart
-        return BraidStepFrame(balls: balls, arrows: pointsTheWay && lights ? stations.arrows : [])
+        let arrows = stations.arrows.compactMap { arrow -> Arrow? in
+            let share = carried(arrow.thread)
+            // Switched with its ball, never part of it.
+            if reduceMotion { return share < 0.5 ? arrow : nil }
+            guard share < 1 else { return nil }
+            var left = arrow
+            left.gone = eased(share)
+            return left
+        }
+        return BraidStepFrame(balls: balls, arrows: lights ? arrows : [])
     }
 
     /// **How far the carries of a hand have gone at a time into it**, from 0 to 1, as
